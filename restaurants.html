@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaf Market Research · שוק המסעדנות</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics-desk review of the food retail market, fact separated from reading
+   IDEA: one review sheet, two lenses (whole market / public groups) with the same skeleton
+   ORDER: KPIs -> map -> charts -> tables -> context -> sources
+   COLOUR and TYPE: M&A Cockpit tokens (design-system v1.6), IBM Plex Sans Hebrew */
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--rail:#1f2833;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--vio:#d08ad8;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--ok-tint:rgba(143,200,151,.18);--bad-tint:rgba(234,158,142,.18);--warn-tint:rgba(224,176,96,.18);--info-tint:rgba(157,189,228,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--topH,64px);background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tab .cnt{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:8px max(3vw,12px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:17px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--br2);text-align:right}
+.made sup,.foot sup{font-size:.75em;margin-inline-start:1px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+
+.pill{font-size:11px;border:1px solid var(--bd-control);border-radius:999px;padding:2px 9px;color:var(--ink2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:6px 14px;min-height:34px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+.tab .cnt{font-size:11px;font-weight:500;opacity:.8}
+nav.lk{display:flex;flex-wrap:wrap;gap:4px;max-width:1500px;margin:6px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:3px 9px;min-height:28px;display:inline-flex;align-items:center;gap:5px}
+nav.lk a i{font-style:normal;font-size:11px;color:var(--mut)}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+nav.lk .sep{width:1px;background:var(--bd);margin:3px 4px}
+/* page */
+main{max-width:1500px;margin:0 auto;padding:18px max(3vw,12px) 48px}
+.panel[hidden]{display:none}
+.lead{margin-bottom:14px}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2);letter-spacing:.02em}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:86ch;margin:0;font-size:14.5px}
+.legendc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.warn{border-top-color:var(--warn)}.kpi.info{border-top-color:var(--info)}
+.kl{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:11px;color:var(--mut)}
+.perbar{position:sticky;top:var(--hdrH,60px);z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.perbar .mlab{min-width:0}.psep{width:1px;height:22px;background:var(--bd);margin:0 6px}.plab{margin-inline-start:auto;font-size:12.5px;color:var(--ink2)}.plab b{color:var(--br2)}
+td.selc{background:var(--br-tint);font-weight:700}
+.ml b.na{color:var(--mut);font-weight:500;font-size:11px}
+.part{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px}
+section h3{font-size:18px;font-weight:600;color:var(--br2);margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+section h3 .no{font-size:12px;font-weight:600;color:var(--mut)}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:100ch}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.charts.c3{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:11.5px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:11px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.4em;gap:8px;align-items:center;margin:7px 0;font-size:12.5px}
+.trk{height:14px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;background:var(--br)}
+.fl.ok{background:var(--ok)}.fl.bad{background:var(--bad)}.fl.mut{background:var(--bd-control)}.fl.info{background:var(--info)}.fl.warn{background:var(--warn)}.fl.vio{background:var(--vio)}
+.bv{text-align:end;font-weight:600}
+.dv{display:grid;grid-template-columns:1fr 1fr;height:14px;background:var(--track);border-radius:4px}
+.dv>div{display:flex;height:100%}.dv>div:first-child{justify-content:flex-end}
+.note{font-size:11px;color:var(--mut);margin-top:6px}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.tables{display:grid;gap:16px}
+.tw h4{font-size:14px;font-weight:600;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:11px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:7px 8px;border-bottom:1px solid var(--bd)}
+td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+/* rule: a header aligns with its own column; numeric columns align left in RTL, header and cells alike */
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+.kvt th[scope=row]{width:10em;background:transparent;font-size:12px;color:var(--ink2);vertical-align:top}
+.up{color:var(--ok)}.dn{color:var(--bad)}.na{color:var(--mut)}
+.scroll{overflow-x:auto}
+.ctx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 12px;position:relative}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.fir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px;border-inline-start:3px solid var(--info)}
+.card.f{border-inline-start-color:var(--ok)}.card.r{border-inline-start-color:var(--warn)}
+.tag{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;display:inline-block;margin-bottom:4px}
+.tag.f{background:var(--ok-tint);color:var(--ok)}.tag.i{background:var(--info-tint);color:var(--info)}.tag.r{background:var(--warn-tint);color:var(--warn)}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{font:inherit;font-size:12.5px;color:var(--ink2);background:var(--card3);border:1px solid var(--bd-control);border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer}
+.chip:hover{border-color:var(--br);color:var(--br2)}
+.chip[aria-pressed=true]{background:var(--br);color:var(--onbr);border-color:var(--br)}
+.chip[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.chip.rst{border-style:dashed}
+.cn{font-size:11px;opacity:.85}
+tr[hidden]{display:none}
+/* map */
+.maphead{font-size:clamp(16px,1.8vw,20px);font-weight:600;margin:2px 0 12px;text-wrap:balance}
+.mctl{display:grid;gap:6px;margin-bottom:14px;padding:10px 12px;background:var(--card3);border:1px solid var(--bd);border-radius:8px}
+.mgrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mlab{font-size:11.5px;color:var(--mut);min-width:6em}
+.mchips{margin:0}
+.mapwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start}
+.mapcol{display:flex;flex-direction:column;align-items:center}
+.mapfig{position:relative;height:min(660px,78vh);aspect-ratio:170.5/400;max-width:100%}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mlbls{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;line-height:1.2;text-align:center;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.ml b{display:block;font-size:13px;font-weight:600;font-feature-settings:"tnum" 1,"lnum" 1}
+.ml.sea{color:var(--ink2)}
+.dist{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:fill .25s}
+.dist:hover,.dist:focus-visible{stroke:var(--br2);stroke-width:1.3}
+.dist.sel{stroke:var(--br2);stroke-width:1.8}
+.lead-ln{stroke:var(--mut);stroke-width:.4;stroke-dasharray:1.2 1}
+.dot{fill:var(--br)}
+.mapfig.armed .dist{fill-opacity:0}.mapfig.armed .dot,.mapfig.armed .pie,.mapfig.armed .ml{opacity:0}
+.mapfig.go .dist{fill-opacity:1;transition:fill-opacity .7s cubic-bezier(.22,.61,.36,1)}
+.mapfig.go .dot{opacity:1;transition:opacity .5s}
+.mapfig.go .pie{opacity:1;transition:opacity .6s}
+.mapfig.go .ml{opacity:1;transition:opacity .5s}
+.pie{transform-box:fill-box;transform-origin:center}
+.tick{position:absolute;transform:translate(-50%,-50%);width:72px;pointer-events:none}
+.tick .tr{position:relative;height:16px;border-bottom:1.5px solid var(--bd-control)}
+.tick .tr i{position:absolute;bottom:-1px;width:1px;height:6px;background:var(--bd-control)}
+.tick .tr i.mid{height:10px;background:var(--ink2)}
+.tick .mk{position:absolute;bottom:-5px;width:10px;height:10px;border-radius:50%;transform:translateX(50%);border:2px solid var(--card)}
+.tick .na{font-size:11px;color:var(--mut);text-align:center;border:1px dashed var(--bd-control);border-radius:4px;padding:1px 4px;background:var(--card)}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:11.5px;color:var(--ink2);margin-bottom:10px}
+.mlegend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:-2px;border:1px solid var(--bd)}
+.mlegend .ramp{display:inline-flex;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.mlegend .ramp span{width:22px;height:10px}
+.side h4{margin:0 0 6px;font-size:14px}
+.side h5{margin:8px 0 6px;font-size:13px;font-weight:600}
+.mpick{margin-top:12px}
+/* decorations on the map never swallow a click on the district under them */
+.dot,.pie,.lead-ln{pointer-events:none}
+.rsel{margin:0 0 14px;border-color:var(--br);border-inline-start:3px solid var(--br)}
+.rsel h4{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.mpick .box h4{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mhow{margin-top:14px;font-size:12.5px;color:var(--ink2)}
+.mhow summary{cursor:pointer;color:var(--br2);font-weight:600;min-height:32px;display:flex;align-items:center}
+.mhow li{margin-bottom:4px}
+.sk{position:relative;height:380px}
+.sk svg{position:absolute;inset:0;width:100%;height:100%}
+.skl{position:absolute;font-size:11.5px;transform:translateY(-50%);white-space:nowrap;color:var(--ink)}
+.skl b{font-weight:600;font-feature-settings:"tnum" 1}
+.mtrk{height:18px}
+.fl.stk{background:none;overflow:hidden}
+.segs{display:flex;height:100%;width:100%}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;min-width:0;border-inline-start:1px solid var(--card)}
+.seg:first-child{border:0}
+.seg i{font-style:normal;font-size:11px;font-weight:600;color:var(--onbr);font-feature-settings:"tnum" 1}
+.mrow{cursor:pointer;border-radius:4px}.mrow:hover{background:var(--br-wash)}.mrow.sel>span:first-child{color:var(--br2);font-weight:700}
+.dnote{margin:-5px 0 4px;padding-inline-start:10.5em}
+bdi{unicode-bidi:isolate}
+.mv-wait{opacity:0!important;transform:translateY(14px)!important}
+.mv-go{transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)!important}
+@media(max-width:900px){.perbar{position:static}.top{position:static}.tabs{margin-inline-start:0}}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(560px,70vh)}.mlab{min-width:0;width:100%}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.8em}.dnote{padding-inline-start:0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--bd)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:11px}.stack tr.tot td{padding-inline-start:0}.stack tr.tot td::before{display:none}nav.lk a{font-size:12px;padding:3px 7px}.kv{font-size:18px}.kpi{padding:8px 10px}.tab{padding:6px 10px}}
+@media print{.top{position:static}nav.lk,.tabs{display:none}.panel[hidden]{display:block}}
+
+/* contact block: framed at top, bold at bottom */
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;padding:10px 16px;background:var(--card3);border:1px solid var(--br);border-inline-start:4px solid var(--br);border-radius:10px;font-size:13px}
+.cmade{font-weight:700;color:var(--br2);letter-spacing:.04em;font-size:14px}
+.cmade sup,.fcontact sup{font-size:.7em;margin-inline-start:1px}
+.csep{width:1px;height:20px;background:var(--bd)}
+.cl{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;min-height:28px}
+.cl i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.cl:hover,.cl:focus-visible{color:var(--br2);border-bottom-color:var(--br)}
+.foot{flex-direction:column;align-items:stretch}
+.fcontact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 18px;border:2px solid var(--br);border-radius:10px;background:var(--card3);font-size:15px;font-weight:700}
+.fcontact .cmade{font-size:17px}
+.fcontact .cl{color:var(--ink);font-weight:700}
+.fcontact .cl i{font-size:12.5px;font-weight:600}
+.fmeta{font-size:12px;color:var(--mut)}
+@media(max-width:600px){.csep{display:none}.contact,.fcontact{gap:6px 14px}}
+@media print{.contact,.fcontact{border-color:#8a6534}}
+
+.top .contact{margin:2px 0 8px;padding:6px 14px}
+
+.ci{width:18px;height:18px;flex:none;color:var(--br2)}.fcontact .ci{width:21px;height:21px}
+/* food dashboard: series colours, one per chain and per category (min distance checked by the gate) */
+:root{--oth:#76808e;--c-groc:#d2af7c;--c-meat:#e3645a;--c-veg:#7ccf8a;--c-sh:#f07167;--c-rl:#5b9cf5;--c-yo:#f2c14e;--c-ca:#3fc1b0;--c-vi:#b18cf2;--c-tt:#a8d45e}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:0;border:1px solid rgba(0,0,0,.25)}
+.perbar{flex-direction:column;align-items:stretch}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fchip[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.fchip[aria-pressed=true]{background:var(--card2);color:var(--ink);border-color:var(--br)}
+.perbar .chip{min-height:30px;padding:3px 11px}
+/* two-row selector: sticky only where it stays under a quarter of the viewport */
+@media (max-height:999px){.perbar{position:static}}
+
+/* sector switcher: two separate dashboards, one site */
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+
+/* restaurant dashboard additions */
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.estt{display:inline-block;font-size:10.5px;font-weight:700;color:var(--onbr);background:var(--warn);border-radius:4px;padding:0 6px;margin-inline-start:4px;vertical-align:1px;letter-spacing:.02em}
+.fixed{font-size:12.5px;color:var(--ink2);border:1px dashed var(--bd-control);border-radius:6px;padding:3px 10px}
+.fstat{margin-top:8px;font-size:12.5px;color:var(--ink2)}.fstat b{color:var(--br2)}
+#fil .mlab{min-width:7.5em}
+#fil .chip{min-height:30px;padding:3px 11px}
+.charts.c3{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+/* v2: overview, donuts, sankey explorer, sort */
+.perbar{position:static!important}
+.top{position:sticky!important;top:0}
+nav.lk a{color:var(--ink);font-weight:600;background:var(--card3);border-color:var(--bd2)}
+nav.lk a i{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--br);color:var(--onbr);font-size:11.5px;font-weight:700}
+nav.lk a.on{background:var(--br);border-color:var(--br);color:var(--onbr)}
+nav.lk a.on i{background:var(--onbr);color:var(--br)}
+h3 .no{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;margin-inline-end:8px;border-radius:14px;background:var(--br)!important;color:var(--onbr)!important;font-size:14px!important;font-weight:700;vertical-align:middle}
+@media (max-width:900px),(max-height:820px){nav.lk{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain;padding-bottom:3px}nav.lk a{flex:none}nav.lk .sep{flex:none}.top .contact{margin:0 0 4px;padding:2px 8px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:11.5px;gap:10px;scrollbar-width:none}.top .contact>*{flex:none}.top .contact .ci{width:13px;height:13px}.top .pill,.top .tab .cnt,.top .sortc .mlab{display:none}.top .sortc{flex-wrap:nowrap}.top .sortc .chip{white-space:nowrap}}
+@media (max-width:600px){.top .sortc .mlab,.top .pill,.top .tab .cnt{display:none}.top h1{font-size:15px}.tr1{row-gap:6px}.top .tab{padding:5px 9px}.top .sortc .chip{min-height:28px;padding:2px 9px}}
+.sortc{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}.sortc .mlab{font-size:12px;color:var(--ink2)}
+.tr1 .sortc{margin-inline-start:auto}
+.sortc .chip{min-height:30px;padding:3px 11px}
+.row:has(.pc){grid-template-columns:minmax(0,10em) minmax(0,1fr) 9.6em}
+@media(max-width:600px){.row:has(.pc){grid-template-columns:minmax(0,6.6em) minmax(0,1fr) 8.4em}}
+.bv{white-space:nowrap}.row.tot .bv{white-space:normal}
+.pc{display:inline-block;min-width:3.6em;margin-inline-start:6px;font-size:11.5px;font-weight:600;color:var(--ink2);text-align:left}
+.ovg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){.ovg{grid-template-columns:minmax(0,1fr)}}
+.tmw{position:relative;width:100%;margin:6px 0 8px}
+.tm{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px;padding:6px 8px;border:0;border-radius:6px;color:#10161f;font:inherit;text-align:right;cursor:pointer;overflow:hidden;transition:opacity .2s,filter .2s}
+.tm:hover,.tm:focus-visible{filter:brightness(1.12);outline:2px solid var(--ink);outline-offset:-2px}
+.tm.off{opacity:.28}
+.tm .tn{font-weight:700;font-size:13.5px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .tv{font-size:12px;font-weight:600;opacity:.85;white-space:nowrap}
+.row.rk{cursor:pointer}.row.rk.off{opacity:.45}.row.rk:hover span:first-child{color:var(--br2)}
+.dng{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.dn{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dnc{position:relative;width:150px;height:150px}.dnc svg{width:100%;height:100%}
+.dnc path{stroke:var(--card3);stroke-width:1.5}
+.dnm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 38px}
+.dnm b{font-size:20px;color:var(--ink)}.dnm span{font-size:11px;color:var(--ink2);line-height:1.2}
+.dnl{list-style:none;margin:0;padding:0;width:100%;font-size:12.5px}
+.dnl li,.skf li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;column-gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px dotted var(--bd)}
+.dnl li small,.skf li small{grid-column:2/4;color:var(--ink2);font-size:11px}
+.dnl li b,.skf li b{text-align:left}
+.dnl .sw,.skf .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.dnl .dtot,.skf .dtot{border-bottom:0;border-top:1px solid var(--br);font-weight:700;color:var(--br2);grid-template-columns:minmax(0,1fr) auto}
+.dnl .dtot small,.skf .dtot small{grid-column:1/3}
+.skg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media(max-width:980px){.skg{grid-template-columns:minmax(0,1fr)}}
+.skwrap{overflow-x:auto;overflow-y:hidden;max-width:100%;overscroll-behavior-x:contain}
+.skx{position:relative;width:100%;min-height:200px}
+.skhint{display:none}.skwrap.scrolls+.skhint{display:block}
+.skx svg{position:absolute;inset:0;overflow:visible}
+.skx path{fill:none;stroke-opacity:.42;transition:stroke-opacity .15s}
+.skx.hl path{stroke-opacity:.07}.skx.hl path.on{stroke-opacity:.8}
+.skx rect{cursor:pointer}
+.skl2{position:absolute;transform:translateY(-50%);font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:var(--ink)}
+.skl2 b{color:var(--ink2);font-weight:600}
+.skl2.mid{background:rgba(35,44,55,.78);border-radius:4px;padding:0 4px}
+.skl2.on{color:var(--br2);font-weight:700}
+.skd h5{margin:12px 0 6px;font-size:13.5px;color:var(--br2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.skd h5:first-child{margin-top:0}
+.skd p{margin:0 0 6px;font-size:13px;line-height:1.55}.skd p.mut{color:var(--ink2);font-size:12px}
+.skf{list-style:none;margin:0;padding:0;font-size:12.5px}
+.tagp{font-size:10.5px;font-weight:700;color:var(--onbr);background:var(--vio);border-radius:4px;padding:0 6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px 14px;width:100%}
+.pcat{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card3)}
+.pcat .pch{font-weight:700;border-color:var(--br)}
+.perbar .prow{width:100%}
+table.sortable thead th{cursor:pointer;user-select:none}
+table.sortable thead th:hover{color:var(--br2)}
+table.sortable thead th[aria-sort=descending]::after{content:" ▼";font-size:9px}
+table.sortable thead th[aria-sort=ascending]::after{content:" ▲";font-size:9px}
+</style>
+</head>
+<body>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>שוק האופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>שוק המזון</a><a class="sx sx-re" href="restaurants.html" aria-current="page"><i aria-hidden="true"></i>שוק המסעדנות</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+
+<header class="top" id="top">
+  <div class="contact" aria-label="פרטי קשר"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="cLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div>
+  <div class="tr1">
+    <div class="brand"><h1>שוק המסעדנות בישראל · 2026</h1></div>
+    <span class="pill">מקורות פומביים · נכון ל-02.12.2026 · בלי מוסדות ומלונות</span>
+    <div class="tabs" role="tablist" aria-label="תצוגה">
+      <button type="button" class="tab" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="true" data-tab="market">כלל השוק <span class="cnt">~₪20–37 מיליארד</span></button>
+      <button type="button" class="tab" role="tab" id="tab-public" aria-controls="panel-public" aria-selected="false" tabindex="-1" data-tab="public">רשתות וקבוצות <span class="cnt">26 רשתות</span></button>
+    </div>
+    <div class="sortc" role="group" aria-label="מיון כל הרשימות"><span class="mlab">מיון</span><button type="button" class="chip" data-sort="size" aria-pressed="true">מהגדול לקטן</button><button type="button" class="chip" data-sort="abc" aria-pressed="false">א–ב</button></div>
+  </div>
+  <nav class="lk" data-for="market" aria-label="ניווט: כלל השוק">
+    <a href="#m-fil"><i>0</i>פילטרים</a><a href="#m-ov"><i>1</i>מבט על</a><a href="#m-flow"><i>2</i>זרימות</a><a href="#m-map"><i>3</i>מפה</a><a href="#m-ladder"><i>4</i>רבדים</a><a href="#m-cats"><i>5</i>קטגוריות</a><a href="#m-deep"><i>6</i>לעומק</a><a href="#m-street"><i>7</i>רחוב והושבה</a><a href="#m-fr"><i>8</i>זכיינות</a><a href="#m-price"><i>9</i>מחירים</a><a href="#m-close"><i>10</i>סגירות</a><span class="sep"></span><a href="#m-tables"><i>11</i>טבלאות</a><a href="#m-context"><i>12</i>הקשר</a><a href="#m-src"><i>13</i>מקורות</a>
+  </nav>
+  <nav class="lk" data-for="public" aria-label="ניווט: רשתות וקבוצות" hidden>
+    <a href="#p-ov"><i>1</i>מבט על</a><a href="#p-flow"><i>2</i>זרימות</a><a href="#p-map"><i>3</i>מפה</a><a href="#p-br"><i>4</i>סניפים ומחזור</a><a href="#p-own"><i>5</i>בעלות</a><span class="sep"></span><a href="#p-tables"><i>6</i>טבלאות</a><a href="#p-audit"><i>7</i>בדיקת נאותות</a><a href="#p-src"><i>8</i>מקורות</a>
+  </nav>
+</header>
+<main>
+<div class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market">
+  <div class="lead">
+    <div class="eyebrow">כלל השוק · מסעדות, בתי קפה, מזון מהיר, אוכל רחוב ופיצוציות</div>
+    <h2>כ-23 אלף נקודות הסעדה ומחזור של ₪20–37 מיליארד בשנה, בלי אף חברה ציבורית טהורה. 26 הרשתות הגדולות מחזיקות כ-8% מהנקודות</h2>
+    <p>השוק מחולק ל-11 קטגוריות ול-9 רבדי שירות, מהמסעדה העילית ועד הפיצוצייה. כל גודל קטגוריה בש"ח הוא <b>אומדן</b>: נקודות מכירה × מחזור משוער לנקודה, והשיטה כתובה ליד כל מספר. הפילטרים למטה חלים על כל הגרפים והטבלאות בטאב. מוסדות ומלונות לא נכללים.</p>
+    <div class="legendc"><span>🟢 ודאי ≥95%</span><span>🟡 סביר מאוד</span><span>🟠 השערה מנומקת / אומדן</span><span>🔴 ניחוש</span><span class="estt">אומדן</span><span>= מספר שאין לו מקור ישיר</span></div>
+  </div>
+  <div class="band" id="kpis"></div>
+
+  <section id="m-fil"><h3><span class="no">0</span>פילטרים</h3>
+    <p class="sub">כל פילטר חל על כל הגרפים והטבלאות בטאב הזה. בחירה מרובה בתוך פילטר = או; בין פילטרים = וגם. לחיצה על מחוז במפה בוחרת אותו גם כאן.</p>
+    <div class="mctl" id="fil" role="group" aria-label="פילטרים"></div>
+    <div class="fstat" id="filStat" aria-live="polite"></div>
+  </section>
+
+  <div class="part"><b>מבט על</b><span>המבנה של כל השוק במסך אחד</span></div>
+  <section id="m-ov"><h3><span class="no">1</span>מבט על: איך השוק מתחלק</h3>
+    <p class="sub">כל מלבן = קטגוריה, והשטח שלו = חלקה בשוק לפי המדד שנבחר בפילטרים. לחיצה על מלבן מסננת את כל הטאב לקטגוריה הזו; לחיצה נוספת מחזירה הכול; Ctrl/⌘ מוסיף. שאר הפילטרים חלים גם כאן.</p>
+    <div class="ovg">
+      <div class="box"><h4>11 הקטגוריות</h4><div class="u" id="ovU"></div><div class="tmw" id="ovMap" role="group" aria-label="מפת שטחים של הקטגוריות"></div><div class="cap">נקודות: דפי זהב 09.2026 ורשימות הרשתות 🟡; אסייתי, בשרים, כללית, שף, גלידה, משקאות ופיצוציות: אומדן 🔴. מחזור: אומדן 🟠.</div></div>
+      <div class="box"><h4>דירוג</h4><div class="u">ערך ונתח מהסה"כ · המיון לפי הבורר בראש העמוד</div><div id="ovRank"></div></div>
+    </div>
+    <div class="dng">
+      <div class="box"><h4>רשתות מול עצמאיים</h4><div id="dnOwn"></div><div class="cap">רשת = אחת מ-26 הרשתות. 🟠</div></div>
+      <div class="box"><h4>סוג שירות</h4><div id="dnSvc"></div><div class="cap">לפי רובד השירות של כל נקודה. 🟠</div></div>
+      <div class="box"><h4>רמת מחיר למנה</h4><div id="dnPrice"></div><div class="cap">לפי הרובד; לא נמדד. 🟠</div></div>
+      <div class="box"><h4>מחוז</h4><div id="dnDist"></div><div class="cap">ספירות דפי זהב לפי אזור, מומרות למחוזות הלמ"ס. 🟠</div></div>
+      <div class="box"><h4>זכיינות, סניפי רשתות</h4><div id="dnMod"></div><div class="cap">רק סניפי 26 הרשתות. 🟡</div></div>
+    </div></section>
+  <section id="m-flow"><h3><span class="no">2</span>זרימות: מאיפה לאן</h3>
+    <p class="sub">חמש דרכים לפרק את אותו שוק. בחרו זרימה; ליד הגרף מופיע הפענוח: איך לקרוא, הזרימות הגדולות, הריכוזיות וקריאה. הפילטרים בראש הטאב חלים.</p>
+    <div class="chips" id="skmModes" role="group" aria-label="סוג זרימה"></div>
+    <div class="skg"><div class="box"><h4 id="skmT"></h4><div class="skwrap" tabindex="0" aria-label="גרף זרימה; במסך צר גוללים לצדדים"><div class="skx" id="skm"></div></div><div class="note skhint">במסך צר הגרף רחב מהמסך: גוללים אותו לצדדים.</div></div><div class="box" id="skmD" aria-live="polite"></div></div></section>
+
+  <div class="part"><b>נתונים</b><span>מפה וגרפים</span></div>
+  <section id="m-map"><h3><span class="no">3</span>מפת השוק לפי מחוז</h3>@@MAP:m@@</section>
+  <section id="m-ladder"><h3><span class="no">4</span>סולם הרבדים: מהמסעדה העילית ועד הפיצוצייה</h3>
+    <p class="sub">כל נקודת הסעדה משויכת לרובד אחד. המדד (נקודות או מחזור) נקבע בפילטר "מדד". רובד 9, משלוחים בלבד, אינו נספר בשום מקור.</p>
+    <div class="charts">
+      <div class="box"><h4>לפי רובד</h4><div class="u" id="ladU"></div><div id="ladder"></div><div class="cap">נקודות: דפי זהב 09.2026 ורשימות הרשתות 06.2026, חלקן אומדן. מחזור: אומדן לכל נקודה, ראו "שיטה". 🟠</div></div>
+      <div class="box"><h4>רשתות מול עצמאיים, לפי רובד</h4><div class="u">% מהנקודות ברובד</div><div id="ladMix"></div><div class="cap">רשת = אחת מ-26 הרשתות בטבלה. השאר עצמאיים או רשתות קטנות. 🟠</div></div>
+    </div></section>
+  <section id="m-cats"><h3><span class="no">5</span>11 הקטגוריות</h3>
+    <p class="sub">גודל קטגוריה בש"ח הוא תמיד אומדן. הטווח = הנחה נמוכה וגבוהה למחזור לנקודה; הנקודה = אמצע הטווח.</p>
+    <div class="charts">
+      <div class="box"><h4>גודל קטגוריה <span class="estt">אומדן</span></h4><div class="u">₪ מיליארד בשנה · טווח ואמצע</div><div id="catSize"></div><div class="cap">נקודות × מחזור משוער לנקודה. מקדונלד'ס לפי אומדנים עיתונאיים של ₪1.5–2 מיליארד. 🟠</div></div>
+      <div class="box"><h4>נקודות הסעדה</h4><div class="u">מספר נקודות · רשתות ועצמאיים</div><div id="catPos"></div><div class="cap">דפי זהב 09.2026 (מסעדות, מזון מהיר, בתי קפה, פיצריות, פלאפל-שווארמה) 🟡; חלוקת המסעדות למטבחים, גלידה, משקאות ופיצוציות: אומדן 🔴.</div></div>
+    </div></section>
+  <section id="m-deep"><h3><span class="no">6</span>פילוח לעומק: התבנית של ההמבורגר בכל קטגוריה</h3>
+    <p class="sub">לכל קטגוריה חמישה חיתוכים: רובד, שחקנים, גודל (אומדן), מחירים וזכיינות. בחרו קטגוריה.</p>
+    <div class="chips" id="deepCats" role="group" aria-label="קטגוריה לפילוח"></div>
+    <div id="deep"></div></section>
+  <section id="m-street"><h3><span class="no">7</span>אוכל רחוב מול הושבה</h3>
+    <p class="sub">רחוב = רבדים 7–8 (דוכן, חומוסייה, שווארמה, פיצוצייה). הושבה = רבדים 1–4 (שף, ביסטרו, קז'ואל דיינינג, קפה-מסעדה). לפי הפילטרים.</p>
+    <div class="charts">
+      <div class="box"><h4>השוואה</h4><div class="u">לפי הפילטרים שנבחרו</div><div class="scroll"><table class="stack"><thead><tr><th>מדד</th><th class="num">אוכל רחוב</th><th class="num">הושבה</th></tr></thead><tbody id="svs"></tbody></table></div><div class="cap">מחירים: המכון לחקר הקמעונאות 2026 (שווארמה) 🟢; BBB לפי mako וישראל היום 🟡. מחזור: אומדן 🟠.</div></div>
+      <div class="box"><h4>מחיר המנה: הפער נסגר</h4><div class="u">₪ למנה</div><div id="svsPrice"></div><div class="cap">שווארמה עלתה ב-37% בין 2022 ל-2026, יותר מפי שניים מהמדד (17%–18.5%). 🟢</div></div>
+    </div></section>
+  <section id="m-fr"><h3><span class="no">8</span>זכיינות ובעלות</h3>
+    <p class="sub">בישראל אין חוק זכיינות, ותנאי הזיכיון נחשפים בעיקר בתביעות. המודל של כל רשת כתוב לפי מקור; "לא אומת" = לא נמצא מקור.</p>
+    <div class="charts">
+      <div class="box"><h4>סניפי רשתות לפי מודל</h4><div class="u">סניפים</div><div id="frModel"></div><div class="cap">זיכיון-על = מותג בינלאומי שמופעל ע"י גורם ישראלי. רשת מזכה = רשת ישראלית שרוב סניפיה בידי זכיינים. 🟡</div></div>
+      <div class="box"><h4>ארומה: הכלכלה של זיכיון</h4><div class="u">נחשף בתביעת זכיין · ביזפורטל 07.2026</div><div id="frAroma"></div><div class="cap">דמי הזיכיון נכונים ל-2005. 🟡</div></div>
+    </div>
+    <div class="tables" style="margin-top:14px"><div class="tw"><h4>קבוצות מסעדנות</h4><div class="scroll"><table class="stack sortable"><thead><tr><th>קבוצה</th><th>מותגים</th><th class="num">סניפים ידועים</th><th>בעלות ושותפים</th></tr></thead><tbody id="grpT"></tbody></table></div></div></div></section>
+  <section id="m-price"><h3><span class="no">9</span>מחירים</h3>
+    <p class="sub">נקודות מחיר שפורסמו, כל אחת עם מקור. אין מדד מחירים לענף כולו.</p>
+    <div class="charts"><div class="box"><h4>סולם מחירים</h4><div class="u">₪ למנה · המיון לפי הבורר בראש העמוד</div><div id="prices"></div><div class="cap">מקור ותאריך ליד כל שורה. 🟡 = תאריך הכתבה לא אומת.</div></div>
+    <div class="box"><h4>רמת מחיר לפי רובד</h4><div class="u">נקודות לפי טווח מחיר למנה עיקרית · סדר קבוע: מהזול ליקר</div><div id="priceBand"></div><div class="cap">שיוך כל רובד לטווח מחיר: לפי נקודות המחיר שמשמאל, אומדן. 🟠</div></div></div></section>
+  <section id="m-close"><h3><span class="no">10</span>סגירות 2025</h3>
+    <p class="sub">D&B: כ-4.6% מהמסעדות נסגרו ב-2025, ופתיחות חדשות ירדו ב-41%. האזורים של D&B אינם מחוזות הלמ"ס, ולכן הם מוצגים כפי שפורסמו.</p>
+    <div class="charts">
+      <div class="box"><h4>איפה נסגרו</h4><div class="u">% מכלל המסעדות שנסגרו</div><div id="clReg"></div><div class="cap">D&B דרך mako, 09.02.2026. זהו חלק האזור מהסגירות, לא שיעור הסגירה באזור. 🟡</div></div>
+      <div class="box"><h4>מי נסגר</h4><div class="u">% מהנסגרות לפי ותק · סדר קבוע: לפי ותק</div><div id="clAge"></div><div class="cap">D&B דרך mako, 09.02.2026. 49%+39%=88%, לא 89%: עיגול במקור. 🟡</div></div>
+    </div></section>
+
+  <div class="part"><b>טבלאות</b><span>הפירוט המלא מאחורי הגרפים</span></div>
+  <section id="m-tables"><h3><span class="no">11</span>טבלאות נתונים</h3>
+    <div class="tables">
+      <div class="tw"><h4>כל השורות לפי הפילטרים</h4><div class="scroll"><table class="stack sortable"><thead><tr><th>שורה</th><th>קטגוריה</th><th>רובד</th><th class="num">נקודות</th><th class="num">מחזור, ₪ מיליון <span class="estt">אומדן</span></th><th>ביטחון</th></tr></thead><tbody id="rowsT"></tbody></table></div><div class="note">"עצמאיים" = כל הנקודות בקטגוריה פחות סניפי הרשתות בטבלה. לחיצה על כותרת עמודה ממיינת; לחיצה נוספת הופכת את הכיוון. שורת הסה"כ נשארת למטה.</div></div>
+      <div class="tw"><h4>אטלס הקטגוריות</h4><div class="scroll"><table class="stack sortable"><thead><tr><th>קטגוריה</th><th class="num">נקודות</th><th>מקור הספירה</th><th class="num">מחזור לנקודה, ₪ מיליון</th><th class="num">גודל <span class="estt">אומדן</span></th></tr></thead><tbody id="atlasT"></tbody></table></div></div>
+    </div></section>
+
+  <div class="part"><b>הקשר</b><span>גבולות, פערים, אירועים וקריאה</span></div>
+  <section id="m-context"><h3><span class="no">12</span>הקשר והערות</h3>
+    <div class="ctx">
+      <div class="box"><h4>מה השוק מכיל</h4><table class="kvt"><tbody id="scope"></tbody></table></div>
+      <div class="box"><h4>שיטה: איך נבנה גודל השוק</h4><table class="kvt"><tbody id="method"></tbody></table></div>
+      <div class="box"><h4>פערי נתונים</h4><table class="kvt"><tbody id="gaps"></tbody></table></div>
+    </div>
+    <h4 style="margin:18px 0 10px">אירועים</h4><ol class="tl" id="tl"></ol>
+    <h4 style="margin:18px 0 10px">קריאה: עובדה, פרשנות, סיכון</h4><div class="fir" id="fir"></div></section>
+
+  <div class="part"><b>מקורות</b><span>עם תאריך פרסום</span></div>
+  <section id="m-src"><h3><span class="no">13</span>מקורות</h3><ol class="src" id="src"></ol>
+    <div class="note">אין כאן ייעוץ השקעות. דוחות Euromonitor ו-CofaceBDi בתשלום לא נקראו.</div></section>
+</div>
+
+<div class="panel" id="panel-public" role="tabpanel" aria-labelledby="tab-public" hidden>
+  <div class="lead">
+    <div class="eyebrow">רשתות וקבוצות · 26 הרשתות הגדולות וקבוצות המסעדנות</div>
+    <h2>אין חברת מסעדנות נסחרת. הנתון הקשה היחיד הוא ספירת הסניפים; המחזור של כל רשת הוא אומדן, חוץ מאומדן עיתונאי למקדונלד'ס</h2>
+    <p>Cofix נמחקה מהמסחר ב-08.2025, אחרי שרמי לוי רכשה את יתרת המניות, ולכן אין בטאב הזה דוחות כספיים. מה שיש: סניפים לפי אתרי הרשתות (06.2026), בעלות, מודל זיכיון וקבוצה. בורר הרשתות קובע אילו רשתות נכנסות לכל גרף, טבלה, סכום ומפה בטאב.</p>
+    <div class="legendc"><span>🟢 ודאי ≥95%</span><span>🟡 סביר מאוד</span><span>🟠 השערה מנומקת / אומדן</span><span>🔴 ניחוש</span></div>
+  </div>
+  <div class="perbar" id="pPer" role="group" aria-label="רשתות וקבוצות"></div>
+  <div class="band" id="pKpis"></div>
+
+  <div class="part"><b>מבט על</b><span>26 הרשתות במסך אחד</span></div>
+  <section id="p-ov"><h3><span class="no">1</span>מבט על: מי מחזיק את סניפי הרשתות</h3>
+    <p class="sub">כל מלבן = רשת, והשטח = הסניפים (או המחזור המשוער). רשתות שלא נבחרו מעומעמות. לחיצה על מלבן בוחרת רק אותו; לחיצה נוספת מחזירה הכול; Ctrl/⌘ מוסיף.</p>
+    <div class="chips" id="pOvMet"></div>
+    <div class="ovg">
+      <div class="box"><h4>26 הרשתות</h4><div class="u" id="pOvU"></div><div class="tmw" id="pOvMap" role="group" aria-label="מפת שטחים של הרשתות"></div><div class="cap">סניפים: ישראל היום 08.07.2026 ומקורות נוספים בטבלה 🟢/🟡. מחזור: אומדן 🟠.</div></div>
+      <div class="box"><h4>דירוג הרשתות שנבחרו</h4><div class="u">ערך ונתח מהבחירה</div><div id="pOvRank"></div></div>
+    </div>
+    <div class="dng">
+      <div class="box"><h4>לפי קטגוריה</h4><div id="pdCat"></div></div>
+      <div class="box"><h4>לפי קבוצה</h4><div id="pdGrp"></div><div class="cap">"ללא קבוצה ידועה" = לא נמצא בעל שליטה משותף.</div></div>
+      <div class="box"><h4>לפי מודל</h4><div id="pdMod"></div><div class="cap">"לא אומת" = אין מקור למודל.</div></div>
+      <div class="box"><h4>לפי כשרות</h4><div id="pdKos"></div><div class="cap">רוב הרשתות לא סווגו. 🟡</div></div>
+    </div></section>
+  <section id="p-flow"><h3><span class="no">2</span>זרימות: קבוצות, קטגוריות ורשתות</h3>
+    <p class="sub">ארבע דרכים לפרק את הרשתות שנבחרו. ליד הגרף: פענוח הזרימה.</p>
+    <div class="chips" id="skpModes" role="group" aria-label="סוג זרימה"></div>
+    <div class="skg"><div class="box"><h4 id="skpT"></h4><div class="skwrap" tabindex="0" aria-label="גרף זרימה; במסך צר גוללים לצדדים"><div class="skx" id="skp"></div></div><div class="note skhint">במסך צר הגרף רחב מהמסך: גוללים אותו לצדדים.</div></div><div class="box" id="skpD" aria-live="polite"></div></div></section>
+
+  <div class="part"><b>נתונים</b><span>מפה וגרפים</span></div>
+  <section id="p-map"><h3><span class="no">3</span>מפת הרשתות לפי מחוז</h3><p class="sub">רשתות: <b class="sellab"></b></p>@@MAP:p@@</section>
+  <section id="p-br"><h3><span class="no">4</span>סניפים ומחזור</h3>
+    <p class="sub">רשתות: <b class="sellab"></b>. סניפים: ישראל היום 08.07.2026, לפי אתרי הרשתות ביוני 2026, אלא אם צוין אחרת.</p>
+    <div class="charts">
+      <div class="box"><h4>סניפים</h4><div class="u">ספירה אחרונה שפורסמה</div><div id="pBr"></div><div class="cap">🟢 = מכתבה מתוארכת שנבדקה; 🟡 = מקור משני או מקורות סותרים (ראו בדיקת נאותות).</div></div>
+      <div class="box"><h4>מחזור משוער <span class="estt">אומדן</span></h4><div class="u">₪ מיליון בשנה · טווח</div><div id="pRev"></div><div class="cap">סניפים × מחזור משוער לסניף. מקדונלד'ס: אומדנים עיתונאיים של ₪1.5–2 מיליארד (ביזפורטל 2026, mako 04.2024). 🟠</div></div>
+      <div class="box"><h4>חלק הרשת בנקודות הקטגוריה</h4><div class="u">% מכלל הנקודות בקטגוריה שלה</div><div id="pShare"></div><div class="cap">סניפים חלקי נקודות הקטגוריה (דפי זהב / אומדן). 🟠</div></div>
+    </div></section>
+  <section id="p-own"><h3><span class="no">5</span>בעלות וזכיינות</h3>
+    <div class="charts">
+      <div class="box"><h4>סניפים לפי מודל</h4><div class="u">הרשתות שנבחרו</div><div id="pModel"></div><div class="cap">🟡 לפי מקור; "לא אומת" כשאין מקור.</div></div>
+      <div class="box"><h4>סניפים לפי קבוצה</h4><div class="u">הרשתות שנבחרו</div><div id="pGrp"></div><div class="cap">קבוצה = בעל שליטה משותף לכמה מותגים. 🟢/🟡</div></div>
+    </div></section>
+
+  <div class="part"><b>טבלאות</b><span>הפירוט המלא מאחורי הגרפים</span></div>
+  <section id="p-tables"><h3><span class="no">6</span>טבלאות נתונים</h3>
+    <div class="tables"><div class="tw"><h4>הרשתות שנבחרו</h4><div class="scroll"><table class="stack sortable"><thead><tr><th>רשת</th><th>קטגוריה</th><th class="num">סניפים</th><th class="num">מחזור, ₪ מיליון <span class="estt">אומדן</span></th><th>בעלות</th><th>מודל</th><th>כשרות</th></tr></thead><tbody id="pT"></tbody></table></div></div></div></section>
+  <section id="p-audit"><h3><span class="no">7</span>בדיקת נאותות</h3>
+    <div class="tw" id="pAudit"><h4>בדיקת נאותות · 02.12.2026</h4><div class="scroll"><table class="stack"><thead><tr><th>מה נבדק</th><th>סוג המידע</th><th>מקור ותאריך</th><th>סטטוס</th></tr></thead><tbody id="auditT"></tbody></table></div>
+      <div class="note">סוגי מידע: נתון מדווח · נתון מדריך · חישוב · אומדן / מודל · פרשנות. הכותרות והבלוק "קריאה" הם פרשנות.</div></div></section>
+
+  <div class="part"><b>מקורות</b><span>עם תאריך פרסום</span></div>
+  <section id="p-src"><h3><span class="no">8</span>מקורות</h3><ol class="src" id="pSrc"></ol>
+    <div class="note">אין כאן ייעוץ השקעות.</div></section>
+</div>
+<footer class="foot"><div class="fcontact"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="fLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div><span class="fmeta">שוק המסעדנות בישראל · מקורות פומביים · נכון ל-02.12.2026</span></footer>
+</main>
+
+<script>
+{
+/* ---------- shared helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('he-IL');
+const bn=v=>{const x=v/1e9;return x>=10&&Math.abs(x-Math.round(x))<.05?x.toFixed(0):x.toFixed(1)};
+const sum=a=>a.reduce((t,x)=>t+x,0);
+const COLV={vio:'var(--vio)',br:'var(--br)',info:'var(--info)',bad:'var(--bad)',ok:'var(--ok)',warn:'var(--warn)',mut:'var(--bd-control)',oth:'#76808e',k_burger:'#f45828',k_pizza:'#f440f4',k_cafe:'#d2af7c',k_street:'#a0f428',k_asian:'#28f4f4',k_grill:'#347cf4',k_general:'#a0a0f4',k_chef:'#f4f4f4',k_ice:'#70f494',k_drinks:'#28b87c',k_kiosk:'#6f9a3a',c01:'#5b9cf5',c02:'#f4f428',c03:'#28b828',c04:'#f44c94',c05:'#f4f4dc',c06:'#7cf488',c07:'#a07028',c08:'#d088f4',c09:'#407c88',c10:'#28f4d0',c11:'#dcb87c',c12:'#88dc28',c13:'#94f4f4',c14:'#9464ac',c15:'#f49428',c16:'#28d07c',c17:'#a0b8b8',c18:'#f440e8',c19:'#88a064',c20:'#f44c40',c21:'#c4f4a0',c22:'#587c34',c23:'#9458f4',c24:'#28acc4',c25:'#b8f458',c26:'#b85870'};
+const col=c=>COLV[c]||'var(--br)';
+const bar=(l,v,max,txt,cls)=>`<div class="row"><span>${esc(l)}</span><div class="trk"><div class="fl" style="width:${(Math.max(0,v)/max*100).toFixed(1)}%;background:${col(cls||'br')}"></div></div><span class="bv">${txt}</span></div>`;
+const tot=(l,txt,note)=>`<div class="row tot"><span>${esc(l)}</span><div></div><span class="bv"><bdi>${txt}</bdi></span></div>${note?`<div class="note" style="margin:-4px 0 6px">${note}</div>`:''}`;
+const kvRows=a=>a.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
+const kpiHtml=a=>a.map(k=>`<div class="kpi ${k.c}"><div class="kl">${esc(k.l)}</div><div class="kv"><bdi>${esc(k.v)}</bdi></div><div class="kn">${esc(k.n)}</div></div>`).join('');
+const divBars=(a,max)=>a.map(c=>{const w=(Math.abs(c[1])/max*100).toFixed(1);const f=`<div class="fl ${c[1]<0?'bad':'ok'}" style="width:${w}%"></div>`;
+ return `<div class="row"><span>${esc(c[0])}</span><div class="dv"><div>${c[1]<0?'':f}</div><div>${c[1]<0?f:''}</div></div><span class="bv ${c[1]<0?'dn':'up'}"><bdi>${c[1]>0?'+':c[1]<0?'−':''}${Math.abs(c[1]).toFixed(1)}%</bdi></span></div>`}).join('');
+/* stacked 100% row: parts = [[label, pct, colourKey]] */
+const stackRow=(l,parts)=>`<div class="row"><span>${esc(l)}</span><div class="trk mtrk"><div class="fl stk" style="width:100%"><div class="segs">${parts.map(p=>`<span class="seg" style="width:${p[1]}%;background:${col(p[2])}" title="${esc(l)} · ${esc(p[0])}: ${p[1]}%">${p[1]>=9?`<i>${Math.round(p[1])}%</i>`:''}</span>`).join('')}</div></div></div><span class="bv"><bdi>100%</bdi></span></div>`;
+const legendOf=parts=>`<div class="mlegend" style="margin:2px 0 6px">${parts.map(p=>`<span><span class="sw" style="background:${col(p[2])}"></span>${esc(p[0])}</span>`).join('')}</div>`;
+const tlHtml=a=>a.map(t=>`<li><b><bdi>${esc(t[0])}</bdi></b> · ${esc(t[1])}</li>`).join('');
+const firHtml=a=>a.map(f=>`<div class="card ${f[0]==='f'?'f':f[0]==='r'?'r':''}"><span class="tag ${f[0]}">${esc(f[1])}</span><div>${esc(f[2])}</div></div>`).join('');
+const srcHtml=a=>a.map(s=>`<li><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[0])}</a> · <bdi>${esc(s[1])}</bdi></li>`).join('');
+const NA='אין נתון';
+const fm=x=>x==null?NA:fmt(x);
+const f1=x=>x==null?NA:(Math.round(x*10)/10).toLocaleString('he-IL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const signed=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1)+'%';
+const naRow=l=>`<div class="row"><span>${esc(l)}</span><div class="trk"></div><span class="bv na"><bdi>${NA}</bdi></span></div>`;
+
+const GEO={"JS":[[[35.232,32.543],[35.225,32.552],[35.218,32.549],[35.215,32.544],[35.199,32.539],[35.195,32.532],[35.188,32.524],[35.181,32.524],[35.177,32.519],[35.164,32.509],[35.161,32.504],[35.155,32.503],[35.145,32.496],[35.139,32.496],[35.138,32.495],[35.14,32.493],[35.126,32.484],[35.114,32.48],[35.109,32.476],[35.107,32.475],[35.102,32.478],[35.092,32.476],[35.086,32.469],[35.082,32.468],[35.073,32.459],[35.072,32.454],[35.066,32.449],[35.066,32.443],[35.061,32.437],[35.06,32.43],[35.057,32.423],[35.057,32.42],[35.053,32.416],[35.055,32.412],[35.054,32.403],[35.04,32.381],[35.042,32.378],[35.049,32.376],[35.052,32.367],[35.051,32.364],[35.048,32.36],[35.044,32.359],[35.041,32.356],[35.042,32.351],[35.041,32.349],[35.036,32.346],[35.029,32.347],[35.027,32.34],[35.02,32.341],[35.016,32.338],[35.015,32.306],[35.014,32.303],[35.013,32.307],[35.011,32.294],[35.013,32.292],[35.009,32.281],[35.013,32.28],[35.016,32.28],[35.02,32.279],[35.024,32.275],[35.026,32.274],[35.031,32.266],[35.029,32.26],[35.026,32.259],[35.024,32.255],[35.024,32.249],[35.019,32.242],[35.02,32.234],[35.018,32.234],[35.014,32.236],[35.005,32.224],[34.991,32.213],[34.989,32.208],[34.985,32.207],[34.983,32.204],[34.978,32.203],[34.975,32.201],[34.963,32.2],[34.957,32.191],[34.96,32.176],[34.965,32.173],[34.964,32.169],[34.967,32.169],[34.971,32.167],[34.977,32.159],[34.974,32.152],[34.979,32.149],[34.987,32.148],[34.99,32.142],[34.989,32.139],[34.988,32.138],[34.989,32.134],[34.986,32.13],[34.985,32.126],[34.989,32.119],[34.989,32.115],[34.992,32.113],[34.994,32.107],[34.99,32.105],[34.991,32.102],[34.986,32.101],[34.985,32.095],[34.983,32.09],[34.984,32.089],[34.986,32.09],[34.998,32.056],[34.996,32.052],[34.999,32.053],[35.004,32.035],[35.005,32.021],[34.999,32.017],[34.999,31.995],[34.997,31.982],[34.995,31.982],[34.996,31.979],[34.996,31.975],[34.993,31.972],[34.986,31.971],[34.986,31.968],[34.981,31.968],[34.981,31.966],[34.991,31.95],[34.997,31.929],[35.007,31.921],[35.021,31.918],[35.023,31.917],[35.027,31.892],[35.024,31.886],[35.027,31.88],[35.027,31.869],[35.006,31.87],[35.004,31.865],[34.997,31.867],[34.996,31.864],[34.993,31.862],[34.991,31.858],[34.986,31.859],[34.982,31.863],[34.98,31.863],[34.979,31.86],[34.979,31.855],[34.966,31.863],[34.963,31.862],[34.961,31.861],[34.963,31.857],[34.967,31.855],[34.97,31.849],[34.978,31.841],[34.983,31.84],[34.984,31.837],[34.986,31.838],[34.991,31.835],[34.991,31.832],[34.994,31.83],[34.996,31.831],[34.998,31.828],[35.0,31.829],[35.002,31.833],[35.014,31.834],[35.021,31.831],[35.027,31.831],[35.03,31.829],[35.032,31.832],[35.031,31.829],[35.035,31.83],[35.033,31.827],[35.036,31.827],[35.035,31.823],[35.037,31.821],[35.044,31.826],[35.055,31.851],[35.08,31.84],[35.101,31.829],[35.098,31.829],[35.107,31.823],[35.116,31.822],[35.117,31.825],[35.12,31.825],[35.139,31.814],[35.143,31.813],[35.143,31.815],[35.146,31.812],[35.163,31.808],[35.178,31.808],[35.197,31.81],[35.205,31.808],[35.21,31.805],[35.217,31.805],[35.224,31.801],[35.227,31.784],[35.225,31.777],[35.23,31.772],[35.228,31.769],[35.226,31.771],[35.226,31.767],[35.229,31.767],[35.228,31.76],[35.228,31.756],[35.225,31.757],[35.225,31.747],[35.223,31.746],[35.224,31.745],[35.228,31.745],[35.223,31.735],[35.221,31.734],[35.218,31.735],[35.214,31.739],[35.213,31.741],[35.216,31.745],[35.207,31.749],[35.201,31.747],[35.196,31.75],[35.193,31.747],[35.19,31.746],[35.187,31.748],[35.182,31.743],[35.175,31.742],[35.165,31.742],[35.161,31.745],[35.158,31.745],[35.153,31.737],[35.144,31.732],[35.142,31.733],[35.14,31.729],[35.138,31.729],[35.136,31.734],[35.133,31.734],[35.126,31.728],[35.122,31.721],[35.121,31.716],[35.116,31.714],[35.106,31.715],[35.093,31.701],[35.086,31.696],[35.085,31.691],[35.069,31.684],[35.03,31.66],[35.016,31.656],[35.013,31.656],[35.0,31.648],[34.98,31.626],[34.975,31.618],[34.952,31.595],[34.947,31.581],[34.945,31.565],[34.943,31.561],[34.941,31.55],[34.942,31.529],[34.94,31.524],[34.944,31.51],[34.94,31.494],[34.926,31.466],[34.918,31.457],[34.911,31.454],[34.913,31.451],[34.908,31.445],[34.904,31.444],[34.888,31.413],[34.881,31.396],[34.882,31.39],[34.887,31.381],[34.891,31.37],[34.91,31.356],[34.912,31.349],[34.923,31.342],[34.948,31.348],[34.96,31.349],[34.965,31.351],[34.967,31.349],[34.982,31.352],[34.986,31.352],[34.989,31.354],[35.008,31.358],[35.067,31.358],[35.075,31.358],[35.076,31.356],[35.115,31.356],[35.132,31.355],[35.15,31.36],[35.156,31.357],[35.164,31.359],[35.17,31.357],[35.174,31.36],[35.174,31.364],[35.176,31.364],[35.178,31.362],[35.18,31.365],[35.182,31.366],[35.185,31.365],[35.188,31.368],[35.199,31.37],[35.203,31.367],[35.206,31.368],[35.21,31.368],[35.213,31.372],[35.216,31.371],[35.231,31.374],[35.252,31.392],[35.254,31.391],[35.256,31.394],[35.272,31.407],[35.287,31.415],[35.294,31.422],[35.38,31.478],[35.395,31.49],[35.394,31.496],[35.399,31.511],[35.395,31.515],[35.397,31.517],[35.396,31.529],[35.4,31.532],[35.398,31.539],[35.401,31.544],[35.4,31.549],[35.413,31.559],[35.413,31.561],[35.417,31.564],[35.418,31.568],[35.415,31.576],[35.409,31.584],[35.41,31.603],[35.412,31.605],[35.416,31.606],[35.413,31.611],[35.418,31.617],[35.419,31.62],[35.422,31.622],[35.427,31.622],[35.431,31.626],[35.428,31.632],[35.429,31.638],[35.437,31.644],[35.436,31.647],[35.439,31.652],[35.444,31.656],[35.443,31.661],[35.448,31.667],[35.449,31.674],[35.445,31.683],[35.452,31.698],[35.452,31.702],[35.461,31.71],[35.47,31.712],[35.482,31.724],[35.486,31.734],[35.502,31.754],[35.504,31.763],[35.507,31.767],[35.522,31.763],[35.528,31.765],[35.545,31.761],[35.556,31.761],[35.559,31.763],[35.558,31.766],[35.554,31.768],[35.555,31.772],[35.548,31.781],[35.548,31.784],[35.552,31.793],[35.546,31.802],[35.542,31.806],[35.543,31.81],[35.542,31.811],[35.544,31.813],[35.541,31.814],[35.542,31.816],[35.539,31.817],[35.543,31.817],[35.541,31.822],[35.546,31.822],[35.546,31.823],[35.549,31.824],[35.547,31.829],[35.545,31.831],[35.547,31.831],[35.546,31.833],[35.549,31.836],[35.546,31.836],[35.547,31.84],[35.545,31.843],[35.549,31.843],[35.544,31.846],[35.546,31.847],[35.546,31.848],[35.542,31.848],[35.543,31.852],[35.542,31.852],[35.542,31.85],[35.54,31.851],[35.541,31.854],[35.537,31.856],[35.539,31.857],[35.538,31.859],[35.539,31.859],[35.54,31.861],[35.542,31.86],[35.542,31.863],[35.543,31.862],[35.544,31.865],[35.547,31.864],[35.545,31.867],[35.548,31.866],[35.546,31.867],[35.547,31.868],[35.545,31.871],[35.549,31.873],[35.543,31.875],[35.539,31.874],[35.539,31.88],[35.532,31.883],[35.535,31.886],[35.531,31.887],[35.53,31.891],[35.533,31.892],[35.534,31.894],[35.53,31.893],[35.532,31.896],[35.528,31.899],[35.524,31.908],[35.528,31.916],[35.527,31.923],[35.53,31.924],[35.532,31.921],[35.533,31.925],[35.535,31.925],[35.534,31.923],[35.535,31.922],[35.539,31.924],[35.537,31.925],[35.536,31.93],[35.542,31.929],[35.539,31.932],[35.54,31.934],[35.544,31.932],[35.543,31.934],[35.545,31.935],[35.545,31.937],[35.541,31.938],[35.545,31.942],[35.541,31.943],[35.544,31.944],[35.541,31.946],[35.544,31.946],[35.542,31.948],[35.544,31.95],[35.542,31.949],[35.539,31.953],[35.541,31.952],[35.541,31.954],[35.544,31.954],[35.543,31.955],[35.543,31.957],[35.541,31.957],[35.54,31.958],[35.541,31.961],[35.545,31.962],[35.542,31.965],[35.544,31.966],[35.544,31.968],[35.547,31.969],[35.547,31.971],[35.546,31.973],[35.544,31.972],[35.541,31.975],[35.541,31.982],[35.54,31.983],[35.537,31.981],[35.535,31.986],[35.537,31.99],[35.536,31.993],[35.541,31.996],[35.542,31.998],[35.539,31.997],[35.539,31.999],[35.536,31.998],[35.537,32.001],[35.535,31.998],[35.533,32.002],[35.532,31.999],[35.529,32.0],[35.527,31.999],[35.529,32.003],[35.528,32.004],[35.527,32.003],[35.524,32.005],[35.527,32.005],[35.525,32.008],[35.529,32.008],[35.528,32.009],[35.529,32.011],[35.527,32.011],[35.526,32.014],[35.523,32.015],[35.529,32.017],[35.529,32.02],[35.522,32.02],[35.523,32.021],[35.525,32.021],[35.525,32.022],[35.521,32.022],[35.523,32.025],[35.521,32.026],[35.524,32.03],[35.522,32.03],[35.52,32.031],[35.522,32.032],[35.523,32.035],[35.521,32.034],[35.519,32.036],[35.522,32.042],[35.519,32.046],[35.522,32.048],[35.52,32.051],[35.523,32.05],[35.524,32.048],[35.526,32.051],[35.53,32.05],[35.529,32.059],[35.532,32.06],[35.531,32.06],[35.529,32.062],[35.535,32.064],[35.53,32.064],[35.53,32.065],[35.533,32.065],[35.53,32.067],[35.533,32.068],[35.53,32.069],[35.53,32.071],[35.533,32.071],[35.534,32.069],[35.535,32.069],[35.535,32.077],[35.539,32.075],[35.537,32.079],[35.541,32.08],[35.539,32.081],[35.539,32.083],[35.544,32.08],[35.546,32.081],[35.543,32.082],[35.546,32.084],[35.543,32.085],[35.546,32.088],[35.544,32.088],[35.543,32.09],[35.538,32.09],[35.541,32.092],[35.539,32.095],[35.54,32.097],[35.537,32.1],[35.532,32.101],[35.535,32.102],[35.532,32.108],[35.538,32.11],[35.543,32.11],[35.544,32.113],[35.543,32.115],[35.548,32.122],[35.546,32.125],[35.549,32.124],[35.551,32.126],[35.547,32.128],[35.55,32.129],[35.551,32.132],[35.549,32.13],[35.547,32.131],[35.545,32.129],[35.544,32.129],[35.545,32.13],[35.543,32.131],[35.543,32.135],[35.547,32.133],[35.55,32.136],[35.549,32.137],[35.547,32.136],[35.544,32.137],[35.543,32.141],[35.547,32.141],[35.544,32.142],[35.547,32.143],[35.549,32.142],[35.551,32.145],[35.555,32.143],[35.555,32.146],[35.558,32.144],[35.558,32.148],[35.562,32.153],[35.559,32.152],[35.556,32.155],[35.553,32.153],[35.552,32.156],[35.554,32.157],[35.556,32.156],[35.556,32.159],[35.554,32.16],[35.551,32.159],[35.549,32.163],[35.552,32.164],[35.553,32.161],[35.558,32.166],[35.556,32.167],[35.553,32.165],[35.552,32.167],[35.555,32.17],[35.551,32.172],[35.554,32.173],[35.556,32.17],[35.559,32.17],[35.558,32.174],[35.553,32.175],[35.558,32.176],[35.56,32.175],[35.562,32.178],[35.56,32.179],[35.558,32.184],[35.561,32.184],[35.561,32.187],[35.564,32.189],[35.569,32.189],[35.569,32.191],[35.573,32.193],[35.57,32.196],[35.569,32.2],[35.565,32.197],[35.562,32.198],[35.566,32.204],[35.563,32.206],[35.564,32.209],[35.567,32.207],[35.57,32.21],[35.573,32.209],[35.571,32.215],[35.568,32.214],[35.565,32.217],[35.568,32.219],[35.572,32.218],[35.573,32.219],[35.572,32.221],[35.568,32.221],[35.57,32.23],[35.567,32.231],[35.567,32.229],[35.564,32.228],[35.562,32.234],[35.559,32.235],[35.558,32.238],[35.564,32.237],[35.563,32.242],[35.568,32.238],[35.569,32.239],[35.567,32.241],[35.569,32.242],[35.57,32.242],[35.571,32.244],[35.569,32.245],[35.567,32.25],[35.563,32.251],[35.565,32.262],[35.56,32.264],[35.558,32.272],[35.566,32.276],[35.567,32.286],[35.562,32.295],[35.555,32.299],[35.56,32.303],[35.559,32.303],[35.56,32.305],[35.564,32.31],[35.56,32.318],[35.553,32.322],[35.555,32.326],[35.555,32.329],[35.557,32.332],[35.554,32.344],[35.559,32.348],[35.555,32.355],[35.557,32.357],[35.554,32.359],[35.554,32.364],[35.553,32.367],[35.558,32.365],[35.558,32.361],[35.56,32.36],[35.564,32.369],[35.564,32.374],[35.56,32.38],[35.563,32.385],[35.554,32.389],[35.541,32.388],[35.53,32.393],[35.495,32.401],[35.48,32.41],[35.453,32.413],[35.448,32.411],[35.445,32.411],[35.444,32.408],[35.441,32.406],[35.432,32.408],[35.419,32.417],[35.418,32.421],[35.419,32.422],[35.416,32.425],[35.417,32.426],[35.415,32.427],[35.412,32.436],[35.417,32.457],[35.421,32.459],[35.416,32.47],[35.409,32.477],[35.407,32.483],[35.408,32.489],[35.406,32.491],[35.406,32.493],[35.403,32.502],[35.385,32.505],[35.38,32.51],[35.366,32.517],[35.344,32.519],[35.333,32.515],[35.306,32.51],[35.285,32.51],[35.276,32.505],[35.276,32.514],[35.252,32.523],[35.237,32.536],[35.232,32.543]]],"S":[[[34.681,31.883],[34.665,31.855],[34.643,31.809],[34.617,31.766],[34.58,31.709],[34.54,31.654],[34.503,31.611],[34.492,31.595],[34.569,31.54],[34.567,31.532],[34.556,31.52],[34.536,31.505],[34.506,31.492],[34.496,31.485],[34.443,31.442],[34.427,31.427],[34.385,31.392],[34.38,31.383],[34.37,31.372],[34.364,31.362],[34.367,31.335],[34.371,31.316],[34.371,31.299],[34.369,31.294],[34.368,31.292],[34.351,31.283],[34.335,31.264],[34.33,31.26],[34.313,31.249],[34.295,31.243],[34.281,31.23],[34.266,31.22],[34.349,30.988],[34.398,30.859],[34.487,30.697],[34.498,30.667],[34.512,30.618],[34.515,30.597],[34.513,30.554],[34.513,30.534],[34.519,30.524],[34.53,30.512],[34.538,30.505],[34.542,30.504],[34.551,30.488],[34.551,30.467],[34.549,30.459],[34.541,30.444],[34.537,30.425],[34.541,30.414],[34.556,30.399],[34.605,30.371],[34.612,30.361],[34.708,30.104],[34.727,30.063],[34.756,29.99],[34.767,29.957],[34.82,29.814],[34.824,29.807],[34.838,29.776],[34.845,29.754],[34.849,29.744],[34.849,29.717],[34.853,29.703],[34.854,29.686],[34.87,29.656],[34.874,29.643],[34.875,29.619],[34.865,29.6],[34.868,29.58],[34.874,29.569],[34.874,29.544],[34.897,29.505],[34.901,29.5],[34.904,29.493],[34.911,29.496],[34.916,29.502],[34.928,29.52],[34.936,29.527],[34.953,29.548],[34.961,29.549],[34.977,29.543],[34.975,29.557],[34.977,29.579],[34.985,29.598],[34.996,29.612],[35.001,29.625],[35.01,29.636],[35.021,29.656],[35.023,29.667],[35.014,29.69],[35.014,29.699],[35.019,29.723],[35.022,29.733],[35.03,29.745],[35.047,29.792],[35.061,29.821],[35.074,29.842],[35.083,29.872],[35.079,29.88],[35.075,29.892],[35.075,29.902],[35.079,29.915],[35.077,29.932],[35.073,29.941],[35.073,29.947],[35.081,29.957],[35.09,29.967],[35.101,30.002],[35.104,30.029],[35.106,30.035],[35.117,30.05],[35.14,30.069],[35.159,30.091],[35.169,30.118],[35.175,30.128],[35.172,30.145],[35.163,30.174],[35.158,30.202],[35.15,30.222],[35.143,30.23],[35.142,30.236],[35.152,30.254],[35.163,30.285],[35.165,30.293],[35.161,30.301],[35.162,30.304],[35.192,30.346],[35.189,30.355],[35.184,30.364],[35.182,30.382],[35.164,30.403],[35.16,30.411],[35.157,30.425],[35.159,30.434],[35.162,30.441],[35.175,30.457],[35.187,30.485],[35.189,30.511],[35.197,30.536],[35.202,30.541],[35.204,30.548],[35.208,30.579],[35.21,30.586],[35.212,30.591],[35.224,30.605],[35.228,30.617],[35.251,30.646],[35.267,30.676],[35.277,30.684],[35.277,30.69],[35.281,30.699],[35.292,30.715],[35.296,30.725],[35.299,30.738],[35.3,30.772],[35.303,30.781],[35.315,30.798],[35.335,30.814],[35.342,30.823],[35.336,30.84],[35.335,30.847],[35.342,30.873],[35.358,30.902],[35.372,30.921],[35.386,30.926],[35.398,30.928],[35.409,30.934],[35.415,30.945],[35.418,30.955],[35.419,31.004],[35.423,31.026],[35.427,31.043],[35.447,31.072],[35.459,31.118],[35.459,31.139],[35.455,31.153],[35.449,31.167],[35.404,31.224],[35.4,31.238],[35.4,31.258],[35.402,31.269],[35.417,31.301],[35.426,31.315],[35.44,31.332],[35.449,31.345],[35.466,31.381],[35.473,31.409],[35.476,31.457],[35.475,31.494],[35.469,31.496],[35.455,31.497],[35.405,31.496],[35.399,31.493],[35.374,31.472],[35.284,31.408],[35.235,31.371],[35.232,31.37],[35.201,31.368],[35.192,31.363],[35.147,31.357],[35.13,31.351],[35.04,31.352],[35.012,31.356],[34.986,31.349],[34.952,31.346],[34.931,31.34],[34.922,31.341],[34.915,31.345],[34.907,31.356],[34.896,31.366],[34.881,31.393],[34.904,31.435],[34.918,31.45],[34.928,31.464],[34.942,31.49],[34.945,31.505],[34.941,31.525],[34.95,31.582],[34.962,31.601],[34.958,31.603],[34.95,31.611],[34.934,31.613],[34.929,31.615],[34.912,31.629],[34.903,31.639],[34.873,31.654],[34.873,31.663],[34.868,31.684],[34.871,31.686],[34.87,31.694],[34.873,31.713],[34.867,31.73],[34.868,31.733],[34.873,31.738],[34.874,31.742],[34.87,31.747],[34.862,31.75],[34.845,31.754],[34.843,31.765],[34.838,31.772],[34.836,31.78],[34.829,31.788],[34.805,31.768],[34.8,31.756],[34.797,31.755],[34.789,31.761],[34.785,31.766],[34.779,31.778],[34.776,31.788],[34.772,31.793],[34.768,31.79],[34.764,31.782],[34.762,31.783],[34.762,31.79],[34.766,31.801],[34.765,31.804],[34.757,31.808],[34.744,31.811],[34.739,31.815],[34.733,31.806],[34.729,31.804],[34.726,31.804],[34.716,31.808],[34.711,31.807],[34.71,31.804],[34.721,31.792],[34.728,31.789],[34.732,31.785],[34.729,31.779],[34.725,31.777],[34.719,31.777],[34.71,31.77],[34.705,31.768],[34.688,31.781],[34.68,31.778],[34.675,31.779],[34.677,31.783],[34.692,31.798],[34.695,31.808],[34.68,31.818],[34.674,31.823],[34.674,31.826],[34.697,31.827],[34.706,31.823],[34.712,31.823],[34.72,31.834],[34.72,31.838],[34.716,31.841],[34.715,31.846],[34.721,31.851],[34.72,31.853],[34.72,31.856],[34.727,31.863],[34.727,31.868],[34.723,31.871],[34.706,31.877],[34.681,31.883]]],"M":[[[34.829,31.788],[34.838,31.795],[34.866,31.802],[34.876,31.807],[34.913,31.808],[34.919,31.814],[34.915,31.815],[34.914,31.82],[34.915,31.828],[34.926,31.837],[34.935,31.838],[34.95,31.846],[34.992,31.847],[35.007,31.851],[35.031,31.852],[35.039,31.856],[35.043,31.862],[35.044,31.888],[35.04,31.91],[35.038,31.915],[35.031,31.92],[35.014,31.924],[35.008,31.928],[35.006,31.937],[35.009,31.941],[35.009,31.944],[35.004,31.95],[34.998,31.953],[34.989,31.961],[34.989,31.965],[34.995,31.968],[35.0,31.976],[35.002,31.987],[35.001,31.999],[35.006,32.015],[35.007,32.031],[34.994,32.073],[34.987,32.089],[34.989,32.096],[34.995,32.103],[34.996,32.109],[34.994,32.114],[34.99,32.116],[34.988,32.12],[34.988,32.126],[34.991,32.134],[34.991,32.138],[34.989,32.144],[34.982,32.147],[34.978,32.159],[34.966,32.17],[34.96,32.183],[34.969,32.197],[34.979,32.198],[34.984,32.2],[35.007,32.219],[35.022,32.236],[35.034,32.259],[35.034,32.267],[35.029,32.272],[35.02,32.278],[35.013,32.28],[35.012,32.281],[35.015,32.302],[35.02,32.312],[35.023,32.333],[35.027,32.338],[35.044,32.344],[35.047,32.348],[35.049,32.354],[35.055,32.361],[35.056,32.367],[35.052,32.372],[35.041,32.374],[35.035,32.37],[35.025,32.371],[35.012,32.377],[34.99,32.395],[34.979,32.401],[34.964,32.405],[34.925,32.411],[34.92,32.401],[34.876,32.409],[34.871,32.411],[34.866,32.373],[34.853,32.327],[34.826,32.238],[34.812,32.199],[34.824,32.193],[34.835,32.191],[34.841,32.185],[34.853,32.18],[34.867,32.168],[34.867,32.159],[34.864,32.155],[34.858,32.15],[34.856,32.143],[34.867,32.136],[34.869,32.123],[34.867,32.114],[34.861,32.111],[34.857,32.111],[34.849,32.095],[34.847,32.089],[34.849,32.072],[34.853,32.066],[34.868,32.066],[34.871,32.063],[34.873,32.056],[34.872,32.036],[34.877,32.021],[34.877,32.019],[34.871,32.015],[34.863,32.013],[34.856,32.013],[34.84,32.022],[34.831,32.023],[34.81,31.997],[34.803,31.992],[34.791,31.988],[34.755,31.995],[34.737,32.003],[34.73,31.991],[34.713,31.945],[34.681,31.883],[34.706,31.877],[34.723,31.871],[34.727,31.868],[34.727,31.863],[34.72,31.856],[34.72,31.853],[34.721,31.851],[34.715,31.846],[34.716,31.841],[34.72,31.838],[34.72,31.834],[34.712,31.823],[34.706,31.823],[34.697,31.827],[34.674,31.826],[34.674,31.823],[34.68,31.818],[34.695,31.808],[34.692,31.798],[34.677,31.783],[34.675,31.779],[34.68,31.778],[34.688,31.781],[34.705,31.768],[34.71,31.77],[34.719,31.777],[34.725,31.777],[34.729,31.779],[34.732,31.785],[34.728,31.789],[34.721,31.792],[34.71,31.804],[34.711,31.807],[34.716,31.808],[34.726,31.804],[34.729,31.804],[34.733,31.806],[34.739,31.815],[34.744,31.811],[34.757,31.808],[34.765,31.804],[34.766,31.801],[34.762,31.79],[34.762,31.783],[34.764,31.782],[34.768,31.79],[34.772,31.793],[34.776,31.788],[34.779,31.778],[34.785,31.766],[34.789,31.761],[34.797,31.755],[34.8,31.756],[34.805,31.768],[34.829,31.788]]],"J":[[[34.962,31.601],[34.98,31.615],[34.993,31.634],[35.004,31.644],[35.013,31.649],[35.026,31.652],[35.067,31.675],[35.095,31.698],[35.109,31.714],[35.112,31.715],[35.12,31.715],[35.127,31.721],[35.153,31.732],[35.16,31.737],[35.164,31.739],[35.177,31.74],[35.192,31.748],[35.198,31.749],[35.213,31.746],[35.22,31.731],[35.225,31.731],[35.228,31.735],[35.23,31.767],[35.23,31.771],[35.227,31.776],[35.23,31.786],[35.227,31.796],[35.221,31.802],[35.216,31.805],[35.203,31.806],[35.174,31.802],[35.148,31.809],[35.108,31.829],[35.099,31.832],[35.085,31.851],[35.07,31.854],[35.057,31.853],[35.05,31.848],[35.034,31.828],[35.027,31.825],[35.016,31.824],[34.99,31.825],[34.983,31.829],[34.981,31.834],[34.994,31.847],[34.992,31.847],[34.95,31.846],[34.935,31.838],[34.926,31.837],[34.915,31.828],[34.914,31.82],[34.915,31.815],[34.919,31.814],[34.913,31.808],[34.876,31.807],[34.866,31.802],[34.838,31.795],[34.829,31.788],[34.836,31.78],[34.838,31.772],[34.843,31.765],[34.845,31.754],[34.862,31.75],[34.87,31.747],[34.874,31.742],[34.873,31.738],[34.868,31.733],[34.867,31.73],[34.873,31.713],[34.87,31.694],[34.871,31.686],[34.868,31.684],[34.873,31.663],[34.873,31.654],[34.903,31.639],[34.912,31.629],[34.929,31.615],[34.934,31.613],[34.95,31.611],[34.958,31.603],[34.962,31.601]]],"T":[[[34.812,32.199],[34.774,32.094],[34.741,32.016],[34.737,32.003],[34.755,31.995],[34.791,31.988],[34.803,31.992],[34.81,31.997],[34.831,32.023],[34.84,32.022],[34.856,32.013],[34.863,32.013],[34.871,32.015],[34.877,32.019],[34.877,32.021],[34.872,32.036],[34.873,32.056],[34.871,32.063],[34.868,32.066],[34.853,32.066],[34.849,32.072],[34.847,32.089],[34.849,32.095],[34.857,32.111],[34.861,32.111],[34.867,32.114],[34.869,32.123],[34.867,32.136],[34.856,32.143],[34.858,32.15],[34.864,32.155],[34.867,32.159],[34.867,32.168],[34.853,32.18],[34.841,32.185],[34.835,32.191],[34.824,32.193],[34.812,32.199]]],"H":[[[35.041,32.374],[35.047,32.374],[35.05,32.385],[35.058,32.394],[35.063,32.424],[35.072,32.443],[35.083,32.458],[35.093,32.466],[35.116,32.473],[35.133,32.481],[35.168,32.506],[35.18,32.517],[35.2,32.53],[35.212,32.542],[35.198,32.55],[35.188,32.552],[35.181,32.56],[35.179,32.565],[35.175,32.564],[35.164,32.552],[35.143,32.534],[35.138,32.532],[35.117,32.53],[35.092,32.53],[35.087,32.532],[35.086,32.539],[35.082,32.542],[35.076,32.543],[35.062,32.553],[35.057,32.555],[35.044,32.556],[35.034,32.559],[35.033,32.561],[35.034,32.565],[35.049,32.568],[35.054,32.572],[35.054,32.574],[35.046,32.577],[35.044,32.584],[35.034,32.59],[35.03,32.597],[35.039,32.603],[35.054,32.607],[35.058,32.61],[35.061,32.62],[35.061,32.632],[35.063,32.637],[35.068,32.639],[35.087,32.637],[35.092,32.64],[35.094,32.644],[35.09,32.65],[35.091,32.655],[35.106,32.658],[35.112,32.664],[35.124,32.672],[35.125,32.679],[35.114,32.686],[35.113,32.699],[35.116,32.701],[35.128,32.7],[35.131,32.701],[35.135,32.704],[35.141,32.717],[35.155,32.728],[35.155,32.733],[35.15,32.739],[35.159,32.752],[35.16,32.756],[35.157,32.765],[35.163,32.77],[35.165,32.774],[35.164,32.776],[35.157,32.78],[35.154,32.784],[35.153,32.791],[35.142,32.8],[35.142,32.803],[35.147,32.809],[35.151,32.822],[35.132,32.827],[35.12,32.828],[35.111,32.832],[35.102,32.838],[35.104,32.853],[35.108,32.861],[35.108,32.868],[35.091,32.885],[35.08,32.888],[35.08,32.876],[35.076,32.866],[35.057,32.834],[35.046,32.82],[35.031,32.814],[35.025,32.813],[35.014,32.818],[35.0,32.828],[34.984,32.834],[34.967,32.828],[34.96,32.82],[34.959,32.795],[34.954,32.748],[34.94,32.682],[34.926,32.625],[34.921,32.583],[34.909,32.545],[34.901,32.506],[34.894,32.489],[34.871,32.411],[34.876,32.409],[34.92,32.401],[34.925,32.411],[34.964,32.405],[34.979,32.401],[34.99,32.395],[35.012,32.377],[35.025,32.371],[35.035,32.37],[35.041,32.374]]],"N":[[[35.212,32.542],[35.225,32.553],[35.235,32.537],[35.253,32.523],[35.293,32.509],[35.319,32.509],[35.341,32.519],[35.348,32.519],[35.372,32.515],[35.383,32.506],[35.396,32.502],[35.403,32.499],[35.407,32.494],[35.41,32.481],[35.421,32.465],[35.423,32.461],[35.423,32.454],[35.414,32.438],[35.415,32.433],[35.424,32.423],[35.427,32.416],[35.438,32.405],[35.449,32.408],[35.456,32.412],[35.47,32.412],[35.535,32.387],[35.542,32.387],[35.555,32.389],[35.553,32.395],[35.558,32.4],[35.56,32.406],[35.557,32.417],[35.557,32.422],[35.571,32.448],[35.573,32.457],[35.573,32.459],[35.568,32.462],[35.566,32.466],[35.566,32.471],[35.571,32.479],[35.58,32.486],[35.579,32.492],[35.566,32.501],[35.564,32.51],[35.559,32.516],[35.56,32.519],[35.567,32.524],[35.567,32.528],[35.563,32.535],[35.565,32.538],[35.574,32.545],[35.577,32.55],[35.577,32.558],[35.573,32.563],[35.58,32.575],[35.577,32.586],[35.579,32.596],[35.578,32.598],[35.569,32.6],[35.567,32.602],[35.573,32.61],[35.572,32.614],[35.564,32.625],[35.564,32.627],[35.57,32.635],[35.591,32.645],[35.595,32.652],[35.598,32.653],[35.605,32.653],[35.607,32.657],[35.6,32.667],[35.601,32.669],[35.607,32.672],[35.611,32.677],[35.627,32.679],[35.636,32.685],[35.638,32.701],[35.651,32.716],[35.66,32.76],[35.664,32.77],[35.664,32.776],[35.656,32.789],[35.653,32.806],[35.646,32.816],[35.646,32.823],[35.643,32.834],[35.649,32.839],[35.649,32.852],[35.643,32.861],[35.642,32.868],[35.634,32.879],[35.627,32.886],[35.612,32.896],[35.617,32.904],[35.627,32.91],[35.626,32.927],[35.635,32.985],[35.632,33.013],[35.635,33.026],[35.648,33.061],[35.653,33.098],[35.654,33.125],[35.664,33.138],[35.67,33.152],[35.666,33.19],[35.668,33.21],[35.666,33.224],[35.682,33.24],[35.684,33.245],[35.683,33.247],[35.668,33.25],[35.648,33.251],[35.636,33.244],[35.628,33.242],[35.621,33.244],[35.603,33.252],[35.595,33.257],[35.585,33.27],[35.584,33.279],[35.582,33.283],[35.569,33.29],[35.564,33.288],[35.562,33.272],[35.548,33.249],[35.544,33.236],[35.539,33.234],[35.538,33.229],[35.537,33.21],[35.542,33.2],[35.542,33.193],[35.529,33.149],[35.529,33.142],[35.534,33.135],[35.533,33.131],[35.53,33.127],[35.52,33.119],[35.504,33.115],[35.502,33.111],[35.503,33.092],[35.453,33.091],[35.439,33.078],[35.434,33.068],[35.424,33.063],[35.392,33.062],[35.376,33.054],[35.371,33.053],[35.357,33.058],[35.343,33.067],[35.334,33.076],[35.328,33.08],[35.324,33.085],[35.323,33.09],[35.325,33.095],[35.325,33.1],[35.319,33.104],[35.315,33.103],[35.31,33.1],[35.307,33.1],[35.295,33.106],[35.284,33.102],[35.272,33.1],[35.263,33.096],[35.248,33.094],[35.241,33.091],[35.223,33.099],[35.215,33.099],[35.201,33.088],[35.194,33.088],[35.179,33.093],[35.172,33.092],[35.166,33.088],[35.163,33.088],[35.152,33.092],[35.112,33.094],[35.105,33.093],[35.107,33.08],[35.107,33.055],[35.091,33.007],[35.081,32.963],[35.069,32.923],[35.075,32.922],[35.079,32.92],[35.084,32.912],[35.08,32.888],[35.091,32.885],[35.108,32.868],[35.108,32.861],[35.104,32.853],[35.102,32.838],[35.111,32.832],[35.12,32.828],[35.132,32.827],[35.151,32.822],[35.147,32.809],[35.142,32.803],[35.142,32.8],[35.153,32.791],[35.154,32.784],[35.157,32.78],[35.164,32.776],[35.165,32.774],[35.163,32.77],[35.157,32.765],[35.16,32.756],[35.159,32.752],[35.15,32.739],[35.155,32.733],[35.155,32.728],[35.141,32.717],[35.135,32.704],[35.131,32.701],[35.128,32.7],[35.116,32.701],[35.113,32.699],[35.114,32.686],[35.125,32.679],[35.124,32.672],[35.112,32.664],[35.106,32.658],[35.091,32.655],[35.09,32.65],[35.094,32.644],[35.092,32.64],[35.087,32.637],[35.068,32.639],[35.063,32.637],[35.061,32.632],[35.061,32.62],[35.058,32.61],[35.054,32.607],[35.039,32.603],[35.03,32.597],[35.034,32.59],[35.044,32.584],[35.046,32.577],[35.054,32.574],[35.054,32.572],[35.049,32.568],[35.034,32.565],[35.033,32.561],[35.034,32.559],[35.044,32.556],[35.057,32.555],[35.062,32.553],[35.076,32.543],[35.082,32.542],[35.086,32.539],[35.087,32.532],[35.092,32.53],[35.117,32.53],[35.138,32.532],[35.143,32.534],[35.164,32.552],[35.175,32.564],[35.179,32.565],[35.181,32.56],[35.188,32.552],[35.198,32.55],[35.212,32.542]]]};
+
+const D={N:{n:'צפון',hh:15.5,w:11427,wy:'2023',lab:[35.42,32.98]},H:{n:'חיפה',hh:13.4,w:null,lab:[34.55,32.8],sea:true},T:{n:'תל אביב',hh:19.5,w:18057,lab:[34.22,32.22],sea:true},M:{n:'מרכז',hh:24.7,w:16868,lab:[34.25,31.62],sea:true},J:{n:'ירושלים',hh:10.3,w:11934,lab:[34.72,31.3],sea:true},S:{n:'דרום',hh:13.4,w:null,lab:[34.92,30.75]},JS:{n:'יהודה ושומרון',hh:3.2,w:null,lab:[35.28,32.12]}};
+const ORDER=['N','H','T','M','J','JS','S'];
+const WNAT=14749;
+const COS=Math.cos(31.5*Math.PI/180),LON0=33.9,LAT1=33.4;
+const P=([lon,lat])=>[(lon-LON0)*COS*100,(LAT1-lat)*100];
+const W=170.5,H=400;
+const pct=([x,y])=>`left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(2)}%`;
+const idx=k=>D[k].w?D[k].w/WNAT*100:null;
+const centroid=k=>{let a=0,x=0,y=0;GEO[k].forEach(r=>{for(let i=0;i<r.length-1;i++){const[p0,p1]=[P(r[i]),P(r[i+1])];const f=p0[0]*p1[1]-p1[0]*p0[1];a+=f;x+=(p0[0]+p1[0])*f;y+=(p0[1]+p1[1])*f;}});a*=.5;return[x/(6*a),y/(6*a)]};
+const C={};Object.keys(GEO).forEach(k=>C[k]=centroid(k));
+const inPoly=(pt,ring)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))c=!c;}return c};
+const PR={};Object.keys(GEO).forEach(k=>{PR[k]=GEO[k].map(r=>r.map(P));});
+const BB={};Object.keys(PR).forEach(k=>{const xs=PR[k].flat().map(p=>p[0]),ys=PR[k].flat().map(p=>p[1]);BB[k]=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]});
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dotsFor(k,n){const r=rng(k.charCodeAt(0)*97+n),[x0,y0,x1,y1]=BB[k],out=[];let g=0;while(out.length<n&&g<n*400){g++;const p=[x0+r()*(x1-x0),y0+r()*(y1-y0)];if(PR[k].some(ring=>inPoly(p,ring)))out.push(p);}return out}
+const ramp=t=>`color-mix(in srgb, var(--br) ${Math.round(6+Math.pow(t,.8)*94)}%, var(--card3))`;
+const arc=(cx,cy,r,a0,a1)=>{if(a1-a0>=2*Math.PI-1e-6)a1=a0+2*Math.PI-1e-4;const L=a1-a0>Math.PI?1:0,p=a=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];const[s,e]=[p(a0),p(a1)];return `M${cx} ${cy}L${s[0].toFixed(2)} ${s[1].toFixed(2)}A${r} ${r} 0 ${L} 1 ${e[0].toFixed(2)} ${e[1].toFixed(2)}Z`};
+const VIEWS={heat:'מפת חום',dots:'פיזור נקודות',pie:'עוגות',ticks:'שנתות',sankey:'סנקי'};
+const VREASON={dots:'פיזור מתאים רק לספירת חנויות או עסקים',ticks:'שנתות מתאימות רק למדד יחסי לממוצע',pie:'עוגה דורשת חלוקה לחלקים',sankey:'סנקי מציג זרימה של כסף, לא ספירה',heat:''};
+function mapHTML(px){return `<p class="maphead" id="${px}-head" aria-live="polite"></p>
+ <div class="mctl">
+  <div class="mgrp"><span class="mlab" id="${px}-catl"></span><div class="chips mchips" id="${px}-cat" role="group"></div></div>
+  <div class="mgrp"><span class="mlab">מה מודדים</span><div class="chips mchips" id="${px}-met" role="group" aria-label="מדד"></div></div>
+  <div class="mgrp"><span class="mlab">איך מציגים</span><div class="chips mchips" id="${px}-view" role="group" aria-label="תצוגה"></div></div>
+  <div class="mgrp"><span class="mlab">ברירת מחדל</span><div class="chips mchips"><button type="button" class="chip rst" id="${px}-reset" title="מנקה את בחירת האזור ומחזיר את ברירת המחדל. גם מקש Esc">↺ איפוס הכול</button></div></div>
+ </div>
+ <div class="mapwrap">
+  <div class="mapcol"><div class="mapfig" id="${px}-fig"><svg id="${px}-svg" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="${px}-head"></svg><div class="mlbls" id="${px}-lbl"></div></div><div class="note" id="${px}-js"></div></div>
+  <div class="side"><div id="${px}-legend" class="mlegend"></div><div id="${px}-side"></div><div id="${px}-pick" class="mpick"></div></div>
+ </div>
+ <details class="mhow"><summary>איך המפה מחושבת</summary><div id="${px}-how"></div></details>`}
+
+/* ---------- restaurant market: data ---------- */
+/* categories: key -> name, colour key, outlet count and how it was counted, revenue per independent outlet (₪M/yr low-high, assumption) */
+const CATS={
+ burger:{n:'המבורגר ומזון מהיר',sh:'המבורגר',c:'k_burger',pos:2073,posQ:'🟠',posSrc:'דפי זהב: מזון מהיר 7,213 פחות פיצריות 3,410 ופלאפל-שווארמה 1,730 (הנחה: הקטגוריות מקוננות)',ind:[0.6,1.1],dz:'fast',rung:6},
+ pizza:{n:'פיצה',sh:'פיצה',c:'k_pizza',pos:3410,posQ:'🟡',posSrc:'דפי זהב, פיצריות, 09.2026',ind:[0.5,1.0],dz:'pizza',rung:6},
+ cafe:{n:'בתי קפה ומאפה',sh:'קפה',c:'k_cafe',pos:3408,posQ:'🟡',posSrc:'דפי זהב, בתי קפה, 09.2026',ind:[0.6,1.1],dz:'cafe',rung:4},
+ street:{n:'אוכל רחוב: חומוס, פלאפל, שווארמה',sh:'רחוב',c:'k_street',pos:1730,posQ:'🟡',posSrc:'דפי זהב, פלאפל, שווארמה וחומוסיות, 09.2026',ind:[0.5,0.9],dz:'street',rung:7},
+ asian:{n:'אסייתי וסושי',sh:'אסייתי',c:'k_asian',pos:1008,posQ:'🔴',posSrc:'אומדן: 12% מ-8,402 המסעדות בדפי זהב',ind:[1.2,2.2],dz:'rest',rung:3},
+ grill:{n:'בשרים וגריל',sh:'בשרים',c:'k_grill',pos:1512,posQ:'🔴',posSrc:'אומדן: 18% מ-8,402 המסעדות בדפי זהב',ind:[1.2,2.2],dz:'rest',rung:3},
+ general:{n:'מסעדה כללית וביסטרו',sh:'כללית',c:'k_general',pos:5672,posQ:'🔴',posSrc:'אומדן: יתרת 8,402 המסעדות בדפי זהב (67.5%)',ind:[0.9,1.8],dz:'rest',rung:2},
+ chef:{n:'שף ועילית',sh:'שף',c:'k_chef',pos:210,posQ:'🔴',posSrc:'אומדן: 2.5% מ-8,402 המסעדות; Gault&Millau דירג בעבר כ-200 "פופולריות"',ind:[3,6],dz:'rest',rung:1},
+ ice:{n:'גלידה וקינוחים',sh:'גלידה',c:'k_ice',pos:900,posQ:'🔴',posSrc:'אומדן: אין ספירה פומבית',ind:[0.3,0.7],dz:'fast',rung:5},
+ drinks:{n:'שייקים ומשקאות',sh:'משקאות',c:'k_drinks',pos:450,posQ:'🔴',posSrc:'אומדן: אין ספירה פומבית',ind:[0.25,0.5],dz:'fast',rung:5},
+ kiosk:{n:'פיצוציות וקיוסקים',sh:'פיצוציות',c:'k_kiosk',pos:2500,posQ:'🔴',posSrc:'אומדן: טווח 1,500–4,000. אין ספירה פומבית; רק החלק של מזון ושתייה',ind:[0.3,0.7],dz:'fast',rung:8}
+};
+const CK=Object.keys(CATS);
+/* service rungs */
+const RUNGS={1:'עילית / שף',2:'ביסטרו פרימיום',3:"קז'ואל דיינינג",4:'קפה-מסעדה',5:"פאסט-קז'ואל ודלפק",6:'מזון מהיר QSR',7:'אוכל רחוב',8:'קיוסק, פיצוצייה, מזנון',9:'משלוחים בלבד'};
+const RK9=[1,2,3,4,5,6,7,8,9];
+/* channels per rung (model, not measured) */
+const RCH={1:['seat'],2:['seat','deliv'],3:['seat','deliv','mall'],4:['seat','take','deliv','mall'],5:['take','deliv','mall'],6:['seat','take','deliv','mall'],7:['take','seat'],8:['take'],9:['deliv']};
+const CHN={seat:'ישיבה',take:'טייק-אווי',deliv:'משלוחים',drive:'דרייב',mall:'קניון ו-BIG',fuel:'תחנות דלק',air:'נתב"ג'};
+/* price band of a main dish per rung (model): p1 <40, p2 40-80, p3 80-150, p4 >150 */
+const RPR={1:'p4',2:'p3',3:'p3',4:'p2',5:'p1',6:'p2',7:'p2',8:'p1',9:'p2'};
+const PRN={p1:'עד ₪40',p2:'₪40–80',p3:'₪80–150',p4:'מעל ₪150'};
+const MODN={master:'זיכיון-על בינלאומי',franchisor:'רשת מזכה',direct:'בעלות ישירה',na:'לא אומת'};
+const GRPN={bbb:'קבוצת BBB',delek:'דלק ישראל',anita:'קבוצת אניטה',mcd:"תאגיד מקדונלד'ס",none:'ללא קבוצה ידועה'};
+const KOSN={k:'כשר',nk:'לא כשר',mix:'מעורב',na:'לא סווג'};
+/* the 26 chains. st = branches; rv = revenue per branch ₪M/yr [lo,hi] (assumption) or tot = total ₪M (reported estimate) */
+const CHAINS=[
+ {k:'mcd',n:"מקדונלד'ס",cat:'burger',rung:6,model:'master',grp:'mcd',kos:'mix',kosN:'68 כשרים מתוך 229 (2023)',st:238,stQ:'🟢',tot:[1500,2000],totQ:'🟠',totNote:'אומדנים: ~₪1.7 מיליארד (ביזפורטל, 2026); ₪1.5–2 מיליארד (mako, 04.2024). רווח ~₪180 מיליון (TheMarker, 29.07.2025)',own:"תאגיד מקדונלד'ס, מ-2024; מעבר לזכיין ישראלי נבדק (10.2026)",ch:['drive','air'],price:'p2',col:'c01'},
+ {k:'br',n:"בורגראנץ'",cat:'burger',rung:6,model:'na',grp:'none',kos:'na',st:55,stQ:'🟢',rv:[3,4.5],own:'לא אומת',col:'c02'},
+ {k:'bk',n:'ברגר קינג',cat:'burger',rung:6,model:'master',grp:'delek',kos:'na',st:18,stQ:'🟢',stNote:'גלובס, 06.05.2026; לפחות 6 נוספים בתכנון ל-2026',rv:[3,4.5],own:'דלק ישראל, 93%',col:'c03'},
+ {k:'bgm',n:'בורגרים',cat:'burger',rung:5,model:'franchisor',grp:'bbb',kos:'k',kosN:'כל הרשת כשרה (ישראל היום, 05.11.2025)',st:51,stQ:'🟢',rv:[2,3.5],own:'קבוצת BBB',col:'c04'},
+ {k:'bbb',n:'BBB',cat:'burger',rung:3,model:'franchisor',grp:'bbb',kos:'mix',kosN:'2 כשרים מתוך 30',st:30,stQ:'🟢',stNote:'ישראל היום, 05.11.2025: "שני סניפים כשרים מתוך 30"',rv:[4,6],own:'קבוצת BBB (דור אלון 50%)',ch:['fuel'],col:'c05'},
+ {k:'mos',n:'Moses Shop',cat:'burger',rung:5,model:'franchisor',grp:'bbb',kos:'k',kosN:'כשרה, למעט זכרון יעקב',st:16,stQ:'🟢',stNote:'ישראל היום, 05.11.2025; וואלה 23.01.2026 מונה 18 בפורמט Moses Shop',rv:[3,5],own:'קבוצת BBB',ch:['air'],col:'c06'},
+ {k:'blk',n:'Black',cat:'burger',rung:3,model:'franchisor',grp:'none',kos:'mix',kosN:'6 מתוך 14 כשרים (2014)',st:15,stQ:'🟡',stNote:'mako, תאריך לא אומת',rv:[4,6],own:'צחי בוקששתר; בעלות ישירה וזכיינות',col:'c07'},
+ {k:'ph',n:'פיצה האט',cat:'pizza',rung:6,model:'master',grp:'none',kos:'k',kosN:'חלבית וכשרה',st:103,stQ:'🟢',rv:[2,3.5],own:'מפעיל ישראלי (מנכ"לית עידית בכר)',col:'c08'},
+ {k:'shm',n:'פיצה שמש',cat:'pizza',rung:6,model:'na',grp:'none',kos:'k',kosN:'לפי תיאור הרשת בדפי זהב',st:101,stQ:'🟢',rv:[1.2,2.2],own:'לא אומת',price:'p1',col:'c09'},
+ {k:'dom',n:"דומינו'ס",cat:'pizza',rung:6,model:'master',grp:'none',kos:'na',st:64,stQ:'🟢',rv:[2,3.5],own:'לא אומת',col:'c10'},
+ {k:'pj',n:"פאפא ג'ונס",cat:'pizza',rung:6,model:'master',grp:'none',kos:'na',st:45,stQ:'🟢',rv:[2,3.5],own:'מוטי ריכטר, מ-2020',col:'c11'},
+ {k:'aro',n:'ארומה',cat:'cafe',rung:4,model:'franchisor',grp:'none',kos:'mix',kosN:'חלק מהסניפים לא כשרים',st:188,stQ:'🟢',rv:[4,6.5],own:'יריב ושחר שפע; רוב הסניפים בזכיינות',col:'c12'},
+ {k:'rol',n:'רולדין',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:112,stQ:'🟢',rv:[2,3.5],own:'אבי וקובי חקק (מייסדים)',col:'c13'},
+ {k:'grg',n:'קפה גרג',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:82,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c14'},
+ {k:'arc',n:'ארקפה',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:51,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c15'},
+ {k:'cc',n:'קפה קפה',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:50,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c16'},
+ {k:'lan',n:'לנדוור',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:49,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c17'},
+ {k:'naa',n:'קפה נעמן',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:45,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c18'},
+ {k:'bc',n:'בוטיק סנטרל',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:43,stQ:'🟢',stNote:'הקטגוריה לא צוינה בדירוג; שויכה לקפה ומאפה 🟠',rv:[2,3.5],own:'לא אומת',col:'c19'},
+ {k:'he',n:'חומוס אליהו',cat:'street',rung:7,model:'na',grp:'none',kos:'na',st:85,stQ:'🟢',rv:[1.5,2.5],own:'אליהו שמואלי (מייסד)',col:'c20'},
+ {k:'jap',n:"ג'פניקה",cat:'asian',rung:3,model:'na',grp:'none',kos:'na',st:45,stQ:'🟢',rv:[4,6],own:'לא אומת',col:'c21'},
+ {k:'atz',n:'אצה',cat:'asian',rung:3,model:'na',grp:'none',kos:'na',st:25,stQ:'🟡',stNote:'"כ-25 סניפים", תיאור הרשת בדפי זהב',rv:[4,6],own:'לא אומת',col:'c22'},
+ {k:'cho',n:"צ'וקה",cat:'asian',rung:3,model:'na',grp:'none',kos:'na',st:21,stQ:'🟢',stNote:'ice, 04.11.2026; 2 נוספים בתכנון',rv:[4,6],own:'קבוצת ניראור (ניר מעתוק)',col:'c23'},
+ {k:'gol',n:'גולדה',cat:'ice',rung:5,model:'franchisor',grp:'anita',kos:'na',st:118,stQ:'🟢',rv:[0.8,1.5],own:'קבוצת אניטה (משפחת אביטל)',col:'c24'},
+ {k:'reb',n:'ריבר',cat:'drinks',rung:5,model:'na',grp:'none',kos:'na',st:117,stQ:'🟢',rv:[0.7,1.3],own:'יריב גלעט ועידו לוין (מייסדים)',col:'c25'},
+ {k:'bf',n:'B-Fresh',cat:'drinks',rung:5,model:'na',grp:'none',kos:'na',st:91,stQ:'🟡',stNote:'סתירה: ישראל היום 07.2026 = 91; אתר תערוכת זכיינות 2026 = "מעל 75"',rv:[0.7,1.3],own:'לא אומת',col:'c26'}
+];
+const chRev=c=>c.tot!=null?(Array.isArray(c.tot)?c.tot:[c.tot,c.tot]):c.st==null?null:[c.st*c.rv[0],c.st*c.rv[1]];
+/* rows = 26 chains + one "independents" row per category */
+const ROWS=[...CHAINS.map(c=>({id:c.k,n:c.n,cat:c.cat,rung:c.rung,own:'chain',model:c.model,grp:c.grp,kos:c.kos,ch:[...RCH[c.rung],...(c.ch||[])],price:c.price||RPR[c.rung],st:c.st,stQ:c.stQ,rev:chRev(c),revQ:c.tot!=null?'🟡':'🟠',col:c.col})),
+ ...CK.map(k=>{const C=CATS[k],chn=sum(CHAINS.filter(c=>c.cat===k).map(c=>c.st||0)),n=C.pos-chn;
+  return {id:'ind_'+k,n:'עצמאיים · '+C.sh,cat:k,rung:C.rung,own:'indep',model:'direct',grp:'none',kos:'na',ch:RCH[C.rung],price:RPR[C.rung],st:n,stQ:C.posQ,rev:[n*C.ind[0],n*C.ind[1]],revQ:'🟠',col:'oth'}})];
+const MID=r=>r.rev?(r.rev[0]+r.rev[1])/2:0;
+/* directory counts by Dapei Zahav region, 09.2026: [Jerusalem, Haifa&Krayot, TA&Center, South, Shfela, Sharon, North] */
+const DZ_REG=['אזור ירושלים','חיפה והקריות','ת"א והמרכז','הדרום','השפלה','השרון','הצפון'];
+const DZ={rest:{n:'מסעדות',t:8402,v:[741,1437,2591,831,667,943,1161]},fast:{n:'מזון מהיר',t:7213,v:[523,1177,1818,1042,883,737,1027]},
+ street:{n:'פלאפל, שווארמה וחומוסיות',t:1730,v:[142,318,467,202,196,180,225]},cafe:{n:'בתי קפה',t:3408,v:[298,551,1090,279,313,440,436]},pizza:{n:'פיצריות',t:3410,v:[336,484,781,464,436,405,503]}};
+/* Dapei Zahav region -> CBS district weights (assumption): */
+const DZMAP=[{J:.85,JS:.15},{H:.6,N:.4},{T:.6,M:.4},{S:1},{M:.7,S:.3},{M:.8,T:.2},{N:.6,H:.4}];
+const DIST=['N','H','T','M','J','S','JS'];
+const DZSH={};Object.keys(DZ).forEach(s=>{const o=Object.fromEntries(DIST.map(d=>[d,0])),tt=sum(DZ[s].v);DZ[s].v.forEach((x,i)=>Object.entries(DZMAP[i]).forEach(([d,w])=>o[d]+=x*w/tt));DZSH[s]=o});
+const catSh=(cat,d)=>DZSH[CATS[cat].dz][d];
+/* closures 2025 by D&B region */
+const CLOSE=[['צפון',44.9],['מרכז',20.5],['שרון',15.9],['דרום',7.8],['ירושלים',4.9],['שפלה',4.3],['יהודה ושומרון',1.2],['הגדה המערבית',0.5]];
+const CLAGE=[['פעלו 15 שנה ומעלה',39],['פעלו 6–14 שנים',49],['פעלו פחות מ-6 שנים',12]];
+/* published price points */
+const PRICES=[
+ ['פיצה במשולש',10,'pizza','דפי זהב, מחירון, 09.2026 (9–11) 🟡'],
+ ['אספרסו',15,'cafe','דפי זהב, מחירון, 09.2026 (10–19) 🟡'],
+ ['מגש פיצה, רשת לואו-קוסט',25,'pizza','וואלה, 2026 🟡'],
+ ['מנת שווארמה, ממוצע 2022',41,'street','המכון לחקר הקמעונאות, מעריב 2026 🟢'],
+ ["ארוחת מק רויאל",41.9,'burger','mako, תאריך לא אומת 🟡'],
+ ['מנת שווארמה, ממוצע 2026',56,'street','המכון לחקר הקמעונאות, מעריב 2026 🟢'],
+ ['המבורגר 160 גרם, BBB',59,'burger','mako, תאריך לא אומת 🟡'],
+ ['פיצה משפחתית בסיסית, רשת',79,'pizza','וואלה 2026: 72.9–85 🟡'],
+ ['באסטה בורגר, BBB',74,'burger','ישראל היום, תאריך לא אומת 🟡']
+].sort((a,b)=>a[1]-b[1]);
+const GROUPS=[
+ ['קבוצת BBB','BBB, בורגרים, Moses Shop, Rapidos, American Dolce',105,'מייסדים; דור אלון (מוטי בן משה) 50% מ-2021 לפי שווי ₪150 מיליון; 105 סניפים בחמישה מותגים (וואלה, 23.01.2026) 🟢'],
+ ["תאגיד מקדונלד'ס","מקדונלד'ס ישראל",238,'רכש את אלוניאל מעמרי פדן ב-2024; מעבר לזכיין חדש נבדק 🟡'],
+ ['קבוצת אניטה','גולדה, אניטה',118,'משפחת אביטל; הספירה = גולדה בלבד 🟢'],
+ ['דלק ישראל','ברגר קינג',18,'93% בברגר קינג ישראל; 18 סניפים (גלובס, 06.05.2026) 🟢'],
+ ['קבוצת נונו',"ג'ירף, מימי, טקריה, GDB",null,'50% ב-GDB לפי שווי ₪65 מיליון 🟡'],
+ ['קבוצת ניראור',"צ'וקה, סושי בזל, לאקי צ'יקן",null,'ניר מעתוק; צ\'וקה 21 סניפים (ice, 04.11.2026) 🟢'],
+ ['קבוצת קמרי',"זלמנ'ס, תחנת לחם, BREADCAFE",22,'50% בכל אחת; תחנת לחם 16 + BREADCAFE 6 🟡'],
+ ['רמי לוי','Cofix',null,'רכשה את יתרת Cofix (07.2025); המניה נמחקה מהמסחר 08.2025 🟢']
+];
+const KPI_FIX={posAll:sum(CK.map(k=>CATS[k].pos)),chains:CHAINS.length};
+const SCOPE=[['כלול','מסעדות, בתי קפה, מזון מהיר, אוכל רחוב, גלידה ומשקאות, פיצוציות (רק מזון ושתייה), סניפים מסחריים בתוך בתי חולים ונתב"ג'],['לא כלול','הסעדה מוסדית, מזון במלונות, קייטרינג לאירועים, אוכל מוכן ברשתות המזון'],['ערוצים','ישיבה, טייק-אווי, משלוחים, דרייב, קניונים ו-BIG, תחנות דלק, נתב"ג'],['בדיקת סבירות','מספר הנקודות במודל (~22,900) קרוב ל~23,500 עסקי מזון ברישיון (משרד הפנים, מסמך רגולציה) ול-20,612 פרופילי D&B בענף 722 🟡']];
+const METHOD=[['גודל השוק','נקודות × מחזור משוער לנקודה, לכל שורה. טווח ₪20–37 מיליארד, אמצע ~₪28 מיליארד 🟠'],['בדיקה מלמעלה','₪29 מיליארד ללא מע"מ (מסמך רגולציה, לא מתוארך); ₪20 מיליארד (וואלה, 25.12.2017); ₪18 מיליארד (צ\'מנסקי בן שחר, 2015) 🟠'],['נקודות','דפי זהב 09.2026 לחמש קטגוריות; לשאר חלוקה של 8,402 המסעדות או אומדן 🔴'],['רשתות','סניפים: ישראל היום 08.07.2026 (מאתרי הרשתות) 🟢; מחזור לסניף: הנחה 🟠, עוגנים: מקדונלד\'ס ~₪7.1 מיליון, BBB ~₪5 מיליון (2021), תמלוגי ארומה'],['מחוזות','חלוקת נקודות הקטגוריה לפי אזורי דפי זהב, מומרת למחוזות הלמ"ס במשקלות שלי 🟠'],['ערוץ ומחיר','לפי הרובד, לא נמדד 🟠']];
+const GAPS=[['מחזור','אין גוף שמפרסם מחזור לענף או לקטגוריה. כל גודל בש"ח הוא אומדן'],['רשתות','אין דוח כספי לאף רשת. ברגר קינג לא חושפת מחזור. סניפי Black ואצה לא נמצאו במקור עדכני'],['רשתות לפי מחוז','אין פילוח סניפים לפי מחוז לאף רשת. הוחל פיזור הקטגוריה שלה'],['פיצוציות, גלידה, משקאות','אין ספירה פומבית; האומדנים 🔴'],['משלוחים בלבד','מטבחים אפלים לא נספרים בשום מקור'],['תקופה','אין סדרת זמן; הדשבורד הוא תמונת מצב 06.2026–12.2026']];
+const TL=[['2015',"שוק ההמבורגר ₪2.2 מיליארד: מזון מהיר ~₪1.0, קז'ואל ~₪1.2 (צ'מנסקי בן שחר)"],['25.01.2021','דור אלון קונה 50% מ-BBB לפי שווי ₪150 מיליון'],['2024',"תאגיד מקדונלד'ס רוכש את אלוניאל, בעלת הזיכיון בישראל"],['20.07.2025','רמי לוי מציעה לרכוש את יתרת Cofix ב-₪33 מיליון'],['26.08.2025','Cofix נגרעת מכל המדדים ונמחקת מהמסחר'],['2025','~4.6% מהמסעדות נסגרות; 89% מהנסגרות בנות 6 שנים ומעלה (D&B)'],['08.07.2026',"דירוג הרשתות: מקדונלד'ס 238, ארומה 188, גולדה 118"],['10.2026',"דיווח: מעבר זיכיון מקדונלד'ס לגורם ישראלי נבדק"]];
+const FIR=[['f','עובדה',`26 הרשתות הגדולות מחזיקות כ-${fmt(sum(CHAINS.map(c=>c.st||0)))} סניפים, כ-${(sum(CHAINS.map(c=>c.st||0))/sum(Object.values(CATS).map(c=>c.pos))*100).toFixed(1)}% מנקודות ההסעדה במודל.`],['f','עובדה','מחיר מנת שווארמה עלה ב-37% בין 2022 ל-2026, פי שניים ויותר מהמדד.'],['i','פרשנות 🟠','במזון המהיר הריכוז גבוה (מקדונלד\'ס לבדה כרבע מהמחזור המשוער בקטגוריה), ובמסעדות בישיבה השוק כמעט כולו עצמאי.'],['i','פרשנות 🟠','הקבוצות (BBB, נונו, קמרי) קונות מותגים ומאחדות. הריכוזיות האמיתית נמדדת ברמת הקבוצה, לא המותג.'],['r','סיכון 🟠','הסגירות פגעו בעיקר בוותיקים ובצפון. אם המגמה נמשכת, נתח הרשתות יגדל גם בלי צמיחה שלהן.']];
+const SRC=[
+ ['גלובס, ברגר קינג: 18 סניפים, לפחות 6 חדשים ב-2026, המחזור לא נחשף','06.05.2026','https://en.globes.co.il/en/article-1001542209'],
+ ['ישראל היום, מוזס שופ הופכת לכשרה: 16 סניפים; BBB "2 כשרים מתוך 30"; בורגרים כולה כשרה','05.11.2025','https://www.israelhayom.co.il/food/food-news/article/19174008'],
+ ['וואלה, קבוצת BBB: 105 סניפים בחמישה מותגים; דור אלון 50% לפי ₪150 מיליון (2021)','23.01.2026','https://finance.walla.co.il/item/3810854'],
+ ['ice, קבוצת ניראור: צ\'וקה 21 סניפים, 2 חדשים','04.11.2026','https://www.ice.co.il/food/news/article/1136366'],
+ ['mako, מקדונלד\'ס ישראל: 225 סניפים, מחזור מוערך ₪1.5–2 מיליארד','04.2024','https://www.mako.co.il/finances-news/Article-4b7a77d5f3dce81027.htm'],
+ ['TheMarker (דרך CB Insights), מקדונלד\'ס מרוויחה ~₪180 מיליון בשנה, ~60% מרשתות ההמבורגר','29.07.2025','https://www.cbinsights.com/company/mcdonalds-israel'],
+ ['Franchise Expo, B-Fresh: "מעל 75 סניפים בישראל"','05.2026','https://www.franchiseexpo.com/ife/exhibitor-list/b-fresh-1'],
+ ['ישראל היום, הרשתות עם הכי הרבה סניפים בישראל (מאתרי הרשתות, 06.2026)','08.07.2026','https://www.israelhayom.co.il/food/food-news/article/20939657'],
+ ['ביזפורטל, מקדונלד\'ס: 235 סניפים בסוף 2025, מחזור מוערך ~₪1.7 מיליארד','2026','https://www.bizportal.co.il/general/news/article/20044862'],
+ ['מעריב, מקדונלד\'ס תפתח 12 סניפים ב-2025','2025','https://www.maariv.co.il/economy/consumerism/article-1200339'],
+ ['ויקיפדיה, McDonald\'s Israel (161 לא כשרים, 68 כשרים, 2023)','2024','https://wikipedia.com/wiki/McDonalds_Israel'],
+ ['כלכליסט, שוק ההמבורגרים ₪2.2 מיליארד (צ\'מנסקי בן שחר)','05.07.2015','https://www.calcalist.co.il/articles/0,7340,L-3663494,00.html'],
+ ['JPost, BBB: 105 סניפים, רובם בזכיינות; דור אלון 50%','2026','https://www.jpost.com/consumerism/article-884955'],
+ ['Globes, דור אלון קונה 50% מ-BBB (מחזור מעל ₪500 מיליון)','25.01.2021','https://en.globes.co.il/en/article-dor-alon-buys-50-of-bbb-burger-chain-1001358364'],
+ ['JPost, BBB BY THE WAY בתחנות דור אלון בכביש 6','2026','https://www.jpost.com/consumerism/article-849782'],
+ ['JDN, Moses Shop: 16 סניפים, הופכת לכשרה','2026','https://www.jdn.co.il/consumer/2512701/'],
+ ['ynetnews, דלק ישראל ו-Burger King','2026','https://www.ynetnews.com/business/article/hyvwzdjofg'],
+ ['JPost, נונו רוכשת 50% מ-GDB','2026','https://www.jpost.com/tags/hamburger?page=2'],
+ ['ice, קבוצת קמרי רוכשת 50% מתחנת לחם','2026','https://www.ice.co.il/finance/news/article/1133311'],
+ ['ice, פאפא ג\'ונס: הזיכיון עבר למוטי ריכטר ב-2020','2026','https://www.ice.co.il/top-5/news/article/1022473'],
+ ['ice, מנכ"לית פיצה האט: מעל 100 סניפים','2026','https://www.ice.co.il/consumerism/news/article/1094132'],
+ ['וואלה, מגש ב-25 שקל: רשתות הפיצה הזולות','2026','https://finance.walla.co.il/item/3802066'],
+ ['וואלה, למה הפיצה בישראל יקרה (72.9–85 ₪)','2026','https://finance.walla.co.il/item/3815636'],
+ ['ביזפורטל, תביעת זכיין חושפת את תנאי ארומה','07.2026','https://www.bizportal.co.il/general/news/article/20037265'],
+ ['גלובס, קוד אתי לזכיינות (אין חוק זכיינות)','לא מתוארך','https://www.globes.co.il/news/article.aspx?did=1001172357'],
+ ['mako, D&B: 89% מהסגירות ב-2025 של מסעדות ותיקות','09.02.2026','https://www.mako.co.il/finances-news/Article-3001e99a98e3c91026.htm'],
+ ['מעריב, מחירי השווארמה 2022–2026 (המכון לחקר הקמעונאות)','2026','https://www.maariv.co.il/economy/consumerism/article-1373950'],
+ ['mako, כמה עולה המבורגר (מק רויאל 41.9, BBB 45)','לא מאומת','https://www.mako.co.il/special-consumerism/food/Article-596cad0d31ab931006.htm'],
+ ['mako אוכל, BBB: 59 ₪ ל-160 גרם','לא מאומת','https://www.mako.co.il/food-weekend/Article-23aecd81f7f9f81027.htm'],
+ ['ישראל היום, באסטה בורגר 74 ₪','לא מאומת','https://www.israelhayom.co.il/article/585097'],
+ ['דפי זהב, מסעדות (8,402) ולפי אזור','09.2026','https://www.d.co.il/h-c30420-e0-p0-l0/'],
+ ['דפי זהב, מזון מהיר (7,213) ולפי אזור','09.2026','https://www.d.co.il/h-c30455-e0-p880-l0/'],
+ ['דפי זהב, בתי קפה (3,408) ולפי אזור','09.2026','https://www.d.co.il/h-c8930-e0-p0-l0/'],
+ ['דפי זהב, פיצריות (3,410) ולפי אזור','09.2026','https://www.d.co.il/h-c39460-e0-p0-l0'],
+ ['דפי זהב, פלאפל, שווארמה וחומוסיות (1,730) ולפי אזור','09.2026','https://www.d.co.il/h-c30457-e0-p760-l0/'],
+ ['מסמך רפורמה ברישוי עסקי מזון (₪29 מיליארד, ~23,500 ברישיון)','לא מתוארך','https://melonaim.org/wp-content/uploads/4_5852966815767991872.docx'],
+ ['וואלה, הישראלים מוציאים ₪20 מיליארד על בתי קפה ומסעדות','25.12.2017','https://finance.walla.co.il/item/3121784'],
+ ['D&B, Food Services and Drinking Places in Israel (20,612)','2026','https://www.dnb.com/business-directory/company-information.food_services_and_drinking_places.il.html?page=2'],
+ ['וואלה, CofaceBDi: מאפיות וקונדיטוריות, 1,850 סניפים, 32% ברשתות','2022','https://finance.walla.co.il/item/3546724'],
+ ['וואלה, כמה מרוויח בעל פיצוציה (7%–10% רווח, עד ₪300 אלף בחודש)','לא מתוארך','https://finance.walla.co.il/item/3382428'],
+ ['Simply Wall St, רמי לוי מציעה לרכוש את יתרת Cofix','20.07.2025','https://simplywall.st/ko/stocks/il/consumer-services/tase-cfx/cofix-group-shares/health'],
+ ['financialreports.eu, Cofix נגרעת מכל המדדים','26.08.2025','https://financialreports.eu/companies/cofix-group']
+];
+const AUDIT=[
+ ['סניפי 20 הרשתות הגדולות','נתון מדווח (ספירה עיתונאית מאתרי הרשתות)','ישראל היום, 08.07.2026','מאומת מול הכתבה ב-02.12.2026; בטקסט דומינו\'ס במקום 10, בטבלה 11 (נלקחה הטבלה)'],
+ ['סניפי BBB, Moses, ברגר קינג, צ\'וקה','נתון מדווח (כתבה)','ישראל היום 05.11.2025; גלובס 06.05.2026; ice 04.11.2026','מאומת מול הכתבות ב-02.12.2026: BBB 30, Moses 16, ברגר קינג 18, צ\'וקה 21'],
+ ['סניפי Black ואצה','נתון מדריך','mako (לא מתוארך); דפי זהב','לא נמצא מקור עדכני ב-02.12.2026'],
+ ['B-Fresh','נתון מדווח, סותר','ישראל היום 07.2026: 91; תערוכת זכיינות 2026: "מעל 75"','שני המקורות מוצגים; נלקח 91'],
+ ['נתח מקדונלד\'ס ברשתות ההמבורגר','בדיקת סבירות','TheMarker 29.07.2025: ~60%','במודל 238 מתוך 423 סניפי רשתות המבורגר = 56% ✓'],
+ ['קבוצת BBB 105 סניפים','נתון מדווח (כתבה)','וואלה, 23.01.2026','מאומת מול הכתבה ב-02.12.2026'],
+ ['ספירות דפי זהב לפי אזור','נתון מדריך','דפי זהב, 09.2026','נבדק בחיפוש ב-02.12.2026; הספירה זזה בכמה יחידות בין עמודים'],
+ ['מחזור מקדונלד\'ס ₪1.5–2 מיליארד','אומדן עיתונאי / אנליסט','ביזפורטל 2026 (~₪1.7 מיליארד); mako 04.2024 (₪1.5–2 מיליארד)','שני האומדנים עקביים; אין דוח פומבי'],
+ ['גודל כל קטגוריה ומחזור כל רשת','אומדן / מודל','חישוב שלי, 02.12.2026','אומדן; ההנחות בטבלת האטלס'],
+ ['פיזור רשת לפי מחוז','אומדן / מודל','דפי זהב + משקלות שלי','אומדן; אין נתון לרשת'],
+ ['סגירות 2025','נתון מדווח (D&B)','mako, 09.02.2026','מאומת מול הכתבה: 4.6% מהמסעדות נסגרו, פתיחות ירדו ב-41%'],
+ ['Cofix מחוץ לבורסה','נתון מדווח','financialreports.eu, 26.08.2025','מאומת מול כותרת ההודעה']
+];
+/* ---------- v2: sort, shares, treemap, donut, sankey explorer ---------- */
+let SORT='size';
+const ord=(a,val,name)=>{const b=a.slice();return SORT==='abc'?b.sort((x,y)=>String(name(x)).localeCompare(String(name(y)),'he')):b.sort((x,y)=>val(y)-val(x))};
+const pc1=(a,t)=>t?(a/t*100).toFixed(1)+'%':'—';
+const pv=(txt,a,t)=>`${txt}<small class="pc">${pc1(a,t)}</small>`;
+const colx=c=>c&&c[0]==='#'?c:col(c);
+const DCOL={N:'#7fb3d5',H:'#a3c47a',T:'#e0b060',M:'#d08ad8',J:'#f07167',S:'#1fb5a0',JS:'#f4f4f4'};
+const SVC=[['seat','הושבה (רבדים 1–4)',[1,2,3,4],'#9dbde4'],['fast','דלפק ומזון מהיר (5–6)',[5,6],'#f2a65a'],['street','אוכל רחוב (7)',[7],'#a0f428'],['kiosk','קיוסק ופיצוצייה (8)',[8],'#6f9a3a'],['deliv','משלוחים בלבד (9)',[9],'#76808e']];
+const svcOf=r=>(SVC.find(s=>s[2].includes(r.rung))||SVC[0])[0];
+const PCOL={p1:'#a3c47a',p2:'#e0b060',p3:'#f07167',p4:'#d08ad8'};
+const MCOL={master:'vio',franchisor:'info',direct:'ok',na:'mut',indep:'oth'};
+const priceOf=r=>r.price||RPR[r.rung];
+/* raw value of a row, without the district share (the sankey splits by district itself) */
+const rawV=r=>FILT.met==='pos'?(r.st||0):(r.rev?(r.rev[0]+r.rev[1])/2:0);
+const vR=r=>FILT.met==='pos'?stE(r):midE(r);
+const fmV=v=>FILT.met==='pos'?fmt(v):v>=1000?'₪'+(v/1000).toFixed(1)+' מיליארד':'₪'+Math.round(v).toLocaleString('he-IL')+' מיליון';
+const unitV=()=>FILT.met==='pos'?'נקודות הסעדה':'מחזור, אמצע הטווח · אומדן 🟠';
+function sortCtl(){return `<div class="sortc" role="group" aria-label="מיון רשימות"><span class="mlab">מיון</span><button type="button" class="chip" data-sort="size" aria-pressed="${SORT==='size'}">מהגדול לקטן</button><button type="button" class="chip" data-sort="abc" aria-pressed="${SORT==='abc'}">א–ב</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;SORT=b.dataset.sort;
+ document.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sort===SORT));renderMarket();franchise();closures();renderPublic();});
+
+/* ---------- treemap (squarified, RTL: first tile top-right) ---------- */
+function squarify(items,W,H){const out=[];const T=sum(items.map(i=>i.v));if(!T)return out;const k=W*H/T;let r=items.map(i=>Object.assign({},i,{a:i.v*k}));let x=0,y=0,w=W,h=H;
+ const worst=(row,len)=>{const s=sum(row.map(i=>i.a)),mx=Math.max(...row.map(i=>i.a)),mn=Math.min(...row.map(i=>i.a));return Math.max(len*len*mx/(s*s),(s*s)/(len*len*mn))};
+ while(r.length){const len=Math.min(w,h);let row=[r[0]],i=1;while(i<r.length&&worst(row.concat([r[i]]),len)<=worst(row,len)){row.push(r[i]);i++}
+  const s=sum(row.map(q=>q.a));if(w>=h){const cw=s/h;let cy=y;row.forEach(q=>{const ch=q.a/cw;out.push(Object.assign(q,{x,y:cy,w:cw,h:ch}));cy+=ch});x+=cw;w-=cw}
+  else{const rh=s/w;let cx=x;row.forEach(q=>{const cw=q.a/rh;out.push(Object.assign(q,{x:cx,y,w:cw,h:rh}));cx+=cw});y+=rh;h-=rh}
+  r=r.slice(i)}
+ return out}
+const TMO={};
+function tmap(id,items,o){const host=$(id);if(!host)return;if(!host._ro){host._ro=1;host._w=host.clientWidth;tmRO.observe(host)}TMO[id]=[items,o];const W=host.clientWidth||640,H=o.h||(W<560?280:340),T=sum(items.map(i=>i.v));
+ const it=items.filter(i=>i.v>0).sort((a,b)=>b.v-a.v);if(!it.length){host.style.height='auto';host.innerHTML='<div class="note">אין נתון לבחירה הזו.</div>';return}
+ host.style.height=H+'px';
+ host.innerHTML=squarify(it,W,H).map(r=>{const big=r.w>84&&r.h>44,mid=r.w>46&&r.h>22;
+  return `<button type="button" class="tm${r.on===false?' off':''}" data-tk="${esc(r.k)}" style="right:${r.x.toFixed(1)}px;top:${r.y.toFixed(1)}px;width:${Math.max(0,r.w-3).toFixed(1)}px;height:${Math.max(0,r.h-3).toFixed(1)}px;background:${colx(r.c)}" title="${esc(r.n)}: ${esc(o.fmt(r.v))} · ${pc1(r.v,T)}" aria-label="${esc(r.n)}: ${esc(o.fmt(r.v))}, ${pc1(r.v,T)}" aria-pressed="${r.on!==false}">${mid?`<span class="tn">${esc(r.n)}</span>`:''}${big?`<span class="tv"><bdi>${esc(o.fmt(r.v))}</bdi> · <bdi>${pc1(r.v,T)}</bdi></span>`:mid&&r.h>36?`<span class="tv"><bdi>${pc1(r.v,T)}</bdi></span>`:''}</button>`}).join('')}
+const tmRO=new ResizeObserver(es=>es.forEach(e=>{const id=e.target.id,s=TMO[id];if(s&&Math.abs((e.target._w||0)-e.contentRect.width)>4){e.target._w=e.contentRect.width;tmap(id,s[0],s[1])}}));
+/* ranked list next to a treemap: name, value, share; sorted by SORT; total row */
+function rankList(items,o){const T=sum(items.map(i=>i.v)),mx=Math.max(1e-9,...items.map(i=>i.v));
+ return ord(items.filter(i=>i.v>0),i=>i.v,i=>i.n).map(i=>`<div class="row rk${i.on===false?' off':''}" data-tk="${esc(i.k)}"><span><span class="cdot" style="background:${colx(i.c)}"></span>${esc(i.n)}</span><div class="trk"><div class="fl" style="width:${(i.v/mx*100).toFixed(1)}%;background:${colx(i.c)}"></div></div><span class="bv">${pv(`<bdi>${esc(o.fmt(i.v))}</bdi>`,i.v,T)}</span></div>`).join('')+tot('סה"כ',o.fmt(T),'100% · '+(o.note||''))}
+
+/* ---------- donut (labels are HTML, not SVG text) ---------- */
+function donut(id,parts,o){const host=$(id);if(!host)return;const ps=parts.filter(p=>p[1]>0),T=sum(ps.map(p=>p[1]));
+ if(!T){host.innerHTML='<div class="note">אין נתון לבחירה הזו.</div>';return}
+ let a0=-Math.PI/2;const R=64,r=40,c=70,P=(a,q)=>[(c+q*Math.cos(a)).toFixed(2),(c+q*Math.sin(a)).toFixed(2)];
+ const arcs=ps.map(p=>{const a=p[1]/T*2*Math.PI,a1=a0+Math.min(a,2*Math.PI-1e-4),L=a>Math.PI?1:0,[x0,y0]=P(a0,R),[x1,y1]=P(a1,R),[x2,y2]=P(a1,r),[x3,y3]=P(a0,r);a0=a1;
+  return `<path d="M${x0} ${y0}A${R} ${R} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${L} 0 ${x3} ${y3}Z" style="fill:${colx(p[2])}"><title>${esc(p[0])}: ${esc(o.fmt(p[1]))} · ${pc1(p[1],T)}</title></path>`}).join('');
+ const top=ps.slice().sort((a,b)=>b[1]-a[1])[0];
+ host.innerHTML=`<div class="dn"><div class="dnc"><svg viewBox="0 0 140 140" role="img" aria-label="${esc(o.t||'')}">${arcs}</svg><div class="dnm"><b><bdi>${pc1(top[1],T)}</bdi></b><span>${esc(top[0])}</span></div></div><ul class="dnl">${ord(ps,p=>p[1],p=>p[0]).map(p=>`<li><span class="sw" style="background:${colx(p[2])}"></span><span class="dll">${esc(p[0])}</span><b><bdi>${pc1(p[1],T)}</bdi></b><small><bdi>${esc(o.fmt(p[1]))}</bdi></small></li>`).join('')}<li class="dtot"><span class="dll">סה"כ</span><b>100%</b><small><bdi>${esc(o.fmt(T))}</bdi></small></li></ul></div>`}
+
+/* ---------- sankey: any number of columns, flows right to left, HTML labels ---------- */
+const SKS={};
+function skDraw(id,colsIn,links,o){const host=$(id);if(!host)return;SKS[id]=[colsIn,links,o];const par=host.parentNode;if(!par._ro){par._ro=1;par._sk=id;par._w=par.clientWidth;skRO.observe(par)}
+ const pw=par.clientWidth||720,W=Math.max(pw,colsIn.length>2?660:520),nar=W<560;host.style.width=W+'px';par.classList.toggle('scrolls',W>pw+2);const vin={},vout={};links.forEach(l=>{vout[l.s]=(vout[l.s]||0)+l.v;vin[l.t]=(vin[l.t]||0)+l.v});
+ const cols=colsIn.map(c=>{const a=c.map(n=>Object.assign({},n,{v:Math.max(vin[n.id]||0,vout[n.id]||0)})).filter(n=>n.v>0);return o.keep&&o.keep(c)?a:ord(a,n=>n.v,n=>n.n)});
+ if(!links.length||cols.some(c=>!c.length)){host.style.height='auto';host.innerHTML='<div class="note">אין זרימה לבחירה הזו. אפשר לאפס את הפילטרים.</div>';return}
+ const nC=cols.length,maxN=Math.max(...cols.map(c=>c.length)),gap=nar?3:5,H=Math.max(o.minH||300,maxN*(nar?19:23)+40);
+ const sc=Math.min(...cols.map(c=>(H-gap*(c.length-1))/(sum(c.map(n=>n.v))||1)));
+ const lbl=Math.round(Math.min(nar?104:180,W*0.27)),nw=10,P={};
+ cols.forEach((c,i)=>{if(i>0&&!(o.keep&&o.keep(c))){const bc={};c.forEach(n=>{let w=0,a=0;links.forEach(l=>{if(l.t===n.id&&P[l.s]){w+=l.v;a+=l.v*(P[l.s].y+P[l.s].h/2)}});bc[n.id]=w?a/w:1e9});c.sort((p,q)=>bc[p.id]-bc[q.id]||q.v-p.v)}
+  const x=nC===1?W/2:(W-lbl-nw)-i*((W-2*lbl-nw)/(nC-1));const tot=sum(c.map(n=>n.v))*sc+gap*(c.length-1);let y=(H-tot)/2;
+  c.forEach(n=>{P[n.id]={x,y,h:Math.max(1,n.v*sc),n,ci:i,so:0,to:0};y+=n.v*sc+gap})});
+ const L=links.filter(l=>P[l.s]&&P[l.t]&&l.v>0).map(l=>Object.assign({},l));
+ L.slice().sort((a,b)=>P[a.t].y-P[b.t].y).forEach(l=>{const s=P[l.s];l.y0=s.y+s.so+l.v*sc/2;s.so+=l.v*sc});
+ L.slice().sort((a,b)=>P[a.s].y-P[b.s].y).forEach(l=>{const t=P[l.t];l.y1=t.y+t.to+l.v*sc/2;t.to+=l.v*sc});
+ const T0=sum(cols[0].map(n=>n.v));
+ const paths=L.map(l=>{const s=P[l.s],t=P[l.t],x0=s.x,x1=t.x+nw,m=(x0+x1)/2,cb=(o.cb||[])[s.ci]||'t',cc=colx((cb==='s'?s.n:t.n).c);
+  return `<path data-s="${esc(l.s)}" data-t="${esc(l.t)}" d="M${x0.toFixed(1)} ${l.y0.toFixed(1)}C${m.toFixed(1)} ${l.y0.toFixed(1)} ${m.toFixed(1)} ${l.y1.toFixed(1)} ${x1.toFixed(1)} ${l.y1.toFixed(1)}" style="stroke:${cc};stroke-width:${Math.max(.8,l.v*sc).toFixed(1)}"><title>${esc(s.n.n)} ← ${esc(t.n.n)}: ${esc(o.fmt(l.v))} · ${pc1(l.v,s.n.v)} מ${esc(s.n.n)} · ${pc1(l.v,T0)} מהסה"כ</title></path>`}).join('');
+ const rects=Object.values(P).map(p=>`<rect data-n="${esc(p.n.id)}" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" width="${nw}" height="${p.h.toFixed(1)}" rx="2" style="fill:${colx(p.n.c)}"><title>${esc(p.n.n)}: ${esc(o.fmt(p.n.v))} · ${pc1(p.n.v,T0)}</title></rect>`).join('');
+ const spread=(ys,min)=>{const od=ys.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=ys.slice();let last=-1e9;od.forEach(([v,i])=>{const nv=Math.max(v,last+min);r[i]=nv;last=nv});const over=last-(H-8);if(over>0){let nxt=1e9;od.slice().reverse().forEach(([,i])=>{r[i]=Math.min(r[i]-over,nxt-min);nxt=r[i]})}return r};
+ let lab='';cols.forEach((c,i)=>{const ys=spread(c.map(n=>P[n.id].y+P[n.id].h/2),nar?15:17);c.forEach((n,j)=>{const p=P[n.id],last=i===nC-1,first=i===0;
+  const pos=first?`left:${(p.x+nw+5).toFixed(1)}px;max-width:${lbl-8}px`:`right:${(W-p.x+3).toFixed(1)}px;max-width:${lbl-6}px`;
+  lab+=`<div class="skl2${!first&&!last?' mid':''}" data-n="${esc(n.id)}" style="${pos};top:${ys[j].toFixed(1)}px" title="${esc(n.n)}: ${esc(o.fmt(n.v))} · ${pc1(n.v,T0)}"><span>${esc(n.n)}</span> <b><bdi>${pc1(n.v,T0)}</bdi></b></div>`})});
+ host.style.height=H+'px';
+ host.innerHTML=`<svg class="skv" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${paths}${rects}</svg>${lab}`;
+ const hl=nid=>{host.classList.toggle('hl',!!nid);host.querySelectorAll('path').forEach(p=>p.classList.toggle('on',!!nid&&(p.dataset.s===nid||p.dataset.t===nid)));host.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n===nid))};
+ host.onmouseover=e=>{const n=e.target.closest('[data-n]');hl(n?n.dataset.n:(o.pick&&o.pick()||null))};
+ host.onmouseleave=()=>hl(o.pick&&o.pick()||null);
+ host.onclick=e=>{const n=e.target.closest('[data-n]');if(o.onPick)o.onPick(n?n.dataset.n:null)};
+ if(o.pick&&o.pick())hl(o.pick());}
+const skRO=new ResizeObserver(es=>es.forEach(e=>{const id=e.target._sk,s=SKS[id];if(s&&Math.abs((e.target._w||0)-e.contentRect.width)>4){e.target._w=e.contentRect.width;skDraw(id,s[0],s[1],s[2])}}));
+
+/* decode panel: how to read, biggest flows, concentration, picked node */
+function skDecode(cols,links,o,pick){const all=cols.flat(),N={};all.forEach(n=>N[n.id]=n);const T=sum(links.filter(l=>cols[0].some(n=>n.id===l.s)).map(l=>l.v));
+ const nv=id=>{let a=0,b=0;links.forEach(l=>{if(l.s===id)a+=l.v;if(l.t===id)b+=l.v});return Math.max(a,b)};
+ const layer=i=>{const ids=new Set(cols[i].map(n=>n.id));return links.filter(l=>ids.has(l.s)&&l.v>0).sort((a,b)=>b.v-a.v)};
+ const wi=cols.map((c,i)=>[i,c.filter(n=>nv(n.id)>0).length]).sort((a,b)=>b[1]-a[1])[0][0];
+ const last=cols[wi].map(n=>[n,nv(n.id)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const top3=sum(last.slice(0,3).map(x=>x[1]));
+ let h=`<div class="skd"><h5>איך לקרוא</h5><p>${o.how}</p><p class="mut">עובי כל פס = ${esc(o.unit)}. מעבר עם העכבר על צומת מדגיש את הזרימות שלו; לחיצה נועלת אותו כאן.</p>`;
+ if(pick&&N[pick]){const v=nv(pick),fl=links.filter(l=>l.s===pick||l.t===pick).sort((a,b)=>b.v-a.v);
+  h+=`<h5>${esc(N[pick].n)} <button type="button" class="chip rst" data-skclear="1">✕ ביטול</button></h5><p><b><bdi>${esc(o.fmt(v))}</bdi></b> · <bdi>${pc1(v,T)}</bdi> מהסה"כ</p><ol class="skf">${fl.map(l=>{const other=l.s===pick?N[l.t]:N[l.s];return `<li><span class="sw" style="background:${colx(other.c)}"></span>${l.s===pick?'אל ':'מ'}${esc(other.n)}<b><bdi>${pc1(l.v,v)}</bdi></b><small><bdi>${esc(o.fmt(l.v))}</bdi></small></li>`}).join('')}<li class="dtot">סה"כ<b>100%</b><small><bdi>${esc(o.fmt(v))}</bdi></small></li></ol>`}
+ const nL=cols.length-1;for(let li=0;li<nL;li++){const top=layer(li).slice(0,nL>1?3:5);
+ h+=`<h5>${nL>1?`הזרימות הגדולות: ${esc(o.lh?o.lh[li]:'שכבה '+(li+1))}`:'חמש הזרימות הגדולות'}</h5><ol class="skf">${top.map(l=>`<li><span class="sw" style="background:${colx((N[l.t]||{}).c)}"></span>${esc(N[l.s].n)} ← ${esc(N[l.t].n)}<b><bdi>${pc1(l.v,T)}</bdi></b><small><bdi>${esc(o.fmt(l.v))}</bdi> · ${pc1(l.v,nv(l.s))} מ${esc(N[l.s].n)}</small></li>`).join('')}<li class="dtot">יחד<b><bdi>${pc1(sum(top.map(l=>l.v)),T)}</bdi></b><small>מהסה"כ <bdi>${esc(o.fmt(T))}</bdi></small></li></ol>`}
+ if(last.length>3)h+=`<h5>ריכוזיות</h5><p>שלושת הגדולים מתוך ${last.length} (${last.slice(0,3).map(x=>esc(x[0].n)).join(', ')}) מחזיקים <b><bdi>${pc1(top3,T)}</bdi></b> מהסה"כ.</p>`;
+ if(o.read)h+=`<h5>קריאה <span class="tagp">פרשנות</span></h5><p>${o.read}</p>`;
+ return h+'</div>'}
+
+/* ---------- market: overview ---------- */
+const frNoCat=()=>ROWS.filter(r=>{const s=FILT.cat;FILT.cat=new Set();const ok=passRow(r);FILT.cat=s;return ok});
+function overviewM(){const fr=frNoCat(),on=k=>!FILT.cat.size||FILT.cat.has(k);
+ const items=CK.map(k=>({k,n:CATS[k].sh,v:sum(fr.filter(r=>r.cat===k).map(vR)),c:CATS[k].c,on:on(k)}));
+ $('ovU').textContent=unitV()+(FILT.cat.size?' · הקטגוריות שלא נבחרו מעומעמות':'');
+ if(FILT.met==='rev'&&HIDE()){$('ovMap').style.height='auto';$('ovMap').innerHTML=hiddenNote;$('ovRank').innerHTML=''}
+ else{tmap('ovMap',items,{fmt:fmV});$('ovRank').innerHTML=rankList(items,{fmt:fmV,note:FILT.met==='pos'?'דפי זהב ואומדן':'אומדן 🟠'})}
+ const f2=FR(),fmt2=fmV;
+ donut('dnOwn',[['26 הרשתות',sum(f2.filter(r=>r.own==='chain').map(vR)),'info'],['עצמאיים ורשתות קטנות',sum(f2.filter(r=>r.own==='indep').map(vR)),'oth']],{fmt:fmt2,t:'רשתות מול עצמאיים'});
+ donut('dnSvc',SVC.map(s=>[s[1],sum(f2.filter(r=>svcOf(r)===s[0]).map(vR)),s[3]]),{fmt:fmt2,t:'סוג שירות'});
+ donut('dnPrice',Object.keys(PRN).map(p=>[PRN[p],sum(f2.filter(r=>priceOf(r)===p).map(vR)),PCOL[p]]),{fmt:fmt2,t:'רמת מחיר'});
+ const fd=frNoD();donut('dnDist',DIST.map(d=>[D[d].n,sum(fd.map(r=>rawV(r)*catSh(r.cat,d))),DCOL[d]]),{fmt:fmt2,t:'מחוז'});
+ donut('dnMod',[...Object.keys(MODN).map(m=>[MODN[m],sum(f2.filter(r=>r.own==='chain'&&r.model===m).map(vR)),MCOL[m]])],{fmt:fmt2,t:'מודל זכיינות, סניפי רשתות'});}
+const frNoD=()=>ROWS.filter(r=>passRow(r));
+document.addEventListener('click',e=>{const t=e.target.closest('#ovMap [data-tk],#ovRank [data-tk]');if(!t)return;const k=t.dataset.tk;
+ if(e.ctrlKey||e.metaKey){FILT.cat.has(k)?FILT.cat.delete(k):FILT.cat.add(k)}else if(FILT.cat.size===1&&FILT.cat.has(k))FILT.cat.clear();else{FILT.cat.clear();FILT.cat.add(k)}renderMarket();});
+
+/* ---------- market: flows ---------- */
+let SKM='svc',SKMP=null;
+const SKMODES={
+ svc:{n:'שירות ← קטגוריה ← בעלות',how:'הזרימה נקראת מימין לשמאל: סוג השירות (הושבה, דלפק, רחוב, קיוסק) ← הקטגוריה ← מי מפעיל, אחת מ-26 הרשתות או עצמאי. כך רואים איפה הרשתות שולטות ואיפה השוק עדיין של עצמאיים.',cb:['t','s'],lh:['שירות ← קטגוריה','קטגוריה ← בעלות'],
+  build(fr){const cols=[SVC.map(s=>({id:'s:'+s[0],n:s[1].replace(/ \(.*/,''),c:s[3]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),[{id:'o:chain',n:'26 הרשתות',c:'info'},{id:'o:indep',n:'עצמאיים',c:'oth'}]];
+   const L={};const add=(s,t,v)=>{const k=s+'|'+t;L[k]=(L[k]||0)+v};fr.forEach(r=>{const v=vR(r);add('s:'+svcOf(r),'c:'+r.cat,v);add('c:'+r.cat,'o:'+r.own,v)});return [cols,L]},
+  read:(cols,links)=>{const ch=k=>{const a=sum(links.filter(l=>l.s==='c:'+k&&l.t==='o:chain').map(l=>l.v)),b=sum(links.filter(l=>l.s==='c:'+k).map(l=>l.v));return b?a/b:0};const best=CK.map(k=>[k,ch(k)]).sort((a,b)=>b[1]-a[1]);return `הרשתות חזקות במיוחד ב${CATS[best[0][0]].sh} (${pc1(best[0][1],1)} מהנקודות) וב${CATS[best[1][0]].sh} (${pc1(best[1][1],1)}). במסעדות ההושבה, באוכל הרחוב ובפיצוציות כמעט כל הנקודות עצמאיות: שם אין מותג שמרכז את השוק.`}},
+ dist:{n:'מחוז ← קטגוריה',how:'מימין המחוזות, משמאל הקטגוריות. כל פס = הנקודות (או המחזור) של קטגוריה במחוז. החלוקה בכל מחוז נשענת על ספירות דפי זהב לפי אזור, מומרות למחוזות הלמ"ס 🟠.',cb:['t'],
+  build(fr){const ds=FILT.d?[FILT.d]:DIST;const cols=[ds.map(d=>({id:'d:'+d,n:D[d].n,c:DCOL[d]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c}))];const L={};
+   frNoD().forEach(r=>ds.forEach(d=>{const v=rawV(r)*catSh(r.cat,d),k='d:'+d+'|c:'+r.cat;L[k]=(L[k]||0)+v}));return [cols,L]},
+  read:(cols,links)=>{const T=sum(links.map(l=>l.v)),dv=cols[0].map(n=>[n.n,sum(links.filter(l=>l.s===n.id).map(l=>l.v))]).sort((a,b)=>b[1]-a[1]);return cols[0].length<2?'מוצג מחוז אחד. לחיצה על המחוז במפה או "כל הארץ" בפילטר מחזירה את כולם.':`${dv[0][0]} ו${dv[1][0]} מחזיקים יחד ${pc1(dv[0][1]+dv[1][1],T)}. בתי הקפה מרוכזים בתל אביב יותר משאר הקטגוריות, והפיצריות והמזון המהיר חזקים יחסית בדרום ובשפלה. ההבדל בין המחוזות נשען על ספירות דפי זהב, אבל ההמרה למחוזות הלמ"ס היא אומדן 🟠.`}},
+ rung:{n:'רובד ← קטגוריה',how:'מימין 9 רבדי השירות, מהעילית ועד המשלוחים. משמאל הקטגוריות. רובד 9 אינו נספר בשום מקור ולכן אין לו פס.',cb:['t'],
+  build(fr){const cols=[RK9.map(k=>({id:'r:'+k,n:k+' '+RUNGS[k],c:'#c9a36a'})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c}))];const L={};fr.forEach(r=>{const k='r:'+r.rung+'|c:'+r.cat;L[k]=(L[k]||0)+vR(r)});return [cols,L]},
+  read:(cols,links)=>{const T=sum(links.map(l=>l.v)),rv=cols[0].map(n=>[n.n,sum(links.filter(l=>l.s===n.id).map(l=>l.v))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);return `שלושת הרבדים הגדולים: ${rv.slice(0,3).map(x=>x[0]+' ('+pc1(x[1],T)+')').join(', ')}. רובד העילית קטן במספר נקודות וגדול יחסית במחזור לנקודה; כדאי להחליף את המדד בפילטר ל"מחזור" ולראות את ההבדל.`}},
+ own:{n:'קטגוריה ← מודל בעלות',how:'מימין הקטגוריות, משמאל מי מפעיל את הנקודה: זיכיון-על בינלאומי, רשת ישראלית מזכה, רשת שהמודל שלה לא אומת, או עצמאי.',cb:['s'],
+  build(fr){const ms=['master','franchisor','direct','na'];const cols=[CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),[...ms.map(m=>({id:'m:'+m,n:MODN[m],c:MCOL[m]})),{id:'m:indep',n:'עצמאיים',c:'oth'}]];const L={};
+   fr.forEach(r=>{const k='c:'+r.cat+'|m:'+(r.own==='indep'?'indep':r.model);L[k]=(L[k]||0)+vR(r)});return [cols,L]},
+  read:()=>'הזכיינות בישראל מרוכזת בשני כיסים: מותגים בינלאומיים (מקדונלד\'ס, פיצה האט, דומינו\'ס, פאפא ג\'ונס, ברגר קינג) ורשתות ישראליות מזכות (ארומה, קבוצת BBB, גולדה). לחלק גדול מהרשתות אין מקור למודל, והן מסומנות "לא אומת".'},
+ price:{n:'קטגוריה ← רמת מחיר',how:'מימין הקטגוריות, משמאל טווח המחיר למנה עיקרית. הטווח נקבע לפי הרובד, ולרשת עם מחיר ידוע לפי המחיר שלה. זה מודל 🟠, לא מדידה.',cb:['s'],
+  build(fr){const cols=[CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),Object.keys(PRN).map(p=>({id:'p:'+p,n:PRN[p],c:PCOL[p]}))];const L={};fr.forEach(r=>{const k='c:'+r.cat+'|p:'+priceOf(r);L[k]=(L[k]||0)+vR(r)});return [cols,L]},
+  read:(cols,links)=>{const T=sum(links.map(l=>l.v)),pv2=cols[1].map(n=>[n.n,sum(links.filter(l=>l.t===n.id).map(l=>l.v))]).sort((a,b)=>b[1]-a[1]);return `הטווח הנפוץ: ${pv2[0][0]} (${pc1(pv2[0][1],T)}). מעל ₪150 למנה: ${pc1((pv2.find(x=>x[0]===PRN.p4)||[0,0])[1],T)}. השיוך לפי רובד הוא מודל, ולכן זו תמונה של מבנה, לא של מחירים בפועל.`}}
+};
+const toLinks=L=>Object.entries(L).map(([k,v])=>{const [s,t]=k.split('|');return {s,t,v}}).filter(l=>l.v>0);
+function flowsM(){const M=SKMODES[SKM];$('skmModes').innerHTML=Object.entries(SKMODES).map(([k,m])=>`<button type="button" class="chip" data-skm="${k}" aria-pressed="${SKM===k}">${esc(m.n)}</button>`).join('');
+ if(FILT.met==='rev'&&HIDE()){$('skm').style.height='auto';$('skm').innerHTML=hiddenNote;$('skmD').innerHTML='';return}
+ const [cols,L]=M.build(FR()),links=toLinks(L),o={fmt:fmV,cb:M.cb,minH:320,keep:c=>c.length&&/^(r|p|s):/.test(c[0].id),pick:()=>SKMP,onPick:id=>{SKMP=id===SKMP?null:id;flowsM()}};
+ $('skmT').textContent=M.n+' · '+unitV();skDraw('skm',cols,links,o);$('skmD').innerHTML=skDecode(cols,links,{how:M.how,lh:M.lh,unit:unitV(),fmt:fmV,read:M.read?M.read(cols,links):''},SKMP)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-skm]');if(b){SKM=b.dataset.skm;SKMP=null;flowsM();return}
+ const c=e.target.closest('#skmD [data-skclear]');if(c){SKMP=null;flowsM()}
+ const c2=e.target.closest('#skpD [data-skclear]');if(c2){SKPP=null;flowsP()}});
+
+/* ---------- chains: overview and flows ---------- */
+let PMET='st';
+const pV=c=>PMET==='st'?(c.st||0):(()=>{const r=chRev(c);return r?(r[0]+r[1])/2:0})();
+const pF=v=>PMET==='st'?fmt(v):v>=1000?'₪'+(v/1000).toFixed(1)+' מיליארד':'₪'+Math.round(v).toLocaleString('he-IL')+' מיליון';
+const pU=()=>PMET==='st'?'סניפים':'מחזור, אמצע הטווח · אומדן 🟠';
+function pMetCtl(){return `<div class="sortc" role="group" aria-label="מדד"><span class="mlab">מדד</span><button type="button" class="chip" data-pmet="st" aria-pressed="${PMET==='st'}">סניפים</button><button type="button" class="chip" data-pmet="rev" aria-pressed="${PMET==='rev'}">מחזור (אומדן)</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pmet]');if(!b)return;PMET=b.dataset.pmet;overviewP();flowsP();});
+function overviewP(){$('pOvMet').innerHTML=pMetCtl();$('pOvU').textContent=pU();
+ const items=CHAINS.map(c=>({k:c.k,n:c.n,v:pV(c),c:c.col,on:PSEL.has(c.k)}));tmap('pOvMap',items,{fmt:pF});$('pOvRank').innerHTML=rankList(items.filter(i=>i.on),{fmt:pF,note:PMET==='st'?'הרשתות שנבחרו':'אומדן 🟠'});
+ const S=PG;donut('pdCat',CK.filter(k=>S.some(c=>c.cat===k)).map(k=>[CATS[k].sh,sum(S.filter(c=>c.cat===k).map(pV)),CATS[k].c]),{fmt:pF,t:'קטגוריה'});
+ donut('pdGrp',Object.keys(GRPN).map(g=>[GRPN[g],sum(S.filter(c=>c.grp===g).map(pV)),g==='none'?'mut':({bbb:'#f2a65a',mcd:'#5b9cf5',anita:'#5ec7b6',delek:'#d08ad8'})[g]]),{fmt:pF,t:'קבוצה'});
+ donut('pdMod',Object.keys(MODN).map(m=>[MODN[m],sum(S.filter(c=>c.model===m).map(pV)),MCOL[m]]),{fmt:pF,t:'מודל'});
+ donut('pdKos',Object.keys(KOSN).map(k=>[KOSN[k],sum(S.filter(c=>c.kos===k).map(pV)),({k:'#a3c47a',nk:'#f07167',mix:'#e0b060',na:'mut'})[k]]),{fmt:pF,t:'כשרות'});}
+document.addEventListener('click',e=>{const t=e.target.closest('#pOvMap [data-tk],#pOvRank [data-tk]');if(!t)return;const k=t.dataset.tk;
+ if(e.ctrlKey||e.metaKey){if(PSEL.has(k)){if(PSEL.size>1)PSEL.delete(k)}else PSEL.add(k)}else if(PSEL.size===1&&PSEL.has(k))CHAINS.forEach(c=>PSEL.add(c.k));else{PSEL.clear();PSEL.add(k)}perBar();renderPublic();});
+let SKP='grp_cat',SKPP=null;
+const GCOL={bbb:'#f2a65a',mcd:'#5b9cf5',anita:'#5ec7b6',delek:'#d08ad8',none:'mut'};
+const chN=S=>S.map(c=>({id:'h:'+c.k,n:c.n,c:c.col}));
+const SKPMODES={
+ grp_cat:{n:'קבוצה ← קטגוריה ← רשת',how:'הזרימה נקראת מימין לשמאל: הקבוצה (בעל שליטה משותף) ← הקטגוריה ← הרשת. כך רואים אילו קבוצות פרושות על כמה קטגוריות ואילו רשתות עומדות לבד.',cb:['t','t'],lh:['קבוצה ← קטגוריה','קטגוריה ← רשת'],
+  build(S){const cols=[Object.keys(GRPN).map(g=>({id:'g:'+g,n:GRPN[g],c:GCOL[g]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),chN(S)];const L={};const add=(s,t,v)=>{L[s+'|'+t]=(L[s+'|'+t]||0)+v};S.forEach(c=>{add('g:'+c.grp,'c:'+c.cat,pV(c));add('c:'+c.cat,'h:'+c.k,pV(c))});return [cols,L]},
+  read:(cols,links)=>{const T=sum(links.filter(l=>l.s.startsWith('g:')).map(l=>l.v)),nn=sum(links.filter(l=>l.s==='g:none').map(l=>l.v));return `${pc1(nn,T)} מהבחירה שייכים לרשתות בלי קבוצה ידועה. BBB היא הקבוצה היחידה עם כמה מותגים באותה קטגוריה: BBB, בורגרים ו-Moses Shop, שלוש רשתות המבורגר שמתחרות זו בזו.`}},
+ cat_chain:{n:'קטגוריה ← רשת',how:'מימין הקטגוריות, משמאל הרשתות. עובי הפס = הסניפים (או המחזור המשוער) של הרשת.',cb:['t'],
+  build(S){const cols=[CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),chN(S)];const L={};S.forEach(c=>{L['c:'+c.cat+'|h:'+c.k]=pV(c)});return [cols,L]},
+  read:()=>{const b=CHAINS.filter(c=>c.cat==='burger'),cf=CHAINS.filter(c=>c.cat==='cafe'),s=a=>sum(a.map(c=>c.st||0));return `בכל 26 הרשתות: מקדונלד'ס מחזיקה ${pc1(238,s(b))} מסניפי רשתות ההמבורגר (TheMarker 07.2025 העריך ~60%). בקפה השוק מפוצל בין ${cf.length} רשתות, וארומה, הגדולה, מחזיקה ${pc1(188,s(cf))} מהן.`}},
+ mod_cat:{n:'מודל ← קטגוריה',how:'מימין מודל ההפעלה של הרשת, משמאל הקטגוריה. "לא אומת" = לא נמצא מקור למודל.',cb:['t'],
+  build(S){const cols=[Object.keys(MODN).map(m=>({id:'m:'+m,n:MODN[m],c:MCOL[m]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c}))];const L={};S.forEach(c=>{const k='m:'+c.model+'|c:'+c.cat;L[k]=(L[k]||0)+pV(c)});return [cols,L]},
+  read:()=>'בכל 26 הרשתות: זיכיון-על בינלאומי מחזיק את רוב סניפי הרשתות בהמבורגר ובפיצה. בקפה המודל של רוב הרשתות לא פורסם, חוץ מארומה, שרוב סניפיה בזכיינות.'},
+ kos_cat:{n:'כשרות ← קטגוריה',how:'מימין מעמד הכשרות של הרשת, משמאל הקטגוריה. רוב הרשתות לא סווגו: אין מקור אחד שמפרט כשרות לכל רשת.',cb:['t'],
+  build(S){const cols=[Object.keys(KOSN).map(k=>({id:'k:'+k,n:KOSN[k],c:({k:'#a3c47a',nk:'#f07167',mix:'#e0b060',na:'mut'})[k]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c}))];const L={};S.forEach(c=>{const k='k:'+c.kos+'|c:'+c.cat;L[k]=(L[k]||0)+pV(c)});return [cols,L]}}
+};
+function flowsP(){const M=SKPMODES[SKP];$('skpModes').innerHTML=Object.entries(SKPMODES).map(([k,m])=>`<button type="button" class="chip" data-skp="${k}" aria-pressed="${SKP===k}">${esc(m.n)}</button>`).join('')+'<span class="psep"></span>'+pMetCtl();
+ if(!PG.length){$('skp').style.height='auto';$('skp').innerHTML='<div class="note">לא נבחרה אף רשת.</div>';$('skpD').innerHTML='';return}
+ const [cols,L]=M.build(PG),links=toLinks(L),o={fmt:pF,cb:M.cb,minH:320,pick:()=>SKPP,onPick:id=>{SKPP=id===SKPP?null:id;flowsP()}};
+ $('skpT').textContent=M.n+' · '+pU();skDraw('skp',cols,links,o);$('skpD').innerHTML=skDecode(cols,links,{how:M.how,lh:M.lh,unit:pU(),fmt:pF,read:M.read?M.read(cols,links):''},SKPP)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-skp]');if(b){SKP=b.dataset.skp;SKPP=null;flowsP()}});
+
+/* ---------- sortable tables: click a header; the total row stays last ---------- */
+document.addEventListener('click',e=>{const th=e.target.closest('table.sortable thead th');if(!th)return;const tb=th.closest('table'),i=[...th.parentNode.children].indexOf(th),body=tb.tBodies[0];
+ const dir=th.getAttribute('aria-sort')==='descending'?'ascending':'descending';tb.querySelectorAll('thead th').forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir);
+ const num=th.classList.contains('num'),key=tr=>{const t=(tr.children[i]||{}).textContent||'';if(!num)return t.trim();const m=t.replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):-1e18};
+ const rows=[...body.rows].filter(r=>!r.classList.contains('tot')),totr=[...body.rows].filter(r=>r.classList.contains('tot'));
+ rows.sort((a,b)=>{const x=key(a),y=key(b);const c=num?x-y:String(x).localeCompare(String(y),'he');return dir==='ascending'?c:-c});rows.concat(totr).forEach(r=>body.appendChild(r));});
+
+/* ---------- current station: highlight the section link in view ---------- */
+{const secs=()=>[...document.querySelectorAll('.panel:not([hidden]) section[id]')];let raf=0;
+ const spy=()=>{raf=0;const top=(document.querySelector('.top')||{}).offsetHeight||0;let cur=null;secs().forEach(s=>{if(s.getBoundingClientRect().top-top-24<=0)cur=s.id});
+  document.querySelectorAll('nav.lk a').forEach(a=>{const on=a.getAttribute('href')==='#'+cur;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','location');const n=a.parentNode;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')}})};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);setTimeout(spy,300);}
+/* ---------- filters (market tab) ---------- */
+const FILT={d:null,cat:new Set(),rung:new Set(),own:new Set(),model:new Set(),grp:new Set(),kos:new Set(),ch:new Set(),price:new Set(),met:'pos',str:'all'};
+const REP=q=>q==='🟢'||q==='🟡';
+const passRow=(r,ignoreD)=>(!FILT.cat.size||FILT.cat.has(r.cat))&&(!FILT.rung.size||FILT.rung.has(String(r.rung)))&&(!FILT.own.size||FILT.own.has(r.own))&&(!FILT.model.size||FILT.model.has(r.model))&&(!FILT.grp.size||FILT.grp.has(r.grp))&&(!FILT.kos.size||FILT.kos.has(r.kos))&&(!FILT.price.size||FILT.price.has(r.price))&&(!FILT.ch.size||r.ch.some(c=>FILT.ch.has(c)))&&(FILT.str==='all'||REP(r.stQ));
+const FR=()=>ROWS.filter(r=>passRow(r));
+const dF=r=>FILT.d?catSh(r.cat,FILT.d):1;
+const stE=r=>r.st==null?0:r.st*dF(r);
+const revE=r=>r.rev?[r.rev[0]*dF(r),r.rev[1]*dF(r)]:[0,0];
+const midE=r=>{const v=revE(r);return (v[0]+v[1])/2};
+const HIDE=()=>FILT.str==='rep';
+const METU=()=>FILT.met==='pos'?'נקודות הסעדה':'₪ מיליארד בשנה · אמצע הטווח';
+const mv=r=>FILT.met==='pos'?stE(r):midE(r)/1000;
+const mfmt=x=>FILT.met==='pos'?fmt(x):(Math.round(x*10)/10).toFixed(1);
+const ESTT='<span class="estt">אומדן</span>';
+const rngTxt=(a,b)=>Math.round(a)===Math.round(b)?Math.round(a).toLocaleString('he-IL'):Math.round(a).toLocaleString('he-IL')+'–'+Math.round(b).toLocaleString('he-IL');
+const hiddenNote='<div class="note">המחזור הוא אומדן, ולכן הוא מוסתר כשנבחר "רק נתון ממקור". אפשר לעבור למדד "נקודות".</div>';
+const FDEF=[
+ ['d','מחוז',DIST.map(k=>[k,D[k].n]),1],
+ ['cat','קטגוריה',CK.map(k=>[k,CATS[k].sh])],
+ ['rung','רובד',RK9.map(k=>[String(k),k+' '+RUNGS[k]])],
+ ['own','רשת / עצמאי',[['chain','רשת'],['indep','עצמאי']]],
+ ['model','זכיינות',Object.entries(MODN)],
+ ['grp','קבוצה',Object.entries(GRPN)],
+ ['kos','כשרות',Object.entries(KOSN)],
+ ['ch','ערוץ',Object.entries(CHN)],
+ ['price','רמת מחיר',Object.entries(PRN)],
+ ['met','מדד',[['pos','נקודות הסעדה'],['rev','מחזור (אומדן)']],1],
+ ['str','חוזק נתון',[['all','הכול'],['rep','רק נתון ממקור (🟢🟡)']],1]
+];
+function filHtml(){
+ return `<div class="mgrp"><span class="mlab">תקופה</span><span class="fixed">תמונת מצב 06.2026–12.2026 · אין סדרת זמן לענף</span></div>`+FDEF.map(([k,l,opts,single])=>{
+  const on=v=>single?(k==='d'?FILT.d===v:FILT[k]===v):FILT[k].has(v);
+  const allOn=single?(k==='d'?FILT.d==null:false):!FILT[k].size;
+  return `<div class="mgrp"><span class="mlab">${esc(l)}</span><div class="chips mchips">${k==='d'||!single?`<button type="button" class="chip rst" data-f="${k}" data-v="*" aria-pressed="${allOn}">${k==='d'?'כל הארץ':'הכול'}</button>`:''}${opts.map(([v,n])=>`<button type="button" class="chip" data-f="${k}" data-v="${esc(v)}" aria-pressed="${on(v)}">${esc(n)}</button>`).join('')}</div></div>`}).join('')
+  +`<div class="mgrp"><span class="mlab">איפוס</span><div class="chips mchips"><button type="button" class="chip rst" id="filReset">↺ כל הפילטרים</button></div></div>`}
+function filStat(){const fr=FR(),n=sum(fr.map(stE)),lo=sum(fr.map(r=>revE(r)[0])),hi=sum(fr.map(r=>revE(r)[1]));const act=FDEF.filter(([k,,,s])=>k==='d'?FILT.d:s?false:FILT[k].size).map(([,l])=>l);
+ $('filStat').innerHTML=`מוצג: <b>${fr.length}</b> שורות · <b>${fmt(n)}</b> נקודות${HIDE()?'':` · מחזור <b>₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)} מיליארד</b> ${ESTT}`}${FILT.d?` · מחוז <b>${esc(D[FILT.d].n)}</b>`:''}${act.length?' · פילטרים פעילים: '+act.map(esc).join(', '):' · ללא פילטר'}`}
+$('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='filReset'){['cat','rung','own','model','grp','kos','ch','price'].forEach(k=>FILT[k].clear());FILT.d=null;FILT.met='pos';FILT.str='all';syncMapSel();renderMarket();return}
+ const k=b.dataset.f,v=b.dataset.v;if(!k)return;
+ if(k==='d'){FILT.d=v==='*'||FILT.d===v?null:v;syncMapSel()}
+ else if(k==='met'||k==='str'){FILT[k]=v}
+ else if(v==='*')FILT[k].clear();else{FILT[k].has(v)?FILT[k].delete(v):FILT[k].add(v)}
+ renderMarket();});
+function syncMapSel(){const m=MAPS.m;if(m){m.ST.sel=FILT.d;m.redraw()}}
+
+/* ---------- market renders ---------- */
+const catOf=k=>CATS[k];
+function kpisM(){const fr=FR(),n=sum(fr.map(stE)),lo=sum(fr.map(r=>revE(r)[0])),hi=sum(fr.map(r=>revE(r)[1])),chn=sum(fr.filter(r=>r.own==='chain').map(stE));
+ $('kpis').innerHTML=kpiHtml([
+  {l:'נקודות הסעדה בבחירה',v:fmt(n),n:`מתוך ~${fmt(KPI_FIX.posAll)} במודל · דפי זהב ואומדן 🟡/🔴`,c:''},
+  {l:'מחזור שנתי בבחירה',v:HIDE()?'מוסתר':`₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)} מיליארד`,n:'אומדן: נקודות × מחזור לנקודה 🟠',c:'warn'},
+  {l:'בדיקה מלמעלה, כל השוק',v:'₪18–29 מיליארד',n:'2015: 18 · 2017: 20 · מסמך רגולציה: 29 (ללא מע"מ) 🟠',c:'info'},
+  {l:'נתח 26 הרשתות',v:n?(chn/n*100).toFixed(1)+'%':NA,n:'מהנקודות בבחירה · רשימות הרשתות 06.2026 🟢',c:'ok'},
+  {l:'חברות ציבוריות טהורות',v:'0',n:'Cofix נמחקה מהמסחר ב-08.2025 🟢',c:'bad'},
+  {l:'סגירות 2025',v:'~4.6%',n:'מהמסעדות · פתיחות −41% · D&B 🟡',c:'bad'}])}
+function ladder(){const fr=FR();if(FILT.met==='rev'&&HIDE()){$('ladder').innerHTML=hiddenNote;$('ladMix').innerHTML='';$('ladU').textContent='';return}
+ $('ladU').textContent=METU()+' · סדר קבוע: לפי רובד';const v=RK9.map(k=>[k,sum(fr.filter(r=>r.rung===k).map(mv))]),mx=Math.max(1e-9,...v.map(x=>x[1]));
+ const vt=sum(v.map(x=>x[1]));$('ladder').innerHTML=v.map(([k,x])=>k===9?naRow('9 '+RUNGS[9]):bar(k+' '+RUNGS[k],x,mx,pv(`<bdi class="n">${mfmt(x)}</bdi>`,x,vt),'br')).join('')+tot('סה"כ',FILT.met==='pos'?fmt(sum(v.map(x=>x[1]))):'₪'+mfmt(sum(v.map(x=>x[1])))+' מיליארד',FILT.met==='pos'?'רובד 9 לא נספר':'אמצע הטווח · אומדן 🟠');
+ const rows=RK9.filter(k=>k!==9).map(k=>{const a=sum(fr.filter(r=>r.rung===k&&r.own==='chain').map(stE)),b=sum(fr.filter(r=>r.rung===k&&r.own==='indep').map(stE)),t=a+b;return [k,t?a/t*100:null]});
+ const parts=(p)=>[['רשתות',Math.round(p*10)/10,'info'],['עצמאיים',Math.round((100-p)*10)/10,'oth']];
+ const ca=sum(fr.filter(r=>r.own==='chain').map(stE)),ta=sum(fr.map(stE));
+ $('ladMix').innerHTML=legendOf([['רשתות',0,'info'],['עצמאיים',0,'oth']])+rows.map(([k,p])=>p==null?naRow(k+' '+RUNGS[k]):stackRow(k+' '+RUNGS[k],parts(p))).join('')+tot('כל הבחירה',ta?(ca/ta*100).toFixed(1)+'% רשתות':NA,'חלק הרשתות מהנקודות')}
+function catCharts(){const fr=FR(),ks=CK.filter(k=>fr.some(r=>r.cat===k));
+ if(HIDE()){$('catSize').innerHTML=hiddenNote}else{const v=ks.map(k=>{const rs=fr.filter(r=>r.cat===k);return [k,sum(rs.map(r=>revE(r)[0])),sum(rs.map(r=>revE(r)[1]))]}),mx=Math.max(1,...v.map(x=>(x[1]+x[2])/2));
+  const vT=sum(v.map(x=>(x[1]+x[2])/2));$('catSize').innerHTML=ord(v,x=>x[1]+x[2],x=>CATS[x[0]].sh).map(([k,lo,hi])=>bar(CATS[k].sh,(lo+hi)/2,mx,pv(`<bdi class="n">${((lo+hi)/2000).toFixed(1)}</bdi>`,(lo+hi)/2,vT),CATS[k].c)+`<div class="note dnote">טווח <bdi dir="ltr">₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)}</bdi> מיליארד</div>`).join('')+tot('סה"כ, אמצע','₪'+(sum(v.map(x=>(x[1]+x[2])/2))/1000).toFixed(1)+' מיליארד','טווח <bdi dir="ltr">₪'+(sum(v.map(x=>x[1]))/1000).toFixed(1)+'–'+(sum(v.map(x=>x[2]))/1000).toFixed(1)+'</bdi> מיליארד · אומדן 🟠')}
+ const p=ks.map(k=>{const a=sum(fr.filter(r=>r.cat===k&&r.own==='chain').map(stE)),b=sum(fr.filter(r=>r.cat===k&&r.own==='indep').map(stE));return [k,a,b]}),mx2=Math.max(1,...p.map(x=>x[1]+x[2]));
+ const pT=sum(p.map(x=>x[1]+x[2]));$('catPos').innerHTML=legendOf([['סניפי רשתות',0,'info'],['עצמאיים',0,'oth']])+ord(p,x=>x[1]+x[2],x=>CATS[x[0]].sh).map(([k,a,b])=>`<div class="row"><span>${esc(CATS[k].sh)}</span><div class="trk mtrk"><div class="fl stk" style="width:${((a+b)/mx2*100).toFixed(1)}%"><div class="segs"><span class="seg" style="width:${a+b?(a/(a+b)*100).toFixed(1):0}%;background:${col('info')}" title="רשתות ${fmt(a)}"></span><span class="seg" style="width:${a+b?(b/(a+b)*100).toFixed(1):0}%;background:${col('oth')}" title="עצמאיים ${fmt(b)}"></span></div></div></div><span class="bv">${pv(`<bdi class="n">${fmt(a+b)}</bdi>`,a+b,pT)}</span></div><div class="note dnote">רשתות ${fmt(a)} (${pc1(a,a+b)}) · עצמאיים ${fmt(b)} (${pc1(b,a+b)}) · ${esc(CATS[k].posQ)}</div>`).join('')+tot('סה"כ',fmt(sum(p.map(x=>x[1]+x[2]))),'רשתות '+fmt(sum(p.map(x=>x[1])))+' · עצמאיים '+fmt(sum(p.map(x=>x[2]))))}
+let DEEP='burger';
+function deep(){$('deepCats').innerHTML=CK.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${DEEP===k}"><span class="cdot" style="background:${col(CATS[k].c)}"></span>${esc(CATS[k].sh)}</button>`).join('');
+ const C=CATS[DEEP],fr=FR().filter(r=>r.cat===DEEP),chs=CHAINS.filter(c=>c.cat===DEEP&&fr.some(r=>r.id===c.k));
+ if(!fr.length){$('deep').innerHTML='<div class="note">הפילטרים שנבחרו מוציאים את הקטגוריה הזו. אפשר לאפס אותם בראש הטאב.</div>';return}
+ const rs=RK9.map(k=>[k,sum(fr.filter(r=>r.rung===k).map(stE))]).filter(x=>x[1]>0),mxr=Math.max(1,...rs.map(x=>x[1]));
+ const lo=sum(fr.map(r=>revE(r)[0])),hi=sum(fr.map(r=>revE(r)[1])),n=sum(fr.map(stE)),chn=sum(fr.filter(r=>r.own==='chain').map(stE));
+ const pl=PRICES.filter(p=>p[2]===DEEP),mxp=Math.max(1,...pl.map(p=>p[1]));
+ const models=Object.keys(MODN).map(m=>[m,sum(chs.filter(c=>c.model===m).map(c=>(c.st||0)*dF({cat:c.cat})))]).filter(x=>x[1]>0),mxm=Math.max(1,...models.map(x=>x[1]));
+ const H=['שחקן','סניפים','בעלות','מודל'];
+ const extra=DEEP==='burger'?`<div class="note" style="margin-top:8px">עוגן היסטורי: ב-2015 שוק ההמבורגר נאמד ב-₪2.2 מיליארד: מקדונלד'ס ובורגראנץ' ~₪1.0 מיליארד, קז'ואל דיינינג ~₪1.2 מיליארד (צ'מנסקי בן שחר, כלכליסט). היום מקדונלד'ס לבדה ~₪1.7 מיליארד 🟡, ולכן היחס כנראה התהפך לטובת המזון המהיר 🟠.</div>`:'';
+ $('deep').innerHTML=`<div class="charts c3">
+  <div class="box"><h4>א · רבדים</h4><div class="u">נקודות לפי רובד</div>${rs.map(([k,x])=>bar(k+' '+RUNGS[k],x,mxr,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,n),C.c)).join('')}${tot('סה"כ',fmt(n),'רשתות '+(n?(chn/n*100).toFixed(0):0)+'% מהנקודות')}</div>
+  <div class="box"><h4>ג · גודל ${ESTT}</h4><div class="u">₪ מיליארד בשנה</div>${HIDE()?hiddenNote:bar('הערכה נמוכה',lo/1000,hi/1000,`<bdi>${(lo/1000).toFixed(1)}</bdi>`,'mut')+bar('אמצע',(lo+hi)/2000,hi/1000,`<bdi>${((lo+hi)/2000).toFixed(1)}</bdi>`,C.c)+bar('הערכה גבוהה',hi/1000,hi/1000,`<bdi>${(hi/1000).toFixed(1)}</bdi>`,'mut')+tot('אמצע','₪'+((lo+hi)/2000).toFixed(1)+' מיליארד','אומדן 🟠')}<div class="note">שיטה: ${fmt(n)} נקודות. עצמאיים × ₪${C.ind[0]}–${C.ind[1]} מיליון לנקודה; רשתות לפי סניפים × מחזור לסניף. ספירה: ${esc(C.posSrc)} ${C.posQ}</div>${extra}</div>
+  <div class="box"><h4>ד · מחירים</h4><div class="u">₪ · נקודות מחיר שפורסמו</div>${pl.length?pl.map(p=>bar(p[0],p[1],mxp,`<bdi class="n">${p[1]}</bdi>`,C.c)+`<div class="note dnote">${esc(p[3])}</div>`).join('')+tot('טווח',`₪${pl[0][1]}–${pl[pl.length-1][1]}`,'מחירים, לא מתחברים'):'<div class="note">לא נמצאה נקודת מחיר מפורסמת לקטגוריה. רמת המחיר בפילטר היא אומדן לפי הרובד. 🟠</div>'}</div>
+  <div class="box"><h4>ה · זכיינות</h4><div class="u">סניפי הרשתות לפי מודל</div>${models.length?ord(models,x=>x[1],x=>MODN[x[0]]).map(([m,x])=>bar(MODN[m],x,mxm,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,sum(models.map(q=>q[1]))),m==='na'?'mut':'info')).join('')+tot('סה"כ סניפי רשתות',fmt(sum(models.map(x=>x[1]))),'עצמאיים אינם בזכיינות'):'<div class="note">אין רשת גדולה בקטגוריה: השוק עצמאי.</div>'}</div>
+ </div>
+ <div class="tw" style="margin-top:14px"><h4>ב · שחקנים: ${esc(C.n)}</h4><div class="scroll"><table class="stack"><thead><tr><th>${H[0]}</th><th class="num">${H[1]}</th><th>${H[2]}</th><th>${H[3]}</th></tr></thead><tbody>${ord(chs,c=>c.st||0,c=>c.n).map(c=>`<tr><td data-l="${H[0]}"><b><span class="cdot" style="background:${col(c.col)}"></span>${esc(c.n)}</b></td><td data-l="${H[1]}" class="num"><bdi>${c.st==null?NA:fmt(c.st*dF(c))}</bdi> ${c.stQ}</td><td data-l="${H[2]}">${esc(c.own)}</td><td data-l="${H[3]}">${esc(MODN[c.model])}</td></tr>`).join('')}${fr.filter(r=>r.own==='indep').map(r=>`<tr><td data-l="${H[0]}"><b><span class="cdot" style="background:${col('oth')}"></span>${esc(r.n)}</b></td><td data-l="${H[1]}" class="num"><bdi>${fmt(stE(r))}</bdi> ${r.stQ}</td><td data-l="${H[2]}">עצמאיים ורשתות קטנות</td><td data-l="${H[3]}">—</td></tr>`).join('')}<tr class="tot"><td>סה"כ</td><td class="num" data-l="${H[1]}"><bdi>${fmt(n)}</bdi></td><td>${chs.length} רשתות</td><td>—</td></tr></tbody></table></div></div>`}
+$('deepCats').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;DEEP=b.dataset.k;deep();});
+function street(){const fr=FR(),A=fr.filter(r=>r.rung>=7&&r.rung<=8),B=fr.filter(r=>r.rung>=1&&r.rung<=4);
+ const m=x=>({n:sum(x.map(stE)),lo:sum(x.map(r=>revE(r)[0])),hi:sum(x.map(r=>revE(r)[1])),ch:sum(x.filter(r=>r.own==='chain').map(stE))});const a=m(A),b=m(B);
+ const H=['מדד','אוכל רחוב','הושבה'];const row=(l,x,y,t)=>`<tr${t?' class="tot"':''}><td data-l="${H[0]}">${esc(l)}</td><td data-l="${H[1]}" class="num"><bdi>${x}</bdi></td><td data-l="${H[2]}" class="num"><bdi>${y}</bdi></td></tr>`;
+ const rv=o=>HIDE()?'מוסתר':`₪${(o.lo/1000).toFixed(1)}–${(o.hi/1000).toFixed(1)} מיליארד`;
+ const per=o=>HIDE()||!o.n?'—':`₪${((o.lo+o.hi)/2/o.n).toFixed(2)} מיליון`;
+ $('svs').innerHTML=row('נקודות',fmt(a.n),fmt(b.n))+row('מחזור (אומדן)',rv(a),rv(b))+row('מחזור לנקודה (אומדן)',per(a),per(b))+row('חלק הרשתות מהנקודות',a.n?(a.ch/a.n*100).toFixed(1)+'%':NA,b.n?(b.ch/b.n*100).toFixed(1)+'%':NA)+row('מחיר מנה לדוגמה','שווארמה ₪56 (2026) 🟢','המבורגר BBB ₪59–74 🟡')+row('עלות עבודה','נמוכה: בלי מלצרים','גבוהה: מלצרות, טיפים')
+  +row('סה"כ נקודות בשתי הקבוצות',fmt(a.n+b.n),a.n+b.n?((b.n/(a.n+b.n))*100).toFixed(0)+'% הושבה':NA,1);
+ const pp=[['שווארמה 2022',41,'k_street'],['שווארמה 2026',56,'k_street'],["מק רויאל, ארוחה",41.9,'k_burger'],['המבורגר BBB 160 גרם',59,'k_burger'],['באסטה בורגר BBB',74,'k_burger']];
+ $('svsPrice').innerHTML=ord(pp,p=>p[1],p=>p[0]).map(p=>bar(p[0],p[1],74,`<bdi class="n">${p[1]}</bdi>`,p[2])).join('')+tot('פער שווארמה מול BBB','₪3–18','2022: ₪18–33; הפער מצטמק')}
+function franchise(){const sel=CHAINS,mm=Object.keys(MODN).map(m=>[m,sum(sel.filter(c=>c.model===m).map(c=>c.st||0))]).filter(x=>x[1]>0),mx=Math.max(1,...mm.map(x=>x[1]));
+ const mT=sum(mm.map(x=>x[1]));$('frModel').innerHTML=ord(mm,x=>x[1],x=>MODN[x[0]]).map(([m,x])=>bar(MODN[m],x,mx,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,mT),m==='na'?'mut':m==='master'?'vio':'info')).join('')+tot('סה"כ סניפי 26 הרשתות',fmt(sum(mm.map(x=>x[1]))),'כל 26 הרשתות נספרו');
+ $('frAroma').innerHTML=bar('תמלוג עד ₪500 אלף בחודש',4,6,'<bdi>4%</bdi>','info')+bar('₪500–600 אלף',5,6,'<bdi>5%</bdi>','info')+bar('מעל ₪600 אלף',6,6,'<bdi>6%</bdi>','info')+tot('דמי זיכיון (2005)','₪100 אלף','מכפיל העברה: 4.37 × רווח שנתי');
+ const H=['קבוצה','מותגים','סניפים ידועים','בעלות ושותפים'];
+ $('grpT').innerHTML=ord(GROUPS,g=>g[2]||0,g=>g[0]).map(g=>`<tr><td data-l="${H[0]}"><b>${esc(g[0])}</b></td><td data-l="${H[1]}">${esc(g[1])}</td><td data-l="${H[2]}" class="num"><bdi>${g[2]==null?NA:fmt(g[2])}</bdi></td><td data-l="${H[3]}">${esc(g[3])}</td></tr>`).join('')+`<tr class="tot"><td>סה"כ</td><td>${GROUPS.length} קבוצות</td><td class="num" data-l="${H[2]}"><bdi>${fmt(sum(GROUPS.map(g=>g[2]||0)))}</bdi></td><td>רק קבוצות עם ספירה ידועה</td></tr>`}
+function prices(){const mx=Math.max(...PRICES.map(p=>p[1]));$('prices').innerHTML=ord(PRICES,p=>p[1],p=>p[0]).map(p=>bar(p[0],p[1],mx,`<bdi class="n">${p[1]}</bdi>`,CATS[p[2]].c)+`<div class="note dnote">${esc(p[3])}</div>`).join('')+tot('טווח',`₪${PRICES[0][1]}–${PRICES[PRICES.length-1][1]}`,'מחירים, לא מתחברים לסכום');
+ const fr=FR(),v=Object.keys(PRN).map(p=>[p,sum(fr.filter(r=>r.price===p).map(stE))]),m2=Math.max(1,...v.map(x=>x[1]));
+ const bT=sum(v.map(x=>x[1]));$('priceBand').innerHTML=v.map(([p,x])=>bar(PRN[p],x,m2,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,bT),'warn')).join('')+tot('סה"כ',fmt(sum(v.map(x=>x[1]))),'נקודות לפי הפילטרים · שיוך לפי רובד 🟠')}
+function closures(){$('clReg').innerHTML=ord(CLOSE,c=>c[1],c=>c[0]).map(c=>bar(c[0],c[1],44.9,`<bdi class="n">${c[1].toFixed(1)}%</bdi>`,'bad')).join('')+tot('סה"כ',sum(CLOSE.map(c=>c[1])).toFixed(0)+'%','חלוקת הסגירות בין האזורים');
+ $('clAge').innerHTML=CLAGE.map(c=>bar(c[0],c[1],49,`<bdi class="n">${c[1]}%</bdi>`,'warn')).join('')+tot('סה"כ',sum(CLAGE.map(c=>c[1]))+'%','עיגול במקור')}
+function tablesM(){const fr=FR(),H=['שורה','קטגוריה','רובד','נקודות','מחזור','ביטחון'];
+ $('rowsT').innerHTML=ord(fr,r=>r.st==null?-1:stE(r),r=>r.n).map(r=>`<tr><td data-l="${H[0]}"><b><span class="cdot" style="background:${col(r.col)}"></span>${esc(r.n)}</b></td><td data-l="${H[1]}">${esc(CATS[r.cat].sh)}</td><td data-l="${H[2]}">${r.rung}</td><td data-l="${H[3]}" class="num"><bdi>${r.st==null?NA:fmt(stE(r))}</bdi></td><td data-l="${H[4]}" class="num"><bdi>${HIDE()?'מוסתר':r.rev?rngTxt(revE(r)[0],revE(r)[1]):NA}</bdi></td><td data-l="${H[5]}">${r.stQ||'—'} / ${r.revQ}</td></tr>`).join('')
+  +`<tr class="tot"><td>סה"כ</td><td>${new Set(fr.map(r=>r.cat)).size} קטגוריות</td><td>—</td><td class="num" data-l="${H[3]}"><bdi>${fmt(sum(fr.map(stE)))}</bdi></td><td class="num" data-l="${H[4]}"><bdi>${HIDE()?'מוסתר':Math.round(sum(fr.map(r=>revE(r)[0]))).toLocaleString('he-IL')+'–'+Math.round(sum(fr.map(r=>revE(r)[1]))).toLocaleString('he-IL')}</bdi></td><td>${fr.length} שורות</td></tr>`;
+ const A=['קטגוריה','נקודות','מקור','מחזור לנקודה','גודל'];
+ $('atlasT').innerHTML=ord(CK,k=>CATS[k].pos,k=>CATS[k].sh).map(k=>{const C=CATS[k],rs=ROWS.filter(r=>r.cat===k),lo=sum(rs.map(r=>r.rev?r.rev[0]:0)),hi=sum(rs.map(r=>r.rev?r.rev[1]:0));return `<tr><td data-l="${A[0]}"><b><span class="cdot" style="background:${col(C.c)}"></span>${esc(C.n)}</b></td><td data-l="${A[1]}" class="num"><bdi>${fmt(C.pos)}</bdi> ${C.posQ}</td><td data-l="${A[2]}">${esc(C.posSrc)}</td><td data-l="${A[3]}" class="num"><bdi>${C.ind[0]}–${C.ind[1]}</bdi></td><td data-l="${A[4]}" class="num"><bdi>₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)} מיליארד</bdi></td></tr>`}).join('')
+  +`<tr class="tot"><td>סה"כ</td><td class="num" data-l="${A[1]}"><bdi>${fmt(KPI_FIX.posAll)}</bdi></td><td>11 קטגוריות</td><td class="num">—</td><td class="num" data-l="${A[4]}"><bdi>₪${(sum(ROWS.map(r=>r.rev?r.rev[0]:0))/1000).toFixed(1)}–${(sum(ROWS.map(r=>r.rev?r.rev[1]:0))/1000).toFixed(1)} מיליארד</bdi></td></tr>`}
+function renderMarket(){$('fil').innerHTML=filHtml();filStat();kpisM();overviewM();flowsM();ladder();catCharts();deep();street();prices();tablesM();if(MAPS.m)MAPS.m.redraw()}
+const kvT=(a,u)=>kvRows(a)+`<tr class="tot"><th scope="row">סה"כ</th><td>${a.length} ${u} · טבלת טקסט, אין סכום מספרי</td></tr>`;$('scope').innerHTML=kvT(SCOPE,'סעיפים');$('method').innerHTML=kvT(METHOD,'סעיפים');$('gaps').innerHTML=kvT(GAPS,'פערים');$('tl').innerHTML=tlHtml(TL);$('fir').innerHTML=firHtml(FIR);$('src').innerHTML=srcHtml(SRC);
+franchise();closures();
+
+/* ---------- chains tab ---------- */
+const PSEL=new Set(CHAINS.map(c=>c.k));let PG=CHAINS.slice();
+const GRPS=['bbb','mcd','anita','delek'];
+const selLabel=()=>PSEL.size===CHAINS.length?'כל 26 הרשתות':PG.map(c=>c.n).join(', ');
+function perBar(){PG=CHAINS.filter(c=>PSEL.has(c.k));const cats=CK.filter(k=>CHAINS.some(c=>c.cat===k));
+ $('pPer').innerHTML=`<div class="pgrid">${cats.map(k=>{const cs=CHAINS.filter(c=>c.cat===k);return `<div class="pcat"><button type="button" class="chip pch" data-pc="${k}" aria-pressed="${PG.length>0&&PG.every(c=>c.cat===k)}" title="רק ${esc(CATS[k].sh)}"><span class="cdot" style="background:${col(CATS[k].c)}"></span>${esc(CATS[k].sh)}</button>${ord(cs,c=>c.st||0,c=>c.n).map(c=>`<button type="button" class="chip fchip" data-g="${c.k}" aria-pressed="${PSEL.has(c.k)}"><span class="cdot" style="background:${col(c.col)}"></span>${esc(c.n)}</button>`).join('')}</div>`}).join('')}</div>
+ <div class="prow"><button type="button" class="chip rst" data-g="*" aria-pressed="${PSEL.size===CHAINS.length}">כל 26 הרשתות</button><span class="mlab">קבוצה</span>${GRPS.map(g=>`<button type="button" class="chip" data-grp="${g}" aria-pressed="${PG.length>0&&PG.every(c=>c.grp===g)}">${esc(GRPN[g])}</button>`).join('')}<span class="plab" aria-live="polite">לחיצה על רשת מציגה רק אותה · Ctrl/⌘ + לחיצה מוסיפה · מוצג: <b>${PSEL.size}</b> רשתות</span></div>`}
+function renderPublic(){PG=CHAINS.filter(c=>PSEL.has(c.k));document.querySelectorAll('.sellab').forEach(e=>e.textContent=selLabel());
+ const none=!PG.length,known=PG.filter(c=>c.st!=null),br=sum(known.map(c=>c.st)),rv=known.map(chRev),lo=sum(rv.map(x=>x[0])),hi=sum(rv.map(x=>x[1]));
+ const fr=known.filter(c=>c.model==='master'||c.model==='franchisor');
+ $('pKpis').innerHTML=kpiHtml([
+  {l:'סניפים',v:none?NA:fmt(br),n:`${known.length} רשתות עם ספירה${PG.length>known.length?' · ברגר קינג: אין ספירה':''} 🟢`,c:''},
+  {l:'מחזור משוער',v:none?NA:`₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)} מיליארד`,n:'סניפים × מחזור לסניף · אומדן 🟠',c:'warn'},
+  {l:'בזיכיון (מודל ידוע)',v:br?(sum(fr.map(c=>c.st))/br*100).toFixed(0)+'%':NA,n:'זיכיון-על או רשת מזכה, מתוך הסניפים · 🟡',c:'info'},
+  {l:'חלק מנקודות ההסעדה',v:br?(br/KPI_FIX.posAll*100).toFixed(1)+'%':NA,n:`מתוך ~${fmt(KPI_FIX.posAll)} נקודות במודל 🟠`,c:'ok'},
+  {l:'דוחות כספיים',v:'0',n:'אף רשת לא מפרסמת דוחות · Cofix נמחקה 08.2025',c:'bad'}]);
+ const emp='<div class="note">לא נבחרה אף רשת. בחרו רשת בבורר שלמעלה.</div>';
+ if(none){['pBr','pRev','pShare','pModel','pGrp'].forEach(id=>$(id).innerHTML=emp);$('pT').innerHTML='';}else{
+ const mx=Math.max(1,...known.map(c=>c.st));
+ $('pBr').innerHTML=ord(PG,c=>c.st||0,c=>c.n).map(c=>c.st==null?naRow(c.n):bar(c.n+' '+c.stQ,c.st,mx,pv(`<bdi class="n">${fmt(c.st)}</bdi>`,c.st,br),c.col)).join('')+tot('סה"כ',fmt(br),PG.length>known.length?'בלי רשת שאין לה ספירה':'כל הרשתות שנבחרו');
+ const mr=Math.max(1,...known.map(c=>chRev(c)[1]));
+ const mid2=(lo+hi)/2;$('pRev').innerHTML=ord(PG,c=>{const r=chRev(c);return r?(r[0]+r[1])/2:0},c=>c.n).map(c=>{const r=chRev(c);return r==null?naRow(c.n):bar(c.n,(r[0]+r[1])/2,mr,pv(`<bdi>${rngTxt(r[0],r[1])}</bdi>`,(r[0]+r[1])/2,mid2),c.col)}).join('')+tot('סה"כ',`<bdi>${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)}</bdi>`,`₪ מיליארד · <bdi>${fmt(lo)}–${fmt(hi)}</bdi> ₪ מיליון · אומדן 🟠`);
+ const sh=c=>c.st==null?null:c.st/CATS[c.cat].pos*100,ms=Math.max(1,...known.map(sh));
+ $('pShare').innerHTML=ord(PG,c=>sh(c)||0,c=>c.n).map(c=>sh(c)==null?naRow(c.n):bar(c.n+' · '+CATS[c.cat].sh,sh(c),ms,`<bdi class="n">${sh(c).toFixed(1)}%</bdi>`,c.col)).join('')+tot('סה"כ הרשתות שנבחרו',(br/sum([...new Set(known.map(c=>c.cat))].map(k=>CATS[k].pos))*100).toFixed(1)+'%','מנקודות הקטגוריות שלהן');
+ const mm=Object.keys(MODN).map(m=>[m,sum(known.filter(c=>c.model===m).map(c=>c.st))]).filter(x=>x[1]>0),m1=Math.max(1,...mm.map(x=>x[1]));
+ $('pModel').innerHTML=ord(mm,x=>x[1],x=>MODN[x[0]]).map(([m,x])=>bar(MODN[m],x,m1,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,br),m==='na'?'mut':m==='master'?'vio':'info')).join('')+tot('סה"כ',fmt(br),'סניפים');
+ const gg=Object.keys(GRPN).map(g=>[g,sum(known.filter(c=>c.grp===g).map(c=>c.st))]).filter(x=>x[1]>0),m2=Math.max(1,...gg.map(x=>x[1]));
+ $('pGrp').innerHTML=ord(gg,x=>x[1],x=>GRPN[x[0]]).map(([g,x])=>bar(GRPN[g],x,m2,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,br),g==='none'?'mut':'br')).join('')+tot('סה"כ',fmt(br),'סניפים');
+ const H=['רשת','קטגוריה','סניפים','מחזור','בעלות','מודל','כשרות'];
+ $('pT').innerHTML=ord(PG,c=>c.st||0,c=>c.n).map(c=>{const r=chRev(c);return `<tr><td data-l="${H[0]}"><b><span class="cdot" style="background:${col(c.col)}"></span>${esc(c.n)}</b>${c.stNote?`<div class="kn">${esc(c.stNote)}</div>`:''}</td><td data-l="${H[1]}">${esc(CATS[c.cat].sh)}</td><td data-l="${H[2]}" class="num"><bdi>${c.st==null?NA:fmt(c.st)}</bdi> ${c.stQ}</td><td data-l="${H[3]}" class="num"><bdi>${r==null?NA:rngTxt(r[0],r[1])}</bdi> ${c.tot!=null?c.totQ:'🟠'}</td><td data-l="${H[4]}">${esc(c.own)}</td><td data-l="${H[5]}">${esc(MODN[c.model])}</td><td data-l="${H[6]}">${esc(KOSN[c.kos])}${c.kosN?`<div class="kn">${esc(c.kosN)}</div>`:''}</td></tr>`}).join('')
+  +`<tr class="tot"><td>סה"כ</td><td>${new Set(PG.map(c=>c.cat)).size} קטגוריות</td><td class="num" data-l="${H[2]}"><bdi>${fmt(br)}</bdi></td><td class="num" data-l="${H[3]}"><bdi>${fmt(lo)}–${fmt(hi)}</bdi></td><td>${PG.length} רשתות</td><td>—</td><td>—</td></tr>`;}
+ overviewP();flowsP();
+ if(MAPS.p){const m=MAPS.p;if(m.ST.cat!=='all'&&!PSEL.has(m.ST.cat))m.ST.cat='all';m.redraw();}}
+function initPublic(){perBar();renderPublic();
+ $('pPer').addEventListener('click',e=>{const b=e.target.closest('button.chip');if(!b)return;
+  if(b.dataset.g){const k=b.dataset.g;if(k==='*'){CHAINS.forEach(c=>PSEL.add(c.k))}else if(e.ctrlKey||e.metaKey){if(PSEL.has(k)){if(PSEL.size>1)PSEL.delete(k)}else PSEL.add(k)}else if(PSEL.size===1&&PSEL.has(k)){CHAINS.forEach(c=>PSEL.add(c.k))}else{PSEL.clear();PSEL.add(k)}}
+  if(b.dataset.grp){PSEL.clear();CHAINS.filter(c=>c.grp===b.dataset.grp).forEach(c=>PSEL.add(c.k))}
+  if(b.dataset.pc){PSEL.clear();CHAINS.filter(c=>c.cat===b.dataset.pc).forEach(c=>PSEL.add(c.k))}
+  perBar();renderPublic();});}
+const AH=['מה נבדק','סוג המידע','מקור ותאריך','סטטוס'];
+$('auditT').innerHTML=AUDIT.map(a=>`<tr>${a.map((x,i)=>`<td data-l="${AH[i]}">${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')+`<tr class="tot"><td>סה"כ ${AUDIT.length} בדיקות</td><td>${AUDIT.filter(a=>/^נתון מדווח/.test(a[1])).length} מדווח · ${AUDIT.filter(a=>/^אומדן/.test(a[1])).length} אומדן · ${AUDIT.filter(a=>/מדריך|כתבה/.test(a[1])).length} מדריך/כתבה</td><td>—</td><td>${AUDIT.filter(a=>/^מאומת/.test(a[3])).length} מאומתות ב-02.12.2026</td></tr>`;
+$('pSrc').innerHTML=srcHtml(SRC.filter(s=>/סניפים|BBB|מקדונלד|Cofix|דור אלון|Moses|דלק|נונו|קמרי|פאפא|פיצה האט|ארומה|זכיינות/.test(s[0])));
+/* ---------- map scopes ---------- */
+const MFR=()=>ROWS.filter(r=>passRow(r,true));
+const rowVal=(r,m)=>m==='pos'?(r.st||0):(r.rev?MID(r)*1e6:0);
+const realTable=(rows,tr)=>`<h5>נתוני מקור 🟡</h5><table class="kvt" style="margin-bottom:10px"><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td class="num"><bdi>${esc(r[1])}</bdi></td><td style="color:var(--mut);font-size:11.5px">${esc(r[2])}</td></tr>`).join('')}${tr?`<tr class="tot"><th scope="row">${esc(tr[0])}</th><td class="num"><bdi>${esc(tr[1])}</bdi></td><td style="font-size:11.5px">${esc(tr[2])}</td></tr>`:''}</tbody></table>`;
+const pc0=x=>Math.round(x*100)+'%';
+const SH={};CK.forEach(k=>SH[CATS[k].n]=CATS[k].sh);
+const SCOPES={
+ m:{catLabel:'בחירה',def:{cat:'all',met:'pos',view:'dots'},cats:{all:{n:'לפי הפילטרים בראש הטאב'}},
+  mets:{pos:{n:'נקודות הסעדה',views:['dots','heat','pie','sankey'],def:'dots',kind:'count',unit:'נקודות'},rev:{n:'מחזור (אומדן)',views:['heat','pie','sankey'],def:'heat',kind:'money'}},
+  dotUnit:25,
+  catDisabled:()=>'',
+  val(k,c,m){if(m==='power')return idx(k);if(m==='rev'&&FILT.str==='rep')return null;return sum(MFR().map(r=>rowVal(r,m)*catSh(r.cat,k)))},
+  total(c,m){return sum(MFR().map(r=>rowVal(r,m)))},
+  parts(c,m){if(m==='power')return null;const fr=MFR(),t=this.total(c,m)||1;return CK.map(k=>[CATS[k].n,sum(fr.filter(r=>r.cat===k).map(r=>rowVal(r,m)))/t,CATS[k].c]).filter(p=>p[1]>0)},
+  partsAt(k,c,m){if(m==='power')return null;const fr=MFR(),v=CK.map(q=>[CATS[q].n,sum(fr.filter(r=>r.cat===q).map(r=>rowVal(r,m)*catSh(r.cat,k))),CATS[q].c]).filter(p=>p[1]>0),t=sum(v.map(p=>p[1]))||1;return ord(v.map(p=>[p[0],p[1]/t,p[2]]),p=>p[1],p=>p[0])},
+  pieParts(c,m){return this.parts(c,m)||[]},
+  flowAt(k,c,m){return this.partsAt(k,c,m)},
+  flowTitle:()=>'מחוז ← קטגוריה',
+  moneyLbl:()=>'מיליארד בשנה · אומדן',
+  flowNote:()=>'מה רואים: איך נקודות ההסעדה (או המחזור המשוער) של כל מחוז מתחלקות בין הקטגוריות. החלוקה משתנה בין המחוזות לפי ספירות דפי זהב לכל אזור, מומרות למחוזות הלמ"ס. 🟠',
+  varNote:()=>'החלוקה בין הקטגוריות משתנה בין המחוזות: היא נגזרת מספירות דפי זהב לכל אזור. 🟠',
+  headline(st){const m=st.met,fr=MFR();if(m==='power')return `שכר ממוצע של שכירים: תל אביב ${idx('T').toFixed(0)}, ירושלים ${idx('J').toFixed(0)}, כשהממוצע הארצי = 100.`;
+   if(!fr.length)return 'הפילטרים שנבחרו לא משאירים אף שורה. אפשר לאפס אותם בראש הטאב.';
+   if(m==='rev'&&FILT.str==='rep')return 'המחזור הוא אומדן, ולכן הוא מוסתר כשנבחר "רק נתון ממקור".';
+   const v=DIST.map(k=>[k,this.val(k,'all',m)]).sort((a,b)=>b[1]-a[1]),T=this.total('all',m);
+   return m==='pos'?`${fmt(T)} נקודות הסעדה בבחירה. הכי הרבה ב${D[v[0][0]].n} (${pc0(v[0][1]/T)}) וב${D[v[1][0]].n} (${pc0(v[1][1]/T)}). כל נקודה במפה = 25 נקודות הסעדה.`:`מחזור משוער ₪${bn(T)} מיליארד בשנה. ${D[v[0][0]].n} ${pc0(v[0][1]/T)}, ${D[v[1][0]].n} ${pc0(v[1][1]/T)}. אומדן 🟠`},
+  sideHead:st=>st.met==='power'?'מדד שכר, ארצי = 100':'לפי הפילטרים',
+  before(st){if(st.met==='power')return '';const ser=['rest','fast','cafe','pizza','street'];return realTable(ser.map(s=>[DZ[s].n,fmt(DZ[s].t),'דפי זהב, 09.2026']),['אזורי דפי זהב',DZ_REG.length+' אזורים','לא מחוזות הלמ"ס'])+`<div class="note" style="margin-bottom:8px">דפי זהב סופר מודעות, לא בתי עסק ייחודיים, וקטגוריות חופפות. ההמרה לאזורי הלמ"ס במשקלות שלי: ת"א והמרכז 60/40 לת"א ולמרכז, השרון 80/20 למרכז ולת"א, השפלה 70/30 למרכז ולדרום, הצפון 60/40 לצפון ולחיפה, חיפה והקריות 60/40 לחיפה ולצפון, ירושלים 85/15 לירושלים וליו"ש. 🟠</div>`},
+  after:()=>'',
+  pick(k){const fr=MFR(),n=sum(fr.map(r=>(r.st||0)*catSh(r.cat,k))),rv=sum(fr.map(r=>(r.rev?MID(r):0)*catSh(r.cat,k)));
+   const top=CK.map(q=>[q,sum(fr.filter(r=>r.cat===q).map(r=>(r.st||0)*catSh(q,k)))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4);
+   return `<tr><th scope="row">משקי בית</th><td>${D[k].hh}% מהארץ (מרשם הדירות 2024)</td></tr>${top.map(([q,x])=>`<tr><th scope="row">${esc(CATS[q].sh)}</th><td>~${fmt(x)} נקודות</td></tr>`).join('')}<tr class="tot"><th scope="row">סה"כ</th><td>~${fmt(n)} נקודות${FILT.str==='rep'?'':' · ₪'+bn(rv*1e6)+' מיליארד בשנה'} 🟠</td></tr><tr><th scope="row">נקודות לאלף משקי בית</th><td>${(n/(D[k].hh/100*2.9e6)*1000).toFixed(1)} (2.9 מיליון משקי בית, הערכה) 🟠</td></tr><tr><th scope="row">שכר ממוצע</th><td>${D[k].w?'₪'+fmt(D[k].w)+(D[k].wy?' ('+D[k].wy+')':' (2024)'):NA}</td></tr>`},
+  onSel(k){FILT.d=k;$('fil').innerHTML=filHtml();filStat();kpisM();ladder();catCharts();deep();street();prices();tablesM();},
+  how:`<ul><li><b>נקודות לפי מחוז</b> = נקודות כל שורה (רשת או עצמאיים בקטגוריה) × חלק המחוז בספירת דפי זהב של הקטגוריה, 09.2026. 🟠</li><li><b>ספירות דפי זהב</b> לפי 7 אזורים: מסעדות 8,402, מזון מהיר 7,213, בתי קפה 3,408, פיצריות 3,410, פלאפל-שווארמה 1,730. 🟡 אסייתי, בשרים, כללית ושף לפי פיזור המסעדות; גלידה, משקאות ופיצוציות לפי פיזור המזון המהיר. 🟠</li><li><b>המרת אזורים</b> למחוזות הלמ"ס במשקלות שלי (ראו הערה ליד הטבלה). 🟠</li><li><b>מחזור</b> = נקודות × מחזור משוער לנקודה (אטלס הקטגוריות). 🟠</li><li><b>כוח קנייה</b> = שכר ממוצע של שכירים לפי מחוז (ביטוח לאומי, 2024; צפון 2023) חלקי ₪14,749. 🟢</li><li><b>גבולות</b>: geoBoundaries, ISR ADM1 ו-PSE ADM1 לשטח יהודה ושומרון.</li></ul>`},
+ p:{catLabel:'רשת',def:{cat:'all',met:'pos',view:'dots'},
+  get cats(){return Object.assign({all:{n:PSEL.size===CHAINS.length?'כל 26 הרשתות':'הרשתות שנבחרו'}},Object.fromEntries(PG.filter(c=>c.st!=null).map(c=>[c.k,{n:c.n}])))},
+  mets:{pos:{n:'סניפים',views:['dots','heat','pie','sankey'],def:'dots',kind:'count',unit:'סניפים'},rev:{n:'מחזור (אומדן)',views:['heat','pie','sankey'],def:'heat',kind:'money'}},
+  dotUnit:2,
+  catDisabled:m=>m==='power'?'כוח קנייה אינו תלוי רשת':'',
+  one(c,m){const r=chRev(c);return m==='pos'?c.st:r==null?null:(r[0]+r[1])/2*1e6},
+  list(c){return (c==='all'?PG:PG.filter(x=>x.k===c)).filter(x=>x.st!=null)},
+  val(k,c,m){if(m==='power')return idx(k);const L=this.list(c);if(!L.length)return null;return sum(L.map(x=>this.one(x,m)*catSh(x.cat,k)))},
+  total(c,m){const L=this.list(c);return L.length?sum(L.map(x=>this.one(x,m))):null},
+  partsAt(k,c,m){if(m==='power')return null;const L=this.list(c);if(!L.length)return null;const v=L.map(x=>this.one(x,m)*catSh(x.cat,k)),t=sum(v)||1;return ord(L.map((x,i)=>[x.n,v[i]/t,x.col]),p=>p[1],p=>p[0])},
+  parts(c,m){if(m==='power')return null;const L=this.list(c);if(!L.length)return null;const v=L.map(x=>this.one(x,m)),t=sum(v)||1;return ord(L.map((x,i)=>[x.n,v[i]/t,x.col]),p=>p[1],p=>p[0])},
+  pieParts(c,m){return this.parts(c,m)||[]},
+  flowAt(k,c,m){return this.partsAt(k,c,m)},
+  flowTitle:()=>'מחוז ← רשת',
+  moneyLbl:()=>'מיליארד בשנה · אומדן',
+  flowNote:()=>'מה רואים: איך הסניפים של כל מחוז מתחלקים בין הרשתות. אין רשימת סניפים לפי מחוז לאף רשת, ולכן כל רשת חולקה לפי פיזור הקטגוריה שלה בדפי זהב. שתי רשתות באותה קטגוריה יקבלו אותו פיזור. 🟠',
+  varNote:()=>'החלוקה בין הרשתות משתנה בין המחוזות רק לפי הקטגוריה של כל רשת. 🟠',
+  headline(st){const c=st.cat,m=st.met;if(m==='power')return `שכר ממוצע של שכירים: תל אביב ${idx('T').toFixed(0)}, ירושלים ${idx('J').toFixed(0)}, כשהממוצע הארצי = 100.`;
+   if(!PG.length)return 'לא נבחרה אף רשת. בחרו רשת בבורר שלמעלה.';const T=this.total(c,m);if(T==null)return 'אין ספירת סניפים לבחירה הזו.';
+   const top=DIST.map(k=>[k,this.val(k,c,m)]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>`${D[x[0]].n} ${pc0(x[1]/T)}`).join(', ');
+   return m==='pos'?`${fmt(T)} סניפים. לפי פיזור הקטגוריה: ${top}. כל נקודה במפה = 2 סניפים. 🟠`:`מחזור משוער ₪${bn(T)} מיליארד. ${top}. אומדן 🟠`},
+  sideHead(st){return st.met==='power'?'מדד שכר, ארצי = 100':(this.cats[st.cat]?this.cats[st.cat].n:'')},
+  before(st){if(st.met==='power')return '';const L=this.list(st.cat);return realTable(L.map(c=>[c.n,c.st==null?NA:fmt(c.st),c.stQ+' סניפים, ארצי']),['סה"כ',fmt(sum(L.map(c=>c.st))),'סכום הרשתות שנבחרו'])+'<div class="note" style="margin-bottom:8px">הרשתות לא מפרסמות פיזור לפי מחוז. הפיצול נעשה לפי פיזור הקטגוריה של כל רשת בדפי זהב. 🟠</div>'},
+  after:()=>'',
+  pick(k){const L=this.list('all');return `${L.map(c=>`<tr><th scope="row">${esc(c.n)}</th><td>~${fmt(c.st*catSh(c.cat,k))} סניפים · ${pc0(catSh(c.cat,k))} מהרשת 🟠</td></tr>`).join('')}<tr class="tot"><th scope="row">סה"כ הרשתות שנבחרו</th><td>~${fmt(sum(L.map(c=>c.st*catSh(c.cat,k))))} סניפים</td></tr><tr><th scope="row">שכר ממוצע</th><td>${D[k].w?'₪'+fmt(D[k].w)+(D[k].wy?' ('+D[k].wy+')':' (2024)'):NA}</td></tr>`},
+  how:`<ul><li><b>סניפים</b>: ישראל היום 08.07.2026, לפי אתרי הרשתות ביוני 2026 🟢; BBB, אצה, צ'וקה, Moses ו-Black לפי תיאור הרשת בדפי זהב או כתבה 🟡.</li><li><b>לפי מחוז</b> = סניפי הרשת × חלק המחוז בספירת דפי זהב של הקטגוריה שלה. אין נתון לרשת עצמה. 🟠</li><li><b>מחזור</b> = סניפים × מחזור משוער לסניף; מקדונלד'ס לפי אומדן עיתונאי ₪1.7 מיליארד. 🟠</li></ul>`}
+};
+const PA=(S,k,c,m)=>S.partsAt?S.partsAt(k,c,m):S.parts(c,m);
+const MAPS={};const S_MET=m=>({rev:'מחזור',pos:'נקודות'})[m]||m;
+function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def);const g=n=>$(px+'-'+n);
+ g('how').innerHTML=S.how;g('catl').textContent=S.catLabel;g('cat').setAttribute('aria-label',S.catLabel);
+ const kind=()=>S.mets[ST.met].kind;
+ const show=x=>kind()==='count'?fmt(x):kind()==='idx'?(x==null?'אין נתון':x.toFixed(0)):'₪'+bn(x);
+ function chips(){const dis=S.catDisabled(ST.met);
+  g('cat').innerHTML=Object.entries(S.cats).map(([k,c])=>`<button type="button" class="chip" data-c="${k}" aria-pressed="${ST.cat===k}"${dis?` aria-disabled="true" title="${esc(dis)}"`:''}>${esc(c.n)}</button>`).join('');
+  g('met').innerHTML=Object.entries(S.mets).map(([k,m])=>`<button type="button" class="chip" data-m="${k}" aria-pressed="${ST.met===k}">${esc(m.n)}</button>`).join('');
+  g('view').innerHTML=Object.entries(VIEWS).filter(([k])=>Object.values(S.mets).some(m=>m.views.includes(k))).map(([k,n])=>{const ok=S.mets[ST.met].views.includes(k);return `<button type="button" class="chip" data-v="${k}" aria-pressed="${ST.view===k}"${ok?'':` aria-disabled="true" title="${esc(VREASON[k])}"`}>${esc(n)}</button>`}).join('');}
+ function draw(){const m=ST.met,v=ST.view,c=ST.cat,keys=Object.keys(GEO),vals={};ORDER.forEach(k=>vals[k]=S.val(k,c,m));
+  const nums=keys.map(k=>vals[k]).filter(x=>x!=null),vmax=Math.max(...nums),vmin=Math.min(...nums);let svg='';
+  if(!nums.length){svg=keys.map(k=>PR[k].map(ring=>`<path class="dist${ST.sel===k?' sel':''}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(D[k].n)}" d="${'M'+ring.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}" style="fill:url(#${px}-hatch)"></path>`).join('')).join('');g('svg').innerHTML=`<defs><pattern id="${px}-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--card3)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--bd-control)" stroke-width="1.2"/></pattern></defs>`+svg;
+   g('lbl').innerHTML=keys.map(k=>{const a=P(D[k].lab);return `<div class="ml${D[k].sea?' sea':''}" style="${pct(a)}">${esc(D[k].n)}<b class="na">אין נתון</b></div>`}).join('');
+   g('legend').innerHTML='<span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--card3) 0 2px,var(--bd-control) 2px 3px)"></span>אין נתון לתקופה זו</span>';
+   g('side').innerHTML=`<h4>${esc(S.mets[ST.met].n)} · ${esc(S.sideHead(ST))}</h4>`+S.before(ST)+'<div class="note">אין נתון לתקופה זו, ולכן אין פילוח לפי מחוז.</div>';pick();g('head').textContent=S.headline(ST);return}
+  keys.forEach(k=>{let fill='var(--card3)';
+   if(v==='heat'){const x=vals[k];fill=x==null?`url(#${px}-hatch)`:ramp(vmax>vmin?(x-vmin)/(vmax-vmin):1)}
+   else if(v==='sankey'){fill=ramp(.15+.5*(vals[k]/vmax))}
+   else if(v==='ticks'&&vals[k]==null){fill=`url(#${px}-hatch)`}
+   svg+=PR[k].map(ring=>`<path class="dist${ST.sel===k?' sel':''}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(D[k].n)}" d="${'M'+ring.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}" style="fill:${fill}"></path>`).join('')});
+  const defs=`<defs><pattern id="${px}-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--card3)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--bd-control)" stroke-width="1.2"/></pattern></defs>`;
+  if(v==='dots')keys.forEach(k=>{dotsFor(k,Math.round(vals[k]/S.dotUnit)).forEach(p=>svg+=`<circle class="dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r=".85"></circle>`)});
+  const rad=k=>5+12*Math.sqrt(vals[k]/vmax);
+  if(v==='pie'){keys.forEach(k=>{const parts=PA(S,k,c,m)||S.pieParts(c,m),a=P(D[k].lab),r=rad(k);let a0=0;
+   svg+=`<g class="pie">`+parts.map(p=>{const a1=a0+p[1]*2*Math.PI,d=arc(a[0],a[1],r,a0,a1);a0=a1;return `<path d="${d}" style="fill:${COLV[p[2]]};stroke:var(--card);stroke-width:.5"></path>`}).join('')+`<circle cx="${a[0]}" cy="${a[1]}" r="${(r*.45).toFixed(1)}" style="fill:var(--card)"></circle></g>`;})}
+  keys.forEach(k=>{if(D[k].sea){const a=P(D[k].lab),cc=C[k];svg+=`<line class="lead-ln" x1="${a[0]+(a[0]<cc[0]?7:-7)}" y1="${a[1]}" x2="${cc[0]}" y2="${cc[1]}"></line>`}});
+  g('svg').innerHTML=defs+svg;
+  let lb='';keys.forEach(k=>{const a=P(D[k].lab),x=vals[k];
+   if(v==='ticks'){lb+=`<div class="ml${D[k].sea?' sea':''}" style="${pct([a[0],a[1]-11])}">${esc(D[k].n)}</div>`;
+    if(x==null)lb+=`<div class="tick" style="${pct([a[0],a[1]+2])}"><div class="na">אין נתון</div></div>`;
+    else{const pos=Math.max(0,Math.min(100,(x-70)/60*100));lb+=`<div class="tick" style="${pct([a[0],a[1]+2])}" aria-label="${esc(D[k].n)} ${x.toFixed(0)}"><div class="tr">${[80,100,120].map(t=>`<i class="${t===100?'mid':''}" style="right:${(t-70)/60*100}%"></i>`).join('')}<span class="mk" style="right:${pos}%;background:${x>=100?'var(--ok)':'var(--bad)'}"></span></div><div class="ml" style="position:static;transform:none;margin-top:6px"><b>${x.toFixed(0)}</b></div></div>`}
+    return}
+   const off=v==='pie'?[0,-rad(k)-7]:[0,0];
+   lb+=`<div class="ml${D[k].sea?' sea':''}" style="${pct([a[0]+off[0],a[1]+off[1]])}">${esc(D[k].n)}${v==='pie'?'':`<b>${show(x)}</b>`}</div>`});
+  g('lbl').innerHTML=lb;
+  g('js').textContent=`יהודה ושומרון: ${D.JS.hh}% ממשקי הבית לפי מרשם הדירות של הלמ"ס, שמתייחס ליישובים הישראליים באזור. לשכר באזור לא נמצא נתון.`;
+  legend(vmin,vmax);side(vals);pick();g('head').textContent=S.headline(ST);}
+ function legend(vmin,vmax){const v=ST.view,m=ST.met;let h='';
+  if(v==='heat'){h=`${kind()==='money'?'<span>₪ מיליארד בשנה:</span>':''}<span>${show(vmin)}</span><span class="ramp">${[0,.25,.5,.75,1].map(t=>`<span style="background:${ramp(t)}"></span>`).join('')}</span><span>${show(vmax)}</span>`+(kind()==='idx'?'<span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--card3) 0 2px,var(--bd-control) 2px 3px)"></span>אין נתון</span>':'')}
+  else if(v==='dots')h=`<span><span class="sw" style="background:var(--br);border-radius:50%"></span>נקודה = ${S.dotUnit} ${S.mets[m].unit} (לתצוגה; המספרים המלאים ברשימה)</span>`;
+  else if(v==='pie'){h=S.pieParts(ST.cat,m).map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')+'<span>גודל העוגה = היקף</span>'}
+  else if(v==='ticks')h='<span>שנתה: 80 · 100 (ארצי) · 120</span><span><span class="sw" style="background:var(--ok);border-radius:50%"></span>מעל הממוצע</span><span><span class="sw" style="background:var(--bad);border-radius:50%"></span>מתחת</span>';
+  else if(v==='sankey')h='<span>הזרימה בפאנל שליד המפה. בחירת מחוז מציגה את הפיצול שלו</span>';
+  g('legend').innerHTML=h;}
+ function regionCard(vals){const k=ST.sel;if(!k)return '';const m=ST.met,c=ST.cat,k0=kind(),x=vals?vals[k]:S.val(k,c,m),pt=x==null?null:PA(S,k,c,m);
+  const unit=v=>k0==='count'?'~'+fmt(v):k0==='idx'?v.toFixed(0):'₪'+bn(v);
+  let h=`<div class="box rsel"><h4><span>${esc(D[k].n)} · ${esc(S.mets[m].n)}</span><button type="button" class="chip" data-unsel="1">✕ חזרה לכל הארץ</button></h4>`;
+  if(x==null)h+=`<div class="note">אין נתון למחוז זה במדד הזה.</div>`;
+  else if(pt){const mx=Math.max(...pt.map(p=>p[1]));h+=pt.map(p=>bar(`${SH[p[0]]||p[0]} · ${Math.round(p[1]*100)}%`,x*p[1],x*mx,`<bdi>${unit(x*p[1])}</bdi>`,p[2])).join('')+tot('סה"כ '+D[k].n,unit(x),`${D[k].hh}% ממשקי הבית בארץ · אומדן 🟠`);}
+  else if(k0==='idx')h+=bar(D[k].n,x,Math.max(x,100),`<bdi class="n">${x.toFixed(0)}</bdi>`,x>=100?'ok':'bad')+bar('ממוצע ארצי',100,Math.max(x,100),'<bdi class="n">100</bdi>','oth')+tot('פער מהממוצע',(x>=100?'+':'−')+Math.abs(x-100).toFixed(0)+'%','שכר ממוצע של שכירים, ארצי = 100');
+  else h+=tot('סה"כ '+D[k].n,unit(x),`${D[k].hh}% ממשקי הבית בארץ · אומדן 🟠`);
+  h+=`<h5>פרטי המחוז</h5><table class="kvt"><tbody>${S.pick(k)}</tbody></table></div>`;return h}
+ function side(vals){if(ST.view==='sankey'){sankey();return}
+  const m=ST.met,c=ST.cat,k0=kind(),rows=ORDER.filter(k=>vals[k]!=null).sort((a,b)=>SORT==='abc'?String(D[a].n).localeCompare(String(D[b].n),'he'):vals[b]-vals[a]),mx=Math.max(...rows.map(k=>vals[k])),T=rows.reduce((t,k)=>t+vals[k],0),pt=S.parts(c,m);
+  const unit=x=>k0==='count'?fmt(x):'₪'+(x/1e9).toFixed(x>=1e9?1:2);
+  let h=`<h4>${esc(S.mets[m].n)} · ${esc(S.sideHead(ST))}${k0==='money'?' · ₪ מיליארד בשנה':k0==='count'?' · '+S.mets[m].unit:''}</h4>`;
+  if(pt)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
+  h+=regionCard(vals);
+  const bf=S.before(ST);if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
+  h+=rows.map(k=>{const x=vals[k],txt=k0==='count'?'~'+fmt(x):k0==='idx'?x.toFixed(0):'₪'+bn(x),sh=k0==='idx'?'':` · ${(x/T*100).toFixed(0)}%`;
+   const ptk=PA(S,k,c,m)||pt;
+   const inner=pt?`<div class="segs">${ptk.map(p=>`<span class="seg" style="width:${(p[1]*100).toFixed(2)}%;background:${COLV[p[2]]}" title="${esc(D[k].n)} · ${esc(p[0])}: ${unit(x*p[1])}">${p[1]*x/mx>=.12?`<i>${Math.round(p[1]*100)}%</i>`:''}</span>`).join('')}</div>`:'';
+   const det=pt?ptk.map(p=>`${esc(SH[p[0]]||p[0])} ${unit(x*p[1])}`).join(' · '):'';
+   return `<div class="row mrow${ST.sel===k?' sel':''}" data-k="${k}" role="button" tabindex="0"><span>${esc(D[k].n)}</span><div class="trk mtrk"><div class="fl${pt?' stk':''}${k0==='idx'?(x>=100?' ok':' bad'):''}" style="width:${(x/mx*100).toFixed(1)}%">${inner}</div></div><span class="bv"><bdi>${txt}</bdi></span></div><div class="note dnote">${k0==='idx'?(D[k].wy?'נתון '+D[k].wy:'נתון 2024'):'משקי בית '+D[k].hh+'%'+sh}${det?'<br>'+det:''}</div>`}).join('');
+  const agg=pt?pt.map((p,i)=>sum(rows.map(k=>{const q=PA(S,k,c,m)||pt;return vals[k]*(q[i]?q[i][1]:0)}))):null;
+  const pd=pt?pt.map((p,i)=>`${esc(p[0])} ${unit(agg[i])}`).join(' · '):'';
+  h+=k0==='idx'?`<div class="row tot"><span>ארצי</span><div></div><span class="bv"><bdi>100</bdi></span></div><div class="note" style="margin:-4px 0 6px">שכר ממוצע ארצי ₪14,749 (2023). מדד, לא מתחבר לסכום</div>`:`<div class="row tot"><span>סה"כ ארצי</span><div></div><span class="bv"><bdi>${k0==='count'?'~'+fmt(T):'₪'+bn(T)}</bdi></span></div><div class="note" style="margin:-4px 0 6px">100% · 7 מחוזות${pd?'<br>'+pd:''}</div>`;
+  if(pt){const vn=S.varNote?S.varNote(ST):'';h+=`<div class="note">${vn||'החלוקה הפנימית זהה בכל האזורים, כי אין נתון אזורי לפילוח הזה. בין האזורים משתנה רק הגודל. 🟠'}</div>`}
+  if(k0==='idx')h+=`<div class="note">חיפה, דרום ויהודה ושומרון מוצגים "אין נתון", כי ביטוח לאומי לא מפרסם שכר ממוצע לאזורים האלה.</div>`;
+  if(bf)h+='<div style="margin-top:14px">'+bf+'</div>';
+  h+=S.after(ST);
+  g('side').innerHTML=h;}
+ function sankey(){const c=ST.cat,m=ST.met,host=g('side'),K=ST.sel,k0=kind(),fv=x=>k0==='count'?'~'+fmt(x):'₪'+bn(x),U=k0==='count'?(S.mets[m].unit||''):'מיליארד בשנה';
+  const src=(K?[K]:ORDER).map(k=>[k,S.val(k,c,m),S.flowAt(k,c,m)]).filter(x=>x[1]!=null&&x[1]>0&&x[2]&&x[2].length);
+  const ttl=`<h4>${K?'זרימה: '+esc(D[K].n)+' ← '+esc(S.flowTitle(m,c).split('← ')[1]):'זרימה: '+esc(S.flowTitle(m,c))} · ${esc(S.cats[c]?S.cats[c].n:'')} · ${esc(S.mets[m].n)}</h4>`;
+  if(!src.length){host.innerHTML=ttl+'<div class="note">אין נתון לתקופה או לבחירה הזו.</div>'+regionCard(null);return}
+  const split=src[0][2].map(p=>[p[0],0,p[2]]),TT=sum(src.map(x=>x[1]));
+  src.forEach(([k,x,sp])=>sp.forEach((p,i)=>{if(split[i])split[i][1]+=x*p[1]}));split.forEach(p=>p[1]=p[1]/TT);
+  host.innerHTML=ttl+`<div class="sk"><svg id="${px}-skS"></svg><div id="${px}-skL"></div></div><div class="note"><b>סה"כ${K?' '+esc(D[K].n):''}: ${fv(TT)} ${k0==='count'?U:(S.moneyLbl?S.moneyLbl():'מיליארד בשנה')}</b> · ${split.map(p=>`${esc(p[0])} ${fv(TT*p[1])} (${pc0(p[1])})`).join(' · ')}</div><div class="note">${S.flowNote?S.flowNote(ST):''} ${K?'מוצג המחוז שנבחר בלבד; לחיצה נוספת עליו במפה מחזירה את כל הארץ.':'לחיצה על מחוז במפה מציגה את הפיצול שלו בלבד.'}</div>`+regionCard(null);
+  const s=g('skS'),Wd=s.clientWidth||520,Hd=s.clientHeight||380,nodeW=10,gap=6;
+  const avail=Hd-gap*(src.length-1),sc=avail/TT;
+  let y=0;const sn={};src.forEach(([k,x])=>{sn[k]={y,h:x*sc};y+=x*sc+gap});
+  const gD=split.length>5?3:gap*2,availD=Hd-gD*(split.length-1);let yd=0;const dn=split.map(p=>{const h=p[1]*availD;const o={y:yd,h};yd+=h+gD;return o});
+  const xS=Wd-nodeW-120,xD=110;let paths='';const off={};src.forEach(([k])=>off[k]=0);const offD=dn.map(()=>0);
+  src.forEach(([k,x,sp])=>sp.forEach((p,i)=>{if(!dn[i]||p[1]<=0)return;const hs=x*p[1]*sc,h=x*p[1]/TT*availD,y0=sn[k].y+off[k]+hs/2,y1=dn[i].y+offD[i]+h/2;off[k]+=hs;offD[i]+=h;
+   paths+=`<path d="M${xS} ${y0.toFixed(1)}C${(xS+xD)/2} ${y0.toFixed(1)} ${(xS+xD)/2} ${y1.toFixed(1)} ${xD+nodeW} ${y1.toFixed(1)}" style="fill:none;stroke:${COLV[p[2]]};stroke-opacity:.42;stroke-width:${Math.max(.6,Math.min(hs,h)).toFixed(1)}"><title>${esc(D[k].n)} ← ${esc(p[0])}: ${fv(x*p[1])} (${pc0(p[1])} מהמחוז)</title></path>`}));
+  const nodes=src.map(([k])=>`<rect x="${xS}" y="${sn[k].y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,sn[k].h).toFixed(1)}" rx="2" style="fill:var(--br)"></rect>`).join('')+dn.map((d,i)=>`<rect x="${xD}" y="${d.y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,d.h).toFixed(1)}" rx="2" style="fill:${COLV[split[i][2]]}"></rect>`).join('');
+  s.innerHTML=paths+nodes;
+  const spread=(ys,min)=>{const o=ys.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=ys.slice();let last=-1e9;o.forEach(([v,i])=>{const nv=Math.max(v,last+min);r[i]=nv;last=nv});const over=last-(Hd-6);if(over>0){let nxt=1e9;o.slice().reverse().forEach(([,i])=>{r[i]=Math.min(r[i]-over,nxt-min);nxt=r[i]})}return r};
+  const ls=spread(src.map(([k])=>sn[k].y+sn[k].h/2),15),ld=spread(dn.map(d=>d.y+d.h/2),15);
+  const one=src.length===1;
+  g('skL').innerHTML=src.map(([k,x],i)=>`<div class="skl" style="left:${xS+nodeW+6}px;top:${ls[i].toFixed(1)}px">${esc(D[k].n)} <b>${fv(x)}</b></div>`).join('')+dn.map((d,i)=>`<div class="skl" style="right:${Wd-xD+6}px;top:${ld[i].toFixed(1)}px">${esc(SH[split[i][0]]||split[i][0])} <b>${one?fv(TT*split[i][1])+' · ':''}${pc0(split[i][1])}</b></div>`).join('');}
+ function pick(){g('pick').innerHTML=ST.sel?'':'<div class="note">לחיצה על מחוז במפה או ברשימה מעדכנת את הפאנל: פירוט המחוז מופיע בראשו, והסנקי מציג את המחוז בלבד. לחיצה נוספת על אותו מחוז מחזירה את כל הארץ.</div>';}
+ const setSel=k=>{ST.sel=ST.sel===k?null:k;draw();if(S.onSel)S.onSel(ST.sel)};
+ const reset=()=>{Object.assign(ST,S.def,{sel:null});chips();draw();if(S.onSel)S.onSel(null)};
+ const dirty=()=>ST.sel||ST.cat!==S.def.cat||ST.met!==S.def.met||ST.view!==S.def.view;
+ g('reset').addEventListener('click',reset);
+ const sec=g('fig').closest('section');
+ sec.addEventListener('click',e=>{const b=e.target.closest('button.chip');if(b&&b.dataset.unsel){ST.sel=null;draw();if(S.onSel)S.onSel(null);return}
+  if(b&&b.closest('.mctl')&&b.id!==px+'-reset'){if(b.getAttribute('aria-disabled')==='true')return;if(b.dataset.c)ST.cat=b.dataset.c;if(b.dataset.m){ST.met=b.dataset.m;ST.view=S.mets[ST.met].def}if(b.dataset.v)ST.view=b.dataset.v;chips();draw();return}
+  const d=e.target.closest('[data-k]');if(d&&(d.classList.contains('dist')||d.classList.contains('mrow')))setSel(d.dataset.k);});
+ sec.addEventListener('keydown',e=>{const d=e.target.closest('.dist,.mrow');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setSel(d.dataset.k)}});
+ chips();draw();
+ new ResizeObserver(()=>{if(ST.view==='sankey')sankey()}).observe(g('side'));
+ const fig=g('fig'),calmM=/[?&]motion=off\b/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window);
+ if(!calmM){fig.classList.add('armed');let t=0,iv=0;
+  const fin=()=>{fig.classList.remove('armed');if(iv){clearInterval(iv);iv=0}window.removeEventListener('scroll',chk)};
+  const go=()=>{fig.classList.add('go');fin();setTimeout(()=>fig.classList.remove('go'),1400)};
+  function chk(){if(!fig.classList.contains('armed'))return;const r=fig.getBoundingClientRect();if(!r.height)return;if(r.bottom<0){fin();return}const vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));const ok=vis/r.height>=.6||vis/innerHeight>=.55;if(ok&&!t)t=setTimeout(()=>{t=0;if(fig.classList.contains('armed'))go()},150);else if(!ok&&t){clearTimeout(t);t=0}}
+  window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);iv=setInterval(chk,300);chk();window.addEventListener('beforeprint',fin);MAPS[px+'Fin']=fin;}
+ MAPS[px]={reset,dirty,ST,redraw:()=>{chips();draw()}};}
+document.querySelectorAll('section').forEach(s=>{const m=s.innerHTML.match(/@@MAP:(\w)@@/);if(m)s.innerHTML=s.innerHTML.replace(m[0],mapHTML(m[1]));});
+initPublic();makeMap('m');makeMap('p');renderMarket();
+/* ---------- contact: LinkedIn shows only once a URL is set ---------- */
+const LINKEDIN='https://www.linkedin.com/in/assaf-shachar-33784420/';
+if(LINKEDIN){['cLinked','fLinked'].forEach(id=>{const a=$(id);if(a){a.href=LINKEDIN;a.hidden=false}})}
+/* ---------- tabs, header, links ---------- */
+const top=$('top');
+const perEl=()=>{const p=$('pPer');return p&&p.offsetParent!==null&&getComputedStyle(p).position==='sticky'?p:null};
+const barH=()=>{const st=getComputedStyle(top).position==='sticky';let h=st?top.offsetHeight:0;const p=perEl();if(p)h+=p.offsetHeight+4;return h+8};
+const setH=()=>{document.documentElement.style.setProperty('--hdrH',(getComputedStyle(top).position==='sticky'?top.offsetHeight:0)+'px');document.documentElement.style.setProperty('--topH',barH()+'px')};
+let TAB='market';
+function setTab(t,focus){TAB=t;document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
+ $('panel-market').hidden=t!=='market';$('panel-public').hidden=t!=='public';
+ document.querySelectorAll('nav.lk').forEach(n=>n.hidden=n.dataset.for!==t);
+ try{const u=new URL(location.href);if(t==='market')u.searchParams.delete('tab');else u.searchParams.set('tab',t);history.replaceState(null,'',u)}catch(_){}
+ setH();window.scrollTo(0,0);window.dispatchEvent(new Event('scroll'));}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b&&b.dataset.tab!==TAB)setTab(b.dataset.tab)});
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setTab(TAB==='market'?'public':'market',true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=MAPS[TAB==='market'?'m':'p'];if(m&&m.dirty())m.reset()}});
+document.querySelectorAll('nav.lk a').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-barH(),behavior:'auto'});}));
+window.addEventListener('resize',setH);
+{const q=new URLSearchParams(location.search).get('tab');if(q==='public')setTab('public');else setH();}
+
+/* entrance motion, chart-grow-in DOM layer v1.0 */
+const GROW=(function(){
+ const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ const OFF=/[?&]motion=off\b/.test(location.search)||!window.requestAnimationFrame;
+ const calm=()=>OFF||(mq&&mq.matches);
+ const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,4);
+ const REVEAL='.kpi, table tbody tr, .tl li, .fir .card, .src li, .row';
+ const BARS='.fl';
+ const NUMS='.bv bdi.n';
+ const D={items:[],armed:false,raf:0,iv:0,gap:55,row:520,bar:1000,num:1000,beat:150};
+ function tween(it,ms,fn,end){let t0=null;const f=ts=>{if(it.done)return;if(t0===null)t0=ts;const x=Math.min(1,(ts-t0)/ms);if(x<1){fn(ease(x));it.raf=requestAnimationFrame(f);}else{end();it.done=true;}};it.raf=requestAnimationFrame(f);}
+ const KIND={
+  reveal:{prep:it=>it.el.classList.add('mv-wait'),go:it=>{it.el.classList.add('mv-go');it.el.classList.remove('mv-wait');it.t2=setTimeout(()=>{it.el.classList.remove('mv-go');it.done=true;it.t2=0;},D.row+60);},end:it=>{it.el.classList.remove('mv-wait','mv-go');}},
+  bar:{prep:it=>{it.v=it.el.style.width;it.el.style.transition='none';it.el.style.width='0';},go:it=>{it.el.style.transition='width '+D.bar+'ms cubic-bezier(.22,.61,.36,1)';requestAnimationFrame(()=>{if(!it.done)it.el.style.width=it.v;});it.t2=setTimeout(()=>{it.el.style.transition='';it.done=true;it.t2=0;},D.bar+80);},end:it=>{it.el.style.transition='';it.el.style.width=it.v;}},
+  num:{prep:it=>{it.v=it.el.textContent;const m=/^(-?[\d,]+(?:\.\d+)?)(%?)$/.exec(it.v.trim());it.n=+m[1].replace(/,/g,'');it.dec=(m[1].split('.')[1]||'').length;it.suf=m[2];it.comma=/,/.test(m[1]);it.el.textContent=(0).toFixed(it.dec)+it.suf;},
+       go:it=>tween(it,D.num,k=>{const x=it.n*k;it.el.textContent=(it.comma?Math.round(x).toLocaleString('he-IL'):x.toFixed(it.dec))+it.suf;},()=>{it.el.textContent=it.v;}),end:it=>{it.el.textContent=it.v;}}
+ };
+ function fin(it){if(it.t1)clearTimeout(it.t1);if(it.t2)clearTimeout(it.t2);if(it.raf)cancelAnimationFrame(it.raf);it.t1=it.t2=0;try{KIND[it.k].end(it);}catch(_){}it.done=true;}
+ function check(){D.raf=0;if(!D.items.length)return;const vh=window.innerHeight||1,q=[];
+  D.items=D.items.filter(it=>{if(it.done)return false;if(it.started)return true;const r=it.el.getBoundingClientRect();if(!r.width&&!r.height)return true;if(r.bottom<0){fin(it);return false;}if(r.top<vh)q.push(it);return true;});
+  const groups=new Map();let nOther=0;
+  q.forEach(it=>{it.started=true;let d;
+   if(it.k==='reveal'){const p=it.el.parentElement;let gr=groups.get(p);if(!gr){gr={rank:Math.min(groups.size,3),n:0};groups.set(p,gr);}d=D.beat+gr.rank*80+Math.min(gr.n++,16)*D.gap;}
+   else d=D.beat+150+Math.min(nOther++,4)*70;
+   it.t1=setTimeout(()=>{it.t1=0;if(it.done)return;try{KIND[it.k].go(it);}catch(_){fin(it);}},d);});
+  if(!D.items.length&&D.iv){clearInterval(D.iv);D.iv=0;}}
+ const poke=()=>{if(!D.raf)D.raf=requestAnimationFrame(check);};
+ function finishAll(){D.items.forEach(fin);D.items=[];if(D.iv){clearInterval(D.iv);D.iv=0;}}
+ function armDom(){if(D.armed||calm())return;D.armed=true;
+  try{const seen=new Set();const take=(sel,k,ok)=>document.querySelectorAll(sel).forEach(el=>{if(seen.has(el)||(ok&&!ok(el)))return;seen.add(el);const it={el,k,started:false,done:false,t1:0,t2:0,raf:0};KIND[k].prep(it);D.items.push(it);});
+   take(NUMS,'num',el=>/^-?[\d,]+(?:\.\d+)?%?$/.test(el.textContent.trim()));
+   take(BARS,'bar',el=>!!el.style.width);
+   take(REVEAL,'reveal');
+  }catch(_){finishAll();return;}
+  window.addEventListener('scroll',poke,{passive:true});window.addEventListener('resize',poke);window.addEventListener('load',poke);
+  document.addEventListener('click',()=>setTimeout(poke,60),true);D.iv=setInterval(poke,700);check();}
+ if(mq){const on=()=>{if(mq.matches)finishAll();};if(mq.addEventListener)mq.addEventListener('change',on);else if(mq.addListener)mq.addListener(on);}
+ window.addEventListener('beforeprint',finishAll);
+ return {armDom,finishAll,D};
+})();
+window.CHART_GROW=GROW;
+GROW.armDom();
+}
+</script>
+</body>
+</html>
