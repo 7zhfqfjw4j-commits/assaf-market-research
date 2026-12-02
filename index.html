@@ -26,7 +26,7 @@ a{color:var(--br2)}
 .made{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--br2);text-align:right}
 .made sup,.foot sup{font-size:.75em;margin-inline-start:1px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
-.foot span:first-child{color:var(--br2);font-weight:600;letter-spacing:.06em}
+
 .pill{font-size:11px;border:1px solid var(--bd-control);border-radius:999px;padding:2px 9px;color:var(--ink2)}
 .tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
 .tab{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:6px 14px;min-height:34px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
@@ -173,12 +173,34 @@ bdi{unicode-bidi:isolate}
 @media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(560px,70vh)}.mlab{min-width:0;width:100%}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.8em}.dnote{padding-inline-start:0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--bd)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:11px}.stack tr.tot td{padding-inline-start:0}.stack tr.tot td::before{display:none}nav.lk a{font-size:12px;padding:3px 7px}.kv{font-size:18px}.kpi{padding:8px 10px}.tab{padding:6px 10px}}
 @media print{.top{position:static}nav.lk,.tabs{display:none}.panel[hidden]{display:block}}
+
+/* contact block: framed at top, bold at bottom */
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;padding:10px 16px;background:var(--card3);border:1px solid var(--br);border-inline-start:4px solid var(--br);border-radius:10px;font-size:13px}
+.cmade{font-weight:700;color:var(--br2);letter-spacing:.04em;font-size:14px}
+.cmade sup,.fcontact sup{font-size:.7em;margin-inline-start:1px}
+.csep{width:1px;height:20px;background:var(--bd)}
+.cl{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;min-height:28px}
+.cl i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.cl:hover,.cl:focus-visible{color:var(--br2);border-bottom-color:var(--br)}
+.foot{flex-direction:column;align-items:stretch}
+.fcontact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 18px;border:2px solid var(--br);border-radius:10px;background:var(--card3);font-size:15px;font-weight:700}
+.fcontact .cmade{font-size:17px}
+.fcontact .cl{color:var(--ink);font-weight:700}
+.fcontact .cl i{font-size:12.5px;font-weight:600}
+.fmeta{font-size:12px;color:var(--mut)}
+@media(max-width:600px){.csep{display:none}.contact,.fcontact{gap:6px 14px}}
+@media print{.contact,.fcontact{border-color:#8a6534}}
+
+.top .contact{margin:2px 0 8px;padding:6px 14px}
+
+.ci{width:18px;height:18px;flex:none;color:var(--br2)}.fcontact .ci{width:21px;height:21px}
 </style>
 </head>
 <body>
 <header class="top" id="top">
+  <div class="contact" aria-label="פרטי קשר"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="cLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div>
   <div class="tr1">
-    <div class="brand"><h1>שוק האופנה בישראל · 2025–2026</h1><div class="made" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></div></div>
+    <div class="brand"><h1>שוק האופנה בישראל · 2025–2026</h1></div>
     <span class="pill">מקורות פומביים · נכון ל-30.11.2026</span>
     <div class="tabs" role="tablist" aria-label="תצוגה">
       <button type="button" class="tab" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="true" data-tab="market">כלל השוק <span class="cnt">₪25 מיליארד</span></button>
@@ -321,7 +343,7 @@ bdi{unicode-bidi:isolate}
   <section id="p-src"><h3><span class="no">6</span>מקורות</h3><ol class="src" id="pSrc"></ol>
     <div class="note">אין כאן ייעוץ השקעות.</div></section>
 </div>
-<footer class="foot"><span lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span>שוק האופנה בישראל · מקורות פומביים · נכון ל-30.11.2026</span></footer>
+<footer class="foot"><div class="fcontact"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="fLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div><span class="fmeta">שוק האופנה בישראל · מקורות פומביים · נכון ל-30.11.2026</span></footer>
 </main>
 
 <script>
@@ -845,6 +867,9 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
 document.querySelectorAll('section').forEach(s=>{const m=s.innerHTML.match(/@@MAP:(\w)@@/);if(m)s.innerHTML=s.innerHTML.replace(m[0],mapHTML(m[1]));});
 initPublic();makeMap('m');makeMap('p');
 
+/* ---------- contact: LinkedIn shows only once a URL is set ---------- */
+const LINKEDIN='https://www.linkedin.com/in/assaf-shachar-33784420/';
+if(LINKEDIN){['cLinked','fLinked'].forEach(id=>{const a=$(id);if(a){a.href=LINKEDIN;a.hidden=false}})}
 /* ---------- tabs, header, links ---------- */
 const top=$('top');
 const perEl=()=>{const p=$('pPer');return p&&p.offsetParent!==null&&getComputedStyle(p).position==='sticky'?p:null};
