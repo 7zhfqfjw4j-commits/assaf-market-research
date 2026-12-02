@@ -36,7 +36,7 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0}
 .kpi{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
 .kpi b{display:block;font-size:22px;font-weight:600}
-.kpi b small{font-size:13px;font-weight:500;color:var(--ink2)}
+.kpi b small{display:block;font-size:12.5px;font-weight:500;color:var(--ink2);line-height:1.2}
 .kpi span{font-size:12px;color:var(--mut)}
 .cos{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2)}
 .cos i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
@@ -50,6 +50,15 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:26px;padding-top:14px;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
 @media(max-width:520px){h1{font-size:24px}.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:19px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.card.fo{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+.grid{grid-auto-rows:auto}
+.card{display:grid!important;grid-row:span 7;grid-template-rows:subgrid;row-gap:12px;justify-items:start}
+.card .kpis,.card .cos,.card .tabs{justify-self:stretch}
+.card p{align-self:start}
+.kpi{display:flex;flex-direction:column;justify-content:space-between;min-height:78px}
+.kpi b{white-space:nowrap;font-size:21px}
+.cos{align-content:start}
+.go{align-self:end}
+@media(max-width:520px){.kpi b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -61,27 +70,19 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
     <a class="card fa" href="fashion.html">
       <span class="tag">אופנה והלבשה</span>
       <h2>שוק האופנה בישראל</h2>
-      <p>פוקס, קסטרו-הודיס, דלתא מותגים וגולף מול שוק של כ-₪25 מיליארד בשנה.</p>
-      <div class="kpis">
-        <div class="kpi"><b class="n">~₪25<small> מיליארד</small></b><span>גודל השוק בשנה 🟠</span></div>
-        <div class="kpi"><b class="n">₪11.4<small> מיליארד</small></b><span>4 הקבוצות, 2025 🟢</span></div>
-        <div class="kpi"><b class="n">₪8.6<small> מיליארד</small></b><span>ר1–ר3 2026 🟢</span></div>
-      </div>
+      <p>4 קבוצות ציבוריות מול שוק הלבשה והנעלה של כ-₪25 מיליארד בשנה.</p>
+      <div class="kpis"><div class="kpi"><b class="n">~₪25<small> מיליארד</small></b><span>גודל שוק שנתי 🟡</span></div><div class="kpi"><b class="n">₪11.4<small> מיליארד</small></b><span>הכנסות 2025 🟢</span></div><div class="kpi"><b class="n">₪8.6<small> מיליארד</small></b><span>הכנסות ר1–ר3 2026 🟢</span></div></div>
       <div class="cos"><span><i style="background:#d2af7c"></i>פוקס</span><span><i style="background:#9dbde4"></i>קסטרו-הודיס</span><span><i style="background:#8fc897"></i>דלתא מותגים</span><span><i style="background:#d08ad8"></i>גולף</span></div>
-      <div class="tabs"><span>השוק כולו</span><span>החברות הציבוריות</span><span>מפה ומחוזות</span></div>
+      <div class="tabs"><span>השוק כולו</span><span>החברות הציבוריות</span><span>מפה וסנקי לפי מחוז</span></div>
       <span class="go">לדשבורד האופנה ←</span>
     </a>
     <a class="card fo" href="food.html">
       <span class="tag">מזון וקמעונאות</span>
       <h2>שוק המזון בישראל</h2>
-      <p>שופרסל, רמי לוי, יוחננוף, קרפור, ויקטורי וטיב טעם מול שוק של ₪75–80 מיליארד, כולל מכולות, אטליזים וירקניות.</p>
-      <div class="kpis">
-        <div class="kpi"><b class="n">₪75–80<small> מיליארד</small></b><span>גודל השוק בשנה 🟠</span></div>
-        <div class="kpi"><b class="n">₪35.1<small> מיליארד</small></b><span>6 הרשתות, 2025 🟢</span></div>
-        <div class="kpi"><b class="n">₪27.2<small> מיליארד</small></b><span>ר1–ר3 2026 🟢</span></div>
-      </div>
+      <p>6 רשתות ציבוריות מול שוק מזון של ₪75–80 מיליארד בשנה.</p>
+      <div class="kpis"><div class="kpi"><b class="n">₪75–80<small> מיליארד</small></b><span>גודל שוק שנתי 🟠</span></div><div class="kpi"><b class="n">₪35.1<small> מיליארד</small></b><span>הכנסות 2025 🟢</span></div><div class="kpi"><b class="n">₪27.2<small> מיליארד</small></b><span>הכנסות ר1–ר3 2026 🟢</span></div></div>
       <div class="cos"><span><i style="background:#f07167"></i>שופרסל</span><span><i style="background:#5b9cf5"></i>רמי לוי</span><span><i style="background:#f2c14e"></i>יוחננוף</span><span><i style="background:#3fc1b0"></i>קרפור</span><span><i style="background:#b18cf2"></i>ויקטורי</span><span><i style="background:#a8d45e"></i>טיב טעם</span></div>
-      <div class="tabs"><span>השוק כולו</span><span>הרשתות הציבוריות</span><span>מפה, סנקי ופיצול אזורי</span></div>
+      <div class="tabs"><span>השוק כולו</span><span>החברות הציבוריות</span><span>מפה וסנקי לפי מחוז</span></div>
       <span class="go">לדשבורד המזון ←</span>
     </a>
   </div>
