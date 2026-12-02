@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שוק המזון בישראל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics-desk review of the food retail market, fact separated from reading
+   IDEA: one review sheet, two lenses (whole market / public groups) with the same skeleton
+   ORDER: KPIs -> map -> charts -> tables -> context -> sources
+   COLOUR and TYPE: M&A Cockpit tokens (design-system v1.6), IBM Plex Sans Hebrew */
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--rail:#1f2833;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--vio:#d08ad8;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--ok-tint:rgba(143,200,151,.18);--bad-tint:rgba(234,158,142,.18);--warn-tint:rgba(224,176,96,.18);--info-tint:rgba(157,189,228,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--topH,64px);background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tab .cnt{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:8px max(3vw,12px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:17px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--br2);text-align:right}
+.made sup,.foot sup{font-size:.75em;margin-inline-start:1px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+
+.pill{font-size:11px;border:1px solid var(--bd-control);border-radius:999px;padding:2px 9px;color:var(--ink2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:6px 14px;min-height:34px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+.tab .cnt{font-size:11px;font-weight:500;opacity:.8}
+nav.lk{display:flex;flex-wrap:wrap;gap:4px;max-width:1500px;margin:6px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:3px 9px;min-height:28px;display:inline-flex;align-items:center;gap:5px}
+nav.lk a i{font-style:normal;font-size:11px;color:var(--mut)}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+nav.lk .sep{width:1px;background:var(--bd);margin:3px 4px}
+/* page */
+main{max-width:1500px;margin:0 auto;padding:18px max(3vw,12px) 48px}
+.panel[hidden]{display:none}
+.lead{margin-bottom:14px}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2);letter-spacing:.02em}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:86ch;margin:0;font-size:14.5px}
+.legendc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.warn{border-top-color:var(--warn)}.kpi.info{border-top-color:var(--info)}
+.kl{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:11px;color:var(--mut)}
+.perbar{position:sticky;top:var(--hdrH,60px);z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.perbar .mlab{min-width:0}.psep{width:1px;height:22px;background:var(--bd);margin:0 6px}.plab{margin-inline-start:auto;font-size:12.5px;color:var(--ink2)}.plab b{color:var(--br2)}
+td.selc{background:var(--br-tint);font-weight:700}
+.ml b.na{color:var(--mut);font-weight:500;font-size:11px}
+.part{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px}
+section h3{font-size:18px;font-weight:600;color:var(--br2);margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+section h3 .no{font-size:12px;font-weight:600;color:var(--mut)}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:100ch}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.charts.c3{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:11.5px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:11px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.4em;gap:8px;align-items:center;margin:7px 0;font-size:12.5px}
+.trk{height:14px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;background:var(--br)}
+.fl.ok{background:var(--ok)}.fl.bad{background:var(--bad)}.fl.mut{background:var(--bd-control)}.fl.info{background:var(--info)}.fl.warn{background:var(--warn)}.fl.vio{background:var(--vio)}
+.bv{text-align:end;font-weight:600}
+.dv{display:grid;grid-template-columns:1fr 1fr;height:14px;background:var(--track);border-radius:4px}
+.dv>div{display:flex;height:100%}.dv>div:first-child{justify-content:flex-end}
+.note{font-size:11px;color:var(--mut);margin-top:6px}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.tables{display:grid;gap:16px}
+.tw h4{font-size:14px;font-weight:600;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:11px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:7px 8px;border-bottom:1px solid var(--bd)}
+td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+/* rule: a header aligns with its own column; numeric columns align left in RTL, header and cells alike */
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+.kvt th[scope=row]{width:10em;background:transparent;font-size:12px;color:var(--ink2);vertical-align:top}
+.up{color:var(--ok)}.dn{color:var(--bad)}.na{color:var(--mut)}
+.scroll{overflow-x:auto}
+.ctx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 12px;position:relative}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.fir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px;border-inline-start:3px solid var(--info)}
+.card.f{border-inline-start-color:var(--ok)}.card.r{border-inline-start-color:var(--warn)}
+.tag{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;display:inline-block;margin-bottom:4px}
+.tag.f{background:var(--ok-tint);color:var(--ok)}.tag.i{background:var(--info-tint);color:var(--info)}.tag.r{background:var(--warn-tint);color:var(--warn)}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{font:inherit;font-size:12.5px;color:var(--ink2);background:var(--card3);border:1px solid var(--bd-control);border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer}
+.chip:hover{border-color:var(--br);color:var(--br2)}
+.chip[aria-pressed=true]{background:var(--br);color:var(--onbr);border-color:var(--br)}
+.chip[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.chip.rst{border-style:dashed}
+.cn{font-size:11px;opacity:.85}
+tr[hidden]{display:none}
+/* map */
+.maphead{font-size:clamp(16px,1.8vw,20px);font-weight:600;margin:2px 0 12px;text-wrap:balance}
+.mctl{display:grid;gap:6px;margin-bottom:14px;padding:10px 12px;background:var(--card3);border:1px solid var(--bd);border-radius:8px}
+.mgrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mlab{font-size:11.5px;color:var(--mut);min-width:6em}
+.mchips{margin:0}
+.mapwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start}
+.mapcol{display:flex;flex-direction:column;align-items:center}
+.mapfig{position:relative;height:min(660px,78vh);aspect-ratio:170.5/400;max-width:100%}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mlbls{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;line-height:1.2;text-align:center;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.ml b{display:block;font-size:13px;font-weight:600;font-feature-settings:"tnum" 1,"lnum" 1}
+.ml.sea{color:var(--ink2)}
+.dist{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:fill .25s}
+.dist:hover,.dist:focus-visible{stroke:var(--br2);stroke-width:1.3}
+.dist.sel{stroke:var(--br2);stroke-width:1.8}
+.lead-ln{stroke:var(--mut);stroke-width:.4;stroke-dasharray:1.2 1}
+.dot{fill:var(--br)}
+.mapfig.armed .dist{fill-opacity:0}.mapfig.armed .dot,.mapfig.armed .pie,.mapfig.armed .ml{opacity:0}
+.mapfig.go .dist{fill-opacity:1;transition:fill-opacity .7s cubic-bezier(.22,.61,.36,1)}
+.mapfig.go .dot{opacity:1;transition:opacity .5s}
+.mapfig.go .pie{opacity:1;transition:opacity .6s}
+.mapfig.go .ml{opacity:1;transition:opacity .5s}
+.pie{transform-box:fill-box;transform-origin:center}
+.tick{position:absolute;transform:translate(-50%,-50%);width:72px;pointer-events:none}
+.tick .tr{position:relative;height:16px;border-bottom:1.5px solid var(--bd-control)}
+.tick .tr i{position:absolute;bottom:-1px;width:1px;height:6px;background:var(--bd-control)}
+.tick .tr i.mid{height:10px;background:var(--ink2)}
+.tick .mk{position:absolute;bottom:-5px;width:10px;height:10px;border-radius:50%;transform:translateX(50%);border:2px solid var(--card)}
+.tick .na{font-size:11px;color:var(--mut);text-align:center;border:1px dashed var(--bd-control);border-radius:4px;padding:1px 4px;background:var(--card)}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:11.5px;color:var(--ink2);margin-bottom:10px}
+.mlegend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:-2px;border:1px solid var(--bd)}
+.mlegend .ramp{display:inline-flex;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.mlegend .ramp span{width:22px;height:10px}
+.side h4{margin:0 0 6px;font-size:14px}
+.side h5{margin:8px 0 6px;font-size:13px;font-weight:600}
+.mpick{margin-top:12px}
+/* decorations on the map never swallow a click on the district under them */
+.dot,.pie,.lead-ln{pointer-events:none}
+.rsel{margin:0 0 14px;border-color:var(--br);border-inline-start:3px solid var(--br)}
+.rsel h4{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.mpick .box h4{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mhow{margin-top:14px;font-size:12.5px;color:var(--ink2)}
+.mhow summary{cursor:pointer;color:var(--br2);font-weight:600;min-height:32px;display:flex;align-items:center}
+.mhow li{margin-bottom:4px}
+.sk{position:relative;height:380px}
+.sk svg{position:absolute;inset:0;width:100%;height:100%}
+.skl{position:absolute;font-size:11.5px;transform:translateY(-50%);white-space:nowrap;color:var(--ink)}
+.skl b{font-weight:600;font-feature-settings:"tnum" 1}
+.mtrk{height:18px}
+.fl.stk{background:none;overflow:hidden}
+.segs{display:flex;height:100%;width:100%}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;min-width:0;border-inline-start:1px solid var(--card)}
+.seg:first-child{border:0}
+.seg i{font-style:normal;font-size:11px;font-weight:600;color:var(--onbr);font-feature-settings:"tnum" 1}
+.mrow{cursor:pointer;border-radius:4px}.mrow:hover{background:var(--br-wash)}.mrow.sel>span:first-child{color:var(--br2);font-weight:700}
+.dnote{margin:-5px 0 4px;padding-inline-start:10.5em}
+bdi{unicode-bidi:isolate}
+.mv-wait{opacity:0!important;transform:translateY(14px)!important}
+.mv-go{transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)!important}
+@media(max-width:900px){.perbar{position:static}.top{position:static}.tabs{margin-inline-start:0}}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(560px,70vh)}.mlab{min-width:0;width:100%}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.8em}.dnote{padding-inline-start:0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--bd)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:11px}.stack tr.tot td{padding-inline-start:0}.stack tr.tot td::before{display:none}nav.lk a{font-size:12px;padding:3px 7px}.kv{font-size:18px}.kpi{padding:8px 10px}.tab{padding:6px 10px}}
+@media print{.top{position:static}nav.lk,.tabs{display:none}.panel[hidden]{display:block}}
+
+/* contact block: framed at top, bold at bottom */
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;padding:10px 16px;background:var(--card3);border:1px solid var(--br);border-inline-start:4px solid var(--br);border-radius:10px;font-size:13px}
+.cmade{font-weight:700;color:var(--br2);letter-spacing:.04em;font-size:14px}
+.cmade sup,.fcontact sup{font-size:.7em;margin-inline-start:1px}
+.csep{width:1px;height:20px;background:var(--bd)}
+.cl{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;min-height:28px}
+.cl i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.cl:hover,.cl:focus-visible{color:var(--br2);border-bottom-color:var(--br)}
+.foot{flex-direction:column;align-items:stretch}
+.fcontact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 18px;border:2px solid var(--br);border-radius:10px;background:var(--card3);font-size:15px;font-weight:700}
+.fcontact .cmade{font-size:17px}
+.fcontact .cl{color:var(--ink);font-weight:700}
+.fcontact .cl i{font-size:12.5px;font-weight:600}
+.fmeta{font-size:12px;color:var(--mut)}
+@media(max-width:600px){.csep{display:none}.contact,.fcontact{gap:6px 14px}}
+@media print{.contact,.fcontact{border-color:#8a6534}}
+
+.top .contact{margin:2px 0 8px;padding:6px 14px}
+
+.ci{width:18px;height:18px;flex:none;color:var(--br2)}.fcontact .ci{width:21px;height:21px}
+/* food dashboard: series colours, one per chain and per category (min distance checked by the gate) */
+:root{--oth:#76808e;--c-groc:#d2af7c;--c-meat:#e3645a;--c-veg:#7ccf8a;--c-sh:#f07167;--c-rl:#5b9cf5;--c-yo:#f2c14e;--c-ca:#3fc1b0;--c-vi:#b18cf2;--c-tt:#a8d45e}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:0;border:1px solid rgba(0,0,0,.25)}
+.perbar{flex-direction:column;align-items:stretch}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fchip[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.fchip[aria-pressed=true]{background:var(--card2);color:var(--ink);border-color:var(--br)}
+.perbar .chip{min-height:30px;padding:3px 11px}
+/* two-row selector: sticky only where it stays under a quarter of the viewport */
+@media (max-height:999px){.perbar{position:static}}
+
+/* sector switcher: two separate dashboards, one site */
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+</style>
+</head>
+<body>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>שוק האופנה</a><a class="sx sx-fo" href="food.html" aria-current="page"><i aria-hidden="true"></i>שוק המזון</a><a class="sx sx-home" href="index.html">← אינדקס</a></nav>
+
+<header class="top" id="top">
+  <div class="contact" aria-label="פרטי קשר"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="cLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div>
+  <div class="tr1">
+    <div class="brand"><h1>שוק המזון בישראל · 2025–2026</h1></div>
+    <span class="pill">מקורות פומביים · נכון ל-02.12.2026</span>
+    <div class="tabs" role="tablist" aria-label="תצוגה">
+      <button type="button" class="tab" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="true" data-tab="market">כלל השוק <span class="cnt">~₪78 מיליארד</span></button>
+      <button type="button" class="tab" role="tab" id="tab-public" aria-controls="panel-public" aria-selected="false" tabindex="-1" data-tab="public">רשתות ציבוריות <span class="cnt">6 רשתות</span></button>
+    </div>
+  </div>
+  <nav class="lk" data-for="market" aria-label="ניווט: כלל השוק">
+    <a href="#m-map"><i>1</i>מפה</a><a href="#m-struct"><i>2</i>קטגוריות ופרטי מול רשתות</a><a href="#m-chan"><i>3</i>ערוצים</a><a href="#m-pub"><i>4</i>רשתות</a><a href="#m-price"><i>5</i>מחיר מול כמות</a><a href="#m-pos"><i>6</i>נקודות מכירה</a><span class="sep"></span><a href="#m-tables"><i>7</i>טבלאות</a><a href="#m-context"><i>8</i>הקשר</a><a href="#m-src"><i>9</i>מקורות</a>
+  </nav>
+  <nav class="lk" data-for="public" aria-label="ניווט: רשתות ציבוריות" hidden>
+    <a href="#p-map"><i>1</i>מפה</a><a href="#p-fin"><i>2</i>הכנסות ורווח</a><a href="#p-stores"><i>3</i>סניפים ותפוקה</a><a href="#p-ops"><i>4</i>יעילות ותפעול</a><span class="sep"></span><a href="#p-tables"><i>5</i>טבלאות</a><a href="#p-context"><i>6</i>הקשר</a><a href="#p-src"><i>7</i>מקורות</a>
+  </nav>
+</header>
+<main>
+<div class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market">
+  <div class="lead">
+    <div class="eyebrow">כלל השוק · קמעונאות מזון לבית</div>
+    <h2>שוק של ₪75–80 מיליארד: כ-60% עובר דרך הרשתות, וכ-40% דרך מכולות, אטליזים, ירקניות ושווקים</h2>
+    <p>שלוש קטגוריות: מכולת כללי, בשר ועוף, ירקות ופירות. בכל אחת יש פיצול בין פרטי לרשתות. כל מספר מסומן במקורו ובתאריך הפרסום. "—" = לא נמצא נתון. אין גוף שמפרסם את כלל השוק, ולכן חלק מהחלוקות הן חישוב שלי, מסומן 🟠 או 🔴.</p>
+    <div class="legendc"><span>🟢 ודאי ≥95%</span><span>🟡 סביר מאוד</span><span>🟠 השערה מנומקת</span><span>🔴 ניחוש</span></div>
+  </div>
+  <div class="band" id="kpis"></div>
+
+  <div class="part"><b>נתונים</b><span>מפה וגרפים</span></div>
+  <section id="m-map"><h3><span class="no">1</span>מפת השוק לפי מחוז</h3>@@MAP:m@@</section>
+  <section id="m-struct"><h3><span class="no">2</span>שלוש קטגוריות, פרטי מול רשתות</h3>
+    <p class="sub">גודל הקטגוריה = ₪78 מיליארד × חלקה בסל המזון לבית (משרד החקלאות, לפי סקר הוצאות משק הבית 2021). 🟠</p>
+    <div class="charts">
+      <div class="box"><h4>גודל קטגוריה</h4><div class="u">₪ מיליארד בשנה</div><div id="catSize"></div><div class="cap">מכולת = 55, בשר ועוף = 17, ירקות ופירות טריים = 15, מתוך 87% מסל המזון שנקנה לבית. ארוחות בחוץ (13%) לא כלולות. חישוב שלי. 🟠</div></div>
+      <div class="box"><h4>רשתות מול פרטי, לפי קטגוריה</h4><div class="u">% מהמכירות בקטגוריה</div><div id="catSplit"></div><div class="cap">מכולת: סטורנקסט 2018 🟡 · ירקות: RIA משרד החקלאות 2019, נתוני 2016 🟡 · בשר: אין נתון רשמי, השערה שלי 🔴</div></div>
+    </div></section>
+  <section id="m-chan"><h3><span class="no">3</span>ערוצי המכירה בכל קטגוריה</h3>
+    <p class="sub">הנתונים מתקופות שונות ובהגדרות שונות. בכל תרשים הסכום הוא 100% של הקטגוריה עצמה.</p>
+    <div class="charts">
+      <div class="box"><h4>מכולת כללי: ערוצים</h4><div class="u">% ממכר מוצרי הצריכה</div><div id="chGroc"></div><div class="cap">סטורנקסט 2018, מתוך דוח תקופתי של חברה ציבורית. 🟡</div></div>
+      <div class="box"><h4>ירקות ופירות: איפה משקי הבית קונים</h4><div class="u">% מרכישות משקי הבית</div><div id="chVeg"></div><div class="cap">RIA פערי כוח בשיווק פירות וירקות, 06.2019, נתוני 2016. השוק המוסדי (15%) הוצא וחושב מחדש. 🟡</div></div>
+      <div class="box"><h4>בשר ועוף: ערוצים</h4><div class="u">% מהמכירות לבית</div><div id="chMeat"></div><div class="cap">אין מקור פומבי לנתח האטליזים. ההשערה נשענת על נתח הרשתות במכולת (63%). 🔴</div></div>
+      <div class="box"><h4>אונליין מול חנויות, כלל השוק</h4><div class="u">₪ מיליארד בשנה · % מ-₪78 מיליארד</div><div id="mOnl"></div><div class="cap">שיעור 5%–7% לפי ד"ר חזי גור מזרחי, מעריב 10.2025; נלקח האמצע, 6%. 🟠</div></div>
+      <div class="box"><h4>סל המזון של משק הבית</h4><div class="u">% מההוצאה על מזון, ₪2,824 בחודש</div><div id="basket"></div><div class="cap">משרד החקלאות, סקירת שוק בשר הבקר, 05.2024, לפי סקר הוצאות משק הבית 2021. 🟢</div></div>
+    </div></section>
+  <section id="m-pub"><h3><span class="no">4</span>הרשתות הציבוריות</h3>
+    <p class="sub">תמונה מלאה של שש הרשתות, עם סינון ובורר תקופה, נמצאת בטאב "רשתות ציבוריות".</p>
+    <div class="charts">
+      <div class="box"><h4>הכנסות, 9 חודשים 2026</h4><div class="u">₪ מיליון</div><div id="rev"></div><div class="cap">דוחות רבעוניים. שופרסל כוללת פארם ונדל"ן; טיב טעם כוללת מגזר סחר; קרפור = מגזר המזון של אלקטרה צריכה. 🟢</div></div>
+      <div class="box"><h4>סניפים לפי רשת</h4><div class="u">בדיווח האחרון</div><div id="posBars"></div><div class="cap">דוחות החברות, 03.2026–11.2026. שופרסל כוללת סניפי פארם. 🟢</div></div>
+    </div></section>
+  <section id="m-price"><h3><span class="no">5</span>מחיר מול כמות</h3>
+    <p class="sub">סטורנקסט מודדת את מכירות מוצרי הצריכה בקופות. מאז המחצית השנייה של 2024 שופרסל ורמי לוי לא משדרות לה נתונים, ולכן הכיסוי חלקי.</p>
+    <div class="charts">
+      <div class="box"><h4>2025 מול 2024</h4><div class="u">% שינוי</div><div id="pq"></div><div class="cap">סטורנקסט דרך כלכליסט, 2026. ערך ≈ מחיר + כמות. 🟡</div></div>
+      <div class="box"><h4>מכירות מזון לפי רבעון</h4><div class="u">% מול הרבעון המקביל</div><div id="pqQ"></div><div class="cap">רבעונים 2025: ד"ר חזי גור מזרחי, מעריב 07.04.2026 ("פדיון המזון", המקור לא צוין) 🟡. 2026 ושורות הסיכום: סטורנקסט דרך כלכליסט (06.2026, 07.2026) 🟢.</div></div>
+    </div></section>
+  <section id="m-pos"><h3><span class="no">6</span>נקודות מכירה פרטיות</h3>
+    <p class="sub">ספירה רשמית של מכולות, אטליזים וירקניות אין. מדריך D&B (דנסגייד) הוא הרשימה הפומבית היחידה עם פילוח אזורי, והוא סופר עסקים רשומים, לא כל נקודת מכירה.</p>
+    <div class="charts">
+      <div class="box"><h4>סופרמרקטים ומכולות לפי אזור</h4><div class="u">עסקים רשומים במדריך</div><div id="dnbReg"></div><div class="cap">D&B, 12.2026. אזורי D&B אינם מחוזות הלמ"ס. "שאר" = 7,463 פחות סכום האזורים (חישוב שלי). 🟡</div></div>
+      <div class="box"><h4>לפי סוג עסק</h4><div class="u">עסקים רשומים במדריך</div><div id="dnbType"></div><div class="cap">D&B, 12.2026. עסק יכול להופיע ביותר מסוג אחד, ולכן הסכום גבוה מ-7,463. 🟡</div></div>
+    </div>
+    <div class="band" id="posK" style="margin:14px 0 0"></div></section>
+
+  <div class="part"><b>טבלאות</b><span>הפירוט המלא מאחורי הגרפים</span></div>
+  <section id="m-tables"><h3><span class="no">7</span>טבלאות נתונים</h3>
+    <div class="tables">
+      <div class="tw"><h4>אטלס הקטגוריות</h4><div class="chips" id="fam" role="group" aria-label="סינון לפי משפחה"></div>
+        <div class="scroll"><table class="stack"><thead><tr><th>קטגוריה</th><th>גודל ושנה</th><th>מגמה</th><th>שחקנים וסימנים</th><th>ביטחון</th></tr></thead><tbody id="catt"></tbody><tfoot><tr class="tot"><td colspan="5" id="cattF"></td></tr></tfoot></table></div><div class="note" id="famN"></div></div>
+      <div class="tw"><h4>2026 רבעון אחר רבעון, שינוי בהכנסות מול הרבעון המקביל</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">רבעון 1</th><th class="num">רבעון 2</th><th class="num">רבעון 3</th><th class="num">חנויות זהות ר3</th></tr></thead><tbody id="q26"></tbody></table></div>
+        <div class="note">פסח 2026 נפל ברבעון 1, ב-2025 התחלק בין רבעון 1 ל-2, ולכן רבעון 1 חזק ורבעון 2 חלש. רבעון 4 2026 טרם פורסם.</div></div>
+      <div class="tw"><h4>סניפים לפי רשת</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">סניפים</th><th>נכון ל</th><th>פורמטים והערות</th></tr></thead><tbody id="posT"></tbody></table></div></div>
+    </div></section>
+
+  <div class="part"><b>הקשר</b><span>הגדרות, סימנים, זעזועים וקריאה</span></div>
+  <section id="m-context"><h3><span class="no">8</span>הקשר והערות</h3>
+    <div class="ctx">
+      <div class="box"><h4>מה השוק מכיל</h4><table class="kvt"><tbody id="scope"></tbody></table></div>
+      <div class="box"><h4>מה ידוע על השוק הפרטי</h4><table class="kvt"><tbody id="posAll"></tbody></table></div>
+      <div class="box"><h4>סימנים מהשטח</h4><table class="kvt"><tbody id="chs"></tbody></table></div>
+      <div class="box"><h4>מחיר וכמות: פירוט</h4><table class="kvt"><tbody id="pqT"></tbody></table></div>
+      <div class="box"><h4>מה מניע את הרשתות</h4><table class="kvt"><tbody id="drv"></tbody></table></div>
+      <div class="box"><h4>פערי נתונים ובדיקה</h4><table class="kvt"><tbody id="gaps"></tbody></table></div>
+    </div>
+    <h4 style="margin:18px 0 10px">זעזועים ורגולציה</h4><ol class="tl" id="tl"></ol>
+    <h4 style="margin:18px 0 10px">קריאה: עובדה, פרשנות, סיכון</h4><div class="fir" id="fir"></div></section>
+
+  <div class="part"><b>מקורות</b><span>עם תאריך פרסום</span></div>
+  <section id="m-src"><h3><span class="no">9</span>מקורות</h3><ol class="src" id="src"></ol>
+    <div class="note">אין כאן ייעוץ השקעות. נתוני סטורנקסט, Euromonitor ו-CofaceBDi בתשלום לא נקראו.</div></section>
+</div>
+
+<div class="panel" id="panel-public" role="tabpanel" aria-labelledby="tab-public" hidden>
+  <div class="lead">
+    <div class="eyebrow">רשתות ציבוריות · שופרסל, רמי לוי, יוחננוף, קרפור, ויקטורי, טיב טעם</div>
+    <h2>שש רשתות מדווחות: כ-₪27 מיליארד הכנסות בתשעת החודשים של 2026. שופרסל מאבדת מכירות, רמי לוי ויוחננוף צומחות מסניפים חדשים</h2>
+    <p>בורר הרשתות קובע אילו רשתות נכנסות לכל גרף, טבלה, סכום ומפה בטאב. בורר התקופה קובע שנה ורבעון. תקופה שלא פורסם בה נתון מוצגת "אין נתון", ואז אין סכום. ההכנסות כוללות פעילות שאינה מזון (פארם, נדל"ן, סחר), ולכן אינן נתח שוק נקי.</p>
+    <div class="legendc"><span>🟢 ודאי ≥95%</span><span>🟡 סביר מאוד</span><span>🟠 השערה מנומקת</span><span>🔴 ניחוש</span></div>
+  </div>
+  <div class="perbar" id="pPer" role="group" aria-label="רשתות ותקופה"></div>
+  <div class="band" id="pKpis"></div>
+
+  <div class="part"><b>נתונים</b><span>מפה וגרפים</span></div>
+  <section id="p-map"><h3><span class="no">1</span>מפת הרשתות לפי מחוז</h3><p class="sub">תקופה: <b class="perlab"></b> · רשתות: <b class="sellab"></b></p>@@MAP:p@@</section>
+  <section id="p-fin"><h3><span class="no">2</span>הכנסות, רווח וצמיחה</h3>
+    <p class="sub">תקופה: <b class="perlab"></b> · רשתות: <b class="sellab"></b>. * = רבעון שחושב מסכום מצטבר מדווח.</p>
+    <div class="charts">
+      <div class="box"><h4>הכנסות</h4><div class="u">₪ מיליון</div><div id="pRev"></div><div class="cap">דוחות רבעוניים ושנתיים, 2025–2026. 🟢</div></div>
+      <div class="box"><h4>רווח נקי</h4><div class="u">₪ מיליון</div><div id="pNet"></div><div class="cap">דוחות החברות. ימין = רווח · שמאל = הפסד. קרפור לא מפרסמת רווח נקי לכל רבעון. 🟢</div></div>
+      <div class="box"><h4>צמיחת הכנסות</h4><div class="u">% מול אותה תקופה בשנה הקודמת</div><div id="pGr"></div><div class="cap">2026: חישוב מהדוחות. 2025: שנתי מול 2024, כפי שפורסם. 🟢</div></div>
+      <div class="box"><h4>שיעור רווח נקי</h4><div class="u">% מההכנסות בתקופה</div><div id="pMar"></div><div class="cap">רווח נקי חלקי הכנסות (חישוב שלי). 🟢</div></div>
+    </div></section>
+  <section id="p-stores"><h3><span class="no">3</span>סניפים ותפוקה</h3>
+    <p class="sub">תקופה: <b class="perlab"></b>. ספירת סניפים מתפרסמת רק בחלק מהרבעונים; מוצגת הספירה האחרונה שפורסמה עד סוף התקופה, באותה שנה.</p>
+    <div class="charts">
+      <div class="box"><h4>סניפים בסוף התקופה</h4><div class="u">ספירה אחרונה שפורסמה</div><div id="pPos"></div><div class="cap">שופרסל כוללת סניפי פארם. רמי לוי: דיסקאונט ושכונה, בלי גוד פארם וסטוק. 🟢</div></div>
+      <div class="box"><h4>הכנסה לסניף</h4><div class="u">₪ מיליון לסניף בתקופה</div><div id="pRps"></div><div class="cap">הכנסות חלקי סניפים (חישוב שלי). ההכנסות כוללות אונליין ופעילות שאינה מזון. 🟠</div></div>
+      <div class="box"><h4>חנויות זהות, רבעון 3 2026</h4><div class="u">% מול רבעון 3 2025</div><div id="pSss"></div><div class="cap">דוחות החברות, 11.2026. לא משתנה עם בורר התקופה. 🟢</div></div>
+    </div></section>
+
+  <section id="p-ops"><h3><span class="no">4</span>יעילות ותפעול</h3>
+    <p class="sub">הנתון האחרון שפורסם לכל רשת, לרוב רבעון 3 2026. לא משתנה עם בורר התקופה, כן משתנה עם בורר הרשתות. כל ערך מסומן בתאריך ובביטחון; 🟠 = חישוב שלי או נתון ישן. ההגדרות שונות בין הרשתות, ולכן ההשוואה זהירה.</p>
+    <div class="charts">
+      <div class="box"><h4>מכירות למ"ר</h4><div class="u">₪ אלף למ"ר נטו, בקצב שנתי</div><div id="oSpy"></div><div class="cap">רבעוני × 4 כשהרשת מדווחת רבעוני. שופרסל מדווחת בהגדרה אחרת (5,892 ₪ ברבעון 3), שאינה בת השוואה. 🟠</div></div>
+      <div class="box"><h4>שטח מסחר</h4><div class="u">אלף מ"ר נטו</div><div id="oSqm"></div><div class="cap">שופרסל כוללת זכיינות; טיב טעם 2024, ברוטו. 🟡</div></div>
+      <div class="box"><h4>מועסקים</h4><div class="u">עובדים</div><div id="oEmp"></div><div class="cap">שופרסל וקרפור: עובדי סניפים (שופרסל גם מטה); רמי לוי: קמעונאות בלי קבלן; יוחננוף: ויקיפדיה. 🟡</div></div>
+      <div class="box"><h4>מכירות לעובד סניף</h4><div class="u">₪ אלף ברבעון 3 2026</div><div id="oSpe"></div><div class="cap">Bizportal 30.11.2026 לשופרסל, רמי לוי וקרפור; ויקטורי חישוב שלי על כלל העובדים. 🟠</div></div>
+      <div class="box"><h4>שכר כחלק מהמכירות</h4><div class="u">% · רבעון 3 2026</div><div id="oPay"></div><div class="cap">הוצאות שכר קמעונאי כולל קבלן חלקי מכירות הקמעונאות. רק 3 רשתות מפרסמות שכר. 🟡</div></div>
+      <div class="box"><h4>שיעור רווח גולמי</h4><div class="u">% מההכנסות</div><div id="oGm"></div><div class="cap">טיב טעם כוללת מגזר סחר; קרפור רבעון 1. 🟢</div></div>
+      <div class="box"><h4>הוצאות תפעול</h4><div class="u">% מההכנסות · מכירה, שיווק, הנהלה</div><div id="oOpex"></div><div class="cap">שופרסל ורמי לוי מדווחות; השאר = רווח גולמי פחות רווח תפעולי (חישוב). 🟠</div></div>
+      <div class="box"><h4>EBITDA</h4><div class="u">% מההכנסות</div><div id="oEb"></div><div class="cap">כולל השפעת IFRS16 (שכירות). קרפור בנטרול IFRS16 בלבד, ולכן לא הוצגה. 🟡</div></div>
+    </div>
+    <h4 style="margin:20px 0 6px">אונליין: כמה מהמכירות של הרשתות עובר דרך האתר</h4>
+    <div class="band" id="oOnlK" style="margin:8px 0 14px"></div>
+    <div class="charts">
+      <div class="box"><h4>שיעור האונליין מהמכירות</h4><div class="u">% · כפי שכל רשת מדווחת</div><div id="oOnl"></div><div class="cap">שופרסל ורמי לוי רבעון 3 2026; ויקטורי 9 חודשים; טיב טעם מחצית 1, לפי המנכ"ל. יוחננוף וקרפור לא מפרסמות. 🟡</div></div>
+      <div class="box"><h4>מכירות אונליין ברבעון 3 2026</h4><div class="u">₪ מיליון · אומדן</div><div id="oOnlM"></div><div class="cap">השיעור כפול הבסיס שהרשת מדווחת עליו: רמי לוי מכירות קמעונאות; טיב טעם מגזר קמעונאות; שופרסל וויקטורי הכנסות. שופרסל 2025 בפועל: ₪2.73 מיליארד, 18.2%. 🟠</div></div>
+    </div>
+    <div class="tables" style="margin-top:16px">
+      <div class="tw"><h4>תמונה תפעולית לפי רשת</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">שטח נטו, אלף מ"ר</th><th class="num">עובדים</th><th class="num">שכר ברבעון 3, ₪ מיליון</th><th class="num">רווח תפעולי</th><th class="num">אונליין</th><th class="num">מותג פרטי</th></tr></thead><tbody id="oT"></tbody></table></div>
+        <div class="note">סה"כ = סכום הרשתות שפרסמו; אחוזים = ממוצע פשוט 🔴.</div></div>
+      <div class="tw"><h4>הגדרות ומקור לכל רשת</h4><table class="kvt"><tbody id="oNotes"></tbody></table></div>
+    </div></section>
+
+  <div class="part"><b>טבלאות</b><span>הפירוט המלא מאחורי הגרפים</span></div>
+  <section id="p-tables"><h3><span class="no">5</span>טבלאות נתונים</h3>
+    <div class="tables">
+      <div class="tw"><h4>הכנסות לפי רבעון, ₪ מיליון</h4><div class="scroll"><table class="stack qt"><thead><tr><th>רשת</th><th class="num">ר1 2025</th><th class="num">ר2 2025</th><th class="num">ר3 2025</th><th class="num">ר4 2025</th><th class="num">ר1 2026</th><th class="num">ר2 2026</th><th class="num">ר3 2026</th><th class="num">ר4 2026</th><th class="num">סה"כ 2025</th><th class="num">2026 עד כה</th></tr></thead><tbody id="pQRev"></tbody></table></div><div class="note">מודגש = התקופה שנבחרה. * = נגזר מסכום מצטבר מדווח. סה"כ שנתי מוצג רק כשכל הרבעונים ידועים.</div></div>
+      <div class="tw"><h4>רווח נקי לפי רבעון, ₪ מיליון</h4><div class="scroll"><table class="stack qt"><thead><tr><th>רשת</th><th class="num">ר1 2025</th><th class="num">ר2 2025</th><th class="num">ר3 2025</th><th class="num">ר4 2025</th><th class="num">ר1 2026</th><th class="num">ר2 2026</th><th class="num">ר3 2026</th><th class="num">ר4 2026</th><th class="num">סה"כ 2025</th><th class="num">2026 עד כה</th></tr></thead><tbody id="pQNet"></tbody></table></div></div>
+      <div class="tw"><h4>2026 רבעון אחר רבעון, שינוי בהכנסות מול הרבעון המקביל</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">רבעון 1</th><th class="num">רבעון 2</th><th class="num">רבעון 3</th><th class="num">חנויות זהות ר3</th></tr></thead><tbody id="pQ26"></tbody></table></div>
+        <div class="note">פסח 2026 נפל ברבעון 1. רבעון 4 2026 טרם פורסם.</div></div>
+      <div class="tw"><h4>סניפים, דיווח אחרון</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">סניפים</th><th>נכון ל</th><th>פורמטים והערות</th></tr></thead><tbody id="pPosT"></tbody></table></div></div>
+      <div class="tw"><h4>סיכום התקופה שנבחרה: <span class="perlab"></span></h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">הכנסות ₪ מיליון</th><th class="num">רווח נקי ₪ מיליון</th><th class="num">שיעור רווח</th><th class="num">סניפים</th><th class="num">צמיחה</th></tr></thead><tbody id="pKpiT"></tbody></table></div></div>
+    </div></section>
+
+  <div class="part"><b>הקשר</b><span>מה מניע, זעזועים וקריאה</span></div>
+  <section id="p-context"><h3><span class="no">6</span>הקשר והערות</h3>
+    <div class="ctx">
+      <div class="box"><h4>מה מניע את הרשתות</h4><table class="kvt"><tbody id="pDrv"></tbody></table></div>
+      <div class="box"><h4>פורמטים ואונליין</h4><table class="kvt"><tbody id="pDig"></tbody></table></div>
+      <div class="box"><h4>פערי נתונים</h4><table class="kvt"><tbody id="pGaps"></tbody></table></div>
+    </div>
+    
+    <div class="tw" id="pAudit" style="margin-top:18px"><h4>בדיקת נאותות · 02.12.2026</h4><div class="scroll"><table class="stack"><thead><tr><th>מה נבדק</th><th>סוג המידע</th><th>מקור ותאריך</th><th>סטטוס</th></tr></thead><tbody><tr><td data-l="מה נבדק"><b>הכנסות רבעוניות, 6 הרשתות, ר1 2025–ר3 2026</b></td><td data-l="סוג המידע">נתון מדווח</td><td data-l="מקור ותאריך">טבלאות הדוחות ב-Bizportal (שופרסל, רמי לוי, יוחננוף, ויקטורי, טיב טעם); קרפור: מגזר המזון באלקטרה צריכה · 02.12.2026</td><td data-l="סטטוס">🟢 מאומת. תוקנו ערכים בשופרסל, רמי לוי, יוחננוף, ויקטורי וקרפור; אין רבעונים נגזרים</td></tr><tr><td data-l="מה נבדק"><b>רווח נקי רבעוני</b></td><td data-l="סוג המידע">נתון מדווח</td><td data-l="מקור ותאריך">אותן טבלאות; סך הרווח כולל זכויות מיעוט · 02.12.2026</td><td data-l="סטטוס">🟢 מאומת. קרפור ר4 2025 נגזר מהשנתי 🟠; ר3 2026 לא פורסם</td></tr><tr><td data-l="מה נבדק"><b>חנויות זהות ר3 2026</b></td><td data-l="סוג המידע">נתון מדווח</td><td data-l="מקור ותאריך">אייס 02.12.2026; אייס 29.11.2026 (קרפור); TheMarker 26.11.2026 (ויקטורי)</td><td data-l="סטטוס">🟢 מאומת</td></tr><tr><td data-l="מה נבדק"><b>סניפים</b></td><td data-l="סוג המידע">נתון מדווח</td><td data-l="מקור ותאריך">דוחות החברות, ספירה אחרונה שפורסמה עד סוף התקופה</td><td data-l="סטטוס">🟡 מועדים שונים בין רשתות</td></tr><tr><td data-l="מה נבדק"><b>תפעול: מ"ר, עובדים, שכר, מכירות למ"ר, אונליין</b></td><td data-l="סוג המידע">נתון מדווח, חלקו חישוב</td><td data-l="מקור ותאריך">דוחות תקופתיים ורבעוניים 2025–2026</td><td data-l="סטטוס">🟡 לא הוצלב מחדש בסבב הזה; ערכים מסומנים 🟠 הם אומדן</td></tr><tr><td data-l="מה נבדק"><b>מכירות השוק לפי רבעון 2026</b></td><td data-l="סוג המידע">נתון מדווח (סטורנקסט)</td><td data-l="מקור ותאריך">כלכליסט 06.2026, 07.2026; ר3 2026 לא פורסם</td><td data-l="סטטוס">🟢 ר1, ר2 ומחצית</td></tr><tr><td data-l="מה נבדק"><b>מכירות השוק לפי רבעון 2025</b></td><td data-l="סוג המידע">נתון מדווח, מקור לא צוין</td><td data-l="מקור ותאריך">ד"ר חזי גור מזרחי, מעריב 07.04.2026</td><td data-l="סטטוס">🟡 אינו מתיישב עם +3.9% השנתי של סטורנקסט</td></tr><tr><td data-l="מה נבדק"><b>גודל השוק ₪78 מיליארד</b></td><td data-l="סוג המידע">אומדן</td><td data-l="מקור ותאריך">אמצע הטווח 75–80 מיליארד, מעריב 07.04.2026</td><td data-l="סטטוס">🟠</td></tr><tr><td data-l="מה נבדק"><b>פיצול למחוזות</b></td><td data-l="סוג המידע">מודל</td><td data-l="מקור ותאריך">פריסת סניפים: קרפור וטיב טעם (שירות פלוס), יוחננוף (savy); שופרסל, רמי לוי וויקטורי אומדן</td><td data-l="סטטוס">🟡 / 🟠</td></tr><tr><td data-l="מה נבדק"><b>פרטי מול רשתות</b></td><td data-l="סוג המידע">אומדן ומודל</td><td data-l="מקור ותאריך">סטורנקסט 2018, RIA 2016; בשר השערה</td><td data-l="סטטוס">🟠 / 🔴</td></tr><tr><td data-l="מה נבדק"><b>כותרות, "מה רואים" ו"קריאה"</b></td><td data-l="סוג המידע">פרשנות</td><td data-l="מקור ותאריך">חישוב וקריאה שלי על הנתונים שלמעלה</td><td data-l="סטטוס">פרשנות, לא עובדה</td></tr><tr class="tot"><td>סה"כ</td><td>11 שורות</td><td>—</td><td>4 🟢 · 3 🟡 · 3 אומדנים ומודלים · 1 פרשנות</td></tr></tbody></table></div><div class="note" style="margin-top:8px">סוגי מידע: <b>נתון מדווח</b> = מספר מהדוח או מגוף מדידה, כפי שפורסם · <b>חישוב</b> = פעולה חשבונית על נתונים מדווחים · <b>אומדן / מודל</b> = הנחה שלי או של אנליסט · <b>פרשנות</b> = קריאה של המספרים, לא עובדה. ביטחון: 🟢 ≥95% · 🟡 75–95% · 🟠 50–75% · 🔴 &lt;50%.</div></div>
+    <h4 style="margin:18px 0 10px">אירועים שנגעו ברשתות</h4><ol class="tl" id="pTl"></ol>
+    <h4 style="margin:18px 0 10px">קריאה: עובדה, פרשנות, סיכון</h4><div class="fir" id="pFir"></div></section>
+
+  <div class="part"><b>מקורות</b><span>עם תאריך פרסום</span></div>
+  <section id="p-src"><h3><span class="no">7</span>מקורות</h3><ol class="src" id="pSrc"></ol>
+    <div class="note">אין כאן ייעוץ השקעות.</div></section>
+</div>
+<footer class="foot"><div class="fcontact"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="fLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div><span class="fmeta">שוק המזון בישראל · מקורות פומביים · נכון ל-02.12.2026</span></footer>
+</main>
+
+<script>
+{
+/* ---------- shared helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('he-IL');
+const bn=v=>{const x=v/1e9;return x>=10&&Math.abs(x-Math.round(x))<.05?x.toFixed(0):x.toFixed(1)};
+const sum=a=>a.reduce((t,x)=>t+x,0);
+const COLV={vio:'var(--vio)',br:'var(--br)',info:'var(--info)',bad:'var(--bad)',ok:'var(--ok)',warn:'var(--warn)',mut:'var(--bd-control)',oth:'var(--oth)',
+ groc:'var(--c-groc)',meat:'var(--c-meat)',veg:'var(--c-veg)',
+ sh:'var(--c-sh)',rl:'var(--c-rl)',yo:'var(--c-yo)',ca:'var(--c-ca)',vi:'var(--c-vi)',tt:'var(--c-tt)'};
+const col=c=>COLV[c]||'var(--br)';
+const bar=(l,v,max,txt,cls)=>`<div class="row"><span>${esc(l)}</span><div class="trk"><div class="fl" style="width:${(Math.max(0,v)/max*100).toFixed(1)}%;background:${col(cls||'br')}"></div></div><span class="bv">${txt}</span></div>`;
+const tot=(l,txt,note)=>`<div class="row tot"><span>${esc(l)}</span><div></div><span class="bv"><bdi>${txt}</bdi></span></div>${note?`<div class="note" style="margin:-4px 0 6px">${note}</div>`:''}`;
+const kvRows=a=>a.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
+const kpiHtml=a=>a.map(k=>`<div class="kpi ${k.c}"><div class="kl">${esc(k.l)}</div><div class="kv"><bdi>${esc(k.v)}</bdi></div><div class="kn">${esc(k.n)}</div></div>`).join('');
+const divBars=(a,max)=>a.map(c=>{const w=(Math.abs(c[1])/max*100).toFixed(1);const f=`<div class="fl ${c[1]<0?'bad':'ok'}" style="width:${w}%"></div>`;
+ return `<div class="row"><span>${esc(c[0])}</span><div class="dv"><div>${c[1]<0?'':f}</div><div>${c[1]<0?f:''}</div></div><span class="bv ${c[1]<0?'dn':'up'}"><bdi>${c[1]>0?'+':c[1]<0?'−':''}${Math.abs(c[1]).toFixed(1)}%</bdi></span></div>`}).join('');
+/* stacked 100% row: parts = [[label, pct, colourKey]] */
+const stackRow=(l,parts)=>`<div class="row"><span>${esc(l)}</span><div class="trk mtrk"><div class="fl stk" style="width:100%"><div class="segs">${parts.map(p=>`<span class="seg" style="width:${p[1]}%;background:${col(p[2])}" title="${esc(l)} · ${esc(p[0])}: ${p[1]}%">${p[1]>=9?`<i>${Math.round(p[1])}%</i>`:''}</span>`).join('')}</div></div></div><span class="bv"><bdi>100%</bdi></span></div>`;
+const legendOf=parts=>`<div class="mlegend" style="margin:2px 0 6px">${parts.map(p=>`<span><span class="sw" style="background:${col(p[2])}"></span>${esc(p[0])}</span>`).join('')}</div>`;
+const tlHtml=a=>a.map(t=>`<li><b><bdi>${esc(t[0])}</bdi></b> · ${esc(t[1])}</li>`).join('');
+const firHtml=a=>a.map(f=>`<div class="card ${f[0]==='f'?'f':f[0]==='r'?'r':''}"><span class="tag ${f[0]}">${esc(f[1])}</span><div>${esc(f[2])}</div></div>`).join('');
+const srcHtml=a=>a.map(s=>`<li><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[0])}</a> · <bdi>${esc(s[1])}</bdi></li>`).join('');
+const NA='אין נתון';
+const fm=x=>x==null?NA:fmt(x);
+const f1=x=>x==null?NA:(Math.round(x*10)/10).toLocaleString('he-IL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const signed=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1)+'%';
+const naRow=l=>`<div class="row"><span>${esc(l)}</span><div class="trk"></div><span class="bv na"><bdi>${NA}</bdi></span></div>`;
+
+/* ---------- market-level data ---------- */
+const MARKET_B=78;
+const CAT3={groc:{n:'מכולת כללי',w:55,c:'groc'},meat:{n:'בשר ועוף',w:17,c:'meat'},veg:{n:'ירקות ופירות',w:15,c:'veg'}};
+const W87=sum(Object.values(CAT3).map(c=>c.w));
+const catB=k=>MARKET_B*CAT3[k].w/W87;
+/* channel groups: chains / private general / specialist (butchers, greengrocers) / markets & other */
+const GRP=[['רשתות','info'],['מכולות ופרטיים','warn'],['אטליזים וירקניות','vio'],['שווקים ואחר','oth']];
+const CHG={groc:[63,37,0,0],meat:[60,0,30,10],veg:[54,7,24,15]};
+const CH_GROC=[['רשתות ארציות',63.3,'info'],['שוק פרטי: מכולות, מינימרקטים, רשתות קטנות',33.9,'warn'],['חנויות נוחות',2.8,'oth']];
+const CH_VEG=[['רשתות',53.6,'info'],['ירקניות',23.8,'vio'],['שווקים פתוחים',13.1,'ok'],['מכולות',7.1,'warn'],['אחר',2.4,'oth']];
+const CH_MEAT=[['רשתות',60,'info'],['אטליזים פרטיים',30,'vio'],['שווקים ומכולות',10,'oth']];
+const mixAll=()=>{const t=GRP.map((_,i)=>sum(Object.keys(CAT3).map(k=>CAT3[k].w*CHG[k][i]))/W87);return t};
+const ONL_SH=[5,7],ONL_MID=6;
+const BASKET=[['ירקות ופירות טריים',15,'veg'],['ארוחות מחוץ לבית',13,'oth'],['חלב וביצים',12,'groc'],['לחם ודגנים',12,'groc'],['מוצרי מזון שונים',12,'groc'],['כבש ועופות',10,'meat'],['בקר',7,'meat'],['ירקות ופירות אחרים',5,'groc'],['דגים',4,'groc'],['סוכר ומוצריו',3,'groc'],['משקאות קלים',3,'groc'],['שמנים',2,'groc'],['משקאות חריפים',2,'groc']];
+const PQ=[['מחיר (מדד סטורנקסט)',4.6],['כמות',-0.3],['ערך המכירות',3.9]];
+const PQQ=[['רבעון 1 2025',-1.9],['רבעון 2 2025',4.0],['רבעון 3 2025',3.1],['רבעון 4 2025',1.3],['רבעון 1 2026',11.5],['רבעון 2 2026',-1.5],['רבעון 3 2026',null]];
+const DNB_REG=[['צפון',2118],['מרכז',1896],['דרום',980],['שרון',907],['ירושלים והסביבה',724],['שפלה',674],['שאר (לא משויך)',164]];
+const DNB_TYPE=[['רשתות מינימרקטים',2583],['חנויות מזון',1877],['סופרמרקטים',1628],['פירות וירקות',1314],['מינימרקטים',144]];
+const KPI=[
+ {l:'גודל השוק',v:'₪75–78 מיליארד',n:'קמעונאות מזון, כולל אונליין ורשתות פרטיות · מעריב 04.2026 🟠',c:''},
+ {l:'נתח הרשתות',v:'~61%',n:'ממוצע משוקלל של שלוש הקטגוריות · חישוב שלי 🟠',c:'info'},
+ {l:'מחירים 2025',v:'+4.6%',n:'מדד סטורנקסט; הכמויות ירדו 0.3% 🟡',c:'bad'},
+ {l:'מוצרי צריכה, רבעון 2 2026',v:'₪16 מיליארד',n:'−1.5% מול רבעון 2 2025 · סטורנקסט 🟡',c:'warn'},
+ {l:'6 הרשתות, 9 חודשים 2026',v:'₪27.1 מיליארד',n:'סכום הדוחות · כולל פארם, נדל"ן וסחר 🟢',c:'ok'},
+ {l:'עסקי מזון קטנים',v:'~10,000',n:'מכולות, מינימרקטים, פיצוציות · הערכה 2021 🟠',c:''},
+ {l:'אונליין בשוק',v:'~₪4.7 מיליארד',n:'כ-6% מהשוק (טווח 5%–7%) · מעריב 10.2025 🟠',c:'info'}
+];
+const FAMS=['הכול','מכולת כללי','בשר ועוף','ירקות ופירות','ערוצים'];
+const CATT=[
+ ['מכולת כללי','מכולת כללי, סך הכול','~₪49 מיליארד (55/87 × ₪78 מיליארד, חישוב)','2025: מחיר +4.6%, כמות −0.3% (סטורנקסט)','שופרסל, רמי לוי, יוחננוף, קרפור','🟠'],
+ ['מכולת כללי','מוצרי צריכה במדידת סטורנקסט','~₪16 מיליארד ברבעון 2 2026','−1.5% מול רבעון 2 2025; מחיר +2.4%','שופרסל ורמי לוי לא משדרות נתונים מאז 2024','🟡'],
+ ['מכולת כללי','מותג פרטי','27% ממחזור שופרסל, 22.5% ברמי לוי (2025)','הרשתות מגדילות מותג פרטי מול עליות מחירי הספקים','שופרסל, רמי לוי','🟡'],
+ ['מכולת כללי','מכולות, מינימרקטים ופיצוציות','~10,000 עסקים (הערכה 2021)','2018: השוק הפרטי 33.9% ממכר מוצרי הצריכה','עצמאיים; מפיצים ("גלגלים")','🟠'],
+ ['מכולת כללי','חנויות נוחות','2.8% ממכר מוצרי הצריכה (2018)','—','yellow (פז), AM:PM','🟡'],
+ ['מכולת כללי','סטוק (לא מזון)','₪3.6 מיליארד, 2025, +7%','מקס סטוק כ-48% מהשוק; רמי לוי סטוק נפתחה 2026','מקס סטוק, רמי לוי סטוק','🟡'],
+ ['בשר ועוף','בשר ועוף, סך הכול','~₪15 מיליארד (17/87 × ₪78 מיליארד, חישוב)','—','רשתות, אטליזים','🟠'],
+ ['בשר ועוף','בקר','~₪188 למשק בית בחודש, 7% מסל המזון (2021)','הספקת בשר כוללת 172 אלף טון ב-2023','—','🟢'],
+ ['בשר ועוף','כבש ועופות','10% מסל המזון (2021)','—','—','🟢'],
+ ['בשר ועוף','בשר בקר טרי בדלפק ברשתות','8,380 טון, 2023','~55% מכמות בשר הבקר שנמכר ברשתות','—','🟡'],
+ ['בשר ועוף','אטליזים פרטיים','אין ספירה רשמית; 252 רשומים במדריך D&B','במחיר יקרים בעשרות אחוזים מהרשתות, מושכים באיכות ושירות','—','🔴'],
+ ['בשר ועוף','בשר טרי מיובא','מעל 30% מהבשר הטרי, 2024','עולה בזכות הקלות בבשר מצונן','דרום אמריקה מובילה','🟡'],
+ ['ירקות ופירות','ירקות ופירות, סך השוק','₪30 מיליארד, 2022; מזה מוסדי ~₪12 מיליארד','2018–2022: מ-₪25 ל-₪30 מיליארד','—','🟢'],
+ ['ירקות ופירות','פירות טריים','₪14.7 מיליארד, 2022','—','—','🟢'],
+ ['ירקות ופירות','ירקות טריים','₪10.2 מיליארד, 2022','—','—','🟢'],
+ ['ירקות ופירות','פירות וירקות מעובדים','₪5.1 מיליארד, 2022','—','—','🟢'],
+ ['ירקות ופירות','ירקניות','~24% מרכישות משקי הבית (2016)','הסל בירקניות היקר ביותר בבדיקות המועצה לצרכנות','1,314 עסקי פירות וירקות במדריך D&B','🟡'],
+ ['ירקות ופירות','שווקים פתוחים','~13% מרכישות משקי הבית (2016)','ירדו מ-36% ל-24% בשני עשורים עד 2016 (כולל מוסדי)','—','🟡'],
+ ['ערוצים','רשתות ארציות','63.3% ממכר מוצרי הצריכה (2018)','שופרסל ירדה ל-41.5% ממכירות שש הרשתות ברבעון 3 2025','שופרסל, רמי לוי, יוחננוף','🟡'],
+ ['ערוצים','אונליין','~6% מהשוק (5%–7%), ~₪4.7 מיליארד; שופרסל 2025: ₪2.73 מיליארד','שופרסל −13.6% באונליין ב-2025; רמי לוי ירדה ל-8.14% ברבעון 3 2026; טיב טעם בונה ליקוט רובוטי','שופרסל, רמי לוי, טיב טעם, ויקטורי','🟠']
+];
+const SCOPE=[['כלול','מזון ומשקאות לבית, בשר ועוף, ירקות ופירות, מוצרי צריכה שוטפת ברשתות'],['לא כלול','מסעדות, השוק המוסדי, ארוחות מחוץ לבית'],['ערוצים','רשתות, מכולות ומינימרקטים, אטליזים, ירקניות, שווקים, נוחות, אונליין'],['אמידה חלופית','למ"ס 2023: מזון 17.9% מ-₪18,088 ≈ ₪3,238 למשק בית בחודש, כולל ארוחות בחוץ (חישוב) 🟡']];
+const POS_ALL=[
+ ['עסקים קטנים','~10,000 מכולות, מינימרקטים ופיצוציות (הערכת מפיץ, ynet 03.2021) 🟠'],
+ ['מדריך D&B','7,463 סופרמרקטים ומכולות רשומים, מהם 1,314 פירות וירקות; 252 אטליזים וקצביות 🟡'],
+ ['2017','~12 אלף חנויות מזון; 3,367 חנויות "קרובות לבית" עם פדיון ₪14.7 מיליארד (גלובס, ייעוץ) 🟡'],
+ ['ריכוזיות','רשות התחרות מעדכנת כל שנה את רשימת "הקמעונאים הגדולים" (מחזור מעל ₪295 מיליון)']
+];
+const CHS=[
+ ['נתוני שוק','מאז המחצית השנייה של 2024 שופרסל ורמי לוי לא משדרות לסטורנקסט, ונתוני שוק חודשיים לא מתפרסמים'],
+ ['דיסקאונט','רמי לוי ויוחננוף מגדילות נתח; יוחננוף 8.1% מהשוק ב-2025 לפי סטורנקסט, מול 7.9% ב-2024'],
+ ['שופרסל','מחזירה את "היפר נטו" ומסבה סניפים ל"יוניברס"; סגרה את הסניפים במוצאי שבת'],
+ ['רמי לוי','"רמי לוי בשכונה" (30 סניפים) וסטוק; פעילות אחרת +115% ברבעון 3 2026'],
+ ['קרפור','"הסל של ישראל" הגדיל תנועה ושחק רווחיות; 144 סניפים, מכינה הנפקה']
+];
+const PQ_T=[
+ ['2025','מחיר +4.6%, כמות −0.3%, ערך +3.9% (סטורנקסט, כלכליסט)'],
+ ['רבעון 2 2026','מכירות ₪16 מיליארד, −1.5%; מחיר +2.4% (סטורנקסט)'],
+ ['ספקים','אסם +9%, שטראוס עד +18% בקפה ושוקולד, יוניליוור עד +16% (נובמבר 2024–אביב 2025)'],
+ ['נסיעות לחו"ל','+21% ברבעון 3 2026 לפי שופרסל, מוזכר כגורם לירידה במכירות'],
+ ['עיתוי חגים','פסח 2026 כולו ברבעון 1; חגי תשרי 2026 נפלו על סופי שבוע']
+];
+const DRV=[
+ ['שופרסל','9 חודשים 2026: ₪10.65 מיליארד, −2.7%; חנויות זהות −8.5% ברבעון 2 ו-−4.3% ברבעון 3'],
+ ['רמי לוי','9 חודשים 2026: ~₪6.4 מיליארד; רווח נקי ₪215 מיליון, +25%; עגלות חכמות והתייעלות'],
+ ['יוחננוף','מחזור 9 חודשים ₪4.2 מיליארד, +6.1%; 47 סניפים, יעד 77 לפחות'],
+ ['קרפור','9 חודשים 2026: ₪2.54 מיליארד, +1.9%; חנויות זהות −2.3%; 17% פחות עובדי סניפים מתחילת השנה'],
+ ['ויקטורי','9 חודשים 2026: ₪2.05 מיליארד, +7.5%; בנטרול מכירות לעזה ללא שינוי'],
+ ['טיב טעם','9 חודשים 2026: ₪1.61 מיליארד, +7.8%; מגזר הסחר (מזרח ומערב) מניע את הצמיחה']
+];
+const GAPS=[
+ ['גודל השוק','₪75–80 מיליארד היא הערכת אנליסט ולא נתון רשמי. אין גוף שמפרסם את כלל קמעונאות המזון'],
+ ['פרטי מול רשתות','הפיצול העדכני ביותר במכולת הוא מ-2018 ובירקות מ-2016. בבשר אין נתון כלל 🔴'],
+ ['אטליזים וירקניות','אין ספירה רשמית; D&B סופרת עסקים רשומים, לא נקודות מכירה'],
+ ['מחוזות','אין פילוח אזורי פומבי של מכירות. המפה מחלקת לפי משקי בית'],
+ ['ביקורת','הכנסות הרשתות כוללות פארם, נדל"ן, סחר וסלולר. לבדוק מול הדוחות לפני שימוש חיצוני']
+];
+const TL=[
+ ['07.2024','שופרסל, ובעקבותיה רמי לוי, מפסיקות לשדר נתוני מכר לסטורנקסט'],
+ ['11.2024–04.2025','גל העלאות מחירים של ספקים, לפני כניסת כללי חוק המזון החדשים'],
+ ['01.01.2025','המע"מ עולה ל-18%'],
+ ['06.2025','"עם כלביא": 12 ימי מלחמה, קניות חירום; מכירות רבעון 2 2025 +5.5%'],
+ ['11.2025','עיצומים: ₪12 מיליון על יפאורה-תבורי, ₪13 מיליון על ליימן שליסל בגין הפרות חוק המזון'],
+ ['28.02–04.03.2026','"שאגת הארי"; פסח בתחילת אפריל: רבעון 1 2026 חזק לכל הרשתות'],
+ ['08.2026','שופרסל: חנויות זהות −8.5% ברבעון 2; הסבת 30 סניפים ל"יוניברס"'],
+ ['11.2026','דוחות רבעון 3: רמי לוי רווח +50%, יוחננוף +48%, שופרסל −21%, ויקטורי −40%; קרפור מגישה טיוטת תשקיף']
+];
+const FIR=[
+ ['f','עובדה','מחירי המזון עלו ב-2025 בכ-4.6% והכמויות ירדו. הצמיחה בשוק היא מחיר, לא נפח.'],
+ ['f','עובדה','שופרסל, הגדולה, מאבדת מכירות שישה רבעונים מתוך שבעה, בעוד הרווחיות הגולמית שלה עלתה לכ-30%. רמי לוי ויוחננוף צומחות.'],
+ ['i','פרשנות 🟡','כסף עובר מהרשת היקרה לרשתות הדיסקאונט. מי שמרוויח הוא מי שפותח סניפים ומחזיק מחיר.'],
+ ['i','פרשנות 🟠','בבשר ובירקות לפרטיים יש יתרון של איכות ושירות. במכולת היתרון היחיד שלהם הוא מיקום.'],
+ ['i','פרשנות 🟠','החשכת סטורנקסט הופכת את השוק לפחות שקוף. נתוני הרשתות הציבוריות הם כמעט המקור הקשיח היחיד.'],
+ ['r','סיכון 🟠','רפורמת יבוא או פיקוח מחירים יכולה לשחוק את הרווחיות הגולמית של שופרסל מהר יותר משל רשתות הדיסקאונט.']
+];
+const SRC=[
+ ['Bizportal, דוחות רווח והפסד רבעוניים: שופרסל, רמי לוי, יוחננוף, ויקטורי, טיב טעם (מתוך הדוחות לבורסה)','02.12.2026','https://www.bizportal.co.il/capitalmarket/quote/reports/777037'],
+ ['כלכליסט, סטורנקסט: רבעון 1 2026 +11.5%, רבעון 2 −1.5%, מחצית +4.7%','07.2026','https://www.calcalist.co.il/shopping/article/r1bdj11tvgx'],
+ ['אייס, חמש הרשתות ברבעון 3 2026: הכנסות +1.0% ל-₪8.33 מיליארד','02.12.2026','https://www.ice.co.il/consumerism/news/article/1139950'],
+ ['אייס, קרפור רבעון 3 2026: ₪859 מיליון, חנויות זהות −1.6%, 144 סניפים','29.11.2026','https://www.ice.co.il/finance/news/article/1139542'],
+ ['TheMarker, ויקטורי רבעון 3 2026: חנויות זהות +3.5%, בלי עזה +1.4%','26.11.2026','https://www.themarker.com/markets/2026-11-26/ty-article-live/000001a2-16de-d62f-a5ff-dfdf65590000'],
+ ['Ice, ניתוח Points: מפת רשתות המזון, 327 סניפי שופרסל לפי עיר','10.09.2026','https://www.ice.co.il/consumerism/news/article/1129412'],
+ ['savy, סניפי יוחננוף לפי עיר (51 סניפים)','12.2026','https://www.savy.co.il/chain/Yochananof'],
+ ['שירות פלוס, פריסה ארצית לפי אזור: קרפור 138 (18.09.2026), טיב טעם 42 (10.06.2026)','09.2026','https://www.sherutplus.com'],
+ ['מעריב, ד"ר חזי גור מזרחי: הדוחות של רשתות המזון ל-2025 מטעים','04.2026','https://www.maariv.co.il/economy/consumerism/article-1305846'],
+ ['כלכליסט, סטורנקסט: מחירי המזון עלו ב-2025 ב-4.6%','2026','https://www.calcalist.co.il/shopping/article/r1ehdhrjwx'],
+ ['כלכליסט, הישראלים מצביעים בארנק: מכירות רבעון 2 2026','07.2026','https://www.calcalist.co.il/shopping/article/r1bdj11tvgx'],
+ ['כלכליסט, הממשלה נטשה את שוק המזון (שש הרשתות, רבעון 3 2025)','11.2025','https://www.calcalist.co.il/shopping/article/bjjyrj00z11e'],
+ ['מאיה, דוח תקופתי: ערוצי מכירה לפי סטורנקסט 2017–2018','2019','https://mayafiles.tase.co.il/rpdf/1217001-1218000/P1217630-00.pdf'],
+ ['משרד החקלאות, RIA פערי כוח בשיווק פירות וירקות','06.2019','https://www.gov.il/BlobFolder/reports/wholesaler-fruits-veg/he/prices_ria_fruit_veg_market.pdf'],
+ ['הכנסת, מרכז המחקר: משקל המקטע הסיטונאי והקמעונאי בפירות וירקות','20.06.2023','https://fs.knesset.gov.il/globaldocs/MMM/f2c2fa0f-6b0f-ee11-8159-005056aac6c3/2_f2c2fa0f-6b0f-ee11-8159-005056aac6c3_11_20191.pdf'],
+ ['משרד החקלאות, סקירת שוק בשר הבקר 2023','05.2024','https://www.gov.il/BlobFolder/news/meatconsumption2023/he/%D7%A1%D7%A7%D7%99%D7%A8%D7%AA%20%D7%A9%D7%95%D7%A7%20%D7%91%D7%A9%D7%A8%20%D7%94%D7%91%D7%A7%D7%A8%202023.pdf'],
+ ['למ"ס, ממצאים מסקר הוצאות משק הבית 2023','01.01.2026','https://www.cbs.gov.il/he/mediarelease/DocLib/2026/001/15_26_001b.pdf'],
+ ['D&B דנסגייד, סופרמרקטים ומכולות','12.2026','https://www.dunsguide.co.il/L99996816_%D7%A1%D7%95%D7%A4%D7%A8%D7%9E%D7%A8%D7%A7%D7%98%D7%99%D7%9D_%D7%95%D7%9E%D7%9B%D7%95%D7%9C%D7%95%D7%AA/'],
+ ['D&B דנסגייד, ספקי מוצרי מזון (אטליז, קצבייה)','12.2026','https://www.dunsguide.co.il/L99994150_%D7%9E%D7%95%D7%A6%D7%A8%D7%99_%D7%9E%D7%96%D7%95%D7%9F/'],
+ ['ynet, השנה של המכולות השכונתיות','19.03.2021','https://www.ynet.co.il/economy/article/Sk5rE0lE00'],
+ ['גלובס, רשתות המזון נכנסות למכירה למכולות','2018','https://www.globes.co.il/news/article.aspx?did=1001223529'],
+ ['מעריב, שופרסל וקרפור הבינו את המגמה (מותג פרטי, רווח 2025)','05.2026','https://www.maariv.co.il/economy/israel/article-1319339'],
+ ['וואלה, מחירי הבשר ויבוא בשר טרי','2025','https://finance.walla.co.il/item/3745480'],
+ ['ice, CofaceBDi: שוק חנויות הסטוק 2025','2026','https://www.ice.co.il/finance/news/article/1098842'],
+ ['ice, רשות התחרות: הקמעונאים הגדולים 2025','2026','https://www.ice.co.il/consumerism/news/article/1122355'],
+ ['Sponser, שופרסל רבעון 3 2026','26.11.2026','https://www.sponser.co.il/Article.aspx?ArticleId=124139'],
+ ['Bizportal, שופרסל רבעון 3 2026 (9 חודשים 10.65 מיליארד)','26.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20050388'],
+ ['פואנטה, שופרסל רבעון 1 2026 (3,688 מול 3,529)','05.2026','https://www.poenta.co.il/article/shufersal-q1-2026/'],
+ ['mako, שופרסל רבעון 2 2026 (3.41 מיליארד, רווח 135)','08.2026','https://www.mako.co.il/news-money/2026_q3/Article-7bfa28d77d240a1026.htm'],
+ ['TV10, שופרסל 2025 (14.4 מיליארד, רבעון 4)','03.2026','https://tv10.co.il/capital-market/tel-aviv/84826/'],
+ ['ynet, שופרסל רבעון 1 2026 (436 סניפים)','05.2026','https://www.ynet.co.il/economy/article/rjpurobefx'],
+ ['ice, שופרסל רבעון 3 2026 (חנויות זהות −4.3%)','26.11.2026','https://www.ice.co.il/finance/news/article/1139191'],
+ ['Funder, רמי לוי רבעון 3 2026','30.11.2026','https://www.funder.co.il/article/216343'],
+ ['כלכליסט, רמי לוי רבעון 3 2026 (67 דיסקאונט, 30 שכונה)','30.11.2026','https://www.calcalist.co.il/market/article/r1vvuh5yxg'],
+ ['ice, רמי לוי רבעון 2 2026 (מחצית 4.18 מיליארד)','08.2026','https://www.ice.co.il/finance/news/article/1126295'],
+ ['Bizportal, רמי לוי טבלת רבעונים 2025','03.2026','https://www.bizportal.co.il/capitalmarket/quote/reports/1104249'],
+ ['TheMarker, רמי לוי רבעון 3 2026 (חנויות זהות +2.3%)','30.11.2026','https://www.themarker.com/markets/2026-11-30/ty-article/000001a2-2b74-d445-a3ab-efffa8300000'],
+ ['Bizportal, יוחננוף טבלת רבעונים','07.2026','https://www.bizportal.co.il/capitalmarket/quote/reports/1161264'],
+ ['Bizportal, יוחננוף רבעון 2 2026 (1,233 מיליון)','08.2026','https://www.bizportal.co.il/capitalmarket/quote/generalview/1161264'],
+ ['ice, יוחננוף רבעון 3 2026','30.11.2026','https://www.ice.co.il/finance/news/article/1139605'],
+ ['Funder, יוחננוף רבעון 3 2026 (47 סניפים, 102 אלף מ"ר)','30.11.2026','https://www.funder.co.il/article/216313'],
+ ['גלובס, קרפור רבעון 1 2026 (860 מיליון, 151 סניפים)','05.2026','https://www.globes.co.il/news/article.aspx?did=1001544086'],
+ ['ice, קרפור רבעון 3 2026 (859 מיליון)','30.11.2026','https://www.ice.co.il/finance/news/article/1139542'],
+ ['TheMarker, קרפור: 144 סניפים, 9 חודשים 2.5 מיליארד','29.11.2026','https://www.themarker.com/markets/2026-11-29/ty-article/000001a2-27fc-d4e3-a3a6-f7ff1eda0000'],
+ ['גלובס, קרפור רבעון 3 2025 (852 מיליון)','12.2025','https://www.globes.co.il/news/article.aspx?did=1001527558'],
+ ['Bizportal, ויקטורי טבלת רבעונים 2025','11.2025','https://www.bizportal.co.il/capitalmarket/quote/reports/1123777'],
+ ['כלכליסט, ויקטורי 2025 (רווח נקי 23.9 מיליון)','25.03.2026','https://www.calcalist.co.il/market/article/b1su2tbi11x'],
+ ['Bizportal, ויקטורי 2025 (2.52 מיליארד)','03.2026','https://www.bizportal.co.il/capitalmarket/news/article/20029562'],
+ ['Bizportal, ויקטורי רבעון 2 2026','08.2026','https://www.bizportal.co.il/capitalmarket/news/article/20039686'],
+ ['ice, ויקטורי רבעון 3 2026','26.11.2026','https://www.ice.co.il/finance/news/article/1139234'],
+ ['ויקטורי, אתר המשקיעים (67 סניפים)','2026','https://ir.victory.co.il/en/investors/'],
+ ['ice, טיב טעם רבעון 3 2026','25.11.2026','https://www.ice.co.il/finance/news/article/1139055'],
+ ['Bizportal, טיב טעם רבעון 2 2026','08.2026','https://www.bizportal.co.il/capitalmarket/news/article/20040460'],
+ ['Bizportal, טיב טעם רבעון 3 2025','11.2025','https://www.bizportal.co.il/capitalmarket/news/article/20024246'],
+ ['Funder, טיב טעם רבעון 4 2025 (543.8 מיליון)','25.03.2026','https://www.funder.co.il/article/198591'],
+ ['ice, טיב טעם 2025 (רווח נקי 73.3, רבעון 4 22.1)','03.2026','https://www.ice.co.il/finance/news/article/1107408'],
+ ['מעריב, פוקס, שופרסל וקרפור (טיב טעם רבעון 1 2026)','05.2026','https://www.maariv.co.il/economy/consumerism/article-1327237'],
+ ['Bizportal, מהפכת כוח האדם בסופרמרקטים (עובדים, שכר, מכירות לעובד)','30.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20051015'],
+ ['Bizportal, קרפור דוחה את ההנפקה (שופרסל: עובדים ושטח 2023–2026)','30.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20050956'],
+ ['ice, שופרסל רבעון 3 2026 (מכירות למ"ר, שכר)','26.11.2026','https://www.ice.co.il/finance/news/article/1139191'],
+ ['פואנטה, שופרסל רבעון 3 2026 (EBITDA, הוצאות, מותג פרטי)','26.11.2026','https://www.poenta.co.il/article/shufersal-q3-2026/'],
+ ['ice, רמי לוי רבעון 3 2026 (מכירות למ"ר, רווח גולמי)','30.11.2026','https://www.ice.co.il/finance/news/article/1139610'],
+ ['Funder, IBI על רמי לוי רבעון 3 2026 (הוצאות תפעול 18.5%)','01.12.2026','https://www.funder.co.il/article/216502'],
+ ['רמי לוי, דוח דירקטוריון רבעון 3 2025 (שטח, מותג פרטי)','11.2025','https://img.rami-levy.co.il/public/files/a081476a-e7fb-4a13-97cf-e5136f4e3e6d.pdf'],
+ ['TheMarker, יוחננוף רבעון 3 2026 (102 אלף מ"ר)','30.11.2026','https://www.themarker.com/markets/2026-11-30/ty-article-live/.premium/000001a2-2b1f-d763-a5aa-6bbf8b070000'],
+ ['ynet, קרפור רבעון 3 2026 (פדיון למ"ר)','30.11.2026','https://www.ynet.co.il/economy/article/b13sf0fjxx'],
+ ['ynet, קרפור 2025 (3.3 מיליארד, רבעון 4 795 מיליון)','03.2026','https://www.ynet.co.il/economy/article/rj2lwhbjzx'],
+ ['ice, קרפור רבעון 2 2026 (818 מיליון, רווח 8)','08.2026','https://www.ice.co.il/finance/news/article/1126401'],
+ ['כלכליסט, קרפור רבעון 1 2025 (799 מיליון)','2025','https://www.calcalist.co.il/market/article/skk2p1qfeg'],
+ ['Sponser, ויקטורי רבעון 1 2026 (76.4 אלף מ"ר)','05.2026','https://www.sponser.co.il/Article.aspx?ArticleId=121989'],
+ ['ice, ויקטורי: כ-2,350 עובדים, רבע זרים','26.11.2026','https://www.ice.co.il/finance/news/article/1139234'],
+ ['כלכליסט, טיב טעם רבעון 2 2026 (פדיון למ"ר 12 אלף)','08.2026','https://www.calcalist.co.il/market/article/hkw11c82pgl'],
+ ['ynet, טיב טעם: 2,500 עובדים','07.2026','https://www.ynet.co.il/economy/article/hj74dq4rzg'],
+ ['מעריב, ד"ר חזי גור מזרחי: 5%–7% ממכירות המזון באונליין','10.2025','https://www.maariv.co.il/economy/consumerism/article-1244155'],
+ ['כלכליסט, שופרסל 2025: אונליין ₪2.73 מיליארד, 18.2%','2026','https://www.calcalist.co.il/shopping/article/r1ehdhrjwx'],
+ ['ice, רמי לוי רבעון 3 2026: אונליין 8.14%','01.12.2026','https://www.ice.co.il/finance/news/article/1139782'],
+ ['News1, רמי לוי רבעון 1 2026: אונליין 9.96%','05.2026','https://www.news1.co.il/Archive/001-D-519264-00.html'],
+ ['Bizportal, טיב טעם רבעון 3 2026: אונליין 10%–11%','25.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20050094'],
+ ['ישראל היום, ויקטורי 9 חודשים 2026: אונליין 6.9%','27.11.2026','https://www.israelhayom.co.il/business/consumers/article/21940857']
+];
+
+/* ---------- market tab render ---------- */
+$('kpis').innerHTML=kpiHtml(KPI);
+{const ks=Object.keys(CAT3);
+ $('catSize').innerHTML=ks.map(k=>bar(CAT3[k].n,catB(k),catB('groc'),`<bdi class="n">${catB(k).toFixed(1)}</bdi>`,CAT3[k].c)).join('')+tot('סה"כ',`₪${MARKET_B} מיליארד`,'שלוש הקטגוריות = 100% מהשוק לבית');
+ const mix=mixAll(),parts=GRP.map((g,i)=>[g[0],CHG.groc[i],g[1]]);
+ $('catSplit').innerHTML=legendOf(GRP.map(g=>[g[0],0,g[1]]))+ks.map(k=>stackRow(CAT3[k].n,GRP.map((g,i)=>[g[0],CHG[k][i],g[1]]).filter(p=>p[1]>0))).join('')
+  +`<div class="row tot"><span>כל השוק, משוקלל</span><div class="trk mtrk"><div class="fl stk" style="width:100%"><div class="segs">${GRP.map((g,i)=>`<span class="seg" style="width:${mix[i].toFixed(2)}%;background:${col(g[1])}" title="${esc(g[0])}: ${mix[i].toFixed(1)}%">${mix[i]>=9?`<i>${Math.round(mix[i])}%</i>`:''}</span>`).join('')}</div></div></div><span class="bv"><bdi>100%</bdi></span></div><div class="note" style="margin:-4px 0 6px">רשתות ${mix[0].toFixed(0)}% · פרטי ${(100-mix[0]).toFixed(0)}% · משוקלל בגודל הקטגוריה (חישוב שלי) 🟠</div>`;}
+const chBars=(a)=>a.map(c=>bar(c[0],c[1],Math.max(...a.map(x=>x[1])),`<bdi class="n">${c[1].toFixed(1)}%</bdi>`,c[2])).join('')+tot('סה"כ',sum(a.map(c=>c[1])).toFixed(0)+'%','');
+$('chGroc').innerHTML=chBars(CH_GROC);$('chVeg').innerHTML=chBars(CH_VEG);$('chMeat').innerHTML=chBars(CH_MEAT);
+{const on=MARKET_B*ONL_MID/100,lo=MARKET_B*ONL_SH[0]/100,hi=MARKET_B*ONL_SH[1]/100;
+ $('mOnl').innerHTML=bar('חנויות פיזיות',MARKET_B-on,MARKET_B,`<bdi class="n">${(MARKET_B-on).toFixed(1)}</bdi> · ${100-ONL_MID}%`,'groc')+bar('אונליין',on,MARKET_B,`<bdi class="n">${on.toFixed(1)}</bdi> · ${ONL_MID}%`,'info')+tot('סה"כ',`₪${MARKET_B} מיליארד`,`טווח האונליין: ₪${lo.toFixed(1)}–${hi.toFixed(1)} מיליארד (5%–7%)`)
+  +`<div class="note">בדיקת כיוון: שופרסל לבדה מכרה ב-2025 ₪2.73 מיליארד באונליין; רמי לוי, ויקטורי וטיב טעם מוסיפות יחד ~₪1 מיליארד בשנה (חישוב). לכן ₪4–5 מיליארד סביר. הערכת eCommerceDB (~$740 מיליון לכל מוצרי הצריכה ב-2025) נמוכה משופרסל לבדה, ולא אומצה. 🟠</div>`;}
+$('basket').innerHTML=BASKET.map(b=>bar(b[0],b[1],15,`<bdi class="n">${b[1]}%</bdi>`,b[2])).join('')+tot('סה"כ',sum(BASKET.map(b=>b[1]))+'%','= ₪2,824 לחודש למשק בית (2021)')+legendOf([['ירקות ופירות',0,'veg'],['בשר ועוף',0,'meat'],['מכולת',0,'groc'],['מחוץ לשוק',0,'oth']]);
+$('pq').innerHTML=divBars(PQ,5)+tot('ערך ≈ מחיר + כמות','+3.9%','אחוזי שינוי, לא סכום')+'<div class="note">ימין = עלייה · שמאל = ירידה</div>';
+$('pqQ').innerHTML=PQQ.map(q=>q[1]==null?naRow(q[0]):divBars([q],12)).join('')+`<div class="note" style="margin:2px 0 8px">רבעון 3 2026: סטורנקסט לא פורסם בתקשורת עד 02.12.2026. אינדיקציה: הכנסות 5 הרשתות הציבוריות (בלי קרפור) +1.0% ל-₪8.33 מיליארד (אייס, 02.12.2026); קרפור +0.8%. 🟡</div>`+tot('מחצית 1 2026','+4.7%','סטורנקסט: ₪32.6 מיליארד, מוצרי צריכה (מזון, משקאות, טואלטיקה, ניקיון). רבעון 1 ₪16.5 מיליארד, רבעון 2 ~₪16.1 מיליארד')+tot('שנת 2025','+3.9%','סטורנקסט: ₪63.2 מיליארד. סדרת 2025 הרבעונית (גור מזרחי) אינה סטורנקסט ואינה מתחברת לשיעור השנתי');
+$('dnbReg').innerHTML=DNB_REG.map(r=>bar(r[0],r[1],2118,`<bdi class="n">${fmt(r[1])}</bdi>`,'warn')).join('')+tot('סה"כ',fmt(sum(DNB_REG.map(r=>r[1]))),'עסקים רשומים, לא נקודות מכירה');
+$('dnbType').innerHTML=DNB_TYPE.map(r=>bar(r[0],r[1],2583,`<bdi class="n">${fmt(r[1])}</bdi>`,r[0]==='פירות וירקות'?'veg':'warn')).join('')+tot('סכום הסוגים',fmt(sum(DNB_TYPE.map(r=>r[1]))),`גבוה מ-7,463 כי עסק מסווג ביותר מסוג אחד`);
+$('posK').innerHTML=kpiHtml([
+ {l:'סופרמרקטים ומכולות',v:'7,463',n:'רשומים ב-D&B · 12.2026 🟡',c:''},
+ {l:'פירות וירקות',v:'1,314',n:'רשומים ב-D&B, בתוך ה-7,463 🟡',c:'ok'},
+ {l:'אטליזים וקצביות',v:'252',n:'218 אטליז + 34 קצבייה ב-D&B; חסר ברור 🔴',c:'bad'},
+ {l:'סניפי 6 הרשתות',v:'~838',n:'סכום הדיווחים האחרונים 🟢',c:'info'}]);
+const FAMH=['קטגוריה','גודל ושנה','מגמה','שחקנים וסימנים','ביטחון'];
+$('catt').innerHTML=CATT.map(r=>`<tr data-f="${esc(r[0])}"><td data-l="${FAMH[0]}"><b>${esc(r[1])}</b><div class="kn">${esc(r[0])}</div></td>${[2,3,4,5].map((i,j)=>`<td data-l="${FAMH[j+1]}">${esc(r[i])}</td>`).join('')}</tr>`).join('');
+let FAM='הכול';
+const famRender=()=>{$('fam').innerHTML=FAMS.map(f=>{const n=f==='הכול'?CATT.length:CATT.filter(r=>r[0]===f).length;return `<button type="button" class="chip" aria-pressed="${f===FAM}" data-f="${esc(f)}">${esc(f)} <bdi class="cn">${n}</bdi></button>`}).join('');
+ let shown=0;document.querySelectorAll('#catt tr').forEach(tr=>{const on=FAM==='הכול'||tr.dataset.f===FAM;tr.hidden=!on;if(on)shown++;});
+ $('famN').textContent=`מוצגות ${shown} מתוך ${CATT.length} שורות.`;$('cattF').textContent=`סה"כ: ${shown} שורות${FAM==='הכול'?'':' במשפחה '+FAM} · הגדלים ממקורות ושנים שונים, ולכן אין סכום ₪`;};
+$('fam').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;FAM=b.dataset.f;famRender();});
+famRender();
+$('scope').innerHTML=kvRows(SCOPE);$('posAll').innerHTML=kvRows(POS_ALL);$('chs').innerHTML=kvRows(CHS);$('pqT').innerHTML=kvRows(PQ_T);$('drv').innerHTML=kvRows(DRV);$('gaps').innerHTML=kvRows(GAPS);
+$('tl').innerHTML=tlHtml(TL);$('fir').innerHTML=firHtml(FIR);$('src').innerHTML=srcHtml(SRC);
+
+/* ---------- public chains: data ---------- */
+const ALLG=[
+ {k:'sh',n:'שופרסל',col:'sh',gr25:-7.4,sss:-4.3,st:436,stAt:'03.2026',fmt:'כולל פארם (Be); שופרסל דיל, יוניברס, אקספרס, אונליין'},
+ {k:'rl',n:'רמי לוי',col:'rl',gr25:6.2,sss:2.3,st:97,stAt:'09.2026',fmt:'67 דיסקאונט + 30 "בשכונה"; בנוסף גוד פארם וסטוק'},
+ {k:'yo',n:'יוחננוף',col:'yo',gr25:null,sss:3.1,st:47,stAt:'11.2026',fmt:'102 אלף מ"ר; יעד 77 סניפים לפחות'},
+ {k:'ca',n:'קרפור',col:'ca',gr25:null,sss:-1.6,st:144,stAt:'09.2026',fmt:'מגזר המזון של אלקטרה צריכה (49.5%); היפר, מרקט, סיטי'},
+ {k:'vi',n:'ויקטורי',col:'vi',gr25:-2.4,sss:3.5,st:67,stAt:'06.2026',fmt:'~70 אלף מ"ר; אונליין 6.9% מהמכירות'},
+ {k:'tt',n:'טיב טעם',col:'tt',gr25:9.6,sss:-0.4,st:47,stAt:'11.2026',fmt:'קמעונאות ומגזר סחר (מזרח ומערב); לא כשר'}
+];
+const SEL=new Set(ALLG.map(g=>g.k));
+let PG=ALLG.slice();
+/* ₪ million per quarter; null = not published */
+const QR={sh:{2025:[3529,3690,3724,3546],2026:[3688,3412,3552,null]},
+ rl:{2025:[1846.2,2006.3,2040.8,1946.9],2026:[2118.3,2065.5,2209.8,null]},
+ yo:{2025:[1133.3,1264.5,1311.0,1208.8],2026:[1305.6,1233.4,1380.9,null]},
+ ca:{2025:[799,840,852,795],2026:[860,818,859,null]},
+ vi:{2025:[603.7,660.9,646.3,608.9],2026:[755.8,635.8,661.5,null]},
+ tt:{2025:[426.0,539.7,528.7,543.8],2026:[526.1,555.8,529.1,null]}};
+const QN={sh:{2025:[157,196,168,214],2026:[175,135,132,null]},
+ rl:{2025:[54.8,62.2,54.9,51.0],2026:[73.8,59.3,82.3,null]},
+ yo:{2025:[41.3,54.3,40.5,52.3],2026:[60.3,50.0,57.4,null]},
+ ca:{2025:[5.2,5,5.3,0.5],2026:[6,8,null,null]},
+ vi:{2025:[2.1,9.5,11.2,1.2],2026:[18.6,10.5,6.7,null]},
+ tt:{2025:[11.0,24.6,15.6,22.1],2026:[20.6,25.4,17.0,null]}};
+const DER=new Set(['ca:net:2025:3']);
+/* store counts published at some quarter ends only */
+const STORES={2025:{Q4:{ca:150}},2026:{Q1:{sh:436,ca:151,yo:46},Q2:{vi:67},Q3:{rl:97,yo:47,ca:144,tt:47}}};
+const PER={y:2026,p:'all'};
+const qIdx=()=>PER.p==='all'?(PER.y===2025?[0,1,2,3]:[0,1,2]):[+PER.p.slice(1)-1];
+const perLabel=()=>PER.y===2025?(PER.p==='all'?'שנת 2025':`רבעון ${PER.p.slice(1)} 2025`):(PER.p==='all'?'2026, רבעונים 1–3 (מתחילת השנה)':`רבעון ${PER.p.slice(1)} 2026`);
+const selLabel=()=>SEL.size===ALLG.length?'כל 6 הרשתות':PG.map(g=>g.n).join(', ');
+const qsum=(T,k,y,ix)=>{let s=0;for(const i of ix){const v=T[k][y][i];if(v==null)return null;s+=v}return s};
+const PD={
+ rev:k=>qsum(QR,k,PER.y,qIdx()),
+ net(k){let s=0,n=0;for(const i of qIdx()){const v=QN[k][PER.y][i];if(v!=null){s+=v;n++}}return n?s:null},
+ netQ(k){return qIdx().filter(i=>QN[k][PER.y][i]!=null)},
+ part(k){const q=this.netQ(k);return q.length>0&&q.length<qIdx().length},
+ partLbl(k){return this.part(k)?' (ר'+this.netQ(k).map(i=>i+1).join('–ר')+')':''},
+ revPrev:k=>PER.y===2026?qsum(QR,k,2025,qIdx()):null,
+ gr(k){if(PER.y===2025)return PER.p==='all'?ALLG.find(g=>g.k===k).gr25:null;const a=this.rev(k),b=this.revPrev(k);return a==null||b==null?null:(a/b-1)*100},
+ mar(k){const q=this.netQ(k);if(!q.length)return null;const r=qsum(QR,k,PER.y,q),n=this.net(k);return r==null?null:n/r*100},
+ st(k){const end=PER.p==='all'?3:+PER.p.slice(1)-1,Y=STORES[PER.y]||{};for(let i=end;i>=0;i--){const o=Y['Q'+(i+1)];if(o&&o[k]!=null)return o[k]}return null},
+ tot(f){const v=PG.map(g=>this[f](g.k));return !v.length||v.some(x=>x==null)?null:sum(v)},
+ der(k,f){return qIdx().some(i=>DER.has(`${k}:${f}:${PER.y}:${i}`))}
+};
+const nq=()=>qIdx().length;
+
+/* ---------- market tab: chains section (static, all six) ---------- */
+{const r9=ALLG.map(g=>[g.n,sum(QR[g.k][2026].slice(0,3)),g.col]);
+ $('rev').innerHTML=r9.map(r=>bar(r[0],r[1],r9[0][1],`<bdi class="n">${fmt(r[1])}</bdi>`,r[2])).join('')+tot('סה"כ 6 הרשתות',fmt(sum(r9.map(r=>r[1]))),`≈ ${(sum(r9.map(r=>r[1]))/(MARKET_B*1000*0.75)*100).toFixed(0)}% מ-¾ של ₪78 מיליארד (חישוב גס; ההכנסות כוללות פעילות שאינה מזון) 🟠`);
+ const st=ALLG.filter(g=>g.st!=null);
+ $('posBars').innerHTML=ALLG.map(g=>g.st==null?naRow(g.n):bar(g.n,g.st,436,`<bdi class="n">${g.st}</bdi>`,g.col)).join('')+tot(`סה"כ ${st.length} רשתות`,fmt(sum(st.map(g=>g.st))),'ספירה אחרונה של כל רשת');}
+const H5=['רשת','רבעון 1','רבעון 2','רבעון 3','חנויות זהות ר3'];
+const yoyQ=(k,i)=>{const a=QR[k][2026][i],b=QR[k][2025][i];return a==null||b==null?null:(a/b-1)*100};
+const cls=x=>x==null?'na':x>=0?'up':'dn';
+function q26Html(list){return list.map(g=>`<tr><td data-l="${H5[0]}"><b><span class="cdot" style="background:${col(g.col)}"></span>${esc(g.n)}</b></td>${[0,1,2].map(i=>{const v=yoyQ(g.k,i);return `<td data-l="${H5[i+1]}" class="num ${cls(v)}"><bdi>${v==null?NA:signed(v)}${DER.has(`${g.k}:rev:2026:${i}`)||DER.has(`${g.k}:rev:2025:${i}`)?'*':''}</bdi></td>`}).join('')}<td data-l="${H5[4]}" class="num ${cls(g.sss)}"><bdi>${g.sss==null?NA:signed(g.sss)}</bdi></td></tr>`).join('')
+ +`<tr class="tot"><td>משוקלל בהכנסות</td>${[0,1,2].map(i=>{const a=sum(list.map(g=>QR[g.k][2026][i]??0)),b=sum(list.map(g=>QR[g.k][2025][i]??0));const ok=list.every(g=>QR[g.k][2026][i]!=null&&QR[g.k][2025][i]!=null);return `<td data-l="${H5[i+1]}" class="num"><bdi>${ok&&b?signed((a/b-1)*100):NA}</bdi></td>`}).join('')}<td data-l="${H5[4]}" class="num"><bdi>—</bdi></td></tr>`}
+const HP=['רשת','סניפים','נכון ל','פורמטים והערות'];
+function posTHtml(list){const st=list.filter(g=>g.st!=null);return list.map(g=>`<tr><td data-l="${HP[0]}"><b><span class="cdot" style="background:${col(g.col)}"></span>${esc(g.n)}</b></td><td data-l="${HP[1]}" class="num"><bdi>${g.st==null?NA:g.st}</bdi></td><td data-l="${HP[2]}"><bdi>${esc(g.stAt)}</bdi></td><td data-l="${HP[3]}">${esc(g.fmt)}</td></tr>`).join('')
+ +`<tr class="tot"><td>סה"כ</td><td data-l="${HP[1]}" class="num"><bdi>${fmt(sum(st.map(g=>g.st)))}</bdi></td><td>—</td><td>${st.length<list.length?'בלי רשת שלא פורסמה לה ספירה':'כל הרשתות שנבחרו'}</td></tr>`}
+$('q26').innerHTML=q26Html(ALLG);
+$('posT').innerHTML=posTHtml(ALLG);
+
+/* ---------- public tab render ---------- */
+function sBars(rows,max,fmtv){return rows.map(r=>r[1]==null?naRow(r[0]):`<div class="row"><span>${esc(r[0])}</span><div class="dv"><div>${r[1]<0?'':`<div class="fl" style="width:${(Math.abs(r[1])/max*100).toFixed(1)}%;background:${col(r[2]||'ok')}"></div>`}</div><div>${r[1]<0?`<div class="fl" style="width:${(Math.abs(r[1])/max*100).toFixed(1)}%;background:${col(r[2]||'bad')}"></div>`:''}</div></div><span class="bv ${r[1]<0?'dn':'up'}"><bdi>${fmtv(r[1])}</bdi></span></div>`).join('')}
+function vBars(rows,fmtv,unitMax){const mx=unitMax||Math.max(1,...rows.map(r=>r[1]||0));return rows.map(r=>r[1]==null?naRow(r[0]):bar(r[0],r[1],mx,`<bdi class="n">${fmtv(r[1])}</bdi>`,r[2])).join('')}
+const totOrNA=(l,v,fmtv,note)=>tot(l,v==null?NA:fmtv(v),v==null?'חסר נתון לרשת אחת לפחות בתקופה זו, ולכן אין סכום. אפשר להוציא אותה בבורר הרשתות':note);
+const derMark=f=>PG.some(g=>PD.der(g.k,f))?' *':'';
+const emptySel='<div class="note">לא נבחרה אף רשת. בחרו רשת בבורר שלמעלה.</div>';
+
+function perBar(){$('pPer').innerHTML=`<div class="prow"><span class="mlab">רשתות</span>${ALLG.map(g=>`<button type="button" class="chip fchip" data-g="${g.k}" aria-pressed="${SEL.has(g.k)}"><span class="cdot" style="background:${col(g.col)}"></span>${esc(g.n)}</button>`).join('')}<button type="button" class="chip rst" data-g="*" aria-pressed="${SEL.size===ALLG.length}">כל 6 הרשתות</button><span class="plab" style="margin-inline-start:6px">לחיצה על רשת מציגה רק אותה · Ctrl/⌘ + לחיצה מוסיפה רשת</span></div>
+ <div class="prow"><span class="mlab">שנה</span>${[2025,2026].map(y=>`<button type="button" class="chip" data-y="${y}" aria-pressed="${PER.y===y}">${y}</button>`).join('')}<span class="psep"></span><span class="mlab">תקופה</span>${['all','Q1','Q2','Q3','Q4'].map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="${PER.p===p}">${p==='all'?(PER.y===2025?'שנה מלאה':'מתחילת השנה'):'רבעון '+p.slice(1)}${p==='Q4'&&PER.y===2026?' <span class="cn">טרם פורסם</span>':''}</button>`).join('')}<span class="plab" aria-live="polite">מוצג: <b>${esc(perLabel())}</b> · <b>${SEL.size}</b> רשתות</span></div>`;}
+function renderPublic(){
+ PG=ALLG.filter(g=>SEL.has(g.k));
+ const L=perLabel();document.querySelectorAll('.perlab').forEach(e=>e.textContent=L);document.querySelectorAll('.sellab').forEach(e=>e.textContent=selLabel());
+ const none=!PG.length;
+ const rv=PD.tot('rev'),nt=PD.tot('net'),st=PD.tot('st'),rvN=PG.length?sum(PG.map(g=>qsum(QR,g.k,PER.y,PD.netQ(g.k))||0)):null,anyPart=PG.some(g=>PD.part(g.k)),partTxt=PG.filter(g=>PD.part(g.k)).map(g=>g.n+PD.partLbl(g.k)).join(', ');
+ const prv=PER.y===2026?(()=>{const v=PG.map(g=>PD.revPrev(g.k));return !v.length||v.some(x=>x==null)?null:sum(v)})():null;
+ const grT=PER.y===2026?(rv!=null&&prv!=null?(rv/prv-1)*100:null):(PER.p==='all'&&PG.every(g=>g.gr25!=null)&&rv!=null?sum(PG.map(g=>g.gr25*PD.rev(g.k)))/rv:null);
+ const share=rv==null?null:rv/(MARKET_B*1000*nq()/4)*100;
+ $('pKpis').innerHTML=kpiHtml([
+  {l:'הכנסות · '+L,v:rv==null?NA:'₪'+(rv/1000).toLocaleString('he-IL',{maximumFractionDigits:2})+' מיליארד',n:`סכום ${PG.length} הרשתות שנבחרו 🟢${derMark('rev')}`,c:''},
+  {l:'רווח נקי',v:nt==null?NA:'₪'+fmt(nt)+' מיליון',n:nt==null?'לא פורסם רווח לתקופה זו':anyPart?'כולל '+partTxt+' בלבד 🟡':'סכום הרשתות שנבחרו 🟢',c:nt!=null&&nt<0?'bad':'ok'},
+  {l:'צמיחה מול התקופה המקבילה',v:grT==null?NA:signed(grT),n:PER.y===2026?'מול אותם רבעונים ב-2025, משוקלל בהכנסות':'שנתי מול 2024, רק לרשתות שפרסמו',c:grT==null?'':grT>=0?'ok':'bad'},
+  {l:'שיעור רווח נקי',v:rvN&&nt!=null?(nt/rvN*100).toFixed(1)+'%':NA,n:anyPart?'רווח חלקי הכנסות של אותם רבעונים (חישוב שלי)':'רווח נקי חלקי הכנסות (חישוב שלי)',c:'info'},
+  {l:'סניפים',v:st==null?NA:fmt(st),n:'ספירה אחרונה שפורסמה בתקופה',c:''},
+  {l:'מול גודל השוק',v:share==null?NA:share.toFixed(0)+'%',n:'הכנסות חלקי ₪78 מיליארד לתקופה · כולל פעילות שאינה מזון 🟠',c:'warn'}]);
+ if(none){['pRev','pNet','pGr','pMar','pPos','pRps','pSss'].forEach(id=>$(id).innerHTML=emptySel)}else{
+ $('pRev').innerHTML=vBars(PG.map(g=>[g.n+(PD.der(g.k,'rev')?' *':''),PD.rev(g.k),g.col]),fm)+totOrNA('סה"כ',rv,fmt,`סכום ${PG.length} הרשתות`);
+ $('pGr').innerHTML=sBars(PG.map(g=>[g.n,PD.gr(g.k),g.col]),20,signed)+totOrNA('משוקלל',grT,signed,'משוקלל בהכנסות (חישוב שלי)');
+ $('pNet').innerHTML=sBars(PG.map(g=>[g.n+PD.partLbl(g.k)+(PD.der(g.k,'net')?' *':''),PD.net(g.k),g.col]),Math.max(1,...PG.map(g=>Math.abs(PD.net(g.k)||0))),x=>(x<0?'−':'')+fmt(Math.abs(x)))+totOrNA('סה"כ',nt,x=>(x<0?'−':'')+fmt(Math.abs(x)),PG.some(g=>PD.part(g.k))?'סכום הרשתות שנבחרו; '+PG.filter(g=>PD.part(g.k)).map(g=>g.n+PD.partLbl(g.k)).join(', ')+' בלבד, כי רבעון אחר לא פורסם':'סכום הרשתות שנבחרו');
+ $('pNet').insertAdjacentHTML('beforeend',PG.some(g=>g.k==='ca')?'<div class="note">קרפור: רווח נקי של גלובל ריטייל. ר3 2026 לא פורסם בנפרד (פורסם רווח מגזרי ₪38 מיליון); ר4 2025 * נגזר מהשנתי (~₪16 מיליון) פחות שלושת הרבעונים 🟠</div>':'');
+ $('pMar').innerHTML=vBars(PG.map(g=>[g.n,PD.mar(g.k),g.col]),x=>x.toFixed(1)+'%',6)+totOrNA('משוקלל',rvN&&nt!=null?nt/rvN*100:null,x=>x.toFixed(1)+'%','סך הרווח חלקי סך ההכנסות');
+ $('pPos').innerHTML=vBars(PG.map(g=>[g.n,PD.st(g.k),g.col]),fm,450)+totOrNA('סה"כ',st,fmt,'ספירה אחרונה בתקופה');
+ const rps=k=>{const r=PD.rev(k),s=PD.st(k);return r==null||s==null?null:r/s};
+ $('pRps').innerHTML=vBars(PG.map(g=>[g.n,rps(g.k),g.col]),f1)+totOrNA('כל הרשתות שנבחרו',rv!=null&&st!=null?rv/st:null,x=>x.toFixed(1),'סך ההכנסות חלקי סך הסניפים');
+ $('pSss').innerHTML=sBars(PG.map(g=>[g.n,g.sss,g.col]),5,signed)+tot('ממוצע פשוט',signed(sum(PG.map(g=>g.sss))/PG.length),'אחוזי שינוי, לא מתחברים. ממוצע לא משוקלל 🔴');}
+ /* quarterly tables */
+ const cols=[[2025,0],[2025,1],[2025,2],[2025,3],[2026,0],[2026,1],[2026,2],[2026,3]],selC=(y,i)=>y===PER.y&&qIdx().includes(i);
+ const qTable=(T,f)=>{const ytot=(k,y)=>{const a=T[k][y],need=y===2025?4:3;const v=a.slice(0,need);return v.some(x=>x==null)?null:sum(v)};
+  const cell=(v,y,i,k)=>`<td class="num${selC(y,i)?' selc':''}${v!=null&&v<0?' dn':''}" data-l="ר${i+1} ${y}"><bdi>${v==null?NA:(v<0?'−':'')+f1(Math.abs(v))}${k&&DER.has(`${k}:${f}:${y}:${i}`)?'*':''}</bdi></td>`;
+  const body=PG.map(g=>`<tr><td data-l="רשת"><b><span class="cdot" style="background:${col(g.col)}"></span>${esc(g.n)}</b></td>${cols.map(([y,i])=>cell(T[g.k][y][i],y,i,g.k)).join('')}<td class="num" data-l="2025"><bdi>${f1(ytot(g.k,2025))}</bdi></td><td class="num" data-l="2026"><bdi>${f1(ytot(g.k,2026))}</bdi></td></tr>`).join('');
+  const colTot=(y,i)=>{const v=PG.map(g=>T[g.k][y][i]);return !v.length||v.some(x=>x==null)?null:sum(v)};
+  const yT=y=>{const v=PG.map(g=>ytot(g.k,y));return !v.length||v.some(x=>x==null)?null:sum(v)};
+  return body+`<tr class="tot"><td>סה"כ</td>${cols.map(([y,i])=>cell(colTot(y,i),y,i)).join('')}<td class="num" data-l="2025"><bdi>${f1(yT(2025))}</bdi></td><td class="num" data-l="2026"><bdi>${f1(yT(2026))}</bdi></td></tr>`};
+ $('pQRev').innerHTML=qTable(QR,'rev');$('pQNet').innerHTML=qTable(QN,'net');
+ $('pQ26').innerHTML=none?'':q26Html(PG);$('pPosT').innerHTML=none?'':posTHtml(PG);
+ const HK=['רשת','הכנסות ₪ מיליון','רווח נקי ₪ מיליון','שיעור רווח','סניפים','צמיחה'];
+ const row=(n,c,r,nt2,s,gr,t)=>`<tr${t?' class="tot"':''}><td data-l="${HK[0]}">${t?esc(n):`<b><span class="cdot" style="background:${col(c)}"></span>${esc(n)}</b>`}</td><td data-l="${HK[1]}" class="num"><bdi>${f1(r)}</bdi></td><td data-l="${HK[2]}" class="num${nt2!=null&&nt2<0?' dn':''}"><bdi>${nt2==null?NA:(nt2<0?'−':'')+f1(Math.abs(nt2))}</bdi></td><td data-l="${HK[3]}" class="num"><bdi>${r!=null&&nt2!=null?(nt2/r*100).toFixed(1)+'%':NA}</bdi></td><td data-l="${HK[4]}" class="num"><bdi>${fm(s)}</bdi></td><td data-l="${HK[5]}" class="num ${gr==null?'na':gr>=0?'up':'dn'}"><bdi>${gr==null?NA:signed(gr)}</bdi></td></tr>`;
+ $('pKpiT').innerHTML=PG.map(g=>row(g.n+PD.partLbl(g.k),g.col,PD.rev(g.k),PD.net(g.k),PD.st(g.k),PD.gr(g.k))).join('')+row('סה"כ',null,rv,nt,st,grT,1);
+ $('pDrv').innerHTML=kvRows(DRV.filter(d=>PG.some(g=>g.n===d[0])));
+ $('pDig').innerHTML=kvRows(PG.map(g=>[g.n,g.fmt]));
+ renderOps();renderOnline();
+ if(MAPS.p){const m=MAPS.p;if(m.ST.cat!=='all'&&!SEL.has(m.ST.cat))m.ST.cat='all';m.redraw();}}
+
+/* ---------- operations & efficiency (latest published, not period-driven) ---------- */
+/* each cell: [value, as-of, confidence, note]; null = not published */
+const OPS={
+ sh:{sqm:[389,'09.2026','🟢','כולל זכיינות; 294 סניפים בהפעלה ישירה + 137 זכיינות'],spy:[null,'09.2026','','שופרסל מדווחת 5,892 ₪ למ"ר ברבעון 3 2026 (6,141 אשתקד) לפי הגדרה משלה, לא בת השוואה'],
+  emp:[13821,'09.2026','🟢','13,353 סניפים ויחידות תומכות + 468 מטה'],pay:[572,'ר3 2026','🟢','שכר קמעונאי כולל עובדי קבלן'],payPct:[17.6,'ר3 2026','🟠','572 חלקי הכנסות הפעלה ישירה 3,256 (חישוב)'],spe:[244,'ר3 2026','🟢','Bizportal, מכירות לעובד סניף'],
+  gm:[29.8,'ר3 2026','🟢',''],opex:[24.5,'ר3 2026','🟢','הוצאות מכירה, שיווק, הנהלה 871 מיליון'],om:[5.3,'ר3 2026','🟢','רווח תפעולי לפני אחרות 189'],ebitda:[12.1,'ר3 2026','🟢','430 מיליון'],online:[17.3,'ר3 2026','🟢','17.9% אשתקד; שנת 2025: ₪2.73 מיליארד, 18.2%'],pl:[20.7,'ר3 2026','🟢','18.2% אשתקד']},
+ rl:{sqm:[121,'ר3 2026','🟠','נגזר: מכירות קמעונאיות 1,865 מיליון ÷ 15,400 ₪ למ"ר; 111.3 אלף ב-ר3 2025 לפי הדוח, +7%'],spy:[61.6,'ר3 2026','🟠','15,400 ₪ למ"ר ברבעון × 4 (15,650 אשתקד)'],
+  emp:[6254,'09.2026','🟢','עובדי קמעונאות בלי קבלן; כ-8,000 בקבוצה'],pay:[226,'ר3 2026','🟢','ללא שינוי מול אשתקד'],payPct:[11.5,'ר3 2026','🟢','12.1% אשתקד'],spe:[305,'ר3 2026','🟢','291 אשתקד'],
+  gm:[23.7,'ר3 2026','🟢','24.2% אשתקד'],opex:[18.5,'ר3 2026','🟢','19.2% אשתקד (IBI)'],om:[5.2,'ר3 2026','🟢','115 מיליון'],ebitda:[9.5,'ר3 2026','🟢','211 מיליון'],online:[8.14,'ר3 2026','🟢','ממכירות הקמעונאות; 8.98% אשתקד, 9.96% ברבעון 1'],pl:[27.45,'ר3 2026','🟢','26.49% אשתקד']},
+ yo:{sqm:[102,'11.2026','🟢','47 סניפים; יעד 116 אלף ב-2027'],spy:[58,'ר3 2026','🟠','מחזור 1,480 מיליון ÷ 102 אלף מ"ר × 4 (חישוב)'],
+  emp:[3000,'2026','🟠','כ-3,000 (ויקיפדיה, לא מהדוח)'],pay:[null,'','',''],payPct:[null,'','',''],spe:[null,'','',''],
+  gm:[20.8,'ר3 2026','🟢','21.6% אשתקד'],opex:[14.5,'ר3 2026','🟠','רווח גולמי 288 פחות רווח תפעולי 88, חלקי 1,380 (חישוב)'],om:[5.9,'ר3 2026','🟢','87 מיליון, ממחזור המכירות'],ebitda:[10,'ר3 2026','🟢','147 מיליון, ממחזור המכירות'],online:[null,'','',''],pl:[null,'','','']},
+ ca:{sqm:[186,'03.2026','🟢','שטח ברוטו כנראה; ירד 0.5% מתחילת 2026'],spy:[28.9,'ר3 2026','🟢','28,873 ₪ למ"ר בממוצע שנתי (29,346 אשתקד)'],
+  emp:[3270,'09.2026','🟢','עובדי סניפים; 3,940 בסוף 2025 (−17%)'],pay:[104,'ר3 2026','🟢','117 אשתקד'],payPct:[12.1,'ר3 2026','🟠','104 ÷ 859 (חישוב)'],spe:[263,'ר3 2026','🟢','245 אשתקד'],
+  gm:[26.8,'ר1 2026','🟢','27.5% אשתקד; ר3 לא פורסם'],opex:[null,'','',''],om:[4.4,'ר3 2026','🟠','רווח מגזרי 38 מיליון, מזה 11 חד-פעמי'],ebitda:[null,'ר3 2026','','22 מיליון בנטרול IFRS16'],online:[null,'','',''],pl:[null,'','','']},
+ vi:{sqm:[76.4,'03.2026','🟢','70 סניפים, מהם 6 City'],spy:[34.5,'2025','🟢','37.2 ב-2024; ר2 2026: 8,500 ₪ ברבעון'],
+  emp:[2350,'09.2026','🟢','כ-540 עובדים זרים'],pay:[null,'','',''],payPct:[null,'','',''],spe:[281,'ר3 2026','🟠','661.5 מיליון ÷ 2,350 עובדים (חישוב, כלל העובדים)'],
+  gm:[24.4,'ר3 2026','🟢','26.2% אשתקד'],opex:[21.4,'ר3 2026','🟠','רווח גולמי 161.6 פחות תפעולי 19.8, חלקי 661.5 (חישוב)'],om:[3.0,'ר3 2026','🟠','19.8 ÷ 661.5'],ebitda:[9.4,'ר3 2026','🟠','62.2 ÷ 661.5'],online:[6.9,'9 חודשים 2026','🟢','6.4% אשתקד'],pl:[null,'','','']},
+ tt:{sqm:[52,'03.2024','🟠','שטח ברוטו, נתון אחרון שנמצא'],spy:[48,'ר2 2026','🟠','12 אלף ₪ למ"ר ברבעון בחנויות זהות × 4'],
+  emp:[2500,'07.2026','🟡','לפי המנכ"ל; כ-200 עובדים זרים'],pay:[null,'','',''],payPct:[null,'','',''],spe:[null,'','',''],
+  gm:[35.6,'ר3 2026','🟠','188.4 ÷ 529.1; כולל מגזר סחר'],opex:[29.7,'ר3 2026','🟠','גולמי פחות תפעולי, חלקי הכנסות (חישוב)'],om:[5.9,'ר3 2026','🟠','31.3 ÷ 529.1'],ebitda:[12.0,'ר3 2026','🟠','63.3 ÷ 529.1'],online:[10.5,'מחצית 1 2026','🟡','10%–11% מהמכירות הקמעונאיות; יעד 15%'],pl:[null,'','','']}
+};
+const OPSF=[
+ {f:'spy',id:'oSpy',u:'₪ אלף למ"ר בשנה',fmt:x=>x.toFixed(1),agg:'avg'},
+ {f:'sqm',id:'oSqm',u:'אלף מ"ר',fmt:x=>fmt(x),agg:'sum'},
+ {f:'emp',id:'oEmp',u:'עובדים',fmt:x=>fmt(x),agg:'sum'},
+ {f:'spe',id:'oSpe',u:'₪ אלף לעובד סניף ברבעון',fmt:x=>fmt(x),agg:'avg'},
+ {f:'payPct',id:'oPay',u:'% מהמכירות הקמעונאיות, רבעון 3 2026',fmt:x=>x.toFixed(1)+'%',agg:'avg'},
+ {f:'gm',id:'oGm',u:'% מההכנסות',fmt:x=>x.toFixed(1)+'%',agg:'avg'},
+ {f:'opex',id:'oOpex',u:'% מההכנסות',fmt:x=>x.toFixed(1)+'%',agg:'avg'},
+ {f:'ebitda',id:'oEb',u:'% מההכנסות',fmt:x=>x.toFixed(1)+'%',agg:'avg'}
+];
+
+/* online ₪ = stated share × the sales base the chain states it on (Q3 2026, ₪ million) */
+const ONB={sh:[3552,'הכנסות הקבוצה (הבסיס המדויק לא פורסם) 🟠'],rl:[1970,'מכירות קמעונאות המזון 🟢'],yo:[1380,''],ca:[859,''],vi:[661.5,'הכנסות; שיעור 9 חודשים 🟠'],tt:[396.4,'הכנסות מגזר הקמעונאות; שיעור מחצית 1 🟠']};
+const onlM=k=>{const o=OPS[k].online;return o&&o[0]!=null?ONB[k][0]*o[0]/100:null};
+function renderOnline(){
+ if(!PG.length){$('oOnl').innerHTML=emptySel;$('oOnlM').innerHTML=emptySel;$('oOnlK').innerHTML='';return}
+ const pr=PG.map(g=>[g.n,OPS[g.k].online&&OPS[g.k].online[0],g.col]);
+ const hv=pr.filter(r=>r[1]!=null);
+ $('oOnl').innerHTML=vBars(pr,x=>x.toFixed(1)+'%',Math.max(1,...hv.map(r=>r[1])))+(hv.length?tot('ממוצע פשוט',(sum(hv.map(r=>r[1]))/hv.length).toFixed(1)+'%',`${hv.length} רשתות שפרסמו · ממוצע לא משוקלל 🔴`):tot('—',NA,'אף רשת שנבחרה לא פרסמה'));
+ const mr=PG.map(g=>[g.n+(onlM(g.k)!=null?' 🟠':''),onlM(g.k),g.col]),hm=PG.filter(g=>onlM(g.k)!=null);
+ const totM=sum(hm.map(g=>onlM(g.k))),baseKnown=sum(hm.map(g=>QR[g.k][2026][2])),baseAll=sum(PG.map(g=>QR[g.k][2026][2]));
+ $('oOnlM').innerHTML=vBars(mr,x=>fmt(x),Math.max(1,...hm.map(g=>onlM(g.k))))+(hm.length?tot(`סה"כ ${hm.length} רשתות`,fmt(totM),`${(totM/baseKnown*100).toFixed(1)}% מהכנסות הרשתות שפרסמו · ${(totM/baseAll*100).toFixed(1)}% מכלל הכנסות הרשתות שנבחרו (רצפה, כי ליוחננוף ולקרפור אין נתון)`):tot('—',NA,'אף רשת שנבחרה לא פרסמה'));
+ $('oOnlK').innerHTML=kpiHtml([
+  {l:'אונליין, רבעון 3 2026',v:hm.length?'₪'+fmt(totM)+' מיליון':NA,n:'שיעור מדווח × בסיס המכירות של כל רשת (חישוב) 🟠',c:'info'},
+  {l:'מתוך הכנסות הרשתות שפרסמו',v:hm.length?(totM/baseKnown*100).toFixed(1)+'%':NA,n:hm.map(g=>g.n).join(', ')||'—',c:''},
+  {l:'מתוך כל הרשתות שנבחרו',v:hm.length?'≥'+(totM/baseAll*100).toFixed(1)+'%':NA,n:'רצפה: רשת בלי נתון נספרת כאפס',c:'warn'},
+  {l:'בקצב שנתי',v:hm.length?'~₪'+(totM*4/1000).toFixed(1)+' מיליארד':NA,n:'רבעון 3 × 4 (חישוב גס) 🔴',c:''}]);}
+function renderOps(){
+ if(!PG.length){OPSF.forEach(o=>$(o.id).innerHTML=emptySel);$('oT').innerHTML='';return}
+ OPSF.forEach(o=>{const rows=PG.map(g=>{const c=OPS[g.k][o.f];return [g.n+(c&&c[2]==='🟠'?' 🟠':''),c?c[0]:null,g.col]});
+  const have=rows.filter(r=>r[1]!=null),mx=Math.max(1,...have.map(r=>r[1]));
+  let t;if(!have.length)t=tot('—',NA,'אף רשת שנבחרה לא פרסמה את הנתון');
+  else if(o.agg==='sum'){const s=sum(have.map(r=>r[1]));t=tot(`סה"כ ${have.length} רשתות`,o.fmt(s),have.length<rows.length?'רק הרשתות שפרסמו; השאר "אין נתון"':'כל הרשתות שנבחרו')}
+  else{const a=sum(have.map(r=>r[1]))/have.length;t=tot('ממוצע פשוט',o.fmt(a),`${have.length} רשתות שפרסמו · ממוצע לא משוקלל 🔴`)}
+  $(o.id).innerHTML=vBars(rows,o.fmt,mx)+t;});
+ const H=['רשת','שטח נטו, אלף מ"ר','עובדים','שכר ברבעון 3, ₪ מיליון','רווח תפעולי','אונליין','מותג פרטי'];
+ const cell=(c,f)=>c&&c[0]!=null?`<bdi>${f(c[0])}</bdi><div class="kn">${esc(c[1])} ${c[2]}</div>`:`<bdi class="na">${NA}</bdi>`;
+ const pc=x=>x.toFixed(1)+'%';
+ const ss=k=>{const v=PG.map(g=>OPS[g.k][k]).filter(c=>c&&c[0]!=null);return v};
+ $('oT').innerHTML=PG.map(g=>{const o=OPS[g.k];return `<tr><td data-l="${H[0]}"><b><span class="cdot" style="background:${col(g.col)}"></span>${esc(g.n)}</b></td><td data-l="${H[1]}" class="num">${cell(o.sqm,x=>fmt(x))}</td><td data-l="${H[2]}" class="num">${cell(o.emp,x=>fmt(x))}</td><td data-l="${H[3]}" class="num">${cell(o.pay,x=>fmt(x))}</td><td data-l="${H[4]}" class="num">${cell(o.om,pc)}</td><td data-l="${H[5]}" class="num">${cell(o.online,pc)}</td><td data-l="${H[6]}" class="num">${cell(o.pl,pc)}</td></tr>`}).join('')
+  +`<tr class="tot"><td>סה"כ / ממוצע</td><td data-l="${H[1]}" class="num"><bdi>${fmt(sum(ss('sqm').map(c=>c[0])))}</bdi></td><td data-l="${H[2]}" class="num"><bdi>${fmt(sum(ss('emp').map(c=>c[0])))}</bdi></td><td data-l="${H[3]}" class="num"><bdi>${ss('pay').length?fmt(sum(ss('pay').map(c=>c[0]))):NA}</bdi></td><td data-l="${H[4]}" class="num"><bdi>${ss('om').length?pc(sum(ss('om').map(c=>c[0]))/ss('om').length):NA}</bdi></td><td data-l="${H[5]}" class="num"><bdi>${ss('online').length?pc(sum(ss('online').map(c=>c[0]))/ss('online').length):NA}</bdi></td><td data-l="${H[6]}" class="num"><bdi>${ss('pl').length?pc(sum(ss('pl').map(c=>c[0]))/ss('pl').length):NA}</bdi></td></tr>`;
+ $('oNotes').innerHTML=kvRows(PG.flatMap(g=>{const o=OPS[g.k];return [[g.n+' · מכירות למ"ר',o.spy[3]||'—'],[g.n+' · עובדים',o.emp[3]||'—']]}));
+}
+
+function initPublic(){perBar();renderPublic();
+ $('pPer').addEventListener('click',e=>{const b=e.target.closest('button.chip');if(!b)return;
+  if(b.dataset.g){const k=b.dataset.g;if(k==='*'){ALLG.forEach(g=>SEL.add(g.k))}else if(e.ctrlKey||e.metaKey){if(SEL.has(k)){if(SEL.size>1)SEL.delete(k)}else SEL.add(k)}else if(SEL.size===1&&SEL.has(k)){ALLG.forEach(g=>SEL.add(g.k))}else{SEL.clear();SEL.add(k)}}
+  if(b.dataset.y)PER.y=+b.dataset.y;if(b.dataset.p)PER.p=b.dataset.p;perBar();renderPublic();});}
+$('pGaps').innerHTML=kvRows([['מפה לפי מחוז','הרשתות לא מפרסמות מכירות לפי אזור. המפה מחלקת את נתוני האמת לפי פריסת הסניפים של כל רשת: קרפור, טיב טעם ויוחננוף לפי רשימות סניפים 🟡; שופרסל, רמי לוי וויקטורי אומדן 🟠'],['רבעון 4 2026','טרם פורסם (הדוחות השנתיים יוצאים במרץ 2027)'],['אימות נתונים 02.12.2026','כל ההכנסות והרווח הנקי הרבעוניים הוצלבו מול טבלאות הדוחות ב-Bizportal. תוקנו: שופרסל ר2 ו-ר4 2025, ר2 2026; רמי לוי ר1–ר3 2026; ויקטורי ר4 2025; קרפור ר2 2025. אין עוד רבעונים נגזרים'],['רווח נקי','סך הרווח הנקי כולל זכויות מיעוט, כפי שמופיע בדוח. קרפור: רק רבעונים שבהם פורסם רווח גלובל ריטייל (ר3 2026 לא פורסם)'],['ויקטורי','מכירות לרצועת עזה מ-01.2026: ₪99 מיליון ב-ר1, ₪11.3 מיליון ב-ר2, ~₪13 מיליון ב-ר3. חנויות זהות ר3 +3.5%, בלי עזה +1.4%'],['קרפור','מדווחת כמגזר באלקטרה צריכה: רווח נקי פורסם רק לחלק מהרבעונים (2025 כולה: 15.5 מיליון)'],['יוחננוף','רבעון 3 2026: הכנסות מדווחות ₪1.38 מיליארד; מחזור המכירות ₪1.48 מיליארד כולל קונסיגנציה'],['תפעול','רק שופרסל, רמי לוי וקרפור מפרסמות שכר רבעוני; מכירות למ"ר מוגדרות אחרת בכל רשת'],['השוואה','שופרסל כוללת פארם ונדל"ן, רמי לוי פארם וסלולר, טיב טעם סחר. היחסים אינם בני השוואה מלאה']]);
+$('pTl').innerHTML=tlHtml(TL.filter(t=>/שופרסל|רמי לוי|קרפור|ויקטורי|יוחננוף|טיב טעם|רבעון|פסח/.test(t[1])));
+$('pFir').innerHTML=firHtml(FIR.filter(f=>/שופרסל|רמי לוי|רשת|נתוני הרשתות/.test(f[2])));
+$('pSrc').innerHTML=srcHtml(SRC.filter(s=>/שופרסל|רמי לוי|יוחננוף|קרפור|ויקטורי|טיב טעם|שש הרשתות/.test(s[0])));
+
+/* ---------- map engine (one per tab) ---------- */
+const GEO={"JS":[[[35.232,32.543],[35.225,32.552],[35.218,32.549],[35.215,32.544],[35.199,32.539],[35.195,32.532],[35.188,32.524],[35.181,32.524],[35.177,32.519],[35.164,32.509],[35.161,32.504],[35.155,32.503],[35.145,32.496],[35.139,32.496],[35.138,32.495],[35.14,32.493],[35.126,32.484],[35.114,32.48],[35.109,32.476],[35.107,32.475],[35.102,32.478],[35.092,32.476],[35.086,32.469],[35.082,32.468],[35.073,32.459],[35.072,32.454],[35.066,32.449],[35.066,32.443],[35.061,32.437],[35.06,32.43],[35.057,32.423],[35.057,32.42],[35.053,32.416],[35.055,32.412],[35.054,32.403],[35.04,32.381],[35.042,32.378],[35.049,32.376],[35.052,32.367],[35.051,32.364],[35.048,32.36],[35.044,32.359],[35.041,32.356],[35.042,32.351],[35.041,32.349],[35.036,32.346],[35.029,32.347],[35.027,32.34],[35.02,32.341],[35.016,32.338],[35.015,32.306],[35.014,32.303],[35.013,32.307],[35.011,32.294],[35.013,32.292],[35.009,32.281],[35.013,32.28],[35.016,32.28],[35.02,32.279],[35.024,32.275],[35.026,32.274],[35.031,32.266],[35.029,32.26],[35.026,32.259],[35.024,32.255],[35.024,32.249],[35.019,32.242],[35.02,32.234],[35.018,32.234],[35.014,32.236],[35.005,32.224],[34.991,32.213],[34.989,32.208],[34.985,32.207],[34.983,32.204],[34.978,32.203],[34.975,32.201],[34.963,32.2],[34.957,32.191],[34.96,32.176],[34.965,32.173],[34.964,32.169],[34.967,32.169],[34.971,32.167],[34.977,32.159],[34.974,32.152],[34.979,32.149],[34.987,32.148],[34.99,32.142],[34.989,32.139],[34.988,32.138],[34.989,32.134],[34.986,32.13],[34.985,32.126],[34.989,32.119],[34.989,32.115],[34.992,32.113],[34.994,32.107],[34.99,32.105],[34.991,32.102],[34.986,32.101],[34.985,32.095],[34.983,32.09],[34.984,32.089],[34.986,32.09],[34.998,32.056],[34.996,32.052],[34.999,32.053],[35.004,32.035],[35.005,32.021],[34.999,32.017],[34.999,31.995],[34.997,31.982],[34.995,31.982],[34.996,31.979],[34.996,31.975],[34.993,31.972],[34.986,31.971],[34.986,31.968],[34.981,31.968],[34.981,31.966],[34.991,31.95],[34.997,31.929],[35.007,31.921],[35.021,31.918],[35.023,31.917],[35.027,31.892],[35.024,31.886],[35.027,31.88],[35.027,31.869],[35.006,31.87],[35.004,31.865],[34.997,31.867],[34.996,31.864],[34.993,31.862],[34.991,31.858],[34.986,31.859],[34.982,31.863],[34.98,31.863],[34.979,31.86],[34.979,31.855],[34.966,31.863],[34.963,31.862],[34.961,31.861],[34.963,31.857],[34.967,31.855],[34.97,31.849],[34.978,31.841],[34.983,31.84],[34.984,31.837],[34.986,31.838],[34.991,31.835],[34.991,31.832],[34.994,31.83],[34.996,31.831],[34.998,31.828],[35.0,31.829],[35.002,31.833],[35.014,31.834],[35.021,31.831],[35.027,31.831],[35.03,31.829],[35.032,31.832],[35.031,31.829],[35.035,31.83],[35.033,31.827],[35.036,31.827],[35.035,31.823],[35.037,31.821],[35.044,31.826],[35.055,31.851],[35.08,31.84],[35.101,31.829],[35.098,31.829],[35.107,31.823],[35.116,31.822],[35.117,31.825],[35.12,31.825],[35.139,31.814],[35.143,31.813],[35.143,31.815],[35.146,31.812],[35.163,31.808],[35.178,31.808],[35.197,31.81],[35.205,31.808],[35.21,31.805],[35.217,31.805],[35.224,31.801],[35.227,31.784],[35.225,31.777],[35.23,31.772],[35.228,31.769],[35.226,31.771],[35.226,31.767],[35.229,31.767],[35.228,31.76],[35.228,31.756],[35.225,31.757],[35.225,31.747],[35.223,31.746],[35.224,31.745],[35.228,31.745],[35.223,31.735],[35.221,31.734],[35.218,31.735],[35.214,31.739],[35.213,31.741],[35.216,31.745],[35.207,31.749],[35.201,31.747],[35.196,31.75],[35.193,31.747],[35.19,31.746],[35.187,31.748],[35.182,31.743],[35.175,31.742],[35.165,31.742],[35.161,31.745],[35.158,31.745],[35.153,31.737],[35.144,31.732],[35.142,31.733],[35.14,31.729],[35.138,31.729],[35.136,31.734],[35.133,31.734],[35.126,31.728],[35.122,31.721],[35.121,31.716],[35.116,31.714],[35.106,31.715],[35.093,31.701],[35.086,31.696],[35.085,31.691],[35.069,31.684],[35.03,31.66],[35.016,31.656],[35.013,31.656],[35.0,31.648],[34.98,31.626],[34.975,31.618],[34.952,31.595],[34.947,31.581],[34.945,31.565],[34.943,31.561],[34.941,31.55],[34.942,31.529],[34.94,31.524],[34.944,31.51],[34.94,31.494],[34.926,31.466],[34.918,31.457],[34.911,31.454],[34.913,31.451],[34.908,31.445],[34.904,31.444],[34.888,31.413],[34.881,31.396],[34.882,31.39],[34.887,31.381],[34.891,31.37],[34.91,31.356],[34.912,31.349],[34.923,31.342],[34.948,31.348],[34.96,31.349],[34.965,31.351],[34.967,31.349],[34.982,31.352],[34.986,31.352],[34.989,31.354],[35.008,31.358],[35.067,31.358],[35.075,31.358],[35.076,31.356],[35.115,31.356],[35.132,31.355],[35.15,31.36],[35.156,31.357],[35.164,31.359],[35.17,31.357],[35.174,31.36],[35.174,31.364],[35.176,31.364],[35.178,31.362],[35.18,31.365],[35.182,31.366],[35.185,31.365],[35.188,31.368],[35.199,31.37],[35.203,31.367],[35.206,31.368],[35.21,31.368],[35.213,31.372],[35.216,31.371],[35.231,31.374],[35.252,31.392],[35.254,31.391],[35.256,31.394],[35.272,31.407],[35.287,31.415],[35.294,31.422],[35.38,31.478],[35.395,31.49],[35.394,31.496],[35.399,31.511],[35.395,31.515],[35.397,31.517],[35.396,31.529],[35.4,31.532],[35.398,31.539],[35.401,31.544],[35.4,31.549],[35.413,31.559],[35.413,31.561],[35.417,31.564],[35.418,31.568],[35.415,31.576],[35.409,31.584],[35.41,31.603],[35.412,31.605],[35.416,31.606],[35.413,31.611],[35.418,31.617],[35.419,31.62],[35.422,31.622],[35.427,31.622],[35.431,31.626],[35.428,31.632],[35.429,31.638],[35.437,31.644],[35.436,31.647],[35.439,31.652],[35.444,31.656],[35.443,31.661],[35.448,31.667],[35.449,31.674],[35.445,31.683],[35.452,31.698],[35.452,31.702],[35.461,31.71],[35.47,31.712],[35.482,31.724],[35.486,31.734],[35.502,31.754],[35.504,31.763],[35.507,31.767],[35.522,31.763],[35.528,31.765],[35.545,31.761],[35.556,31.761],[35.559,31.763],[35.558,31.766],[35.554,31.768],[35.555,31.772],[35.548,31.781],[35.548,31.784],[35.552,31.793],[35.546,31.802],[35.542,31.806],[35.543,31.81],[35.542,31.811],[35.544,31.813],[35.541,31.814],[35.542,31.816],[35.539,31.817],[35.543,31.817],[35.541,31.822],[35.546,31.822],[35.546,31.823],[35.549,31.824],[35.547,31.829],[35.545,31.831],[35.547,31.831],[35.546,31.833],[35.549,31.836],[35.546,31.836],[35.547,31.84],[35.545,31.843],[35.549,31.843],[35.544,31.846],[35.546,31.847],[35.546,31.848],[35.542,31.848],[35.543,31.852],[35.542,31.852],[35.542,31.85],[35.54,31.851],[35.541,31.854],[35.537,31.856],[35.539,31.857],[35.538,31.859],[35.539,31.859],[35.54,31.861],[35.542,31.86],[35.542,31.863],[35.543,31.862],[35.544,31.865],[35.547,31.864],[35.545,31.867],[35.548,31.866],[35.546,31.867],[35.547,31.868],[35.545,31.871],[35.549,31.873],[35.543,31.875],[35.539,31.874],[35.539,31.88],[35.532,31.883],[35.535,31.886],[35.531,31.887],[35.53,31.891],[35.533,31.892],[35.534,31.894],[35.53,31.893],[35.532,31.896],[35.528,31.899],[35.524,31.908],[35.528,31.916],[35.527,31.923],[35.53,31.924],[35.532,31.921],[35.533,31.925],[35.535,31.925],[35.534,31.923],[35.535,31.922],[35.539,31.924],[35.537,31.925],[35.536,31.93],[35.542,31.929],[35.539,31.932],[35.54,31.934],[35.544,31.932],[35.543,31.934],[35.545,31.935],[35.545,31.937],[35.541,31.938],[35.545,31.942],[35.541,31.943],[35.544,31.944],[35.541,31.946],[35.544,31.946],[35.542,31.948],[35.544,31.95],[35.542,31.949],[35.539,31.953],[35.541,31.952],[35.541,31.954],[35.544,31.954],[35.543,31.955],[35.543,31.957],[35.541,31.957],[35.54,31.958],[35.541,31.961],[35.545,31.962],[35.542,31.965],[35.544,31.966],[35.544,31.968],[35.547,31.969],[35.547,31.971],[35.546,31.973],[35.544,31.972],[35.541,31.975],[35.541,31.982],[35.54,31.983],[35.537,31.981],[35.535,31.986],[35.537,31.99],[35.536,31.993],[35.541,31.996],[35.542,31.998],[35.539,31.997],[35.539,31.999],[35.536,31.998],[35.537,32.001],[35.535,31.998],[35.533,32.002],[35.532,31.999],[35.529,32.0],[35.527,31.999],[35.529,32.003],[35.528,32.004],[35.527,32.003],[35.524,32.005],[35.527,32.005],[35.525,32.008],[35.529,32.008],[35.528,32.009],[35.529,32.011],[35.527,32.011],[35.526,32.014],[35.523,32.015],[35.529,32.017],[35.529,32.02],[35.522,32.02],[35.523,32.021],[35.525,32.021],[35.525,32.022],[35.521,32.022],[35.523,32.025],[35.521,32.026],[35.524,32.03],[35.522,32.03],[35.52,32.031],[35.522,32.032],[35.523,32.035],[35.521,32.034],[35.519,32.036],[35.522,32.042],[35.519,32.046],[35.522,32.048],[35.52,32.051],[35.523,32.05],[35.524,32.048],[35.526,32.051],[35.53,32.05],[35.529,32.059],[35.532,32.06],[35.531,32.06],[35.529,32.062],[35.535,32.064],[35.53,32.064],[35.53,32.065],[35.533,32.065],[35.53,32.067],[35.533,32.068],[35.53,32.069],[35.53,32.071],[35.533,32.071],[35.534,32.069],[35.535,32.069],[35.535,32.077],[35.539,32.075],[35.537,32.079],[35.541,32.08],[35.539,32.081],[35.539,32.083],[35.544,32.08],[35.546,32.081],[35.543,32.082],[35.546,32.084],[35.543,32.085],[35.546,32.088],[35.544,32.088],[35.543,32.09],[35.538,32.09],[35.541,32.092],[35.539,32.095],[35.54,32.097],[35.537,32.1],[35.532,32.101],[35.535,32.102],[35.532,32.108],[35.538,32.11],[35.543,32.11],[35.544,32.113],[35.543,32.115],[35.548,32.122],[35.546,32.125],[35.549,32.124],[35.551,32.126],[35.547,32.128],[35.55,32.129],[35.551,32.132],[35.549,32.13],[35.547,32.131],[35.545,32.129],[35.544,32.129],[35.545,32.13],[35.543,32.131],[35.543,32.135],[35.547,32.133],[35.55,32.136],[35.549,32.137],[35.547,32.136],[35.544,32.137],[35.543,32.141],[35.547,32.141],[35.544,32.142],[35.547,32.143],[35.549,32.142],[35.551,32.145],[35.555,32.143],[35.555,32.146],[35.558,32.144],[35.558,32.148],[35.562,32.153],[35.559,32.152],[35.556,32.155],[35.553,32.153],[35.552,32.156],[35.554,32.157],[35.556,32.156],[35.556,32.159],[35.554,32.16],[35.551,32.159],[35.549,32.163],[35.552,32.164],[35.553,32.161],[35.558,32.166],[35.556,32.167],[35.553,32.165],[35.552,32.167],[35.555,32.17],[35.551,32.172],[35.554,32.173],[35.556,32.17],[35.559,32.17],[35.558,32.174],[35.553,32.175],[35.558,32.176],[35.56,32.175],[35.562,32.178],[35.56,32.179],[35.558,32.184],[35.561,32.184],[35.561,32.187],[35.564,32.189],[35.569,32.189],[35.569,32.191],[35.573,32.193],[35.57,32.196],[35.569,32.2],[35.565,32.197],[35.562,32.198],[35.566,32.204],[35.563,32.206],[35.564,32.209],[35.567,32.207],[35.57,32.21],[35.573,32.209],[35.571,32.215],[35.568,32.214],[35.565,32.217],[35.568,32.219],[35.572,32.218],[35.573,32.219],[35.572,32.221],[35.568,32.221],[35.57,32.23],[35.567,32.231],[35.567,32.229],[35.564,32.228],[35.562,32.234],[35.559,32.235],[35.558,32.238],[35.564,32.237],[35.563,32.242],[35.568,32.238],[35.569,32.239],[35.567,32.241],[35.569,32.242],[35.57,32.242],[35.571,32.244],[35.569,32.245],[35.567,32.25],[35.563,32.251],[35.565,32.262],[35.56,32.264],[35.558,32.272],[35.566,32.276],[35.567,32.286],[35.562,32.295],[35.555,32.299],[35.56,32.303],[35.559,32.303],[35.56,32.305],[35.564,32.31],[35.56,32.318],[35.553,32.322],[35.555,32.326],[35.555,32.329],[35.557,32.332],[35.554,32.344],[35.559,32.348],[35.555,32.355],[35.557,32.357],[35.554,32.359],[35.554,32.364],[35.553,32.367],[35.558,32.365],[35.558,32.361],[35.56,32.36],[35.564,32.369],[35.564,32.374],[35.56,32.38],[35.563,32.385],[35.554,32.389],[35.541,32.388],[35.53,32.393],[35.495,32.401],[35.48,32.41],[35.453,32.413],[35.448,32.411],[35.445,32.411],[35.444,32.408],[35.441,32.406],[35.432,32.408],[35.419,32.417],[35.418,32.421],[35.419,32.422],[35.416,32.425],[35.417,32.426],[35.415,32.427],[35.412,32.436],[35.417,32.457],[35.421,32.459],[35.416,32.47],[35.409,32.477],[35.407,32.483],[35.408,32.489],[35.406,32.491],[35.406,32.493],[35.403,32.502],[35.385,32.505],[35.38,32.51],[35.366,32.517],[35.344,32.519],[35.333,32.515],[35.306,32.51],[35.285,32.51],[35.276,32.505],[35.276,32.514],[35.252,32.523],[35.237,32.536],[35.232,32.543]]],"S":[[[34.681,31.883],[34.665,31.855],[34.643,31.809],[34.617,31.766],[34.58,31.709],[34.54,31.654],[34.503,31.611],[34.492,31.595],[34.569,31.54],[34.567,31.532],[34.556,31.52],[34.536,31.505],[34.506,31.492],[34.496,31.485],[34.443,31.442],[34.427,31.427],[34.385,31.392],[34.38,31.383],[34.37,31.372],[34.364,31.362],[34.367,31.335],[34.371,31.316],[34.371,31.299],[34.369,31.294],[34.368,31.292],[34.351,31.283],[34.335,31.264],[34.33,31.26],[34.313,31.249],[34.295,31.243],[34.281,31.23],[34.266,31.22],[34.349,30.988],[34.398,30.859],[34.487,30.697],[34.498,30.667],[34.512,30.618],[34.515,30.597],[34.513,30.554],[34.513,30.534],[34.519,30.524],[34.53,30.512],[34.538,30.505],[34.542,30.504],[34.551,30.488],[34.551,30.467],[34.549,30.459],[34.541,30.444],[34.537,30.425],[34.541,30.414],[34.556,30.399],[34.605,30.371],[34.612,30.361],[34.708,30.104],[34.727,30.063],[34.756,29.99],[34.767,29.957],[34.82,29.814],[34.824,29.807],[34.838,29.776],[34.845,29.754],[34.849,29.744],[34.849,29.717],[34.853,29.703],[34.854,29.686],[34.87,29.656],[34.874,29.643],[34.875,29.619],[34.865,29.6],[34.868,29.58],[34.874,29.569],[34.874,29.544],[34.897,29.505],[34.901,29.5],[34.904,29.493],[34.911,29.496],[34.916,29.502],[34.928,29.52],[34.936,29.527],[34.953,29.548],[34.961,29.549],[34.977,29.543],[34.975,29.557],[34.977,29.579],[34.985,29.598],[34.996,29.612],[35.001,29.625],[35.01,29.636],[35.021,29.656],[35.023,29.667],[35.014,29.69],[35.014,29.699],[35.019,29.723],[35.022,29.733],[35.03,29.745],[35.047,29.792],[35.061,29.821],[35.074,29.842],[35.083,29.872],[35.079,29.88],[35.075,29.892],[35.075,29.902],[35.079,29.915],[35.077,29.932],[35.073,29.941],[35.073,29.947],[35.081,29.957],[35.09,29.967],[35.101,30.002],[35.104,30.029],[35.106,30.035],[35.117,30.05],[35.14,30.069],[35.159,30.091],[35.169,30.118],[35.175,30.128],[35.172,30.145],[35.163,30.174],[35.158,30.202],[35.15,30.222],[35.143,30.23],[35.142,30.236],[35.152,30.254],[35.163,30.285],[35.165,30.293],[35.161,30.301],[35.162,30.304],[35.192,30.346],[35.189,30.355],[35.184,30.364],[35.182,30.382],[35.164,30.403],[35.16,30.411],[35.157,30.425],[35.159,30.434],[35.162,30.441],[35.175,30.457],[35.187,30.485],[35.189,30.511],[35.197,30.536],[35.202,30.541],[35.204,30.548],[35.208,30.579],[35.21,30.586],[35.212,30.591],[35.224,30.605],[35.228,30.617],[35.251,30.646],[35.267,30.676],[35.277,30.684],[35.277,30.69],[35.281,30.699],[35.292,30.715],[35.296,30.725],[35.299,30.738],[35.3,30.772],[35.303,30.781],[35.315,30.798],[35.335,30.814],[35.342,30.823],[35.336,30.84],[35.335,30.847],[35.342,30.873],[35.358,30.902],[35.372,30.921],[35.386,30.926],[35.398,30.928],[35.409,30.934],[35.415,30.945],[35.418,30.955],[35.419,31.004],[35.423,31.026],[35.427,31.043],[35.447,31.072],[35.459,31.118],[35.459,31.139],[35.455,31.153],[35.449,31.167],[35.404,31.224],[35.4,31.238],[35.4,31.258],[35.402,31.269],[35.417,31.301],[35.426,31.315],[35.44,31.332],[35.449,31.345],[35.466,31.381],[35.473,31.409],[35.476,31.457],[35.475,31.494],[35.469,31.496],[35.455,31.497],[35.405,31.496],[35.399,31.493],[35.374,31.472],[35.284,31.408],[35.235,31.371],[35.232,31.37],[35.201,31.368],[35.192,31.363],[35.147,31.357],[35.13,31.351],[35.04,31.352],[35.012,31.356],[34.986,31.349],[34.952,31.346],[34.931,31.34],[34.922,31.341],[34.915,31.345],[34.907,31.356],[34.896,31.366],[34.881,31.393],[34.904,31.435],[34.918,31.45],[34.928,31.464],[34.942,31.49],[34.945,31.505],[34.941,31.525],[34.95,31.582],[34.962,31.601],[34.958,31.603],[34.95,31.611],[34.934,31.613],[34.929,31.615],[34.912,31.629],[34.903,31.639],[34.873,31.654],[34.873,31.663],[34.868,31.684],[34.871,31.686],[34.87,31.694],[34.873,31.713],[34.867,31.73],[34.868,31.733],[34.873,31.738],[34.874,31.742],[34.87,31.747],[34.862,31.75],[34.845,31.754],[34.843,31.765],[34.838,31.772],[34.836,31.78],[34.829,31.788],[34.805,31.768],[34.8,31.756],[34.797,31.755],[34.789,31.761],[34.785,31.766],[34.779,31.778],[34.776,31.788],[34.772,31.793],[34.768,31.79],[34.764,31.782],[34.762,31.783],[34.762,31.79],[34.766,31.801],[34.765,31.804],[34.757,31.808],[34.744,31.811],[34.739,31.815],[34.733,31.806],[34.729,31.804],[34.726,31.804],[34.716,31.808],[34.711,31.807],[34.71,31.804],[34.721,31.792],[34.728,31.789],[34.732,31.785],[34.729,31.779],[34.725,31.777],[34.719,31.777],[34.71,31.77],[34.705,31.768],[34.688,31.781],[34.68,31.778],[34.675,31.779],[34.677,31.783],[34.692,31.798],[34.695,31.808],[34.68,31.818],[34.674,31.823],[34.674,31.826],[34.697,31.827],[34.706,31.823],[34.712,31.823],[34.72,31.834],[34.72,31.838],[34.716,31.841],[34.715,31.846],[34.721,31.851],[34.72,31.853],[34.72,31.856],[34.727,31.863],[34.727,31.868],[34.723,31.871],[34.706,31.877],[34.681,31.883]]],"M":[[[34.829,31.788],[34.838,31.795],[34.866,31.802],[34.876,31.807],[34.913,31.808],[34.919,31.814],[34.915,31.815],[34.914,31.82],[34.915,31.828],[34.926,31.837],[34.935,31.838],[34.95,31.846],[34.992,31.847],[35.007,31.851],[35.031,31.852],[35.039,31.856],[35.043,31.862],[35.044,31.888],[35.04,31.91],[35.038,31.915],[35.031,31.92],[35.014,31.924],[35.008,31.928],[35.006,31.937],[35.009,31.941],[35.009,31.944],[35.004,31.95],[34.998,31.953],[34.989,31.961],[34.989,31.965],[34.995,31.968],[35.0,31.976],[35.002,31.987],[35.001,31.999],[35.006,32.015],[35.007,32.031],[34.994,32.073],[34.987,32.089],[34.989,32.096],[34.995,32.103],[34.996,32.109],[34.994,32.114],[34.99,32.116],[34.988,32.12],[34.988,32.126],[34.991,32.134],[34.991,32.138],[34.989,32.144],[34.982,32.147],[34.978,32.159],[34.966,32.17],[34.96,32.183],[34.969,32.197],[34.979,32.198],[34.984,32.2],[35.007,32.219],[35.022,32.236],[35.034,32.259],[35.034,32.267],[35.029,32.272],[35.02,32.278],[35.013,32.28],[35.012,32.281],[35.015,32.302],[35.02,32.312],[35.023,32.333],[35.027,32.338],[35.044,32.344],[35.047,32.348],[35.049,32.354],[35.055,32.361],[35.056,32.367],[35.052,32.372],[35.041,32.374],[35.035,32.37],[35.025,32.371],[35.012,32.377],[34.99,32.395],[34.979,32.401],[34.964,32.405],[34.925,32.411],[34.92,32.401],[34.876,32.409],[34.871,32.411],[34.866,32.373],[34.853,32.327],[34.826,32.238],[34.812,32.199],[34.824,32.193],[34.835,32.191],[34.841,32.185],[34.853,32.18],[34.867,32.168],[34.867,32.159],[34.864,32.155],[34.858,32.15],[34.856,32.143],[34.867,32.136],[34.869,32.123],[34.867,32.114],[34.861,32.111],[34.857,32.111],[34.849,32.095],[34.847,32.089],[34.849,32.072],[34.853,32.066],[34.868,32.066],[34.871,32.063],[34.873,32.056],[34.872,32.036],[34.877,32.021],[34.877,32.019],[34.871,32.015],[34.863,32.013],[34.856,32.013],[34.84,32.022],[34.831,32.023],[34.81,31.997],[34.803,31.992],[34.791,31.988],[34.755,31.995],[34.737,32.003],[34.73,31.991],[34.713,31.945],[34.681,31.883],[34.706,31.877],[34.723,31.871],[34.727,31.868],[34.727,31.863],[34.72,31.856],[34.72,31.853],[34.721,31.851],[34.715,31.846],[34.716,31.841],[34.72,31.838],[34.72,31.834],[34.712,31.823],[34.706,31.823],[34.697,31.827],[34.674,31.826],[34.674,31.823],[34.68,31.818],[34.695,31.808],[34.692,31.798],[34.677,31.783],[34.675,31.779],[34.68,31.778],[34.688,31.781],[34.705,31.768],[34.71,31.77],[34.719,31.777],[34.725,31.777],[34.729,31.779],[34.732,31.785],[34.728,31.789],[34.721,31.792],[34.71,31.804],[34.711,31.807],[34.716,31.808],[34.726,31.804],[34.729,31.804],[34.733,31.806],[34.739,31.815],[34.744,31.811],[34.757,31.808],[34.765,31.804],[34.766,31.801],[34.762,31.79],[34.762,31.783],[34.764,31.782],[34.768,31.79],[34.772,31.793],[34.776,31.788],[34.779,31.778],[34.785,31.766],[34.789,31.761],[34.797,31.755],[34.8,31.756],[34.805,31.768],[34.829,31.788]]],"J":[[[34.962,31.601],[34.98,31.615],[34.993,31.634],[35.004,31.644],[35.013,31.649],[35.026,31.652],[35.067,31.675],[35.095,31.698],[35.109,31.714],[35.112,31.715],[35.12,31.715],[35.127,31.721],[35.153,31.732],[35.16,31.737],[35.164,31.739],[35.177,31.74],[35.192,31.748],[35.198,31.749],[35.213,31.746],[35.22,31.731],[35.225,31.731],[35.228,31.735],[35.23,31.767],[35.23,31.771],[35.227,31.776],[35.23,31.786],[35.227,31.796],[35.221,31.802],[35.216,31.805],[35.203,31.806],[35.174,31.802],[35.148,31.809],[35.108,31.829],[35.099,31.832],[35.085,31.851],[35.07,31.854],[35.057,31.853],[35.05,31.848],[35.034,31.828],[35.027,31.825],[35.016,31.824],[34.99,31.825],[34.983,31.829],[34.981,31.834],[34.994,31.847],[34.992,31.847],[34.95,31.846],[34.935,31.838],[34.926,31.837],[34.915,31.828],[34.914,31.82],[34.915,31.815],[34.919,31.814],[34.913,31.808],[34.876,31.807],[34.866,31.802],[34.838,31.795],[34.829,31.788],[34.836,31.78],[34.838,31.772],[34.843,31.765],[34.845,31.754],[34.862,31.75],[34.87,31.747],[34.874,31.742],[34.873,31.738],[34.868,31.733],[34.867,31.73],[34.873,31.713],[34.87,31.694],[34.871,31.686],[34.868,31.684],[34.873,31.663],[34.873,31.654],[34.903,31.639],[34.912,31.629],[34.929,31.615],[34.934,31.613],[34.95,31.611],[34.958,31.603],[34.962,31.601]]],"T":[[[34.812,32.199],[34.774,32.094],[34.741,32.016],[34.737,32.003],[34.755,31.995],[34.791,31.988],[34.803,31.992],[34.81,31.997],[34.831,32.023],[34.84,32.022],[34.856,32.013],[34.863,32.013],[34.871,32.015],[34.877,32.019],[34.877,32.021],[34.872,32.036],[34.873,32.056],[34.871,32.063],[34.868,32.066],[34.853,32.066],[34.849,32.072],[34.847,32.089],[34.849,32.095],[34.857,32.111],[34.861,32.111],[34.867,32.114],[34.869,32.123],[34.867,32.136],[34.856,32.143],[34.858,32.15],[34.864,32.155],[34.867,32.159],[34.867,32.168],[34.853,32.18],[34.841,32.185],[34.835,32.191],[34.824,32.193],[34.812,32.199]]],"H":[[[35.041,32.374],[35.047,32.374],[35.05,32.385],[35.058,32.394],[35.063,32.424],[35.072,32.443],[35.083,32.458],[35.093,32.466],[35.116,32.473],[35.133,32.481],[35.168,32.506],[35.18,32.517],[35.2,32.53],[35.212,32.542],[35.198,32.55],[35.188,32.552],[35.181,32.56],[35.179,32.565],[35.175,32.564],[35.164,32.552],[35.143,32.534],[35.138,32.532],[35.117,32.53],[35.092,32.53],[35.087,32.532],[35.086,32.539],[35.082,32.542],[35.076,32.543],[35.062,32.553],[35.057,32.555],[35.044,32.556],[35.034,32.559],[35.033,32.561],[35.034,32.565],[35.049,32.568],[35.054,32.572],[35.054,32.574],[35.046,32.577],[35.044,32.584],[35.034,32.59],[35.03,32.597],[35.039,32.603],[35.054,32.607],[35.058,32.61],[35.061,32.62],[35.061,32.632],[35.063,32.637],[35.068,32.639],[35.087,32.637],[35.092,32.64],[35.094,32.644],[35.09,32.65],[35.091,32.655],[35.106,32.658],[35.112,32.664],[35.124,32.672],[35.125,32.679],[35.114,32.686],[35.113,32.699],[35.116,32.701],[35.128,32.7],[35.131,32.701],[35.135,32.704],[35.141,32.717],[35.155,32.728],[35.155,32.733],[35.15,32.739],[35.159,32.752],[35.16,32.756],[35.157,32.765],[35.163,32.77],[35.165,32.774],[35.164,32.776],[35.157,32.78],[35.154,32.784],[35.153,32.791],[35.142,32.8],[35.142,32.803],[35.147,32.809],[35.151,32.822],[35.132,32.827],[35.12,32.828],[35.111,32.832],[35.102,32.838],[35.104,32.853],[35.108,32.861],[35.108,32.868],[35.091,32.885],[35.08,32.888],[35.08,32.876],[35.076,32.866],[35.057,32.834],[35.046,32.82],[35.031,32.814],[35.025,32.813],[35.014,32.818],[35.0,32.828],[34.984,32.834],[34.967,32.828],[34.96,32.82],[34.959,32.795],[34.954,32.748],[34.94,32.682],[34.926,32.625],[34.921,32.583],[34.909,32.545],[34.901,32.506],[34.894,32.489],[34.871,32.411],[34.876,32.409],[34.92,32.401],[34.925,32.411],[34.964,32.405],[34.979,32.401],[34.99,32.395],[35.012,32.377],[35.025,32.371],[35.035,32.37],[35.041,32.374]]],"N":[[[35.212,32.542],[35.225,32.553],[35.235,32.537],[35.253,32.523],[35.293,32.509],[35.319,32.509],[35.341,32.519],[35.348,32.519],[35.372,32.515],[35.383,32.506],[35.396,32.502],[35.403,32.499],[35.407,32.494],[35.41,32.481],[35.421,32.465],[35.423,32.461],[35.423,32.454],[35.414,32.438],[35.415,32.433],[35.424,32.423],[35.427,32.416],[35.438,32.405],[35.449,32.408],[35.456,32.412],[35.47,32.412],[35.535,32.387],[35.542,32.387],[35.555,32.389],[35.553,32.395],[35.558,32.4],[35.56,32.406],[35.557,32.417],[35.557,32.422],[35.571,32.448],[35.573,32.457],[35.573,32.459],[35.568,32.462],[35.566,32.466],[35.566,32.471],[35.571,32.479],[35.58,32.486],[35.579,32.492],[35.566,32.501],[35.564,32.51],[35.559,32.516],[35.56,32.519],[35.567,32.524],[35.567,32.528],[35.563,32.535],[35.565,32.538],[35.574,32.545],[35.577,32.55],[35.577,32.558],[35.573,32.563],[35.58,32.575],[35.577,32.586],[35.579,32.596],[35.578,32.598],[35.569,32.6],[35.567,32.602],[35.573,32.61],[35.572,32.614],[35.564,32.625],[35.564,32.627],[35.57,32.635],[35.591,32.645],[35.595,32.652],[35.598,32.653],[35.605,32.653],[35.607,32.657],[35.6,32.667],[35.601,32.669],[35.607,32.672],[35.611,32.677],[35.627,32.679],[35.636,32.685],[35.638,32.701],[35.651,32.716],[35.66,32.76],[35.664,32.77],[35.664,32.776],[35.656,32.789],[35.653,32.806],[35.646,32.816],[35.646,32.823],[35.643,32.834],[35.649,32.839],[35.649,32.852],[35.643,32.861],[35.642,32.868],[35.634,32.879],[35.627,32.886],[35.612,32.896],[35.617,32.904],[35.627,32.91],[35.626,32.927],[35.635,32.985],[35.632,33.013],[35.635,33.026],[35.648,33.061],[35.653,33.098],[35.654,33.125],[35.664,33.138],[35.67,33.152],[35.666,33.19],[35.668,33.21],[35.666,33.224],[35.682,33.24],[35.684,33.245],[35.683,33.247],[35.668,33.25],[35.648,33.251],[35.636,33.244],[35.628,33.242],[35.621,33.244],[35.603,33.252],[35.595,33.257],[35.585,33.27],[35.584,33.279],[35.582,33.283],[35.569,33.29],[35.564,33.288],[35.562,33.272],[35.548,33.249],[35.544,33.236],[35.539,33.234],[35.538,33.229],[35.537,33.21],[35.542,33.2],[35.542,33.193],[35.529,33.149],[35.529,33.142],[35.534,33.135],[35.533,33.131],[35.53,33.127],[35.52,33.119],[35.504,33.115],[35.502,33.111],[35.503,33.092],[35.453,33.091],[35.439,33.078],[35.434,33.068],[35.424,33.063],[35.392,33.062],[35.376,33.054],[35.371,33.053],[35.357,33.058],[35.343,33.067],[35.334,33.076],[35.328,33.08],[35.324,33.085],[35.323,33.09],[35.325,33.095],[35.325,33.1],[35.319,33.104],[35.315,33.103],[35.31,33.1],[35.307,33.1],[35.295,33.106],[35.284,33.102],[35.272,33.1],[35.263,33.096],[35.248,33.094],[35.241,33.091],[35.223,33.099],[35.215,33.099],[35.201,33.088],[35.194,33.088],[35.179,33.093],[35.172,33.092],[35.166,33.088],[35.163,33.088],[35.152,33.092],[35.112,33.094],[35.105,33.093],[35.107,33.08],[35.107,33.055],[35.091,33.007],[35.081,32.963],[35.069,32.923],[35.075,32.922],[35.079,32.92],[35.084,32.912],[35.08,32.888],[35.091,32.885],[35.108,32.868],[35.108,32.861],[35.104,32.853],[35.102,32.838],[35.111,32.832],[35.12,32.828],[35.132,32.827],[35.151,32.822],[35.147,32.809],[35.142,32.803],[35.142,32.8],[35.153,32.791],[35.154,32.784],[35.157,32.78],[35.164,32.776],[35.165,32.774],[35.163,32.77],[35.157,32.765],[35.16,32.756],[35.159,32.752],[35.15,32.739],[35.155,32.733],[35.155,32.728],[35.141,32.717],[35.135,32.704],[35.131,32.701],[35.128,32.7],[35.116,32.701],[35.113,32.699],[35.114,32.686],[35.125,32.679],[35.124,32.672],[35.112,32.664],[35.106,32.658],[35.091,32.655],[35.09,32.65],[35.094,32.644],[35.092,32.64],[35.087,32.637],[35.068,32.639],[35.063,32.637],[35.061,32.632],[35.061,32.62],[35.058,32.61],[35.054,32.607],[35.039,32.603],[35.03,32.597],[35.034,32.59],[35.044,32.584],[35.046,32.577],[35.054,32.574],[35.054,32.572],[35.049,32.568],[35.034,32.565],[35.033,32.561],[35.034,32.559],[35.044,32.556],[35.057,32.555],[35.062,32.553],[35.076,32.543],[35.082,32.542],[35.086,32.539],[35.087,32.532],[35.092,32.53],[35.117,32.53],[35.138,32.532],[35.143,32.534],[35.164,32.552],[35.175,32.564],[35.179,32.565],[35.181,32.56],[35.188,32.552],[35.198,32.55],[35.212,32.542]]]};
+
+const D={N:{n:'צפון',hh:15.5,w:11427,wy:'2023',lab:[35.42,32.98]},H:{n:'חיפה',hh:13.4,w:null,lab:[34.55,32.8],sea:true},T:{n:'תל אביב',hh:19.5,w:18057,lab:[34.22,32.22],sea:true},M:{n:'מרכז',hh:24.7,w:16868,lab:[34.25,31.62],sea:true},J:{n:'ירושלים',hh:10.3,w:11934,lab:[34.72,31.3],sea:true},S:{n:'דרום',hh:13.4,w:null,lab:[34.92,30.75]},JS:{n:'יהודה ושומרון',hh:3.2,w:null,lab:[35.28,32.12]}};
+const ORDER=['N','H','T','M','J','JS','S'];
+const WNAT=14749;
+const COS=Math.cos(31.5*Math.PI/180),LON0=33.9,LAT1=33.4;
+const P=([lon,lat])=>[(lon-LON0)*COS*100,(LAT1-lat)*100];
+const W=170.5,H=400;
+const pct=([x,y])=>`left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(2)}%`;
+const idx=k=>D[k].w?D[k].w/WNAT*100:null;
+const centroid=k=>{let a=0,x=0,y=0;GEO[k].forEach(r=>{for(let i=0;i<r.length-1;i++){const[p0,p1]=[P(r[i]),P(r[i+1])];const f=p0[0]*p1[1]-p1[0]*p0[1];a+=f;x+=(p0[0]+p1[0])*f;y+=(p0[1]+p1[1])*f;}});a*=.5;return[x/(6*a),y/(6*a)]};
+const C={};Object.keys(GEO).forEach(k=>C[k]=centroid(k));
+const inPoly=(pt,ring)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))c=!c;}return c};
+const PR={};Object.keys(GEO).forEach(k=>{PR[k]=GEO[k].map(r=>r.map(P));});
+const BB={};Object.keys(PR).forEach(k=>{const xs=PR[k].flat().map(p=>p[0]),ys=PR[k].flat().map(p=>p[1]);BB[k]=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]});
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dotsFor(k,n){const r=rng(k.charCodeAt(0)*97+n),[x0,y0,x1,y1]=BB[k],out=[];let g=0;while(out.length<n&&g<n*400){g++;const p=[x0+r()*(x1-x0),y0+r()*(y1-y0)];if(PR[k].some(ring=>inPoly(p,ring)))out.push(p);}return out}
+const ramp=t=>`color-mix(in srgb, var(--br) ${Math.round(6+Math.pow(t,.8)*94)}%, var(--card3))`;
+const arc=(cx,cy,r,a0,a1)=>{if(a1-a0>=2*Math.PI-1e-6)a1=a0+2*Math.PI-1e-4;const L=a1-a0>Math.PI?1:0,p=a=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];const[s,e]=[p(a0),p(a1)];return `M${cx} ${cy}L${s[0].toFixed(2)} ${s[1].toFixed(2)}A${r} ${r} 0 ${L} 1 ${e[0].toFixed(2)} ${e[1].toFixed(2)}Z`};
+const VIEWS={heat:'מפת חום',dots:'פיזור נקודות',pie:'עוגות',ticks:'שנתות',sankey:'סנקי'};
+const VREASON={dots:'פיזור מתאים רק לספירת חנויות או עסקים',ticks:'שנתות מתאימות רק למדד יחסי לממוצע',pie:'עוגה דורשת חלוקה לחלקים',sankey:'סנקי מציג זרימה של כסף, לא ספירה',heat:''};
+const SH={'שאר השוק':'שאר','מכולת כללי':'מכולת','בשר ועוף':'בשר','ירקות ופירות':'ירקות','מכולות ופרטיים':'פרטיים','אטליזים וירקניות':'מתמחים','שווקים ואחר':'שווקים','מכולות וסופרמרקטים':'מכולות'};
+function mapHTML(px){return `<p class="maphead" id="${px}-head" aria-live="polite"></p>
+ <div class="mctl">
+  <div class="mgrp"><span class="mlab" id="${px}-catl"></span><div class="chips mchips" id="${px}-cat" role="group"></div></div>
+  <div class="mgrp"><span class="mlab">מה מודדים</span><div class="chips mchips" id="${px}-met" role="group" aria-label="מדד"></div></div>
+  <div class="mgrp"><span class="mlab">איך מציגים</span><div class="chips mchips" id="${px}-view" role="group" aria-label="תצוגה"></div></div>
+  <div class="mgrp"><span class="mlab">ברירת מחדל</span><div class="chips mchips"><button type="button" class="chip rst" id="${px}-reset" title="מנקה את בחירת האזור ומחזיר את ברירת המחדל. גם מקש Esc">↺ איפוס הכול</button></div></div>
+ </div>
+ <div class="mapwrap">
+  <div class="mapcol"><div class="mapfig" id="${px}-fig"><svg id="${px}-svg" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="${px}-head"></svg><div class="mlbls" id="${px}-lbl"></div></div><div class="note" id="${px}-js"></div></div>
+  <div class="side"><div id="${px}-legend" class="mlegend"></div><div id="${px}-side"></div><div id="${px}-pick" class="mpick"></div></div>
+ </div>
+ <details class="mhow"><summary>איך המפה מחושבת</summary><div id="${px}-how"></div></details>`}
+
+/* ---------- regional split: branch distribution per chain by CBS district ---------- */
+const RK=['N','H','T','M','J','S','JS'];
+const REG={
+ sh:{v:[13,14,20,27,9,13,4],q:'🟠',src:'אומדן: עוגני Points (ת"א-יפו 24, חיפה 23, ירושלים 22, באר שבע 11 מתוך 327 סניפים, 10.09.2026), שאר המחוזות לפי משקי בית'},
+ rl:{v:[7,8,10,30,21,14,10],q:'🟠',src:'אומדן: ריכוז ידוע בירושלים, ביהודה ושומרון ובדרום; אין פילוח פומבי'},
+ yo:{v:[5,5,10,20,1,8,2],q:'🟡',src:'savy, 51 סניפים לפי עיר, שויכו למחוז הלמ"ס'},
+ ca:{v:[8,9,32,61,11,17,0],q:'🟡',src:'שירות פלוס, 138 סניפים ב-7 אזורים (18.09.2026); "גוש דן והמרכז" חולק לת"א ולמרכז'},
+ vi:{v:[6,10,18,38,2,26,0],q:'🟠',src:'אומדן: מרכז, שפלה ודרום; אין פילוח פומבי'},
+ tt:{v:[2,3,23,11,1,2,0],q:'🟡',src:'שירות פלוס, 42 סניפים ב-7 אזורים (10.06.2026); Points: 21 בת"א-יפו'}};
+const regSh=(g,k)=>{const a=REG[g].v;return a[RK.indexOf(k)]/a.reduce((t,x)=>t+x,0)};
+const T4Q=Object.fromEntries(ALLG.map(g=>[g.k,sum([...QR[g.k][2025],...QR[g.k][2026]].filter(x=>x!=null).slice(-4))*1e6]));
+const T4T=sum(Object.values(T4Q));
+const pubAt=(g,k)=>T4Q[g]*regSh(g,k);
+const mktAt=k=>MARKET_B*1e9*D[k].hh/100;
+const penAt=k=>Math.min(.95,sum(ALLG.map(g=>pubAt(g.k,k)))/mktAt(k));
+const PEN=T4T/(MARKET_B*1e9);
+const chainMixAt=k=>{const m=mktAt(k),p=ALLG.map(g=>[g.n,pubAt(g.k,k)/m,g.col]),t=sum(p.map(x=>x[1]));if(t>.95)p.forEach(x=>x[1]*=.95/t);return [...p,['שאר השוק',Math.max(0,1-sum(p.map(x=>x[1]))),'oth']]};
+const chainMixNat=()=>{const p=ALLG.map(g=>[g.n,T4Q[g.k]/(MARKET_B*1e9),g.col]);return [...p,['שאר השוק',1-sum(p.map(x=>x[1])),'oth']]};
+const CHN={};
+const chanAt=(k,c)=>{const b=chParts(c),s0=b[0][1];
+ if(!CHN[c]){const raw=Object.fromEntries(ORDER.map(q=>[q,s0*Math.sqrt(penAt(q)/PEN)])),avg=sum(ORDER.map(q=>raw[q]*D[q].hh))/sum(ORDER.map(q=>D[q].hh));CHN[c]=Object.fromEntries(ORDER.map(q=>[q,Math.min(.92,raw[q]*s0/avg)]))}
+ const sk=CHN[c][k],o=(1-sk)/(1-s0);return b.map((p,i)=>[p[0],i===0?sk:p[1]*o,p[2]])};
+const pc0=x=>Math.round(x*100)+'%';
+const penRange=()=>{const r=ORDER.map(k=>[k,penAt(k)]).sort((a,b)=>a[1]-b[1]);return {lo:r[0],hi:r[r.length-1]}};
+/* scope configs */
+const MPOS={all:7715,groc:6149,meat:252,veg:1314};
+const chParts=c=>{if(c==='all'){const m=mixAll();return GRP.map((g,i)=>[g[0],m[i]/100,g[1]])}return GRP.map((g,i)=>[g[0],CHG[c][i]/100,g[1]]).filter(p=>p[1]>0)};
+const catParts=()=>Object.keys(CAT3).map(k=>[CAT3[k].n,CAT3[k].w/W87,CAT3[k].c]);
+const MCATS={all:{n:'כל השוק'},groc:{n:'מכולת כללי'},meat:{n:'בשר ועוף'},veg:{n:'ירקות ופירות'}};
+const mTotal=c=>(c==='all'?MARKET_B:catB(c))*1e9;
+const REAL_POS=[...DNB_REG.map(r=>['D&B, '+r[0],fmt(r[1])+' עסקים','12.2026']),['אטליזים וקצביות ב-D&B','252','12.2026']];
+const realTable=(rows,tr)=>`<h5>נתוני אמת 🟢</h5><table class="kvt" style="margin-bottom:10px"><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td class="num"><bdi>${esc(r[1])}</bdi></td><td style="color:var(--mut);font-size:11.5px">${esc(r[2])}</td></tr>`).join('')}${tr?`<tr class="tot"><th scope="row">${esc(tr[0])}</th><td class="num"><bdi>${esc(tr[1])}</bdi></td><td style="font-size:11.5px">${esc(tr[2])}</td></tr>`:''}</tbody></table>`;
+const SCOPES={
+ m:{catLabel:'קטגוריה',def:{cat:'all',met:'sales',view:'heat'},cats:MCATS,
+  mets:{sales:{n:'מכירות שנתיות',views:['heat','pie','sankey'],def:'heat',kind:'money'},pos:{n:'נקודות מכירה פרטיות',views:['dots','heat'],def:'dots',kind:'count',unit:'עסקים'},power:{n:'כוח קנייה',views:['ticks','heat'],def:'ticks',kind:'idx'},chan:{n:'פרטי מול רשתות',views:['sankey','pie'],def:'sankey',kind:'money'}},
+  dotUnit:10,
+  catDisabled:m=>m==='power'?'כוח קנייה אינו תלוי קטגוריה':'',
+  val:(k,c,m)=>m==='power'?idx(k):m==='pos'?MPOS[c]*D[k].hh/100:mTotal(c)*D[k].hh/100,
+  total:(c,m)=>m==='pos'?MPOS[c]:mTotal(c),
+  parts:(c,m)=>m==='power'?null:m==='pos'?(c==='all'?[['מכולות וסופרמרקטים',6149/7715,'warn'],['ירקות ופירות',1314/7715,'veg'],['אטליזים',252/7715,'meat']]:null):(m==='sales'&&c==='all')?chainMixNat():chParts(c),
+  partsAt(k,c,m){if(m==='power'||m==='pos')return this.parts(c,m);return m==='sales'&&c==='all'?chainMixAt(k):chanAt(k,c)},
+  pieParts(c,m){return this.parts(c,m)||[]},
+  flowAt(k,c,m){return this.partsAt(k,c,m)},
+  flowTitle:(m,c)=>m==='sales'&&c==='all'?'מחוז ← רשת':'מחוז ← ערוץ',
+  flowNote(st){return st.met==='sales'&&st.cat==='all'?`מה רואים: כמה מכל ₪ במחוז עובר לכל אחת משש הרשתות הציבוריות, ומה נשאר לשאר השוק. הכנסות 12 חודשים אחרונים (רבעון 4 2025 עד רבעון 3 2026) חולקו למחוזות לפי פריסת הסניפים של כל רשת. שופרסל כוללת פארם, ולכן חלקה מנופח. 🟠`:`מה רואים: חלק הרשתות בכל מחוז נגזר מצפיפות הרשתות הציבוריות בו (שורש היחס לממוצע הארצי), מכויל כך שהממוצע הארצי נשמר. ככל שהרשתות צפופות יותר, הפרטיים קטנים יותר. מודל, לא מדידה. 🟠`},
+  varNote(st){return st.met==='pos'?'':'החלוקה הפנימית משתנה בין המחוזות: היא נגזרת מפריסת הסניפים של שש הרשתות בכל מחוז. 🟠'},
+  headline(st){const c=st.cat,cn=MCATS[c].n,m=st.met;
+   if(m==='sales'){const r=penRange();return c==='all'?`כל השוק: כ-₪${bn(mTotal(c))} מיליארד בשנה. שש הרשתות הציבוריות ≈ ${pc0(PEN)} מהמכירות, מ-${pc0(r.lo[1])} ב${D[r.lo[0]].n} עד ${pc0(r.hi[1])} ב${D[r.hi[0]].n}.`:`${cn}: כ-₪${bn(mTotal(c))} מיליארד בשנה. חלק הרשתות נע בין המחוזות לפי צפיפות הסניפים.`}
+   if(m==='pos')return `${cn}: ${fmt(MPOS[c])} עסקים פרטיים רשומים במדריך D&B. כל נקודה במפה = 10 עסקים.`;
+   if(m==='power')return `שכר ממוצע של שכירים: תל אביב ${idx('T').toFixed(0)}, ירושלים ${idx('J').toFixed(0)}, כשהממוצע הארצי = 100.`;
+   const s=chParts(c),lo=ORDER.map(k=>[k,chanAt(k,c)[0][1]]).sort((a,b)=>a[1]-b[1]);return `${cn}: ${s.map(p=>`${p[0]} ${Math.round(p[1]*100)}%`).join(', ')}. חלק הרשתות נע מ-${pc0(lo[0][1])} ב${D[lo[0][0]].n} עד ${pc0(lo[lo.length-1][1])} ב${D[lo[lo.length-1][0]].n}.`},
+  sideHead:st=>st.met==='power'?'מדד שכר, ארצי = 100':MCATS[st.cat].n,
+  before:st=>st.met==='pos'?realTable(REAL_POS,['סה"כ סופרמרקטים ומכולות ב-D&B','7,463','מהם 1,314 פירות וירקות'])+`<div class="note" style="margin-bottom:8px">אזורי D&B (שרון, שפלה) אינם מחוזות הלמ"ס, ולכן המספרים שלמעלה הם אומדן: ספירת D&B × חלק המחוז במשקי הבית. נקודה במפה = 10 עסקים, לתצוגה בלבד. 🟠</div>`:'',
+  after:st=>st.met==='pos'?`<div class="note">אימות כיוון: לפי D&B יש בצפון 2,118 סופרמרקטים ומכולות, יותר ממשקל משקי הבית שלו. בצפון ובדרום השוק הפרטי חזק יותר. האומדן לפי משקי בית מחמיץ את זה.</div>`:'',
+  pick(k){const s=D[k].hh/100;
+   return `<tr><th scope="row">משקי בית</th><td>${D[k].hh}% מהארץ (מרשם הדירות 2024)</td></tr>${Object.keys(CAT3).map(q=>`<tr><th scope="row">${esc(CAT3[q].n)}</th><td>₪${bn(catB(q)*1e9*s)} מיליארד</td></tr>`).join('')}<tr class="tot"><th scope="row">סה"כ</th><td>₪${bn(MARKET_B*1e9*s)} מיליארד בשנה 🟠</td></tr><tr><th scope="row">שש הרשתות הציבוריות</th><td>₪${bn(sum(ALLG.map(g=>pubAt(g.k,k))))} מיליארד · ${pc0(penAt(k))} מהמחוז (ארצי ${pc0(PEN)}) 🟠</td></tr><tr><th scope="row">כל הרשתות (מודל)</th><td>${pc0(chanAt(k,'all')[0][1])} מהמחוז (ארצי ${Math.round(mixAll()[0])}%) 🟠</td></tr><tr><th scope="row">עסקים פרטיים</th><td>~${fmt(7715*s)} (אומדן לפי משקי בית) 🟠</td></tr><tr><th scope="row">שכר ממוצע</th><td>${D[k].w?'₪'+fmt(D[k].w)+(D[k].wy?' ('+D[k].wy+')':' (2024)'):NA}</td></tr>`},
+  how:`<ul><li><b>מכירות לפי מחוז</b> = ₪78 מיליארד (הערכת אנליסט, מעריב 04.2026) × חלק הקטגוריה × חלק המחוז במשקי הבית. 🟠</li><li><b>חלק הקטגוריה</b> מסל המזון של משק הבית (משרד החקלאות, לפי סקר 2021): מכולת 55, בשר ועוף 17, ירקות ופירות טריים 15, מתוך 87% שנקנה לבית. 🟡</li><li><b>חלק המחוז</b> לפי מרשם הדירות 2024: מרכז 24.7%, תל אביב 19.5%, צפון 15.5%, חיפה 13.4%, דרום 13.4%, ירושלים 10.3%, יהודה ושומרון 3.2%. 🟡</li><li><b>ההנחה החזקה</b>: הוצאה זהה למשק בית בכל המחוזות. גודל משק הבית והרכבו משתנים בין מחוזות, ולכן גם ההוצאה למשק בית. 🟠</li><li><b>פיצול לפי מחוז (חדש)</b>: הכנסות 12 החודשים האחרונים של כל רשת ציבורית חולקו למחוזות לפי פריסת הסניפים שלה: קרפור וטיב טעם לפי שירות פלוס, יוחננוף לפי savy (🟡); שופרסל, רמי לוי וויקטורי אומדן (🟠). ההנחה: מכירות זהות לסניף בכל מחוז. 🟠</li><li><b>פרטי מול רשתות לפי מחוז</b>: חלק הרשתות הארצי × שורש (חדירת שש הרשתות במחוז ÷ החדירה הארצית), מכויל לממוצע הארצי. מודל. 🟠</li><li><b>פרטי מול רשתות</b>: מכולת 63/37 (סטורנקסט 2018); ירקות 54 רשתות, 24 ירקניות, 13 שווקים (RIA, 2016); בשר 60/30/10 השערה 🔴.</li><li><b>נקודות מכירה</b> = רשימות D&B (7,463 סופרמרקטים ומכולות, 252 אטליזים) לפי חלק המחוז. 🟠</li><li><b>כוח קנייה</b> = שכר ממוצע של שכירים לפי מחוז (ביטוח לאומי, 2024; צפון 2023) חלקי ₪14,749. 🟢</li><li><b>גבולות</b>: geoBoundaries, ISR ADM1 ו-PSE ADM1 לשטח יהודה ושומרון.</li></ul>`},
+ p:{catLabel:'רשת',def:{cat:'all',met:'sales',view:'heat'},
+  get cats(){return Object.assign({all:{n:SEL.size===ALLG.length?'כל 6 הרשתות':'הרשתות שנבחרו'}},Object.fromEntries(PG.map(g=>[g.k,{n:g.n}])))},
+  mets:{sales:{n:'הכנסות',views:['heat','pie','sankey'],def:'heat',kind:'money'},pos:{n:'סניפים',views:['dots','heat','pie','sankey'],def:'dots',kind:'count',unit:'סניפים'},power:{n:'כוח קנייה',views:['ticks','heat'],def:'ticks',kind:'idx'}},
+  dotUnit:2,
+  catDisabled:m=>m==='power'?'כוח קנייה אינו תלוי רשת':'',
+  field:m=>m==='sales'?'rev':'st',
+  one(k,m){const v=PD[this.field(m)](k);return v==null?null:v*(m==='sales'?1e6:1)},
+  base(c,m){if(c!=='all')return this.one(c,m);const v=PG.map(g=>this.one(g.k,m));return !v.length||v.some(x=>x==null)?null:sum(v)},
+  val(k,c,m){if(m==='power')return idx(k);const L=c==='all'?PG.map(g=>g.k):[c];if(!L.length)return null;const v=L.map(g=>{const o=this.one(g,m);return o==null?null:o*regSh(g,k)});return v.some(x=>x==null)?null:sum(v)},
+  partsAt(k,c,m){if(m==='power')return null;if(c!=='all'){const g=ALLG.find(x=>x.k===c);return [[g.n,1,g.col]]}const v=PG.map(g=>{const o=this.one(g.k,m);return o==null?null:o*regSh(g.k,k)});if(!v.length||v.some(x=>x==null))return null;const t=sum(v)||1;return PG.map((g,i)=>[g.n,v[i]/t,g.col])},
+  flowAt(k,c,m){return this.partsAt(k,c,m)},
+  flowTitle:()=>'מחוז ← רשת',
+  moneyLbl:()=>'מיליארד · '+perLabel(),
+  flowNote(st){return `מה רואים: איך ${st.met==='pos'?'הסניפים':'ההכנסות'} של כל מחוז מתחלקים בין הרשתות. ${st.met==='pos'?'ספירת הסניפים':'נתון האמת'} של כל רשת חולק למחוזות לפי פריסת הסניפים שלה; קרפור, טיב טעם ויוחננוף לפי רשימות סניפים (🟡), שופרסל, רמי לוי וויקטורי אומדן (🟠).`},
+  varNote(st){return st.cat==='all'?'החלוקה בין הרשתות משתנה בין המחוזות לפי פריסת הסניפים של כל רשת. 🟠':''},
+  total(c,m){return this.base(c,m)},
+  split(m){const v=PG.map(g=>this.one(g.k,m));if(!v.length||v.some(x=>x==null))return null;const t=sum(v);return PG.map((g,i)=>[g.n,v[i]/t,g.col])},
+  parts(c,m){if(m==='power'||c!=='all')return null;return this.split(m)},
+  pieParts(c,m){if(c==='all')return this.split(m)||[];const g=ALLG.find(x=>x.k===c);return [[g.n,1,g.col]]},
+  headline(st){const c=st.cat,m=st.met,cn=this.cats[c]?this.cats[c].n:'',L=perLabel(),b=this.base(c,m);
+   if(m==='power')return `שכר ממוצע של שכירים: תל אביב ${idx('T').toFixed(0)}, ירושלים ${idx('J').toFixed(0)}, כשהממוצע הארצי = 100. אותו מדד בשני הטאבים.`;
+   if(!PG.length)return 'לא נבחרה אף רשת. בחרו רשת בבורר שלמעלה.';
+   if(b==null)return `${cn} · ${S_MET(m)} · ${L}: אין נתון לרשת אחת לפחות. אפשר להוציא אותה בבורר הרשתות.`;
+   const top=ORDER.map(k=>[k,this.val(k,c,m)]).sort((a,b2)=>b2[1]-a[1]).slice(0,2).map(x=>`${D[x[0]].n} ${pc0(x[1]/b)}`).join(', ');
+   if(m==='sales')return `${cn} · ${L}: ₪${bn(b)} מיליארד הכנסות. לפי פריסת הסניפים: ${top}.`;
+   return `${cn} · ${L}: ${fmt(b)} סניפים; ${top}. כל נקודה במפה = 2 סניפים.`},
+  sideHead(st){return st.met==='power'?'מדד שכר, ארצי = 100':(this.cats[st.cat]?this.cats[st.cat].n:'')+' · '+perLabel()},
+  before(st){if(st.met==='power')return '';const f=this.field(st.met),u=st.met==='sales'?' ₪ מיליון':'',vv=PG.map(g=>PD[f](g.k)),t=!vv.length||vv.some(x=>x==null)?null:sum(vv);
+   return realTable(PG.map((g,i)=>[g.n,vv[i]==null?NA:(st.met==='sales'?f1(vv[i]):fmt(vv[i]))+(vv[i]==null?'':u),perLabel()]),['סה"כ',t==null?NA:(st.met==='sales'?f1(t):fmt(t))+(t==null?'':u),t==null?'חסר נתון לרשת אחת לפחות':'סכום הרשתות שנבחרו'])+`<div class="note" style="margin-bottom:8px">הרשתות לא מפרסמות מכירות לפי אזור. הפיצול למחוזות נעשה לפי פריסת הסניפים של כל רשת: ${PG.map(g=>`${g.n} ${REG[g.k].q}`).join(' · ')}.</div>`},
+  after:()=>'',
+  pick(k){const L=perLabel(),sv=(g,v,d)=>v==null?null:v*regSh(g,k)*(d?1e6:1);
+   const row=g=>{const r=sv(g.k,PD.rev(g.k),1),n=sv(g.k,PD.st(g.k));return `<tr><th scope="row">${esc(g.n)}</th><td>${r==null?NA:'₪'+bn(r)+' מיליארד'} · ${n==null?NA:'~'+fmt(n)+' סניפים'} · ${pc0(regSh(g.k,k))} מהרשת ${REG[g.k].q}</td></tr>`};
+   const R=PG.map(g=>sv(g.k,PD.rev(g.k),1)),N=PG.map(g=>sv(g.k,PD.st(g.k)));
+   return `<tr><th scope="row">תקופה</th><td>${esc(L)}</td></tr>${PG.map(row).join('')}<tr class="tot"><th scope="row">סה"כ הרשתות שנבחרו</th><td>${R.some(x=>x==null)||!R.length?NA:'₪'+bn(sum(R))+' מיליארד'} · ${N.some(x=>x==null)||!N.length?NA:'~'+fmt(sum(N))+' סניפים'}</td></tr><tr><th scope="row">חלק 6 הרשתות בשוק המחוז</th><td>${pc0(penAt(k))} (ארצי ${pc0(PEN)}; 12 חודשים) 🟠</td></tr><tr><th scope="row">שכר ממוצע</th><td>${D[k].w?'₪'+fmt(D[k].w)+(D[k].wy?' ('+D[k].wy+')':' (2024)'):NA}</td></tr>`},
+  how:`<ul><li><b>נתוני האמת</b>: הכנסות ורווח נקי לכל רבעון מהדוחות של שופרסל, רמי לוי, יוחננוף, ויקטורי, טיב טעם, ומגזר המזון של אלקטרה צריכה (קרפור). רבעון שלא פורסם לבדו חושב מסכום מצטבר (*). סניפים: ספירה אחרונה שפורסמה בתקופה. 🟢</li><li><b>לפי מחוז</b> = נתון האמת × חלק המחוז בסניפי הרשת. קרפור (138 סניפים) וטיב טעם (42) לפי הפריסה האזורית בשירות פלוס, יוחננוף (51) לפי רשימת הסניפים ב-savy, ממופים למחוזות הלמ"ס. 🟡</li><li><b>אומדן</b>: לשופרסל, רמי לוי וויקטורי לא נמצאה רשימה אזורית מלאה. שופרסל לפי עוגני Points (ת"א-יפו 24, חיפה 23, ירושלים 22, באר שבע 11); רמי לוי עם משקל גבוה לירושלים ויהודה ושומרון; ויקטורי במרכז ובדרום. 🟠</li><li><b>ההנחה</b>: מכירות זהות לסניף בכל מחוז. סניפי היפר גדולים בפריפריה וסניפים שכונתיים בערים מטים אותה. 🟠</li><li><b>אין נתון</b>: תקופה שבה רשת לא פרסמה את הנתון מוצגת "אין נתון", ובה אין סכום. אפשר להוציא את הרשת בבורר.</li></ul>`}
+};
+
+const PA=(S,k,c,m)=>S.partsAt?S.partsAt(k,c,m):S.parts(c,m);
+const MAPS={};const S_MET=m=>({sales:'הכנסות',pos:'סניפים'})[m]||m;
+function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def);const g=n=>$(px+'-'+n);
+ g('how').innerHTML=S.how;g('catl').textContent=S.catLabel;g('cat').setAttribute('aria-label',S.catLabel);
+ const kind=()=>S.mets[ST.met].kind;
+ const show=x=>kind()==='count'?fmt(x):kind()==='idx'?(x==null?'אין נתון':x.toFixed(0)):'₪'+bn(x);
+ function chips(){const dis=S.catDisabled(ST.met);
+  g('cat').innerHTML=Object.entries(S.cats).map(([k,c])=>`<button type="button" class="chip" data-c="${k}" aria-pressed="${ST.cat===k}"${dis?` aria-disabled="true" title="${esc(dis)}"`:''}>${esc(c.n)}</button>`).join('');
+  g('met').innerHTML=Object.entries(S.mets).map(([k,m])=>`<button type="button" class="chip" data-m="${k}" aria-pressed="${ST.met===k}">${esc(m.n)}</button>`).join('');
+  g('view').innerHTML=Object.entries(VIEWS).map(([k,n])=>{const ok=S.mets[ST.met].views.includes(k);return `<button type="button" class="chip" data-v="${k}" aria-pressed="${ST.view===k}"${ok?'':` aria-disabled="true" title="${esc(VREASON[k])}"`}>${esc(n)}</button>`}).join('');}
+ function draw(){const m=ST.met,v=ST.view,c=ST.cat,keys=Object.keys(GEO),vals={};ORDER.forEach(k=>vals[k]=S.val(k,c,m));
+  const nums=keys.map(k=>vals[k]).filter(x=>x!=null),vmax=Math.max(...nums),vmin=Math.min(...nums);let svg='';
+  if(!nums.length){svg=keys.map(k=>PR[k].map(ring=>`<path class="dist${ST.sel===k?' sel':''}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(D[k].n)}" d="${'M'+ring.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}" style="fill:url(#${px}-hatch)"></path>`).join('')).join('');g('svg').innerHTML=`<defs><pattern id="${px}-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--card3)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--bd-control)" stroke-width="1.2"/></pattern></defs>`+svg;
+   g('lbl').innerHTML=keys.map(k=>{const a=P(D[k].lab);return `<div class="ml${D[k].sea?' sea':''}" style="${pct(a)}">${esc(D[k].n)}<b class="na">אין נתון</b></div>`}).join('');
+   g('legend').innerHTML='<span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--card3) 0 2px,var(--bd-control) 2px 3px)"></span>אין נתון לתקופה זו</span>';
+   g('side').innerHTML=`<h4>${esc(S.mets[ST.met].n)} · ${esc(S.sideHead(ST))}</h4>`+S.before(ST)+'<div class="note">אין נתון לתקופה זו, ולכן אין פילוח לפי מחוז.</div>';pick();g('head').textContent=S.headline(ST);return}
+  keys.forEach(k=>{let fill='var(--card3)';
+   if(v==='heat'){const x=vals[k];fill=x==null?`url(#${px}-hatch)`:ramp(vmax>vmin?(x-vmin)/(vmax-vmin):1)}
+   else if(v==='sankey'){fill=ramp(.15+.5*(vals[k]/vmax))}
+   else if(v==='ticks'&&vals[k]==null){fill=`url(#${px}-hatch)`}
+   svg+=PR[k].map(ring=>`<path class="dist${ST.sel===k?' sel':''}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(D[k].n)}" d="${'M'+ring.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}" style="fill:${fill}"></path>`).join('')});
+  const defs=`<defs><pattern id="${px}-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--card3)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--bd-control)" stroke-width="1.2"/></pattern></defs>`;
+  if(v==='dots')keys.forEach(k=>{dotsFor(k,Math.round(vals[k]/S.dotUnit)).forEach(p=>svg+=`<circle class="dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r=".85"></circle>`)});
+  const rad=k=>5+12*Math.sqrt(vals[k]/vmax);
+  if(v==='pie'){keys.forEach(k=>{const parts=PA(S,k,c,m)||S.pieParts(c,m),a=P(D[k].lab),r=rad(k);let a0=0;
+   svg+=`<g class="pie">`+parts.map(p=>{const a1=a0+p[1]*2*Math.PI,d=arc(a[0],a[1],r,a0,a1);a0=a1;return `<path d="${d}" style="fill:${COLV[p[2]]};stroke:var(--card);stroke-width:.5"></path>`}).join('')+`<circle cx="${a[0]}" cy="${a[1]}" r="${(r*.45).toFixed(1)}" style="fill:var(--card)"></circle></g>`;})}
+  keys.forEach(k=>{if(D[k].sea){const a=P(D[k].lab),cc=C[k];svg+=`<line class="lead-ln" x1="${a[0]+(a[0]<cc[0]?7:-7)}" y1="${a[1]}" x2="${cc[0]}" y2="${cc[1]}"></line>`}});
+  g('svg').innerHTML=defs+svg;
+  let lb='';keys.forEach(k=>{const a=P(D[k].lab),x=vals[k];
+   if(v==='ticks'){lb+=`<div class="ml${D[k].sea?' sea':''}" style="${pct([a[0],a[1]-11])}">${esc(D[k].n)}</div>`;
+    if(x==null)lb+=`<div class="tick" style="${pct([a[0],a[1]+2])}"><div class="na">אין נתון</div></div>`;
+    else{const pos=Math.max(0,Math.min(100,(x-70)/60*100));lb+=`<div class="tick" style="${pct([a[0],a[1]+2])}" aria-label="${esc(D[k].n)} ${x.toFixed(0)}"><div class="tr">${[80,100,120].map(t=>`<i class="${t===100?'mid':''}" style="right:${(t-70)/60*100}%"></i>`).join('')}<span class="mk" style="right:${pos}%;background:${x>=100?'var(--ok)':'var(--bad)'}"></span></div><div class="ml" style="position:static;transform:none;margin-top:6px"><b>${x.toFixed(0)}</b></div></div>`}
+    return}
+   const off=v==='pie'?[0,-rad(k)-7]:[0,0];
+   lb+=`<div class="ml${D[k].sea?' sea':''}" style="${pct([a[0]+off[0],a[1]+off[1]])}">${esc(D[k].n)}${v==='pie'?'':`<b>${show(x)}</b>`}</div>`});
+  g('lbl').innerHTML=lb;
+  g('js').textContent=`יהודה ושומרון: ${D.JS.hh}% ממשקי הבית לפי מרשם הדירות של הלמ"ס, שמתייחס ליישובים הישראליים באזור. לשכר באזור לא נמצא נתון.`;
+  legend(vmin,vmax);side(vals);pick();g('head').textContent=S.headline(ST);}
+ function legend(vmin,vmax){const v=ST.view,m=ST.met;let h='';
+  if(v==='heat'){h=`${kind()==='money'?'<span>₪ מיליארד בשנה:</span>':''}<span>${show(vmin)}</span><span class="ramp">${[0,.25,.5,.75,1].map(t=>`<span style="background:${ramp(t)}"></span>`).join('')}</span><span>${show(vmax)}</span>`+(kind()==='idx'?'<span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--card3) 0 2px,var(--bd-control) 2px 3px)"></span>אין נתון</span>':'')}
+  else if(v==='dots')h=`<span><span class="sw" style="background:var(--br);border-radius:50%"></span>נקודה = ${S.dotUnit} ${S.mets[m].unit} (לתצוגה; המספרים המלאים ברשימה)</span>`;
+  else if(v==='pie'){h=S.pieParts(ST.cat,m).map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')+'<span>גודל העוגה = היקף</span>'}
+  else if(v==='ticks')h='<span>שנתה: 80 · 100 (ארצי) · 120</span><span><span class="sw" style="background:var(--ok);border-radius:50%"></span>מעל הממוצע</span><span><span class="sw" style="background:var(--bad);border-radius:50%"></span>מתחת</span>';
+  else if(v==='sankey')h='<span>הזרימה בפאנל שליד המפה. בחירת מחוז מציגה את הפיצול שלו</span>';
+  g('legend').innerHTML=h;}
+ function regionCard(vals){const k=ST.sel;if(!k)return '';const m=ST.met,c=ST.cat,k0=kind(),x=vals?vals[k]:S.val(k,c,m),pt=x==null?null:PA(S,k,c,m);
+  const unit=v=>k0==='count'?'~'+fmt(v):k0==='idx'?v.toFixed(0):'₪'+bn(v);
+  let h=`<div class="box rsel"><h4><span>${esc(D[k].n)} · ${esc(S.mets[m].n)}</span><button type="button" class="chip" data-unsel="1">✕ חזרה לכל הארץ</button></h4>`;
+  if(x==null)h+=`<div class="note">אין נתון למחוז זה במדד הזה.</div>`;
+  else if(pt){const mx=Math.max(...pt.map(p=>p[1]));h+=pt.map(p=>bar(`${SH[p[0]]||p[0]} · ${Math.round(p[1]*100)}%`,x*p[1],x*mx,`<bdi>${unit(x*p[1])}</bdi>`,p[2])).join('')+tot('סה"כ '+D[k].n,unit(x),`${D[k].hh}% ממשקי הבית בארץ · אומדן 🟠`);}
+  else if(k0==='idx')h+=bar(D[k].n,x,Math.max(x,100),`<bdi class="n">${x.toFixed(0)}</bdi>`,x>=100?'ok':'bad')+bar('ממוצע ארצי',100,Math.max(x,100),'<bdi class="n">100</bdi>','oth')+tot('פער מהממוצע',(x>=100?'+':'−')+Math.abs(x-100).toFixed(0)+'%','שכר ממוצע של שכירים, ארצי = 100');
+  else h+=tot('סה"כ '+D[k].n,unit(x),`${D[k].hh}% ממשקי הבית בארץ · אומדן 🟠`);
+  h+=`<h5>פרטי המחוז</h5><table class="kvt"><tbody>${S.pick(k)}</tbody></table></div>`;return h}
+ function side(vals){if(ST.view==='sankey'){sankey();return}
+  const m=ST.met,c=ST.cat,k0=kind(),rows=ORDER.filter(k=>vals[k]!=null).sort((a,b)=>vals[b]-vals[a]),mx=Math.max(...rows.map(k=>vals[k])),T=rows.reduce((t,k)=>t+vals[k],0),pt=S.parts(c,m);
+  const unit=x=>k0==='count'?fmt(x):'₪'+(x/1e9).toFixed(x>=1e9?1:2);
+  let h=`<h4>${esc(S.mets[m].n)} · ${esc(S.sideHead(ST))}${k0==='money'?' · ₪ מיליארד בשנה':k0==='count'?' · '+S.mets[m].unit:''}</h4>`;
+  if(pt)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
+  h+=regionCard(vals);
+  const bf=S.before(ST);if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
+  h+=rows.map(k=>{const x=vals[k],txt=k0==='count'?'~'+fmt(x):k0==='idx'?x.toFixed(0):'₪'+bn(x),sh=k0==='idx'?'':` · ${(x/T*100).toFixed(0)}%`;
+   const ptk=PA(S,k,c,m)||pt;
+   const inner=pt?`<div class="segs">${ptk.map(p=>`<span class="seg" style="width:${(p[1]*100).toFixed(2)}%;background:${COLV[p[2]]}" title="${esc(D[k].n)} · ${esc(p[0])}: ${unit(x*p[1])}">${p[1]*x/mx>=.12?`<i>${Math.round(p[1]*100)}%</i>`:''}</span>`).join('')}</div>`:'';
+   const det=pt?ptk.map(p=>`${esc(SH[p[0]]||p[0])} ${unit(x*p[1])}`).join(' · '):'';
+   return `<div class="row mrow${ST.sel===k?' sel':''}" data-k="${k}" role="button" tabindex="0"><span>${esc(D[k].n)}</span><div class="trk mtrk"><div class="fl${pt?' stk':''}${k0==='idx'?(x>=100?' ok':' bad'):''}" style="width:${(x/mx*100).toFixed(1)}%">${inner}</div></div><span class="bv"><bdi>${txt}</bdi></span></div><div class="note dnote">${k0==='idx'?(D[k].wy?'נתון '+D[k].wy:'נתון 2024'):'משקי בית '+D[k].hh+'%'+sh}${det?'<br>'+det:''}</div>`}).join('');
+  const agg=pt?pt.map((p,i)=>sum(rows.map(k=>{const q=PA(S,k,c,m)||pt;return vals[k]*(q[i]?q[i][1]:0)}))):null;
+  const pd=pt?pt.map((p,i)=>`${esc(p[0])} ${unit(agg[i])}`).join(' · '):'';
+  h+=k0==='idx'?`<div class="row tot"><span>ארצי</span><div></div><span class="bv"><bdi>100</bdi></span></div><div class="note" style="margin:-4px 0 6px">שכר ממוצע ארצי ₪14,749 (2023). מדד, לא מתחבר לסכום</div>`:`<div class="row tot"><span>סה"כ ארצי</span><div></div><span class="bv"><bdi>${k0==='count'?'~'+fmt(T):'₪'+bn(T)}</bdi></span></div><div class="note" style="margin:-4px 0 6px">100% · 7 מחוזות${pd?'<br>'+pd:''}</div>`;
+  if(pt){const vn=S.varNote?S.varNote(ST):'';h+=`<div class="note">${vn||'החלוקה הפנימית זהה בכל האזורים, כי אין נתון אזורי לפילוח הזה. בין האזורים משתנה רק הגודל. 🟠'}</div>`}
+  if(k0==='idx')h+=`<div class="note">חיפה, דרום ויהודה ושומרון מוצגים "אין נתון", כי ביטוח לאומי לא מפרסם שכר ממוצע לאזורים האלה.</div>`;
+  if(bf)h+='<div style="margin-top:14px">'+bf+'</div>';
+  h+=S.after(ST);
+  g('side').innerHTML=h;}
+ function sankey(){const c=ST.cat,m=ST.met,host=g('side'),K=ST.sel,k0=kind(),fv=x=>k0==='count'?'~'+fmt(x):'₪'+bn(x),U=k0==='count'?(S.mets[m].unit||''):'מיליארד בשנה';
+  const src=(K?[K]:ORDER).map(k=>[k,S.val(k,c,m),S.flowAt(k,c,m)]).filter(x=>x[1]!=null&&x[1]>0&&x[2]&&x[2].length);
+  const ttl=`<h4>${K?'זרימה: '+esc(D[K].n)+' ← '+esc(S.flowTitle(m,c).split('← ')[1]):'זרימה: '+esc(S.flowTitle(m,c))} · ${esc(S.cats[c]?S.cats[c].n:'')} · ${esc(S.mets[m].n)}</h4>`;
+  if(!src.length){host.innerHTML=ttl+'<div class="note">אין נתון לתקופה או לבחירה הזו.</div>'+regionCard(null);return}
+  const split=src[0][2].map(p=>[p[0],0,p[2]]),TT=sum(src.map(x=>x[1]));
+  src.forEach(([k,x,sp])=>sp.forEach((p,i)=>{if(split[i])split[i][1]+=x*p[1]}));split.forEach(p=>p[1]=p[1]/TT);
+  host.innerHTML=ttl+`<div class="sk"><svg id="${px}-skS"></svg><div id="${px}-skL"></div></div><div class="note"><b>סה"כ${K?' '+esc(D[K].n):''}: ${fv(TT)} ${k0==='count'?U:(S.moneyLbl?S.moneyLbl():'מיליארד בשנה')}</b> · ${split.map(p=>`${esc(p[0])} ${fv(TT*p[1])} (${pc0(p[1])})`).join(' · ')}</div><div class="note">${S.flowNote?S.flowNote(ST):''} ${K?'מוצג המחוז שנבחר בלבד; לחיצה נוספת עליו במפה מחזירה את כל הארץ.':'לחיצה על מחוז במפה מציגה את הפיצול שלו בלבד.'}</div>`+regionCard(null);
+  const s=g('skS'),Wd=s.clientWidth||520,Hd=s.clientHeight||380,nodeW=10,gap=6;
+  const avail=Hd-gap*(src.length-1),sc=avail/TT;
+  let y=0;const sn={};src.forEach(([k,x])=>{sn[k]={y,h:x*sc};y+=x*sc+gap});
+  const gD=split.length>5?3:gap*2,availD=Hd-gD*(split.length-1);let yd=0;const dn=split.map(p=>{const h=p[1]*availD;const o={y:yd,h};yd+=h+gD;return o});
+  const xS=Wd-nodeW-120,xD=110;let paths='';const off={};src.forEach(([k])=>off[k]=0);const offD=dn.map(()=>0);
+  src.forEach(([k,x,sp])=>sp.forEach((p,i)=>{if(!dn[i]||p[1]<=0)return;const hs=x*p[1]*sc,h=x*p[1]/TT*availD,y0=sn[k].y+off[k]+hs/2,y1=dn[i].y+offD[i]+h/2;off[k]+=hs;offD[i]+=h;
+   paths+=`<path d="M${xS} ${y0.toFixed(1)}C${(xS+xD)/2} ${y0.toFixed(1)} ${(xS+xD)/2} ${y1.toFixed(1)} ${xD+nodeW} ${y1.toFixed(1)}" style="fill:none;stroke:${COLV[p[2]]};stroke-opacity:.42;stroke-width:${Math.max(.6,Math.min(hs,h)).toFixed(1)}"><title>${esc(D[k].n)} ← ${esc(p[0])}: ${fv(x*p[1])} (${pc0(p[1])} מהמחוז)</title></path>`}));
+  const nodes=src.map(([k])=>`<rect x="${xS}" y="${sn[k].y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,sn[k].h).toFixed(1)}" rx="2" style="fill:var(--br)"></rect>`).join('')+dn.map((d,i)=>`<rect x="${xD}" y="${d.y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,d.h).toFixed(1)}" rx="2" style="fill:${COLV[split[i][2]]}"></rect>`).join('');
+  s.innerHTML=paths+nodes;
+  const spread=(ys,min)=>{const o=ys.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=ys.slice();let last=-1e9;o.forEach(([v,i])=>{const nv=Math.max(v,last+min);r[i]=nv;last=nv});const over=last-(Hd-6);if(over>0){let nxt=1e9;o.slice().reverse().forEach(([,i])=>{r[i]=Math.min(r[i]-over,nxt-min);nxt=r[i]})}return r};
+  const ls=spread(src.map(([k])=>sn[k].y+sn[k].h/2),15),ld=spread(dn.map(d=>d.y+d.h/2),15);
+  const one=src.length===1;
+  g('skL').innerHTML=src.map(([k,x],i)=>`<div class="skl" style="left:${xS+nodeW+6}px;top:${ls[i].toFixed(1)}px">${esc(D[k].n)} <b>${fv(x)}</b></div>`).join('')+dn.map((d,i)=>`<div class="skl" style="right:${Wd-xD+6}px;top:${ld[i].toFixed(1)}px">${esc(SH[split[i][0]]||split[i][0])} <b>${one?fv(TT*split[i][1])+' · ':''}${pc0(split[i][1])}</b></div>`).join('');}
+ function pick(){g('pick').innerHTML=ST.sel?'':'<div class="note">לחיצה על מחוז במפה או ברשימה מעדכנת את הפאנל: פירוט המחוז מופיע בראשו, והסנקי מציג את המחוז בלבד. לחיצה נוספת על אותו מחוז מחזירה את כל הארץ.</div>';}
+ const setSel=k=>{ST.sel=ST.sel===k?null:k;draw()};
+ const reset=()=>{Object.assign(ST,S.def,{sel:null});chips();draw()};
+ const dirty=()=>ST.sel||ST.cat!==S.def.cat||ST.met!==S.def.met||ST.view!==S.def.view;
+ g('reset').addEventListener('click',reset);
+ const sec=g('fig').closest('section');
+ sec.addEventListener('click',e=>{const b=e.target.closest('button.chip');if(b&&b.dataset.unsel){ST.sel=null;draw();return}
+  if(b&&b.closest('.mctl')&&b.id!==px+'-reset'){if(b.getAttribute('aria-disabled')==='true')return;if(b.dataset.c)ST.cat=b.dataset.c;if(b.dataset.m){ST.met=b.dataset.m;ST.view=S.mets[ST.met].def}if(b.dataset.v)ST.view=b.dataset.v;chips();draw();return}
+  const d=e.target.closest('[data-k]');if(d&&(d.classList.contains('dist')||d.classList.contains('mrow')))setSel(d.dataset.k);});
+ sec.addEventListener('keydown',e=>{const d=e.target.closest('.dist,.mrow');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setSel(d.dataset.k)}});
+ chips();draw();
+ new ResizeObserver(()=>{if(ST.view==='sankey')sankey()}).observe(g('side'));
+ const fig=g('fig'),calmM=/[?&]motion=off\b/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window);
+ if(!calmM){fig.classList.add('armed');let t=0,iv=0;
+  const fin=()=>{fig.classList.remove('armed');if(iv){clearInterval(iv);iv=0}window.removeEventListener('scroll',chk)};
+  const go=()=>{fig.classList.add('go');fin();setTimeout(()=>fig.classList.remove('go'),1400)};
+  function chk(){if(!fig.classList.contains('armed'))return;const r=fig.getBoundingClientRect();if(!r.height)return;if(r.bottom<0){fin();return}const vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));const ok=vis/r.height>=.6||vis/innerHeight>=.55;if(ok&&!t)t=setTimeout(()=>{t=0;if(fig.classList.contains('armed'))go()},150);else if(!ok&&t){clearTimeout(t);t=0}}
+  window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);iv=setInterval(chk,300);chk();window.addEventListener('beforeprint',fin);MAPS[px+'Fin']=fin;}
+ MAPS[px]={reset,dirty,ST,redraw:()=>{chips();draw()}};}
+document.querySelectorAll('section').forEach(s=>{const m=s.innerHTML.match(/@@MAP:(\w)@@/);if(m)s.innerHTML=s.innerHTML.replace(m[0],mapHTML(m[1]));});
+initPublic();makeMap('m');makeMap('p');
+
+/* ---------- contact: LinkedIn shows only once a URL is set ---------- */
+const LINKEDIN='https://www.linkedin.com/in/assaf-shachar-33784420/';
+if(LINKEDIN){['cLinked','fLinked'].forEach(id=>{const a=$(id);if(a){a.href=LINKEDIN;a.hidden=false}})}
+/* ---------- tabs, header, links ---------- */
+const top=$('top');
+const perEl=()=>{const p=$('pPer');return p&&p.offsetParent!==null&&getComputedStyle(p).position==='sticky'?p:null};
+const barH=()=>{const st=getComputedStyle(top).position==='sticky';let h=st?top.offsetHeight:0;const p=perEl();if(p)h+=p.offsetHeight+4;return h+8};
+const setH=()=>{document.documentElement.style.setProperty('--hdrH',(getComputedStyle(top).position==='sticky'?top.offsetHeight:0)+'px');document.documentElement.style.setProperty('--topH',barH()+'px')};
+let TAB='market';
+function setTab(t,focus){TAB=t;document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
+ $('panel-market').hidden=t!=='market';$('panel-public').hidden=t!=='public';
+ document.querySelectorAll('nav.lk').forEach(n=>n.hidden=n.dataset.for!==t);
+ try{const u=new URL(location.href);if(t==='market')u.searchParams.delete('tab');else u.searchParams.set('tab',t);history.replaceState(null,'',u)}catch(_){}
+ setH();window.scrollTo(0,0);window.dispatchEvent(new Event('scroll'));}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b&&b.dataset.tab!==TAB)setTab(b.dataset.tab)});
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setTab(TAB==='market'?'public':'market',true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=MAPS[TAB==='market'?'m':'p'];if(m&&m.dirty())m.reset()}});
+document.querySelectorAll('nav.lk a').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-barH(),behavior:'auto'});}));
+window.addEventListener('resize',setH);
+{const q=new URLSearchParams(location.search).get('tab');if(q==='public')setTab('public');else setH();}
+
+/* entrance motion, chart-grow-in DOM layer v1.0 */
+const GROW=(function(){
+ const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ const OFF=/[?&]motion=off\b/.test(location.search)||!window.requestAnimationFrame;
+ const calm=()=>OFF||(mq&&mq.matches);
+ const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,4);
+ const REVEAL='.kpi, table tbody tr, .tl li, .fir .card, .src li, .row';
+ const BARS='.fl';
+ const NUMS='.bv bdi.n';
+ const D={items:[],armed:false,raf:0,iv:0,gap:55,row:520,bar:1000,num:1000,beat:150};
+ function tween(it,ms,fn,end){let t0=null;const f=ts=>{if(it.done)return;if(t0===null)t0=ts;const x=Math.min(1,(ts-t0)/ms);if(x<1){fn(ease(x));it.raf=requestAnimationFrame(f);}else{end();it.done=true;}};it.raf=requestAnimationFrame(f);}
+ const KIND={
+  reveal:{prep:it=>it.el.classList.add('mv-wait'),go:it=>{it.el.classList.add('mv-go');it.el.classList.remove('mv-wait');it.t2=setTimeout(()=>{it.el.classList.remove('mv-go');it.done=true;it.t2=0;},D.row+60);},end:it=>{it.el.classList.remove('mv-wait','mv-go');}},
+  bar:{prep:it=>{it.v=it.el.style.width;it.el.style.transition='none';it.el.style.width='0';},go:it=>{it.el.style.transition='width '+D.bar+'ms cubic-bezier(.22,.61,.36,1)';requestAnimationFrame(()=>{if(!it.done)it.el.style.width=it.v;});it.t2=setTimeout(()=>{it.el.style.transition='';it.done=true;it.t2=0;},D.bar+80);},end:it=>{it.el.style.transition='';it.el.style.width=it.v;}},
+  num:{prep:it=>{it.v=it.el.textContent;const m=/^(-?[\d,]+(?:\.\d+)?)(%?)$/.exec(it.v.trim());it.n=+m[1].replace(/,/g,'');it.dec=(m[1].split('.')[1]||'').length;it.suf=m[2];it.comma=/,/.test(m[1]);it.el.textContent=(0).toFixed(it.dec)+it.suf;},
+       go:it=>tween(it,D.num,k=>{const x=it.n*k;it.el.textContent=(it.comma?Math.round(x).toLocaleString('he-IL'):x.toFixed(it.dec))+it.suf;},()=>{it.el.textContent=it.v;}),end:it=>{it.el.textContent=it.v;}}
+ };
+ function fin(it){if(it.t1)clearTimeout(it.t1);if(it.t2)clearTimeout(it.t2);if(it.raf)cancelAnimationFrame(it.raf);it.t1=it.t2=0;try{KIND[it.k].end(it);}catch(_){}it.done=true;}
+ function check(){D.raf=0;if(!D.items.length)return;const vh=window.innerHeight||1,q=[];
+  D.items=D.items.filter(it=>{if(it.done)return false;if(it.started)return true;const r=it.el.getBoundingClientRect();if(!r.width&&!r.height)return true;if(r.bottom<0){fin(it);return false;}if(r.top<vh)q.push(it);return true;});
+  const groups=new Map();let nOther=0;
+  q.forEach(it=>{it.started=true;let d;
+   if(it.k==='reveal'){const p=it.el.parentElement;let gr=groups.get(p);if(!gr){gr={rank:Math.min(groups.size,3),n:0};groups.set(p,gr);}d=D.beat+gr.rank*80+Math.min(gr.n++,16)*D.gap;}
+   else d=D.beat+150+Math.min(nOther++,4)*70;
+   it.t1=setTimeout(()=>{it.t1=0;if(it.done)return;try{KIND[it.k].go(it);}catch(_){fin(it);}},d);});
+  if(!D.items.length&&D.iv){clearInterval(D.iv);D.iv=0;}}
+ const poke=()=>{if(!D.raf)D.raf=requestAnimationFrame(check);};
+ function finishAll(){D.items.forEach(fin);D.items=[];if(D.iv){clearInterval(D.iv);D.iv=0;}}
+ function armDom(){if(D.armed||calm())return;D.armed=true;
+  try{const seen=new Set();const take=(sel,k,ok)=>document.querySelectorAll(sel).forEach(el=>{if(seen.has(el)||(ok&&!ok(el)))return;seen.add(el);const it={el,k,started:false,done:false,t1:0,t2:0,raf:0};KIND[k].prep(it);D.items.push(it);});
+   take(NUMS,'num',el=>/^-?[\d,]+(?:\.\d+)?%?$/.test(el.textContent.trim()));
+   take(BARS,'bar',el=>!!el.style.width);
+   take(REVEAL,'reveal');
+  }catch(_){finishAll();return;}
+  window.addEventListener('scroll',poke,{passive:true});window.addEventListener('resize',poke);window.addEventListener('load',poke);
+  document.addEventListener('click',()=>setTimeout(poke,60),true);D.iv=setInterval(poke,700);check();}
+ if(mq){const on=()=>{if(mq.matches)finishAll();};if(mq.addEventListener)mq.addEventListener('change',on);else if(mq.addListener)mq.addListener(on);}
+ window.addEventListener('beforeprint',finishAll);
+ return {armDom,finishAll,D};
+})();
+window.CHART_GROW=GROW;
+GROW.armDom();
+}
+</script>
+</body>
+</html>
