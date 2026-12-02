@@ -1,10 +1,10 @@
-const VERSION = 'amr-2026.12.03';
+const VERSION = 'amr-2026.12.03b';
 const CORE = ['./', './index.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  e.respondWith(fetch(req).then(res => {
+  e.respondWith(fetch(req, {cache: 'no-cache'}).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return res;
   }).catch(() => caches.match(req, {ignoreSearch: true})
