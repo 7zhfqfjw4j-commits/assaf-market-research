@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaf Market Research · שוק הרכב</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#232c37">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Market Research">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics-desk review of the food retail market, fact separated from reading
+   IDEA: one review sheet, two lenses (whole market / public groups) with the same skeleton
+   ORDER: KPIs -> map -> charts -> tables -> context -> sources
+   COLOUR and TYPE: M&A Cockpit tokens (design-system v1.6), IBM Plex Sans Hebrew */
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--rail:#1f2833;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--vio:#d08ad8;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--ok-tint:rgba(143,200,151,.18);--bad-tint:rgba(234,158,142,.18);--warn-tint:rgba(224,176,96,.18);--info-tint:rgba(157,189,228,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--topH,64px);background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tab .cnt{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:8px max(3vw,12px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:17px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--br2);text-align:right}
+.made sup,.foot sup{font-size:.75em;margin-inline-start:1px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+
+.pill{font-size:11px;border:1px solid var(--bd-control);border-radius:999px;padding:2px 9px;color:var(--ink2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:6px 14px;min-height:34px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+.tab .cnt{font-size:11px;font-weight:500;opacity:.8}
+nav.lk{display:flex;flex-wrap:wrap;gap:4px;max-width:1500px;margin:6px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:3px 9px;min-height:28px;display:inline-flex;align-items:center;gap:5px}
+nav.lk a i{font-style:normal;font-size:11px;color:var(--mut)}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+nav.lk .sep{width:1px;background:var(--bd);margin:3px 4px}
+/* page */
+main{max-width:1500px;margin:0 auto;padding:18px max(3vw,12px) 48px}
+.panel[hidden]{display:none}
+.lead{margin-bottom:14px}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2);letter-spacing:.02em}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:86ch;margin:0;font-size:14.5px}
+.legendc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.warn{border-top-color:var(--warn)}.kpi.info{border-top-color:var(--info)}
+.kl{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:11px;color:var(--mut)}
+.perbar{position:sticky;top:var(--hdrH,60px);z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.perbar .mlab{min-width:0}.psep{width:1px;height:22px;background:var(--bd);margin:0 6px}.plab{margin-inline-start:auto;font-size:12.5px;color:var(--ink2)}.plab b{color:var(--br2)}
+td.selc{background:var(--br-tint);font-weight:700}
+.ml b.na{color:var(--mut);font-weight:500;font-size:11px}
+.part{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px}
+section h3{font-size:18px;font-weight:600;color:var(--br2);margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+section h3 .no{font-size:12px;font-weight:600;color:var(--mut)}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:100ch}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.charts.c3{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:11.5px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:11px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.4em;gap:8px;align-items:center;margin:7px 0;font-size:12.5px}
+.trk{height:14px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;background:var(--br)}
+.fl.ok{background:var(--ok)}.fl.bad{background:var(--bad)}.fl.mut{background:var(--bd-control)}.fl.info{background:var(--info)}.fl.warn{background:var(--warn)}.fl.vio{background:var(--vio)}
+.bv{text-align:end;font-weight:600}
+.dv{display:grid;grid-template-columns:1fr 1fr;height:14px;background:var(--track);border-radius:4px}
+.dv>div{display:flex;height:100%}.dv>div:first-child{justify-content:flex-end}
+.note{font-size:11px;color:var(--mut);margin-top:6px}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.tables{display:grid;gap:16px}
+.tw h4{font-size:14px;font-weight:600;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:11px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:7px 8px;border-bottom:1px solid var(--bd)}
+td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+/* rule: a header aligns with its own column; numeric columns align left in RTL, header and cells alike */
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+.kvt th[scope=row]{width:10em;background:transparent;font-size:12px;color:var(--ink2);vertical-align:top}
+.up{color:var(--ok)}.dn{color:var(--bad)}.na{color:var(--mut)}
+.scroll{overflow-x:auto}
+.ctx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 12px;position:relative}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.fir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px;border-inline-start:3px solid var(--info)}
+.card.f{border-inline-start-color:var(--ok)}.card.r{border-inline-start-color:var(--warn)}
+.tag{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;display:inline-block;margin-bottom:4px}
+.tag.f{background:var(--ok-tint);color:var(--ok)}.tag.i{background:var(--info-tint);color:var(--info)}.tag.r{background:var(--warn-tint);color:var(--warn)}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{font:inherit;font-size:12.5px;color:var(--ink2);background:var(--card3);border:1px solid var(--bd-control);border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer}
+.chip:hover{border-color:var(--br);color:var(--br2)}
+.chip[aria-pressed=true]{background:var(--br);color:var(--onbr);border-color:var(--br)}
+.chip[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.chip.rst{border-style:dashed}
+.cn{font-size:11px;opacity:.85}
+tr[hidden]{display:none}
+/* map */
+.maphead{font-size:clamp(16px,1.8vw,20px);font-weight:600;margin:2px 0 12px;text-wrap:balance}
+.mctl{display:grid;gap:6px;margin-bottom:14px;padding:10px 12px;background:var(--card3);border:1px solid var(--bd);border-radius:8px}
+.mgrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mlab{font-size:11.5px;color:var(--mut);min-width:6em}
+.mchips{margin:0}
+.mapwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start}
+.mapcol{display:flex;flex-direction:column;align-items:center}
+.mapfig{position:relative;height:min(660px,78vh);aspect-ratio:170.5/400;max-width:100%}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mlbls{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;line-height:1.2;text-align:center;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.ml b{display:block;font-size:13px;font-weight:600;font-feature-settings:"tnum" 1,"lnum" 1}
+.ml.sea{color:var(--ink2)}
+.dist{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:fill .25s}
+.dist:hover,.dist:focus-visible{stroke:var(--br2);stroke-width:1.3}
+.dist.sel{stroke:var(--br2);stroke-width:1.8}
+.lead-ln{stroke:var(--mut);stroke-width:.4;stroke-dasharray:1.2 1}
+.dot{fill:var(--br)}
+.mapfig.armed .dist{fill-opacity:0}.mapfig.armed .dot,.mapfig.armed .pie,.mapfig.armed .ml{opacity:0}
+.mapfig.go .dist{fill-opacity:1;transition:fill-opacity .7s cubic-bezier(.22,.61,.36,1)}
+.mapfig.go .dot{opacity:1;transition:opacity .5s}
+.mapfig.go .pie{opacity:1;transition:opacity .6s}
+.mapfig.go .ml{opacity:1;transition:opacity .5s}
+.pie{transform-box:fill-box;transform-origin:center}
+.tick{position:absolute;transform:translate(-50%,-50%);width:72px;pointer-events:none}
+.tick .tr{position:relative;height:16px;border-bottom:1.5px solid var(--bd-control)}
+.tick .tr i{position:absolute;bottom:-1px;width:1px;height:6px;background:var(--bd-control)}
+.tick .tr i.mid{height:10px;background:var(--ink2)}
+.tick .mk{position:absolute;bottom:-5px;width:10px;height:10px;border-radius:50%;transform:translateX(50%);border:2px solid var(--card)}
+.tick .na{font-size:11px;color:var(--mut);text-align:center;border:1px dashed var(--bd-control);border-radius:4px;padding:1px 4px;background:var(--card)}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:11.5px;color:var(--ink2);margin-bottom:10px}
+.mlegend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:-2px;border:1px solid var(--bd)}
+.mlegend .ramp{display:inline-flex;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.mlegend .ramp span{width:22px;height:10px}
+.side h4{margin:0 0 6px;font-size:14px}
+.side h5{margin:8px 0 6px;font-size:13px;font-weight:600}
+.mpick{margin-top:12px}
+/* decorations on the map never swallow a click on the district under them */
+.dot,.pie,.lead-ln{pointer-events:none}
+.rsel{margin:0 0 14px;border-color:var(--br);border-inline-start:3px solid var(--br)}
+.rsel h4{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.mpick .box h4{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mhow{margin-top:14px;font-size:12.5px;color:var(--ink2)}
+.mhow summary{cursor:pointer;color:var(--br2);font-weight:600;min-height:32px;display:flex;align-items:center}
+.mhow li{margin-bottom:4px}
+.sk{position:relative;height:380px}
+.sk svg{position:absolute;inset:0;width:100%;height:100%}
+.skl{position:absolute;font-size:11.5px;transform:translateY(-50%);white-space:nowrap;color:var(--ink)}
+.skl b{font-weight:600;font-feature-settings:"tnum" 1}
+.mtrk{height:18px}
+.fl.stk{background:none;overflow:hidden}
+.segs{display:flex;height:100%;width:100%}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;min-width:0;border-inline-start:1px solid var(--card)}
+.seg:first-child{border:0}
+.seg i{font-style:normal;font-size:11px;font-weight:600;color:var(--onbr);font-feature-settings:"tnum" 1}
+.mrow{cursor:pointer;border-radius:4px}.mrow:hover{background:var(--br-wash)}.mrow.sel>span:first-child{color:var(--br2);font-weight:700}
+.dnote{margin:-5px 0 4px;padding-inline-start:10.5em}
+bdi{unicode-bidi:isolate}
+.mv-wait{opacity:0!important;transform:translateY(14px)!important}
+.mv-go{transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)!important}
+@media(max-width:900px){.perbar{position:static}.top{position:static}.tabs{margin-inline-start:0}}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(560px,70vh)}.mlab{min-width:0;width:100%}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.8em}.dnote{padding-inline-start:0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--bd)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:11px}.stack tr.tot td{padding-inline-start:0}.stack tr.tot td::before{display:none}nav.lk a{font-size:12px;padding:3px 7px}.kv{font-size:18px}.kpi{padding:8px 10px}.tab{padding:6px 10px}}
+@media print{.top{position:static}nav.lk,.tabs{display:none}.panel[hidden]{display:block}}
+
+/* contact block: framed at top, bold at bottom */
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;padding:10px 16px;background:var(--card3);border:1px solid var(--br);border-inline-start:4px solid var(--br);border-radius:10px;font-size:13px}
+.cmade{font-weight:700;color:var(--br2);letter-spacing:.04em;font-size:14px}
+.cmade sup,.fcontact sup{font-size:.7em;margin-inline-start:1px}
+.csep{width:1px;height:20px;background:var(--bd)}
+.cl{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;min-height:28px}
+.cl i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.cl:hover,.cl:focus-visible{color:var(--br2);border-bottom-color:var(--br)}
+.foot{flex-direction:column;align-items:stretch}
+.fcontact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 18px;border:2px solid var(--br);border-radius:10px;background:var(--card3);font-size:15px;font-weight:700}
+.fcontact .cmade{font-size:17px}
+.fcontact .cl{color:var(--ink);font-weight:700}
+.fcontact .cl i{font-size:12.5px;font-weight:600}
+.fmeta{font-size:12px;color:var(--mut)}
+@media(max-width:600px){.csep{display:none}.contact,.fcontact{gap:6px 14px}}
+@media print{.contact,.fcontact{border-color:#8a6534}}
+
+.top .contact{margin:2px 0 8px;padding:6px 14px}
+
+.ci{width:18px;height:18px;flex:none;color:var(--br2)}.fcontact .ci{width:21px;height:21px}
+/* car dashboard series colours */
+:root{--oth:#76808e;--c-groc:#d2af7c;--c-meat:#e3645a;--c-veg:#7ccf8a;--c-sh:#f07167;--c-rl:#5b9cf5;--c-yo:#f2c14e;--c-ca:#3fc1b0;--c-vi:#b18cf2;--c-tt:#a8d45e}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:0;border:1px solid rgba(0,0,0,.25)}
+.perbar{flex-direction:column;align-items:stretch}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fchip[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.fchip[aria-pressed=true]{background:var(--card2);color:var(--ink);border-color:var(--br)}
+.perbar .chip{min-height:30px;padding:3px 11px}
+/* two-row selector: sticky only where it stays under a quarter of the viewport */
+@media (max-height:999px){.perbar{position:static}}
+</style>
+
+<style>
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-brand{font-weight:700}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+</style>
+<body>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>שוק האופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>שוק המזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>שוק המסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>שוק הנדל״ן</a><a class="sx sx-ca" href="cars.html" aria-current="page"><i aria-hidden="true"></i>שוק הרכב</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<header class="top" id="top">
+  <div class="contact" aria-label="פרטי קשר"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="cLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div>
+
+  <div class="tr1">
+    <div class="brand"><h1>שוק הרכב בישראל · 2014–2026</h1></div>
+    <span class="pill">data.gov.il ומקורות פומביים · נכון ל-02.12.2026</span>
+    <div class="tabs" role="tablist" aria-label="תצוגה">
+      <button type="button" class="tab" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="true" data-tab="market">כלל השוק <span class="cnt">4.2 מיליון כלים</span></button>
+      <button type="button" class="tab" role="tab" id="tab-public" aria-controls="panel-public" aria-selected="false" tabindex="-1" data-tab="public">חברות ושחקנים <span class="cnt">שלב א</span></button>
+      <button type="button" class="tab" role="tab" id="tab-ties" aria-controls="panel-ties" aria-selected="false" tabindex="-1" data-tab="ties">קשרים עסקיים</button>
+    </div>
+  </div>
+  <nav class="lk" data-for="market" aria-label="ניווט: כלל השוק"><a href="#s1"><i>1</i>פילוח</a><a href="#s2"><i>2</i>מסירות</a><a href="#s3"><i>3</i>הנעה</a><a href="#s4"><i>4</i>מותגים</a><a href="#s5"><i>5</i>יבואנים</a><a href="#s6"><i>6</i>מחירים</a><a href="#s7"><i>7</i>ערוצים</a><a href="#s8"><i>8</i>צי</a><a href="#s9"><i>9</i>יד שנייה</a><a href="#s10"><i>10</i>גריטה</a><a href="#s11"><i>11</i>כבד וציבורי</a><a href="#s12"><i>12</i>דו-גלגלי</a><a href="#s13"><i>13</i>מפה</a><a href="#s14"><i>14</i>עלות</a><a href="#s15"><i>15</i>תאונות</a><a href="#s16"><i>16</i>שירות</a><a href="#s17"><i>17</i>הקשרים</a><a href="#s18"><i>18</i>אפיון</a><a href="#s19"><i>19</i>מקורות</a></nav>
+  <nav class="lk" data-for="public" aria-label="ניווט: חברות" hidden><a href="#p1"><i>1</i>יבואנים</a><a href="#p2"><i>2</i>ליסינג</a><a href="#p3"><i>3</i>מימון ושירותים</a></nav>
+  <nav class="lk" data-for="ties" aria-label="ניווט: קשרים עסקיים" hidden><a href="#q1"><i>1</i>מטריצה</a><a href="#q2"><i>2</i>מפה</a><a href="#q3"><i>3</i>מותגים</a><a href="#q4"><i>4</i>ציים</a><a href="#q5"><i>5</i>מבטחים</a><a href="#q6"><i>6</i>מקורות</a></nav>
+</header>
+<style>
+.qnet{position:relative;margin-top:10px}.qnet svg{position:absolute;inset:0}
+.qn{position:absolute;height:22px;font:inherit;font-size:12px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px}
+.qg{background:var(--card2);border:1px solid var(--bd);color:var(--ink);text-align:right;padding:0 8px;cursor:pointer}.qg.on{border-color:var(--br);box-shadow:0 0 0 1px var(--br)}
+.qa{text-align:left;color:var(--ink2);direction:rtl}.qa i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
+@media(max-width:1200px){.tab .cnt{display:none}}
+.cf{font-size:.85em}table.qt small.p2,#t-tbrand small.p2,#t-qfleet small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}.qcard{margin-top:10px;padding:10px 12px;border:1px solid var(--br);border-radius:8px;background:var(--band)}.qcard ul{margin:6px 0;padding-inline-start:18px}.qcard li{margin:3px 0}
+table.qt{width:100%;table-layout:fixed;font-size:11.5px}table.qt td,table.qt th{white-space:normal;overflow-wrap:anywhere;vertical-align:top;padding:5px 5px}table.qt td:first-child,table.qt th:first-child{width:9.5em}
+@media(max-width:1100px){table.qt{font-size:10.5px}}
+@media(max-width:600px){table.qt{table-layout:auto;font-size:12px}table.qt td:first-child{width:auto}table.cardsm td:has(> .na:only-child){display:none}table.cardsm tfoot td:not(:first-child){font-size:11px}}
+</style>
+<style>
+:root{--s1:#5b9cf5;--s2:#f2c14e;--s3:#6fcf6f;--s4:#e3645a;--s5:#b18cf2;--s6:#3fc1b0;--s7:#ff8c1a;--s8:#9be7ff;--s9:#2b6cb0;--s10:#e889c4}
+nav.lk a{font-weight:600}
+nav.lk a i{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:999px;background:var(--card2);color:var(--br2);font-weight:700}
+nav.lk a.on{background:var(--br);color:var(--onbr);border-color:var(--br)}
+nav.lk a.on i{background:var(--onbr);color:var(--br2)}
+section h3 .no{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;background:var(--br);color:var(--onbr);font-size:13px;font-weight:700}
+
+
+
+
+.xl{display:flex;gap:4px;margin-top:4px}.xl span{flex:1;text-align:center;font-size:10.5px;color:var(--mut);min-width:0;white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ink2);margin:0 0 8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.armed .fl{width:0!important}
+.fl{transition:width .9s cubic-bezier(.22,.61,.36,1)}
+
+
+
+
+
+
+
+
+.sortc{display:flex;gap:4px;margin:-2px 0 6px}.sortc .chip{min-height:26px;padding:2px 9px;font-size:11.5px}
+.conf{font-size:11px;margin-inline-start:4px}
+.seg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.sg{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px;border-top:3px solid var(--br)}
+.sg h4{margin:0 0 2px;font-size:15px;color:var(--br2)}
+.sg .big{font-size:24px;font-weight:600;font-feature-settings:"tnum" 1}
+.sg ul{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}
+.sg li{margin-bottom:3px}
+.tree{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:64px;gap:4px;margin-top:6px}
+.tree div{border-radius:6px;padding:6px 8px;color:#1d232b;font-size:12px;font-weight:600;overflow:hidden;line-height:1.25}
+.tree div b{display:block;font-size:15px;font-feature-settings:"tnum" 1}
+.ins{border-inline-start:3px solid var(--info);background:var(--card3);border-radius:6px;padding:10px 12px;margin-top:12px;font-size:13px;color:var(--ink2)}
+.ins b{color:var(--ink)}
+.ins .tag{margin-inline-end:6px}
+.yrc{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}.yrc .chip{min-height:28px;padding:3px 10px}
+.spec ol{margin:0;padding-inline-start:20px}.spec li{margin-bottom:6px;font-size:13px;color:var(--ink2)}
+.spec li b{color:var(--ink)}
+.heat td.num{position:relative}
+.fl{background:var(--s6)}
+.rh,.row.r4{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 6em 4.6em;gap:8px;align-items:center}
+.rh.np,.row.r4.np{grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.5em}
+.rh{font-size:10.5px;color:var(--mut);border-bottom:1px solid var(--bd);padding-bottom:3px;margin-top:4px}
+.rh span:nth-child(n+3),.bp{text-align:left}
+.bp{font-size:12px;color:var(--ink2);font-feature-settings:"tnum" 1}
+.row.r4 .tn{font-size:11px;font-weight:500}
+.row[data-t]{cursor:default}
+.pwrap{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 10px}
+.pie{width:132px;height:132px}.pie path{stroke:var(--card3);stroke-width:.8}.pie .hole{fill:var(--card3)}
+.plg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--ink2)}
+.plg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+.plg b{color:var(--ink);font-weight:600;font-feature-settings:"tnum" 1}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--band);border:1px solid var(--bd2);border-radius:6px;padding:7px 10px;font-size:12px;line-height:1.5;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:280px}
+.tip .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:5px}
+.lgb{font:inherit;font-size:11.5px;color:var(--ink2);background:transparent;border:1px solid transparent;border-radius:999px;padding:2px 8px;cursor:pointer;min-height:26px}
+.lgb:hover{border-color:var(--bd-control)}.lgb[aria-pressed=false]{opacity:.45;text-decoration:line-through}.lgb.rst{border-style:dashed;border-color:var(--bd-control)}
+.lgb i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.tlg{font-size:11.5px;color:var(--ink2)}.tlg i{display:inline-block;width:16px;border-top:2px dashed var(--ink);margin-inline-end:5px;vertical-align:3px}
+
+
+
+
+
+
+
+.cardsm td{overflow-wrap:anywhere}
+@media(max-width:600px){table.cardsm thead{display:none}table.cardsm,table.cardsm tbody,table.cardsm tfoot{display:block;width:100%}
+table.cardsm tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 10px;padding:8px 6px;border-bottom:1px solid var(--bd)}
+table.cardsm td{display:block;min-width:0;white-space:normal!important;overflow-wrap:anywhere;border:0!important;padding:2px 0!important;text-align:right!important}
+table.cardsm td:first-child{grid-column:1/-1;font-weight:700;font-size:13.5px}
+table.cardsm td:not(:first-child)::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut,#9aa4b2);font-weight:400}}
+.hb{display:block;border-radius:3px;padding:1px 2px;text-align:left}
+.fitT{width:100%;table-layout:fixed}.fitT td:first-child,.fitT th:first-child{width:7.5em}.fitT td,.fitT th{padding:4px 4px}
+.ytab{margin-top:10px;border:1px solid var(--bd);border-radius:6px;overflow:visible}
+.ytab table{width:100%;table-layout:fixed}.ytab td,.ytab th{white-space:normal;overflow-wrap:anywhere}.ytab td:first-child,.ytab th:first-child{width:4.2em}
+.ytab td.num{white-space:nowrap;overflow-wrap:normal}
+.ytab small.p2{display:block;font-size:.82em;color:var(--mut,#9aa4b2);font-weight:400;line-height:1.15}
+.ytab th{background:var(--card2)}.ytab tfoot td{background:var(--card2)}
+.ytab table{font-size:11.5px}.ytab td,.ytab th{padding:4px 6px;line-height:1.25}
+@media(max-width:560px){.ytab table{font-size:10px}.ytab td,.ytab th{padding:3px 3px}.ytab td:first-child,.ytab th:first-child{width:3.4em}}
+th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}th.sth[data-d=desc]::after{content:" ↓";opacity:1}th.sth[data-d=asc]::after{content:" ↑";opacity:1}
+.srch{margin:0 0 8px}.srch input{font:inherit;font-size:16px;width:min(100%,320px);background:var(--card3);color:var(--ink);border:1px solid var(--bd-control);border-radius:8px;padding:6px 10px;min-height:40px}
+@media(max-width:600px){.rh,.row.r4{grid-template-columns:minmax(0,7em) minmax(0,1fr) 5em 3.8em}.pwrap{grid-template-columns:96px minmax(0,1fr)}.pie{width:96px;height:96px}}
+.lc{position:relative;height:300px;direction:ltr;margin:8px 0 4px}
+.lc.tall{height:360px}
+.lc svg{position:absolute;inset:0 0 22px 48px;width:calc(100% - 48px);height:calc(100% - 22px);overflow:visible}
+.lc .yt{position:absolute;left:0;width:44px;text-align:right;font-size:10.5px;color:var(--mut);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.lc .xt{position:absolute;bottom:0;font-size:10.5px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.lc .gl{stroke:var(--track);stroke-width:1;vector-effect:non-scaling-stroke}
+.lc .zl{stroke:rgba(255,255,255,.35);stroke-width:1;vector-effect:non-scaling-stroke}
+.lc path.ln{fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.lc path.ln.dash{stroke-dasharray:7 5;stroke-width:1.6}
+.lc path.ar{stroke:var(--card3);stroke-width:.6;vector-effect:non-scaling-stroke;opacity:.9}
+.lc path.ar.sg{opacity:.18;stroke:none}
+.lc .hl{position:absolute;top:0;bottom:22px;width:1px;background:var(--ink2);pointer-events:none;display:none}
+.armed .lc path.ln:not(.dash){stroke-dasharray:4000;stroke-dashoffset:4000}
+.lc path.ln{transition:stroke-dashoffset 1.4s ease-out}
+.armed .lc path.ar{opacity:0}.lc path.ar{transition:opacity .9s}
+.lg2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 2px}
+.lg2 .note{flex-basis:100%}
+.lgh{font-size:11px;color:var(--mut)}
+.lgb .trd{display:inline-block;width:16px;height:0;border-top:2px dashed var(--ink);vertical-align:3px;background:none;margin-inline-end:5px}
+.tip .tr2{display:flex;justify-content:space-between;gap:12px}.tip .ttt{border-top:1px solid var(--bd2);margin-top:4px;padding-top:4px;font-weight:700}
+.stw{margin-top:4px}.st2{font-size:12.5px}.st2 td,.st2 th{padding:6px 8px}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px;vertical-align:-1px}
+.tn{font-size:11px;font-weight:500;color:var(--mut)}
+.pwrap{grid-template-columns:150px minmax(0,1fr)}.pie{width:150px;height:150px}
+.plg.flt .lgb{padding:2px 7px}.plg.flt .lgb b{margin-inline-start:3px}.pie path{cursor:pointer}tr.selr>*{background:var(--info-tint);font-weight:600}
+</style>
+<main>
+<div class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market">
+<div class="lead">
+ <div class="eyebrow">Assaf Market Research · סקטור 5 · מחקר ופילוח, גרסה 1</div>
+ <h2>שוק הרכב בישראל: 4.2 מיליון כלי רכב פעילים, כמעט 300 אלף חדשים בשנה, ומעבר מהיר לסין ולהנעה מחושמלת</h2>
+ <p>כל מה שנע על מנוע וגלגלים: פרטי, מסחרי, משאיות, אוטובוסים, מוניות, אופנועים, קטנועים, אופניים וקורקינטים חשמליים. הבסיס הוא מאגרי משרד התחבורה ב-data.gov.il, שנמשכו ונספרו רשומה-רשומה ב-02.12.2026 (4.2 מיליון רשומות במאגר הרישוי לבדו), ומעליהם למ"ס, רשות המסים, הרשות לבטיחות בדרכים, רשות שוק ההון ודוחות חברות.</p>
+ <div class="legendc"><span>🟢 נתון מדווח / ספירה ממאגר רשמי</span><span>🟡 משני או מעוגל ממקור משני</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div>
+</div>
+<div class="band" id="kpis"></div>
+
+<div class="part"><b>חלק א</b><span>פילוח ומבנה השוק</span></div>
+<section id="s1"><h3><span class="no">1</span>מפת הפילוח: כל מה שמתגלגל</h3>
+<p class="sub">הצי לפי קבוצת כלי רכב, כפי שנספר במאגרי משרד התחבורה (כלי רכב פעילים, 02.12.2026). גודל כל משבצת יחסי למספר כלי הרכב. אופניים וקורקינטים אינם חייבים ברישוי ולכן מוצגים לפי יבוא שנתי.</p>
+<div class="tree" id="tree"></div>
+<div class="seg-grid" id="segs" style="margin-top:14px"></div>
+</section>
+
+<section id="s2"><h3><span class="no">2</span>מסירות רכב חדש: 13 שנה, חודש אחר חודש</h3>
+<p class="sub">רכב חדש שעלה לכביש (סגירת רישוי) לפי מאגר "כמות כלי רכב חדשים העולים לכביש בכל חודש". כולל יבוא מקביל ואישי, ולכן גבוה מעט מנתוני איגוד יבואני הרכב. 2026 עד אוקטובר.</p>
+<div class="charts">
+ <div class="box"><h4>מסירות שנתיות לפי סוג</h4><div class="u">כלי רכב · 2026 = ינואר–אוקטובר</div><div id="c-del"></div><div class="cap">מקור: data.gov.il, מאגרי מסירות עם קוד דגם ובלי קוד דגם 🟢. דו-גלגלי עם קוד דגם נרשם במאגר מ-2018.</div></div>
+ <div class="box"><h4>מסירות חודשיות: פרטי</h4><div class="u">כלי רכב בחודש · ינואר 2014 – אוקטובר 2026</div><div id="c-mon"></div><div class="cap">השיאים בינואר הם הקדמת רישוי לשנת דגם חדשה; השפל של אפריל 2020 הוא הסגר הראשון 🟢.</div></div>
+ <div class="box"><h4>עונתיות: ממוצע לפי חודש, 2014–2025</h4><div class="u">כלי רכב פרטיים · ממוצע 12 שנים</div><div id="c-seas"></div><div class="cap">חישוב מתוך המאגר החודשי 🟢</div></div>
+</div>
+<div class="ins" id="ins-del"></div>
+</section>
+
+<section id="s3"><h3><span class="no">3</span>סוגי הנעה ומנועים</h3>
+<p class="sub">הנעה של כל רכב פרטי חדש, לפי צירוף קוד היצרן, קוד הדגם ושנת הייצור למאגר הדגמים (WLTP). בצי הפעיל: סוג הדלק מתוך רשומת הרכב.</p>
+<div class="charts">
+ <div class="box"><h4>רכב פרטי חדש לפי סוג הנעה</h4><div class="u">% מהמסירות בכל שנה</div><div id="c-tech"></div><div class="cap">היברידי = היברידי רגיל; פלאג-אין = היברידי נטען 🟢</div></div>
+ <div class="box"><h4>הצי הפרטי הפעיל לפי הנעה</h4><div class="u">כלי רכב · 02.12.2026</div><div id="c-ftech"></div><div class="cap">מאגר הרישוי + מאגר הדגמים 🟢</div></div>
+ <div class="box"><h4>דיזל ברכב פרטי חדש</h4><div class="u">כלי רכב בשנה</div><div id="c-diesel"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>דלק לפי סוג רכב בצי הפעיל</h4><div class="u">כלי רכב</div><div id="c-ffuel"></div><div class="cap">רכב מסחרי עד 3.5 טון כמעט כולו דיזל 🟢</div></div>
+</div>
+<div class="ins" id="ins-tech"></div>
+</section>
+
+<section id="s4"><h3><span class="no">4</span>יצרנים, מותגים וארצות ייצור</h3>
+<p class="sub">מסירות רכב פרטי לפי מותג, ומעבר הייצור לסין. בחרו שנה.</p>
+<div class="yrc chips" id="yr-brand"></div>
+<div class="charts">
+ <div class="box"><h4 id="h-brand">מותגים מובילים</h4><div class="u">כלי רכב פרטיים חדשים · נתח מהשנה</div><div id="c-brand"></div><div class="cap">🟢 מאגר מסירות</div></div>
+ <div class="box"><h4>נתח לפי ארץ ייצור</h4><div class="u">% מכלל המסירות (פרטי + מסחרי)</div><div id="c-country"></div><div class="cap">ארץ הייצור, לא ארץ המותג. טויוטה מתורכיה וקיה מסלובקיה נספרות שם 🟢</div></div>
+ <div class="box"><h4 id="h-models">10 הדגמים הנמכרים</h4><div class="u">כלי רכב</div><div id="c-models"></div><div class="cap">צבע = ארץ הייצור העיקרית של הדגם במאגר 🟢 · קיה ספורטאז' היברידי 2026: 58% מד. קוריאה, 42% מסלובקיה</div></div>
+ <div class="box"><h4>רכב מסחרי: מותגים מובילים</h4><div class="u">מסירות רכב מסחרי עד 3.5 טון</div><div id="c-brandM"></div><div class="cap">🟢</div></div>
+</div>
+<div class="scroll" style="margin-top:14px"><h4 style="margin:0 0 6px;font-size:14px">טבלת מותגים 2016–2026: נתח שוק בכל שנה</h4><table id="t-brand"></table></div>
+<div class="ins" id="ins-brand"></div>
+</section>
+
+<section id="s5"><h3><span class="no">5</span>יבואנים: מי מביא, כמה, ובכמה כסף</h3>
+<p class="sub">יבואן לפי מאגר "יבואנים ומחירוני רכב חדש", מצורף לכל מסירה לפי יצרן-דגם-שנה. ערך = מחיר מחירון × כמות, לפני הנחות ולפני "אפס קילומטר".</p>
+<div class="yrc chips" id="yr-imp"></div>
+<div class="charts">
+ <div class="box"><h4 id="h-imp">יבואנים לפי יחידות</h4><div class="u">נתח מהמסירות בשנה</div><div id="c-imp"></div><div class="cap">🟢 יחידות · יבואן "כלמוביל" מופיע במאגר בשלוש ישויות</div></div>
+ <div class="box"><h4 id="h-impv">יבואנים לפי ערך מחירון</h4><div class="u">מיליוני ₪ במחירי מחירון</div><div id="c-impv"></div><div class="cap">🟡 מחירון ≠ מחיר עסקה. הנחות לציים ו"אפס קילומטר" מורידות את הערך בפועל</div></div>
+ <div class="box"><h4>שווי שוק הרכב החדש במחירון</h4><div class="u">מיליארד ₪ בשנה</div><div id="c-mval"></div><div class="cap">🟡 סכום מחירי מחירון של כל מסירה. 2026 עד אוקטובר</div></div>
+ <div class="box"><h4>ריכוזיות: נתח 3 ו-5 היבואנים הגדולים</h4><div class="u">% מסך המסירות בכל שנה · קו לכל קבוצה</div><div id="c-conc"></div><div class="cap">חישוב 🟢 · כלמוביל מאוחדת לישות אחת</div></div>
+</div>
+<div class="ins" id="ins-imp"></div>
+</section>
+
+<section id="s6"><h3><span class="no">6</span>מחירים</h3>
+<p class="sub">מחיר מחירון ממוצע משוקלל לפי כמות המסירות, ופיזור הקונים בין רצועות מחיר.</p>
+<div class="charts">
+ <div class="box"><h4>מחיר מחירון ממוצע לרכב חדש</h4><div class="u">₪ · משוקלל במסירות</div><div id="c-price"></div><div class="cap">🟢 ממאגר המחירונים; לא כולל הנחות</div></div>
+ <div class="box"><h4>רכב פרטי חדש לפי רצועת מחיר</h4><div class="u">% מהמסירות</div><div id="c-band"></div><div class="cap">🟢</div></div>
+</div>
+<div class="ins" id="ins-price"></div>
+</section>
+
+<section id="s7"><h3><span class="no">7</span>ערוצי מכירה: פרטי, ליסינג, השכרה</h3>
+<p class="sub">לפי "מקוריות" ברישום הראשון במאגר היסטוריית כלי רכב פרטיים (מ-2017), ולפי הבעלות הנוכחית במאגר הרישוי. שנה = שנת עלייה לכביש.</p>
+<div class="charts">
+ <div class="box"><h4>רכב פרטי חדש לפי ערוץ ברישום ראשון</h4><div class="u">% מהרישומים בשנה</div><div id="c-ch"></div><div class="cap">🟢 "פרטי" כולל רישום על שם חברה או יבואן שאינו ליסינג/השכרה</div></div>
+ <div class="box"><h4>מי מחזיק היום ברכב שעלה לכביש בכל שנה</h4><div class="u">בעלות נוכחית · %</div><div id="c-own"></div><div class="cap">🟢 רכבי ליסינג עוברים ליד פרטית אחרי 3–4 שנים, ולכן נעלמים מהשנים הישנות</div></div>
+ <div class="box"><h4>הנעה לפי ערוץ ושנה</h4><div class="u">% ברישום ראשון · נתונים מ-2017</div><div class="chips" id="chf-pick"></div><div id="c-chfuel"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>מותגים לפי ערוץ (2015 ואילך)</h4><div class="u">כלי רכב</div><div class="chips" id="ch-pick"></div><div id="c-chbrand"></div><div class="cap">🟢</div></div>
+</div>
+<div class="ins" id="ins-ch"></div>
+</section>
+
+<div class="part"><b>חלק ב</b><span>הצי, יד שנייה, מימון וגריטה</span></div>
+<section id="s8"><h3><span class="no">8</span>הצי הפעיל</h3>
+<p class="sub">4,207,798 רשומות פעילות במאגר הרישוי (פרטי + מסחרי עד 3.5 טון), 02.12.2026. משאיות, אוטובוסים ודו-גלגלי בסעיפים 11–12.</p>
+<div class="charts">
+ <div class="box"><h4>גיל הצי: רכב פרטי</h4><div class="u">כלי רכב לפי גיל בשנים (2026 פחות שנת ייצור)</div><div id="c-age"></div><div class="cap">🟢 גיל ממוצע מחושב</div></div>
+ <div class="box"><h4>בעלות נוכחית</h4><div class="u">רכב פרטי · כלי רכב</div><div id="c-fown"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>מבנה מרכב</h4><div class="u">רכב פרטי</div><div id="c-body"></div><div class="cap">🟢 SUV כבר הקבוצה הגדולה בצי</div></div>
+ <div class="box"><h4>מותגים בצי</h4><div class="u">רכב פרטי פעיל</div><div id="c-fbrand"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>ארץ ייצור בצי</h4><div class="u">פרטי + מסחרי</div><div id="c-fcountry"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>יבואנים בצי</h4><div class="u">רכב פרטי פעיל לפי יבואן הדגם</div><div id="c-fimp"></div><div class="cap">🟢 צירוף מאגר המחירונים</div></div>
+ <div class="box"><h4>רמת אבזור בטיחותי</h4><div class="u">רכב פרטי · 0–8</div><div id="c-safe"></div><div class="cap">🟢 0 = רכב ותיק שלא דורג</div></div>
+ <div class="box"><h4>צבע</h4><div class="u">כל הצי</div><div id="c-color"></div><div class="cap">🟢 לבן ישראלי: 41% מהצי</div></div>
+</div>
+<div class="ins" id="ins-fleet"></div>
+</section>
+
+<section id="s9"><h3><span class="no">9</span>שוק היד השנייה ומימון</h3>
+<p class="sub">אין במאגר הפתוח טבלת העברות בעלות; הנתונים כאן ממאגר הקילומטראז' ומפרסומים. גופי המימון מפורטים בלשונית "חברות ושחקנים".</p>
+<div class="charts">
+ <div class="box"><h4>קילומטראז' בטסט האחרון לפי ערוץ ושנת עלייה לכביש</h4><div class="u">ק"מ ממוצע</div><div id="c-km"></div><div class="cap">🟢 מאגר היסטוריית רכב פרטי · רכב ליסינג מגיע ליד שנייה עם ~36% יותר ק"מ</div></div>
+ <div class="box"><h4>עובדות שוק המשומשות והמימון</h4><div class="u">ממקורות משניים</div><table class="kvt" id="t-used"></table></div>
+</div>
+<div class="ins" id="ins-used"></div>
+</section>
+
+<section id="s10"><h3><span class="no">10</span>גריטה וירידה מהכביש</h3>
+<p class="sub">כלי רכב בסטטוס "ביטול סופי" לפי שנת הביטול, 2010–2026 (עד נובמבר). גיל = שנת ביטול פחות שנת ייצור.</p>
+<div class="charts">
+ <div class="box"><h4>כלי רכב שירדו מהכביש בשנה</h4><div class="u">לפי סוג</div><div id="c-scrap"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>גיל ממוצע בגריטה</h4><div class="u">שנים</div><div id="c-sage"></div><div class="cap">🟢 מונית יורדת אחרי ~5 שנים בגלל מגבלת גיל</div></div>
+ <div class="box"><h4>רכב פרטי: בכמה שנים הוא יורד מהכביש</h4><div class="u">כלי רכב שבוטלו 2016–2026, לפי גיל</div><div id="c-sdist"></div><div class="cap">🟢 החציון סביב 15 שנים</div></div>
+ <div class="box"><h4>המותגים שנגרטו הכי הרבה (פרטי, 2016–2026)</h4><div class="u">כלי רכב</div><div id="c-sbrand"></div><div class="cap">🟢 משקף את הצי של לפני 15 שנה</div></div>
+</div>
+<div class="ins" id="ins-scrap"></div>
+</section>
+
+<div class="part"><b>חלק ג</b><span>רכב כבד, ציבורי ודו-גלגלי</span></div>
+<section id="s11"><h3><span class="no">11</span>משאיות, אוטובוסים, מוניות וצמ"ה</h3>
+<div class="charts">
+ <div class="box"><h4>כלי רכב מעל 3.5 טון</h4><div class="u">פעילים</div><div id="c-heavy"></div><div class="cap">🟢 מאגר "כלי רכב מעל 3.5 טון"</div></div>
+ <div class="box"><h4>משאיות לפי משקל כולל</h4><div class="u">כלי רכב</div><div id="c-truckw"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>משאיות: מותגים</h4><div class="u">צי פעיל</div><div id="c-truckb"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>משאיות וטרקטורים חדשים לפי שנת עלייה</h4><div class="u">כלי רכב</div><div id="c-truckn"></div><div class="cap">🟢 שרדו עד היום, לכן נמוך מעט מהמסירות בפועל</div></div>
+ <div class="box"><h4>רכב ציבורי לפי סוג</h4><div class="u">מאגר הרכב הציבורי</div><div id="c-pub"></div><div class="cap">🟢 59,959 בסטטוס פעיל</div></div>
+ <div class="box"><h4>אוטובוסים: יצרנים</h4><div class="u">ציבורי</div><div id="c-busb"></div><div class="cap">🟢 סין (גולדן דרגון, הייגר, יוטונג) — כרבע</div></div>
+ <div class="box"><h4>מוניות: יצרנים</h4><div class="u">ציבורי</div><div id="c-taxib"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>הנעה: משאיות ואוטובוסים</h4><div class="u">צי פעיל</div><div id="c-hfuel"></div><div class="cap">🟢</div></div>
+</div>
+<div class="ins" id="ins-heavy"></div>
+</section>
+
+<section id="s12"><h3><span class="no">12</span>אופנועים, קטנועים, אופניים וקורקינטים</h3>
+<div class="charts">
+ <div class="box"><h4>דו-גלגלי חדש לפי שנת עלייה</h4><div class="u">כלי רכב שעדיין פעילים</div><div id="c-moton"></div><div class="cap">🟢 2025: 22,414 מסירות לפי היבואנים 🟡</div></div>
+ <div class="box"><h4>נפח מנוע</h4><div class="u">צי פעיל · 194,696</div><div id="c-motocc"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>מותגים</h4><div class="u">צי פעיל</div><div id="c-motob"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>ארץ ייצור</h4><div class="u">צי פעיל</div><div id="c-motoc"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>אופניים וקורקינטים: יבוא שנתי</h4><div class="u">יחידות · רשות המסים</div><div id="c-micro"></div><div class="cap">🟡 דרך כתבות שציטטו את נתוני רשות המסים</div></div>
+ <div class="box"><h4>דו-גלגלי חשמלי חדש</h4><div class="u">כלי רכב לפי שנת עלייה</div><div id="c-motoev"></div><div class="cap">🟢</div></div>
+</div>
+<div class="ins" id="ins-moto"></div>
+</section>
+
+<div class="part"><b>חלק ד</b><span>מפה, סיכון ועלות</span></div>
+<section id="s13"><h3><span class="no">13</span>מפה ארצית</h3>
+<p class="maphead" id="m-head"></p>
+<div class="mctl"><div class="mgrp"><span class="mlab">מה מודדים</span><div class="chips mchips" id="m-met"></div></div><div class="mgrp"><span class="mlab">יחסית</span><div class="chips mchips" id="m-rel"></div></div></div>
+<div class="mapwrap"><div class="mapcol"><div class="mapfig" id="m-fig"><svg id="m-svg" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet"></svg><div class="mlbls" id="m-lbl"></div></div></div><div class="side"><div id="m-legend" class="mlegend"></div><div id="m-side"></div></div></div>
+<div class="note">נסועה (ק"מ) לפי מחוז אינה זמינה ב-API הפתוח; הלמ"ס מפרסמת אותה רק בפרסום נסועה השנתי. ארצית: 69.3 מיליארד ק"מ ב-2025 🟢. "יחסית" = חלק המחוז במדד חלקי חלקו במשקי הבית בישראל (100 = ממוצע) 🟠.</div>
+</section>
+
+<section id="s14"><h3><span class="no">14</span>עלות החזקה, ביטוח וירידת ערך: הרכב כמקור הפסד</h3>
+<div class="charts">
+ <div class="box"><h4>רכב ב-150 אלף ₪, 5 שנים, 15 אלף ק"מ בשנה</h4><div class="u">אומדן עלות כוללת · אלפי ₪</div><div id="c-tco"></div><div class="cap">🟠 מודל לפי ההנחות שפרסם ביזפורטל (2026): סה"כ 160–170 אלף ₪, ירידת ערך הסעיף הגדול. החלוקה הפנימית אומדן שלי</div></div>
+ <div class="box"><h4>עובדות ביטוח וירידת ערך</h4><div class="u">ממקורות</div><table class="kvt" id="t-ins"></table></div>
+</div>
+<div class="ins" id="ins-tco"></div>
+</section>
+
+<section id="s15"><h3><span class="no">15</span>תאונות וגניבות</h3>
+<div class="charts">
+ <div class="box"><h4>נפגעים קשה והרוגים, 5 שנים, לפי מחוז</h4><div class="u">מאגר תאונות לפי רשות מוניציפלית (עדכון 08.2026)</div><div id="c-accd"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>מעורבות לפי סוג כלי, 5 שנים</h4><div class="u">כלי רכב מעורבים בתאונות עם נפגעים</div><div id="c-accv"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>גניבות רכב</h4><div class="u">כלי רכב בשנה</div><div id="c-theft"></div><div class="cap">🟡 משטרה דרך למ"ס, רשות המסים וכלכליסט</div></div>
+ <div class="box"><h4>2025 בכבישים</h4><div class="u">עובדות</div><table class="kvt" id="t-acc"></table></div>
+</div>
+<div class="ins" id="ins-acc"></div>
+</section>
+
+<section id="s16"><h3><span class="no">16</span>תשתית שירות: מוסכים, סוחרים, דלק וטעינה</h3>
+<div class="charts">
+ <div class="box"><h4>מוסכים לפי התמחות</h4><div class="u">13,943 מוסכים ומכונים</div><div id="c-gar"></div><div class="cap">🟢 מאגר מוסכים ומכוני רישוי</div></div>
+ <div class="box"><h4>תחנות דלק לפי חברה</h4><div class="u">1,273 תחנות</div><div id="c-fuelst"></div><div class="cap">🟢 משרד האנרגיה</div></div>
+ <div class="box"><h4>עמדות טעינה לפי מפעיל</h4><div class="u">חניונים</div><div id="c-charge"></div><div class="cap">🟢 2,261 אתרים במאגר</div></div>
+ <div class="box"><h4>סוחרי רכב לפי מחוז</h4><div class="u">10,987 סוחרים רשומים</div><div id="c-deal"></div><div class="cap">🟢 שיוך יישוב למחוז לפי מאגר התאונות</div></div>
+</div>
+</section>
+
+<section id="s17"><h3><span class="no">17</span>הקשרים: מה מתחבר למה</h3>
+<div class="fir" id="links"></div>
+</section>
+
+<section id="s18"><h3><span class="no">18</span>איך הסקטור יתחבר לאפליקציה: אפיון גרסה 2</h3>
+<div class="spec" id="spec"></div>
+</section>
+
+<section id="s19"><h3><span class="no">19</span>בקרת נתונים ומקורות</h3>
+<div class="scroll"><table id="t-audit"></table></div>
+<h4 style="margin:16px 0 6px">מקורות</h4><ol class="src" id="src"></ol>
+</section>
+</div>
+
+<div class="panel" id="panel-public" role="tabpanel" aria-labelledby="tab-public" hidden>
+<div class="lead"><div class="eyebrow">חברות ושחקנים</div><h2>מי מרוויח משוק הרכב: יבואנים, ליסינג, מימון, איתור ודלק</h2><p>שלב א: רשימת השחקנים עם הנתון האחרון שמצאתי. שלב ב (לאישור): דוחות רבעוניים מהבורסה לכל חברה ציבורית, בשיטת הבדיקה של דשבורד המזון.</p></div>
+<section id="p1"><h3><span class="no">1</span>יבואני רכב</h3><div class="scroll"><table id="t-imps"></table></div></section>
+<section id="p2"><h3><span class="no">2</span>ליסינג והשכרה</h3><div class="scroll"><table id="t-lease"></table></div></section>
+<section id="p3"><h3><span class="no">3</span>מימון, ביטוח, איתור ושירותים</h3><div class="scroll"><table id="t-fin"></table></div></section>
+</div>
+<div class="panel" id="panel-ties" role="tabpanel" aria-labelledby="tab-ties" hidden>
+<div class="lead"><div class="eyebrow">קשרים עסקיים</div><h2>מי מחזיק את מה: יבואנים, מותגים, ליסינג, מימון וביטוח</h2><p>מפת האשכולות של שוק הרכב. לכל קבוצה: המותגים, סוג הרכב, והזרועות שלה לאורך חיי הרכב — ליסינג והשכרה, יד שנייה, מימון, ביטוח ושירות. כל תא נושא סימן ודאות ומקור.</p></div>
+<div class="band" id="q-kpi"></div>
+<section id="q1"><h3><span class="no">1</span>מטריצת הפעילות לפי קבוצה</h3>
+<div class="box"><h4>איפה כל קבוצה מעורבת</h4><div class="u">צבע = סוג פעילות · לחיצה על צבע מסננת · לחיצה על שורה פותחת את כרטיס הקבוצה</div>
+<div class="lg2" id="q-pick"></div><div class="scroll"><table id="t-ties" class="qt"></table></div>
+<div class="cap">🟢 מדווח/פורסם · 🟡 מקור משני או חלקי · 🟠 פרסום ישן · "—" = לא אותר במקורות, לא בהכרח לא קיים</div></div>
+<div class="ins" id="ins-ties"></div></section>
+<section id="q2"><h3><span class="no">2</span>מפת הקשרים</h3>
+<div class="box"><h4>קבוצה ← פעילות</h4><div class="u">כל קו הוא זרוע פעילה · צבע הקו = סוג הפעילות · לחיצה על קבוצה מדגישה את הקווים שלה</div>
+<div id="q-net" class="qnet"></div><div id="q-card"></div></div></section>
+<section id="q3"><h3><span class="no">3</span>מותג ← יבואן ← סוג רכב</h3>
+<div class="box"><h4>כל המותגים שמופו</h4><div class="u">מסירות 2025 מתוך המאגר (18 המותגים המובילים); מותג קטן יותר מסומן "—"</div><div class="scroll"><table id="t-tbrand"></table></div></div></section>
+<section id="q4"><h3><span class="no">4</span>ציי הליסינג וההשכרה לפי בעלות</h3>
+<div class="charts"><div class="box"><h4>מי מחזיק את הצי</h4><div class="u">7 החברות הגדולות · כלי רכב</div><div id="c-qfleet"></div></div>
+<div class="box"><h4>החברות</h4><div class="u">Duns 100 מהדורת 2026</div><div class="scroll"><table id="t-qfleet"></table></div></div></div></section>
+<section id="q5"><h3><span class="no">5</span>מבטחים ומממנים</h3>
+<div class="box"><h4>קשרי הון, אשראי וביטוח</h4><div class="u">חברות ביטוח, מוסדיים וזרועות פיננסיות של יבואנים</div><div class="scroll"><table id="t-qfin"></table></div></div></section>
+<section id="q6"><h3><span class="no">6</span>מקורות לשונית זו</h3><ol class="src" id="q-src"></ol>
+<div class="note">חסר: בעלות מדויקת בהרץ ישראל (בעלת השליטה לפי Duns: קשר מ.י.י השקעות), זרועות מימון וביטוח של דלק רכב, טלקאר וצ'מפיון — לא אותרו במקורות פומביים. תאריך הפרסום של כתבת הראל-פמה לא אותר.</div></section>
+</div>
+<footer class="foot"><div class="fcontact"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="fLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div><span class="fmeta">שוק הרכב בישראל · data.gov.il ומקורות פומביים · נכון ל-02.12.2026</span></footer>
+</main>
+<script>
+/* data.gov.il (משרד התחבורה) — pulled 02.12.2026 via CKAN datastore API, aggregated in browser. */
+const Y=["2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"];
+const DEL={P:[236267,250785,279185,276361,261263,252347,214883,290174,267207,268331,269381,292070,278311],M:[7283,8350,10945,10106,8370,8828,7231,11292,10657,9757,9581,10681,9323],X:[0,0,1,0,1438,14270,15577,18505,19810,18011,18663,20735,22570]};
+const MON=[["201401",27896,768],["201402",20982,728],["201403",23276,735],["201404",17798,487],["201405",21363,560],["201406",22725,670],["201407",20141,729],["201408",17664,481],["201409",18866,485],["201410",16813,671],["201411",19454,536],["201412",9289,433],["201501",35248,973],["201502",20555,684],["201503",24334,713],["201504",17104,611],["201505",20534,653],["201506",25289,702],["201507",23323,733],["201508",20919,957],["201509",14444,411],["201510",20006,651],["201511",20873,688],["201512",8156,574],["201601",37076,1411],["201602",24351,1085],["201603",28354,872],["201604",22269,766],["201605",25099,1034],["201606",25588,1010],["201607",26357,1207],["201608",26967,983],["201609",24025,811],["201610",13365,549],["201611",19797,796],["201612",5937,421],["201701",46305,1453],["201702",24510,984],["201703",27584,1203],["201704",19182,647],["201705",24309,753],["201706",24200,1058],["201707",25896,703],["201708",23658,779],["201709",19704,699],["201710",19500,660],["201711",17185,651],["201712",4328,516],["201801",37904,873],["201802",25379,1017],["201803",28404,884],["201804",19047,686],["201805",25245,741],["201806",23214,477],["201807",24983,760],["201808",22996,790],["201809",12464,530],["201810",20959,661],["201811",15858,512],["201812",4810,439],["201901",37712,1235],["201902",23935,939],["201903",28542,901],["201904",22508,685],["201905",21275,715],["201906",21613,741],["201907",23005,745],["201908",19307,639],["201909",17624,883],["201910",14278,406],["201911",16549,634],["201912",5999,305],["202001",42040,1282],["202002",24499,919],["202003",18224,558],["202004",2476,161],["202005",10669,463],["202006",21343,733],["202007",22695,648],["202008",19910,807],["202009",18529,497],["202010",14462,492],["202011",15507,452],["202012",4529,219],["202101",48382,1135],["202102",24811,1216],["202103",26346,1106],["202104",25193,733],["202105",27015,960],["202106",32038,935],["202107",26450,971],["202108",26926,931],["202109",12664,605],["202110",18759,1194],["202111",15405,1078],["202112",6185,428],["202201",37255,1290],["202202",24749,1281],["202203",27215,1481],["202204",20033,1143],["202205",24952,915],["202206",23143,625],["202207",21634,1022],["202208",20749,703],["202209",17194,577],["202210",16737,420],["202211",22322,662],["202212",11224,538],["202301",46973,1611],["202302",29056,848],["202303",30522,797],["202304",18535,659],["202305",24036,1072],["202306",24771,775],["202307",23206,918],["202308",24435,1032],["202309",18029,674],["202310",11540,526],["202311",12649,516],["202312",4579,329],["202401",36990,1499],["202402",25871,970],["202403",25375,884],["202404",17510,871],["202405",22237,805],["202406",25773,840],["202407",24863,831],["202408",23090,764],["202409",22635,605],["202410",14523,335],["202411",17937,596],["202412",12577,581],["202501",46468,1487],["202502",24410,1163],["202503",26366,1313],["202504",18959,594],["202505",25517,1143],["202506",16801,754],["202507",24368,1088],["202508",28450,651],["202509",29205,827],["202510",19454,598],["202511",22084,733],["202512",9988,330],["202601",41207,1534],["202602",27140,927],["202603",26366,815],["202604",19462,548],["202605",29329,1139],["202606",32828,1046],["202607",26729,939],["202608",28283,1061],["202609",24151,626],["202610",22816,688]];
+const NOMODEL={"משאיות":[0,0,0,0,8716,8998,8299,11372,11004,9347,8729,11358,13763],"אוטובוסים":[0,0,0,0,3218,3806,2316,3686,3755,4205,3973,3318,3132],"אופנועים (ללא קוד דגם)":[0,0,0,0,17064,3728,2840,2642,2317,1609,2373,2251,1632],"גרורים נתמכים":[0,0,0,0,10099,10816,12622,16039,12920,10937,11104,11604,10676]};
+const TECH={"בנזין/דיזל":[226123,241852,267623,248299,220753,196117,163345,201154,170557,153600,131273,116208,77015],"היברידי":[9907,8864,11493,26396,36659,51607,44381,64168,52314,48446,62924,82657,94522],"פלאג-אין":[56,67,63,1538,3694,4009,5588,13614,15787,16785,6773,34509,70305],"חשמלי":[177,1,5,128,155,613,1568,11237,28549,49499,68411,58696,36469]};
+const TECHM_EV=[0,0,0,0,0,0,2,34,100,175,277,495,615];
+const DIESEL_P=[13523,16700,21453,25724,29770,28842,20005,22329,14978,12816,8079,8085,5918];
+const BRAND={names:["יונדאי","טויוטה","קיה","סקודה","מזדה","מיצובישי","סוזוקי","סיאט","ניסאן","צ'רי","רנו","BYD","פיג'ו","שברולט","סובארו","ג'אקו","מרצדס","פולקסווגן"],data:[[31282,31201,38993,36786,37660,40003,33465,43964,43617,42566,29157,31683,24222],[27278,29206,29026,30947,26966,38934,31326,43836,36213,31670,35946,38092,30117],[27417,34606,39093,36252,35865,32165,25560,39969,38089,32813,25799,24383,22124],[15433,17551,20642,23122,21056,19573,18770,20139,13919,14798,19467,20801,17994],[17099,17066,14304,13102,13253,10809,9505,15125,18827,13850,13755,8182,2713],[12722,15566,17085,10215,12230,13701,12142,10876,10589,10165,10568,6228,3412],[11014,10264,11488,13010,10768,9574,7613,10562,8684,8911,9264,4812,2865],[6193,7690,8362,8502,9046,9128,10256,12710,8373,7620,9690,6824,3285],[9847,12178,11707,14516,16073,11186,7603,11371,3753,2842,3987,6583,3593],[0,0,0,0,0,0,0,0,906,11162,12945,27351,27796],[9591,9366,10909,13219,11228,9265,7311,7545,3689,4591,3907,3571,1616],[0,0,0,0,0,0,0,0,3710,15154,16705,13066,19555],[3857,5750,6142,6401,6431,6677,5543,7527,5549,6877,3690,3215,1920],[11895,6744,8577,7091,6786,5791,7089,8440,4789,3238,3574,1150,572],[4340,7634,7722,6647,5730,4500,3761,5483,4353,4446,4405,3917,2974],[0,0,0,0,0,0,0,0,0,0,1357,16232,30161],[2539,3179,3955,4395,4031,3641,3811,5769,6394,5059,4098,2664,3759],[6448,7235,8318,6303,4925,3217,3753,3778,3422,3871,3978,3276,2241]]};
+const BRANDM={names:["סיטרואן","טויוטה","איסוזו","פולקסווגן","מיצובישי","פיאט","רנו","מרצדס","פורד","פוטון"],data:[[1844,2543,3920,3893,2993,3266,2747,3580,3500,3332,3046,3574,2901],[710,694,1102,1605,1299,1344,1307,2071,2974,2937,2059,2772,2130],[1558,1592,2015,1556,1384,1516,886,1552,1611,1275,1452,1583,1165],[1354,810,974,821,930,1015,747,911,501,742,1059,199,112],[435,564,913,670,614,635,754,1952,1117,157,2,2,1],[422,870,641,613,604,332,107,260,1,378,619,573,536],[164,690,547,40,32,30,116,132,112,150,307,657,650],[132,139,243,292,234,265,234,238,99,117,216,183,194],[21,60,85,198,97,142,89,199,60,145,272,66,393],[0,0,0,0,0,0,0,0,0,0,24,345,576]]};
+const COUNTRY={names:["ד. קוריאה","יפן","סין","צ'כיה","טורקיה","ספרד","צרפת","גרמניה","תאילנד","סלובקיה"],data:[[36488,38493,37699,39995,43128,40198,35300,55160,57083,50215,43857,52981,42091],[37853,40814,41639,41020,44227,46309,39844,49876,42342,38746,47403,45262,32107],[91,868,286,261,860,2631,3451,11120,27831,49798,66999,106880,139146],[21305,21223,36747,35448,32027,29445,26032,27694,25115,24008,25825,26703,21289],[35062,33401,31195,34943,31948,41187,31693,38857,24759,24428,13643,1474,708],[13770,17845,21976,20079,17751,16192,16434,21737,16637,16079,16938,15153,11098],[7156,10063,10052,13863,14520,16085,11987,16062,15124,16811,13665,17084,14402],[15588,11759,15280,15200,13013,10916,8939,12021,11550,14278,12986,10419,8003],[10571,12364,14682,10218,8990,9874,9347,12473,17544,14387,12584,8121,4656],[9194,17698,22221,16494,13038,11173,8345,12345,8310,7429,6245,5303,7493]]};
+const IMP={names:["כלמוביל (יונדאי)","צ'מפיון מוטורס","יוניון מוטורס","טלקאר","קרסו מוטורס","דלק מוטורס","דוד לובינסקי","כלמוביל (מיצובישי)","מכשירי תנועה","יוניברסל מוטורס","שלמה מוטורס","מאיר","כלמוביל (צ'רי-ג'אקו)","יפנאוטו","קאר איסט"],
+units:[[31400,31305,39118,36851,37697,40043,33487,43485,43185,42562,29035,31624,24157],[31997,36633,42480,43364,39971,36760,36562,40045,28302,29125,36710,34907,26856],[28506,30704,31466,32802,28962,38275,30394,43429,38723,33497,36819,38263,30731],[27775,34855,39548,36580,36353,32568,25790,40514,39538,34167,28372,28063,24480],[19628,24802,26932,32654,32009,23865,17142,21364,10342,20495,28234,47426,41817],[27235,22003,21925,20056,18694,15313,13051,21242,24035,17597,18387,13377,7842],[8962,11971,14414,14928,13836,14244,13111,16944,16373,15779,10512,9286,8628],[13157,16130,17998,10885,12844,14336,12896,12828,11675,10294,10567,6230,3413],[14779,13121,13525,16649,13304,12440,9279,10563,8683,8851,9276,7047,6237],[13911,8699,10880,9177,8631,7729,8370,10455,7061,5009,5538,4865,1985],[0,0,0,0,0,0,0,0,3710,15142,16697,13067,19558],[9519,6427,8440,9068,7846,6954,4281,5340,2215,2915,2832,5702,4982],[0,0,0,0,0,3,16,7,6,932,2967,16573,36618],[4345,7643,7728,6662,5743,4519,3768,5501,4365,4481,4412,3926,2977],[9,868,286,254,513,1076,1461,2956,5081,5419,6631,8591,12949]],
+val:[[3631,3744,5165,4842,4875,5056,4324,5953,6471,6696,5030,5973,4566],[4747,5413,6367,6786,6546,6316,6145,6757,5375,5624,6683,6290,4973],[4254,4671,4878,5129,4645,6021,5127,7384,7181,6585,7572,8679,6496],[3197,4129,4884,4593,4693,4181,3282,5269,5411,5309,4820,4698,4256],[2499,3148,3426,4190,4218,3263,2460,3114,1584,3433,5149,8584,7507],[4266,3697,3916,3862,3543,3066,2609,4216,4525,3381,3933,3366,2458],[1160,1542,1787,1917,1980,2110,2001,2613,2624,2591,1771,1624,1475],[1638,2108,2681,1711,2033,2244,1938,2093,1798,1775,1780,1223,709],[1744,1612,1541,1745,1395,1349,1054,1303,1150,1208,1350,1157,973],[2035,1444,1583,1432,1396,1259,1224,1700,1407,1186,1209,1248,676],[0,0,0,0,0,0,0,0,601,2571,2831,2478,3402],[1464,1064,1320,1399,1299,1238,929,1177,614,791,776,1268,1187],[0,0,0,0,0,2,8,2,1,140,492,3183,7041],[671,1177,1208,1077,892,757,645,972,811,848,865,782,595],[1,91,19,17,54,114,180,432,857,956,1081,1294,2218]]};
+const IMPVAL_TOT=[33757,36806,42358,42854,41331,40965,36186,51388,51287,52807,54926,62167,60042];
+const PRICE={P:[136585,140287,144016,147682,151556,154969,161184,168462,182716,188169,194783,203304,206723],M:[204271,194634,196518,201868,207345,210588,214417,221789,231188,237345,256227,261043,269099]};
+const BAND={names:["עד 120 אלף","120–160 אלף","160–200 אלף","200–300 אלף","300–500 אלף","500 אלף+"],data:[[92756,92887,95106,91897,81123,71937,57627,69973,55824,36340,17631,13483,8979],[96072,105835,119664,119564,116273,110944,93092,123545,96748,94411,81790,68210,70420],[30803,32194,40442,38623,36969,42650,35387,49697,57923,76200,102184,123563,115391],[10690,11669,14046,15174,14745,15410,17636,28215,33119,42371,48144,64699,62707],[4484,6421,7446,8135,9307,8457,7939,14056,17516,13979,14539,14690,12466],[1458,1778,2480,2968,2844,2948,3201,4687,6077,5029,5093,7425,8348]]};
+const MODEL_CTRY={"2016":["סלובקיה","ד. קוריאה","צ'כיה","טורקיה","יפן","צ'כיה","יפן","ד. קוריאה","טורקיה","ספרד"],"2020":["ד. קוריאה","ד. קוריאה","טורקיה","טורקיה","צ'כיה","סלובקיה","צ'כיה","טורקיה","טורקיה","ד. קוריאה"],"2024":["סין","ד. קוריאה","יפן","צרפת","צ'כיה","ד. קוריאה","ד. קוריאה","יפן","סין","סלובקיה"],"2025":["ד. קוריאה","יפן","סין","ד. קוריאה","צרפת","סין","סין","ד. קוריאה","יפן","ד. קוריאה"],"2026":["סין","ד. קוריאה","סין","יפן","סין","סין","צרפת","ד. קוריאה","סין","ד. קוריאה"]};
+const MODELS={"2016":[["קיה ספורטאז'",14113],["קיה פיקנטו",13352],["יונדאי טוסון",11866],["טויוטה קורולה",10868],["מיצובישי אאוטלנדר",10053],["סקודה אוקטביה",9235],["מזדה 3",6703],["יונדאי i25",6518],["יונדאי i10",5718],["סיאט איביזה",5678]],"2020":[["יונדאי איוניק היברידי",9881],["קיה פיקנטו",8035],["טויוטה קורולה היברידי",7857],["יונדאי i20",6764],["סקודה קודיאק",4954],["קיה ספורטאז'",4924],["יונדאי טוסון",4807],["רנו מגאן",4789],["טויוטה C-HR היברידי",4664],["קיה נירו",4599]],"2024":[["BYD אטו 3",10606],["יונדאי אלנטרה היברידי",8373],["טויוטה קורולה קרוס",6902],["טויוטה יאריס קרוס היברידי",6553],["סקודה אוקטביה",6427],["קיה פיקנטו",5353],["יונדאי קונה היברידי",5320],["מיצובישי אאוטלנדר",4981],["צ'רי FX חשמלי",4821],["קיה ספורטאז'",4652]],"2025":[["יונדאי קונה היברידי",11758],["טויוטה קורולה קרוס",9184],["ג'אקו 7 פלאג-אין",8165],["קיה פיקנטו",8070],["טויוטה יאריס קרוס היברידי",7885],["צ'רי טיגו 8 פרו פלאג-אין",6269],["צ'רי FX חשמלי",6221],["יונדאי אלנטרה היברידי",6034],["טויוטה RAV4 היברידי",6003],["יונדאי ונו",5554]],"2026":[["ג'אקו 5 היברידי",11169],["יונדאי קונה היברידי",10576],["ג'אקו 7 פלאג-אין",9077],["טויוטה קורולה קרוס",8277],["ג'אקו 8 פלאג-אין",8135],["צ'רי טיגו 8 פרו פלאג-אין",7444],["טויוטה יאריס קרוס היברידי",6661],["קיה ספורטאז' היברידי",6549],["צ'רי טיגו 4 היברידי",6522],["קיה פיקנטו",5689]]};
+const BODY={names:["פנאי-שטח (SUV)","האצ'בק","סדאן","סטיישן","MPV"],data:[[30976,48551,75680,78203,88418,98324,92300,120805,130045,141212,151822,186627,210715],[101681,100090,100496,106284,98049,83353,69208,87275,70727,62016,59114,57545,37899],[79483,79202,78390,65426,48369,45481,34165,55423,40483,36513,36657,28800,16471],[14489,12687,14065,14837,16226,18051,13357,17863,11713,13811,11778,9390,5555],[5821,6267,5981,5336,4765,3191,2788,5161,10509,10859,6444,6285,3540]]};
+/* channel of first registration (היסטוריית כלי רכב פרטיים, mkoriut), from 2017 */
+const CH={"פרטי":[0,0,0,169928,165377,151652,134426,181875,178614,164873,171774,187792,196654],"ליסינג":[0,0,0,57688,59792,63664,57230,70697,58377,78943,76993,85177,90674],"השכרה":[0,0,0,10851,8502,11278,4975,13751,9701,9631,10227,12317,6437],"אחר":[0,0,0,3775,3234,3049,1900,2181,1890,1529,1308,1429,2128]};
+const CH_OTHER=[["בית ספר לנהיגה",8250],["יבוא אישי משומש",8053],["מדינת ישראל",3545],["יבוא אישי",1181],["סיור ותיור",656],["דיפלומטי",609],["משומש מיבואן",111]];
+const KM={"פרטי":[null,null,null,127749,114815,102119,88863,78094,64005,49697],"ליסינג":[null,null,null,173573,160820,145008,130656,113373,91365,78570],"השכרה":[null,null,null,163792,155365,138396,119669,109584,89379,73050]};
+const CHBRAND={"פרטי":[["יונדאי",199512],["טויוטה",198777],["קיה",174315],["סקודה",91095],["מזדה",77143],["מיצובישי",65913],["סוזוקי",65070],["ניסאן",57238],["סיאט",52942],["BYD",47278]],"ליסינג":[["יונדאי",124068],["טויוטה",107946],["קיה",97386],["סקודה",79120],["צ'רי",30338],["מזדה",27451],["סיאט",26401],["מיצובישי",25562],["BYD",19475],["רנו",18298]],"השכרה":[["קיה",19264],["יונדאי",15669],["מזדה",9845],["ניסאן",7499],["טויוטה",6692],["רנו",4497],["שברולט",4346],["מיצובישי",4253],["צ'רי",3508],["סיאט",2545]]};
+const CHFUEL={"פרטי":{"בנזין (כולל היברידי רגיל)":[0,0,0,154861,145116,131435,117323,150057,134935,108574,105181,110225,116477],"דיזל":[0,0,0,13135,16700,16151,11287,12871,9267,7287,4786,6104,4437],"פלאג-אין":[0,0,0,1371,3126,3332,4377,8572,10131,7934,4916,22197,43195],"חשמלי":[0,0,0,39,72,516,1321,10228,24185,41026,56863,49240,32539]},"ליסינג":{"בנזין (כולל היברידי רגיל)":[0,0,0,53752,54614,58781,52335,62417,49471,62868,64548,63591,51998],"דיזל":[0,0,0,3737,5001,4657,3946,4191,2274,2829,1745,1353,1497],"פלאג-אין":[0,0,0,17,52,97,810,3736,4471,7695,1552,11813,30034],"חשמלי":[0,0,0,1,0,22,78,239,1979,5486,9006,8235,6980]}};
+const FLEET={own:{"P":{"פרטי":3474731,"ליסינג":291621,"חברה":153565,"סוחר":70907,"השכרה":40501},"M":{"פרטי":128409,"חברה":32297,"ליסינג":10078,"סוחר":3568,"השכרה":2325}},
+fuel:{"P":{"בנזין":3374219,"חשמל":252080,"דיזל":215691,"חשמל/בנזין":173048,"גפ\"מ":15206,"חשמל/דיזל":1081},"M":{"דיזל":165947,"בנזין":7737,"חשמל":1694,"גפ\"מ":1232,"חשמל/בנזין":67}},
+tech:{"P":{"בנזין/דיזל":3011712,"היברידי":592474,"חשמלי":251995,"פלאג-אין":174042,"לא מסווג":1102}},
+body:{"P":{"פנאי-שטח (SUV)":1487811,"האצ'בק":1294452,"סדאן":920043,"סטיישן":183960,"MPV":88599,"קומבי":32850,"קופה":12539,"קבריולט":6918},"M":{"תא כפול":70516,"קומבי":44621,"פנאי-שטח":21803,"סגור/משלוח":15697,"משא אחוד":11826,"ואן/נוסעים":7819,"תא בודד":2228}},
+colors:[["לבן",1735054],["כסף מטאלי",317589],["שחור",303333],["כסף",281667],["שחור מטאלי",215441],["אפור",204089],["אפור מטאלי",173003],["אפור כהה",112459]],
+brandP:[["יונדאי",561075],["טויוטה",542113],["קיה",433021],["מזדה",275664],["סקודה",247818],["מיצובישי",160022],["סוזוקי",157107],["ניסאן",140005],["סיאט",113131],["הונדה",91690],["פולקסווגן",89498],["רנו",87719],["שברולט",83002],["סובארו",81459],["צ'רי",80396],["פיג'ו",69699],["BYD",68098],["פורד",62540],["מרצדס",56078],["ב.מ.וו",52234],["ג'אקו",49536],["MG",45737],["אאודי",43068],["סיטרואן",42641],["טסלה",38977]],
+brandM:[["טויוטה",40119],["סיטרואן",38836],["איסוזו",28280],["פולקסווגן",16903],["מיצובישי",15549],["פורד",5668],["פיאט",4460],["רנו",4419],["מרצדס",3674],["יונדאי",3126]],
+country:[["יפן",847381],["ד. קוריאה",705955],["סין",388355],["צ'כיה",382702],["טורקיה",377420],["ספרד",243791],["גרמניה",202376],["צרפת",176426],["בריטניה",152760],["תאילנד",141137],["סלובקיה",139203],["הונגריה",106837],["ארה\"ב",82210],["הודו",76527]],
+ageP:[299170,289651,264140,258252,252436,271924,199711,231915,238098,243405,238751,204865,183914,148978,131200,131443,119875,83690,114127,44858,28329,16828,10273,6979,5344,13169],
+ageM:[10099,10034,8568,8726,9695,10162,6319,7520,7090,8000,8389,5851,4974,5333,5189,5562,4468,3457,10918,6822,5887,5576,4762,3171,2891,7214],
+avgAgeP:7.81,avgAgeM:10.88,
+safety:{"0 (ישן/ללא)":2110004,"1":700778,"2":384099,"3":171720,"4":100918,"5":102480,"6":176369,"7":230972,"8":53985},
+agra:{"1":492523,"2":669547,"3":1094210,"4":581925,"5":736486,"6":254772,"7":200760},
+aliyaOwn:{"פרטי":[179167,199147,231078,233896,227673,219604,187608,249934,224352,191571,162470,165229,165725],"ליסינג":[63,67,80,142,262,395,1025,3177,6896,36062,71197,83153,88996],"חברה":[2150,2649,3681,4862,5660,6964,6235,10398,11967,14139,17793,24952,33729],"השכרה":[19,44,77,260,231,215,284,1473,2717,6724,9847,12163,6409],"סוחר":[2514,2953,3829,4211,4246,4659,4543,6893,6493,9717,2797,3956,4178]},
+imp:[["כלמוביל (יונדאי)",556719],["יוניון מוטורס",516890],["צ'מפיון מוטורס",475078],["טלקאר",467362],["דלק מוטורס",373639],["קרסו מוטורס",349583],["מכשירי תנועה",190336],["כלמוביל (מיצובישי)",158548],["דוד לובינסקי",123885],["מאיר",117480],["יוניברסל מוטורס",92815],["יפנאוטו",79494],["שלמה מוטורס",68067],["כלמוביל (צ'רי-ג'אקו)",59642]]};
+const Y10=["2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"];
+const SCRAP={n:{"פרטי":[58772,63342,77166,73569,72095,81566,91719,95909,122145,94771,64026,97580,97165,102744,102856,106863,98332],"משא/מסחרי":[9071,9682,11750,11995,11942,12480,13615,13911,18982,13303,8385,12832,13301,14251,12793,11265,9663],"דו-גלגלי":[3269,3734,5158,6116,6341,6151,6488,6630,9516,6196,4129,6501,7739,8878,7291,7644,6852],"מונית":[3359,2952,3444,3262,3434,4015,3265,2483,2098,4623,4570,4596,2744,2925,3280,2368,2459],"אוטובוס":[696,687,643,623,816,769,854,1104,1091,1428,626,1240,1130,1097,1357,1206,1038],"גרור ואחר":[486,475,702,751,853,1131,1055,1131,1456,1297,902,1525,1547,1714,1437,1431,1273]},
+age:{"פרטי":[15.35,14.84,14.97,14.73,14.52,14.29,14.48,14.6,15.11,14.32,13.32,14.06,14.39,14.09,13.98,14.34,14.69],"משא/מסחרי":[12.04,12.48,12.88,13.27,13.22,13.49,14.31,14.42,15.41,14.96,13.62,14.11,14.81,14.73,14.75,14.98,14.72],"דו-גלגלי":[8.27,8.26,8.58,8.72,8.71,8.61,8.85,9.05,9.96,10.02,9.02,9.63,10.02,9.94,9.71,9.9,9.9],"מונית":[5.1,5.02,4.93,5.15,5.14,5.21,5.16,5.69,5.67,5.11,4.88,5.04,5.06,5.27,5.34,5.36,5.5],"אוטובוס":[12.97,13.17,12.71,12.65,13.11,12.4,11.41,12.52,12.68,12.71,10.29,11.66,10.77,10.75,11.52,10.49,10.31]},
+distP:[5651,12722,13743,14323,16964,20479,24213,28972,36245,41244,47672,53101,57950,65671,71064,79455,82437,82313,75390,62411,55025,41559,27889,17796,12098,8184,5015,3154,2108,1399,1017,825,627,484,455,431,363,348,291,274,2502],
+brand:[["מזדה",121606],["יונדאי",109542],["טויוטה",68511],["פורד",61027],["שברולט",55243],["רנו",54535],["פולקסווגן",46439],["פיג'ו",43737],["סוזוקי",42468],["מיצובישי",41355],["סובארו",38411],["הונדה",37515],["קיה",36073],["סקודה",34531]],
+owner:{"פרטי":[70426,75100,92236,89721,87990,97663,108112,111737,142829,111411,74037,113152,113330,119226,116719,119956,109352],"חברה":[4626,5079,5664,5617,6442,7184,7708,8340,11192,8964,7405,9824,9017,10829,10525,9108,8570],"ליסינג":[485,605,766,772,830,1036,947,897,1033,1009,962,1038,1027,1265,1447,1429,1378],"השכרה":[116,88,197,206,219,229,229,194,233,234,234,260,252,289,322,284,317]}};
+const MOTO={brand:[["סאן יאנג",33193],["ימאהה",32096],["הונדה",31303],["קימקו (קואנג יאנג)",16031],["SWM",8763],["פיאג'ו",8740],["קוואסאקי",8332],["KTM",6239],["ב.מ.וו",5957],["סוזוקי",5346],["קימקו",4932],["הארלי דיווידסון",2300]],
+cc:{"עד 125 סמ\"ק":49652,"126–500":84074,"501–1,000":43032,"מעל 1,000":10140,"חשמלי":7798},
+own:{"פרטי":178800,"חברה":12103,"סוחר":3766,"ליסינג/השכרה":27},
+country:[["טאיוואן",49702],["יפן",30052],["סין",29594],["איטליה",24238],["תאילנד",16212],["צרפת",13451],["אוסטריה",8653],["גרמניה",5396]],
+type:{"אופנוע/קטנוע":186091,"תלת אופנוע":5603,"אופנוע עזרה ראשונה":1674,"רכב זעיר":1067,"עם רכב צדי":260},
+aliya:[4196,5696,7401,9252,9763,10487,11367,14415,15776,15340,16696,20883,25556],aliyaEV:[9,17,22,29,58,57,227,256,509,565,894,1808,3343],total:194696};
+const HEAVY={grp:{"גרורים נתמכים":148230,"משא (משאיות)":124870,"טרקטורים":65431,"אוטובוסים":40570,"מסחרי מעל 3.5ט":30849,"פרטי מעל 3.5ט":11428,"רכב עבודה":4659},
+truckW:{"3.5–12 טון":78228,"12–34 טון":35259,"מעל 34 טון":11198},
+truckFuel:{"דיזל":116787,"חשמל":6616,"בנזין":1365,"גז":102},busFuel:{"דיזל":35362,"חשמל":3796,"גז טבעי דחוס":1398},
+brand:[["שברולט",16207],["וולוו",16119],["דאף",14318],["איסוזו",13981],["מרצדס",10953],["סקניה",9821],["מאן",6555],["קרייזלר",5952],["איווקו",5157],["פיאט",4697],["רנו",4263],["פורד",4037]],
+aliyaTruck:[3386,4114,6210,7358,7057,7399,7216,10400,10367,9026,8436,11159,14742],aliyaTrac:[1663,1542,2074,2237,2657,2879,3970,4879,5224,4492,5059,5234,5499]};
+const PUB={type:{"מוניות":28218,"אוטובוס להסעה מיוחדת":10095,"אוטובוס עירוני (כולל מפרקי)":10119,"אוטובוס בין-עירוני":5873,"אוטובוס זעיר הסעות":5220,"אוטובוס זעיר ציבורי":4932,"אוטובוס פרטי וסיור":1881},active:59959,total:66338,
+busBrand:[["מרצדס",8297],["וולוו",5143],["גולדן דרגון",3768],["הייגר",3172],["אוטובוס (אוובוס)",2193],["מאן",2177],["יוטונג",2126],["סקניה",1068]],
+taxiBrand:[["טויוטה",11136],["סקודה",3920],["מרצדס",3556],["יונדאי",2827],["קיה",1924],["רנו",939],["סיטרואן",893],["ג'אקו",779]]};
+const PERS={n:[104,118,127,267,275,167,164,150,146,103,75,52,50],u:[950,879,1228,1286,1224,873,685,445,270,248,235,160,38],brand:[["מרצדס",6606],["טויוטה",3502],["ב.מ.וו",3311],["קרייזלר",2273],["פורד",1309],["שברולט",1284],["הונדה",904],["פורשה",747]],total:27414};
+/* districts: N,H,T,M,J,S,JS */
+const EVD={T:{"פרטי":29357,"חברה":6437,"ליסינג":5518,"סוחר":1255,"השכרה":139},M:{"פרטי":67405,"ליסינג":18389,"חברה":14908,"סוחר":3032,"השכרה":413},S:{"פרטי":31281,"חברה":1448,"סוחר":173,"ליסינג":53,"השכרה":14},J:{"פרטי":14674,"חברה":1278,"סוחר":173,"ליסינג":104,"השכרה":7},N:{"פרטי":33762,"חברה":1571,"סוחר":235,"ליסינג":36},H:{"פרטי":26151,"חברה":2126,"ליסינג":867,"סוחר":175,"השכרה":1},JS:{"פרטי":11348,"חברה":330,"סוחר":27}};
+const ACCD={J:{acc:25170,dead:146,sev:1491,inj:32937,ped:4579,el:741,moto:4040,truck:1233,bike:928,scoot:394},N:{acc:55992,dead:415,sev:2232,inj:92003,ped:4109,el:701,moto:3171,truck:3158,bike:1126,scoot:246},M:{acc:71051,dead:489,sev:3424,inj:91820,ped:8479,el:3307,moto:10092,truck:4578,bike:3473,scoot:1692},H:{acc:37868,dead:272,sev:1777,inj:54493,ped:4297,el:1058,moto:3378,truck:2240,bike:1268,scoot:456},S:{acc:42179,dead:454,sev:2280,inj:58471,ped:5182,el:1743,moto:3021,truck:2939,bike:1746,scoot:964},T:{acc:51830,dead:245,sev:2736,inj:59861,ped:6958,el:5312,moto:14598,truck:2272,bike:4532,scoot:3442},JS:{acc:9833,dead:230,sev:1026,inj:15909,ped:984,el:90,moto:930,truck:683,bike:141,scoot:59}};
+const ACC_CITIES=[["תל אביב-יפו","T",23150,113,1287],["ירושלים","J",19874,97,1088],["חיפה","H",12003,54,494],["ראשון לציון","M",9216,53,424],["יהודה ושומרון","JS",9113,219,961],["באר שבע","S",7956,40,312],["פתח תקווה","M",7836,52,358],["אשדוד","S",7326,34,282],["חולון","T",6659,31,309],["נתניה","M",6518,28,276],["אשקלון","S",6442,23,217],["רמת גן","T",5465,20,290]];
+const DEALERS={M:2680,N:2399,S:1055,T:869,J:857,H:830,"לא שויך":2297};
+const CHARGE=[["Afcon EV",503,571,1407],["Sonol EVI",388,246,1209],["Greenspot",228,20,533],["Scala EV",215,206,570],["Nofar",164,44,444],["Enova",160,75,395],["EV Edge",100,72,353],["Edge Control",76,17,307],["ZenEV",54,76,424],["Lishatech",60,37,160],["InterEV",53,24,227],["Gnrgy",50,56,163]];
+const GARAGE={type:{"מוסך מורשה":12753,"מוסך רישוי לציוד חקלאי":407,"מוסך רישוי לרכב חדש":363,"מכון רישוי (טסט)":245,"מוסך רישוי אחר":169},prof:[["מכונאות דיזל",2507],["מכונאות בנזין",2471],["פחחות",1126],["צבע",969],["חשמלי/היברידי",866],["צמיגים",856],["חשמלאות רכב",621],["מיזוג אוויר",590]],total:13943};
+const FUELST=[["פז",264],["דלק",235],["סונול",228],["דור-אלון",211],["עצמאי/אחר",149],["טן",76],["סד\"ש",26],["מיקה",23],["תפוז",17],["יעד",16]];
+
+const GEO={"JS":[[[35.232,32.543],[35.225,32.552],[35.218,32.549],[35.215,32.544],[35.199,32.539],[35.195,32.532],[35.188,32.524],[35.181,32.524],[35.177,32.519],[35.164,32.509],[35.161,32.504],[35.155,32.503],[35.145,32.496],[35.139,32.496],[35.138,32.495],[35.14,32.493],[35.126,32.484],[35.114,32.48],[35.109,32.476],[35.107,32.475],[35.102,32.478],[35.092,32.476],[35.086,32.469],[35.082,32.468],[35.073,32.459],[35.072,32.454],[35.066,32.449],[35.066,32.443],[35.061,32.437],[35.06,32.43],[35.057,32.423],[35.057,32.42],[35.053,32.416],[35.055,32.412],[35.054,32.403],[35.04,32.381],[35.042,32.378],[35.049,32.376],[35.052,32.367],[35.051,32.364],[35.048,32.36],[35.044,32.359],[35.041,32.356],[35.042,32.351],[35.041,32.349],[35.036,32.346],[35.029,32.347],[35.027,32.34],[35.02,32.341],[35.016,32.338],[35.015,32.306],[35.014,32.303],[35.013,32.307],[35.011,32.294],[35.013,32.292],[35.009,32.281],[35.013,32.28],[35.016,32.28],[35.02,32.279],[35.024,32.275],[35.026,32.274],[35.031,32.266],[35.029,32.26],[35.026,32.259],[35.024,32.255],[35.024,32.249],[35.019,32.242],[35.02,32.234],[35.018,32.234],[35.014,32.236],[35.005,32.224],[34.991,32.213],[34.989,32.208],[34.985,32.207],[34.983,32.204],[34.978,32.203],[34.975,32.201],[34.963,32.2],[34.957,32.191],[34.96,32.176],[34.965,32.173],[34.964,32.169],[34.967,32.169],[34.971,32.167],[34.977,32.159],[34.974,32.152],[34.979,32.149],[34.987,32.148],[34.99,32.142],[34.989,32.139],[34.988,32.138],[34.989,32.134],[34.986,32.13],[34.985,32.126],[34.989,32.119],[34.989,32.115],[34.992,32.113],[34.994,32.107],[34.99,32.105],[34.991,32.102],[34.986,32.101],[34.985,32.095],[34.983,32.09],[34.984,32.089],[34.986,32.09],[34.998,32.056],[34.996,32.052],[34.999,32.053],[35.004,32.035],[35.005,32.021],[34.999,32.017],[34.999,31.995],[34.997,31.982],[34.995,31.982],[34.996,31.979],[34.996,31.975],[34.993,31.972],[34.986,31.971],[34.986,31.968],[34.981,31.968],[34.981,31.966],[34.991,31.95],[34.997,31.929],[35.007,31.921],[35.021,31.918],[35.023,31.917],[35.027,31.892],[35.024,31.886],[35.027,31.88],[35.027,31.869],[35.006,31.87],[35.004,31.865],[34.997,31.867],[34.996,31.864],[34.993,31.862],[34.991,31.858],[34.986,31.859],[34.982,31.863],[34.98,31.863],[34.979,31.86],[34.979,31.855],[34.966,31.863],[34.963,31.862],[34.961,31.861],[34.963,31.857],[34.967,31.855],[34.97,31.849],[34.978,31.841],[34.983,31.84],[34.984,31.837],[34.986,31.838],[34.991,31.835],[34.991,31.832],[34.994,31.83],[34.996,31.831],[34.998,31.828],[35.0,31.829],[35.002,31.833],[35.014,31.834],[35.021,31.831],[35.027,31.831],[35.03,31.829],[35.032,31.832],[35.031,31.829],[35.035,31.83],[35.033,31.827],[35.036,31.827],[35.035,31.823],[35.037,31.821],[35.044,31.826],[35.055,31.851],[35.08,31.84],[35.101,31.829],[35.098,31.829],[35.107,31.823],[35.116,31.822],[35.117,31.825],[35.12,31.825],[35.139,31.814],[35.143,31.813],[35.143,31.815],[35.146,31.812],[35.163,31.808],[35.178,31.808],[35.197,31.81],[35.205,31.808],[35.21,31.805],[35.217,31.805],[35.224,31.801],[35.227,31.784],[35.225,31.777],[35.23,31.772],[35.228,31.769],[35.226,31.771],[35.226,31.767],[35.229,31.767],[35.228,31.76],[35.228,31.756],[35.225,31.757],[35.225,31.747],[35.223,31.746],[35.224,31.745],[35.228,31.745],[35.223,31.735],[35.221,31.734],[35.218,31.735],[35.214,31.739],[35.213,31.741],[35.216,31.745],[35.207,31.749],[35.201,31.747],[35.196,31.75],[35.193,31.747],[35.19,31.746],[35.187,31.748],[35.182,31.743],[35.175,31.742],[35.165,31.742],[35.161,31.745],[35.158,31.745],[35.153,31.737],[35.144,31.732],[35.142,31.733],[35.14,31.729],[35.138,31.729],[35.136,31.734],[35.133,31.734],[35.126,31.728],[35.122,31.721],[35.121,31.716],[35.116,31.714],[35.106,31.715],[35.093,31.701],[35.086,31.696],[35.085,31.691],[35.069,31.684],[35.03,31.66],[35.016,31.656],[35.013,31.656],[35.0,31.648],[34.98,31.626],[34.975,31.618],[34.952,31.595],[34.947,31.581],[34.945,31.565],[34.943,31.561],[34.941,31.55],[34.942,31.529],[34.94,31.524],[34.944,31.51],[34.94,31.494],[34.926,31.466],[34.918,31.457],[34.911,31.454],[34.913,31.451],[34.908,31.445],[34.904,31.444],[34.888,31.413],[34.881,31.396],[34.882,31.39],[34.887,31.381],[34.891,31.37],[34.91,31.356],[34.912,31.349],[34.923,31.342],[34.948,31.348],[34.96,31.349],[34.965,31.351],[34.967,31.349],[34.982,31.352],[34.986,31.352],[34.989,31.354],[35.008,31.358],[35.067,31.358],[35.075,31.358],[35.076,31.356],[35.115,31.356],[35.132,31.355],[35.15,31.36],[35.156,31.357],[35.164,31.359],[35.17,31.357],[35.174,31.36],[35.174,31.364],[35.176,31.364],[35.178,31.362],[35.18,31.365],[35.182,31.366],[35.185,31.365],[35.188,31.368],[35.199,31.37],[35.203,31.367],[35.206,31.368],[35.21,31.368],[35.213,31.372],[35.216,31.371],[35.231,31.374],[35.252,31.392],[35.254,31.391],[35.256,31.394],[35.272,31.407],[35.287,31.415],[35.294,31.422],[35.38,31.478],[35.395,31.49],[35.394,31.496],[35.399,31.511],[35.395,31.515],[35.397,31.517],[35.396,31.529],[35.4,31.532],[35.398,31.539],[35.401,31.544],[35.4,31.549],[35.413,31.559],[35.413,31.561],[35.417,31.564],[35.418,31.568],[35.415,31.576],[35.409,31.584],[35.41,31.603],[35.412,31.605],[35.416,31.606],[35.413,31.611],[35.418,31.617],[35.419,31.62],[35.422,31.622],[35.427,31.622],[35.431,31.626],[35.428,31.632],[35.429,31.638],[35.437,31.644],[35.436,31.647],[35.439,31.652],[35.444,31.656],[35.443,31.661],[35.448,31.667],[35.449,31.674],[35.445,31.683],[35.452,31.698],[35.452,31.702],[35.461,31.71],[35.47,31.712],[35.482,31.724],[35.486,31.734],[35.502,31.754],[35.504,31.763],[35.507,31.767],[35.522,31.763],[35.528,31.765],[35.545,31.761],[35.556,31.761],[35.559,31.763],[35.558,31.766],[35.554,31.768],[35.555,31.772],[35.548,31.781],[35.548,31.784],[35.552,31.793],[35.546,31.802],[35.542,31.806],[35.543,31.81],[35.542,31.811],[35.544,31.813],[35.541,31.814],[35.542,31.816],[35.539,31.817],[35.543,31.817],[35.541,31.822],[35.546,31.822],[35.546,31.823],[35.549,31.824],[35.547,31.829],[35.545,31.831],[35.547,31.831],[35.546,31.833],[35.549,31.836],[35.546,31.836],[35.547,31.84],[35.545,31.843],[35.549,31.843],[35.544,31.846],[35.546,31.847],[35.546,31.848],[35.542,31.848],[35.543,31.852],[35.542,31.852],[35.542,31.85],[35.54,31.851],[35.541,31.854],[35.537,31.856],[35.539,31.857],[35.538,31.859],[35.539,31.859],[35.54,31.861],[35.542,31.86],[35.542,31.863],[35.543,31.862],[35.544,31.865],[35.547,31.864],[35.545,31.867],[35.548,31.866],[35.546,31.867],[35.547,31.868],[35.545,31.871],[35.549,31.873],[35.543,31.875],[35.539,31.874],[35.539,31.88],[35.532,31.883],[35.535,31.886],[35.531,31.887],[35.53,31.891],[35.533,31.892],[35.534,31.894],[35.53,31.893],[35.532,31.896],[35.528,31.899],[35.524,31.908],[35.528,31.916],[35.527,31.923],[35.53,31.924],[35.532,31.921],[35.533,31.925],[35.535,31.925],[35.534,31.923],[35.535,31.922],[35.539,31.924],[35.537,31.925],[35.536,31.93],[35.542,31.929],[35.539,31.932],[35.54,31.934],[35.544,31.932],[35.543,31.934],[35.545,31.935],[35.545,31.937],[35.541,31.938],[35.545,31.942],[35.541,31.943],[35.544,31.944],[35.541,31.946],[35.544,31.946],[35.542,31.948],[35.544,31.95],[35.542,31.949],[35.539,31.953],[35.541,31.952],[35.541,31.954],[35.544,31.954],[35.543,31.955],[35.543,31.957],[35.541,31.957],[35.54,31.958],[35.541,31.961],[35.545,31.962],[35.542,31.965],[35.544,31.966],[35.544,31.968],[35.547,31.969],[35.547,31.971],[35.546,31.973],[35.544,31.972],[35.541,31.975],[35.541,31.982],[35.54,31.983],[35.537,31.981],[35.535,31.986],[35.537,31.99],[35.536,31.993],[35.541,31.996],[35.542,31.998],[35.539,31.997],[35.539,31.999],[35.536,31.998],[35.537,32.001],[35.535,31.998],[35.533,32.002],[35.532,31.999],[35.529,32.0],[35.527,31.999],[35.529,32.003],[35.528,32.004],[35.527,32.003],[35.524,32.005],[35.527,32.005],[35.525,32.008],[35.529,32.008],[35.528,32.009],[35.529,32.011],[35.527,32.011],[35.526,32.014],[35.523,32.015],[35.529,32.017],[35.529,32.02],[35.522,32.02],[35.523,32.021],[35.525,32.021],[35.525,32.022],[35.521,32.022],[35.523,32.025],[35.521,32.026],[35.524,32.03],[35.522,32.03],[35.52,32.031],[35.522,32.032],[35.523,32.035],[35.521,32.034],[35.519,32.036],[35.522,32.042],[35.519,32.046],[35.522,32.048],[35.52,32.051],[35.523,32.05],[35.524,32.048],[35.526,32.051],[35.53,32.05],[35.529,32.059],[35.532,32.06],[35.531,32.06],[35.529,32.062],[35.535,32.064],[35.53,32.064],[35.53,32.065],[35.533,32.065],[35.53,32.067],[35.533,32.068],[35.53,32.069],[35.53,32.071],[35.533,32.071],[35.534,32.069],[35.535,32.069],[35.535,32.077],[35.539,32.075],[35.537,32.079],[35.541,32.08],[35.539,32.081],[35.539,32.083],[35.544,32.08],[35.546,32.081],[35.543,32.082],[35.546,32.084],[35.543,32.085],[35.546,32.088],[35.544,32.088],[35.543,32.09],[35.538,32.09],[35.541,32.092],[35.539,32.095],[35.54,32.097],[35.537,32.1],[35.532,32.101],[35.535,32.102],[35.532,32.108],[35.538,32.11],[35.543,32.11],[35.544,32.113],[35.543,32.115],[35.548,32.122],[35.546,32.125],[35.549,32.124],[35.551,32.126],[35.547,32.128],[35.55,32.129],[35.551,32.132],[35.549,32.13],[35.547,32.131],[35.545,32.129],[35.544,32.129],[35.545,32.13],[35.543,32.131],[35.543,32.135],[35.547,32.133],[35.55,32.136],[35.549,32.137],[35.547,32.136],[35.544,32.137],[35.543,32.141],[35.547,32.141],[35.544,32.142],[35.547,32.143],[35.549,32.142],[35.551,32.145],[35.555,32.143],[35.555,32.146],[35.558,32.144],[35.558,32.148],[35.562,32.153],[35.559,32.152],[35.556,32.155],[35.553,32.153],[35.552,32.156],[35.554,32.157],[35.556,32.156],[35.556,32.159],[35.554,32.16],[35.551,32.159],[35.549,32.163],[35.552,32.164],[35.553,32.161],[35.558,32.166],[35.556,32.167],[35.553,32.165],[35.552,32.167],[35.555,32.17],[35.551,32.172],[35.554,32.173],[35.556,32.17],[35.559,32.17],[35.558,32.174],[35.553,32.175],[35.558,32.176],[35.56,32.175],[35.562,32.178],[35.56,32.179],[35.558,32.184],[35.561,32.184],[35.561,32.187],[35.564,32.189],[35.569,32.189],[35.569,32.191],[35.573,32.193],[35.57,32.196],[35.569,32.2],[35.565,32.197],[35.562,32.198],[35.566,32.204],[35.563,32.206],[35.564,32.209],[35.567,32.207],[35.57,32.21],[35.573,32.209],[35.571,32.215],[35.568,32.214],[35.565,32.217],[35.568,32.219],[35.572,32.218],[35.573,32.219],[35.572,32.221],[35.568,32.221],[35.57,32.23],[35.567,32.231],[35.567,32.229],[35.564,32.228],[35.562,32.234],[35.559,32.235],[35.558,32.238],[35.564,32.237],[35.563,32.242],[35.568,32.238],[35.569,32.239],[35.567,32.241],[35.569,32.242],[35.57,32.242],[35.571,32.244],[35.569,32.245],[35.567,32.25],[35.563,32.251],[35.565,32.262],[35.56,32.264],[35.558,32.272],[35.566,32.276],[35.567,32.286],[35.562,32.295],[35.555,32.299],[35.56,32.303],[35.559,32.303],[35.56,32.305],[35.564,32.31],[35.56,32.318],[35.553,32.322],[35.555,32.326],[35.555,32.329],[35.557,32.332],[35.554,32.344],[35.559,32.348],[35.555,32.355],[35.557,32.357],[35.554,32.359],[35.554,32.364],[35.553,32.367],[35.558,32.365],[35.558,32.361],[35.56,32.36],[35.564,32.369],[35.564,32.374],[35.56,32.38],[35.563,32.385],[35.554,32.389],[35.541,32.388],[35.53,32.393],[35.495,32.401],[35.48,32.41],[35.453,32.413],[35.448,32.411],[35.445,32.411],[35.444,32.408],[35.441,32.406],[35.432,32.408],[35.419,32.417],[35.418,32.421],[35.419,32.422],[35.416,32.425],[35.417,32.426],[35.415,32.427],[35.412,32.436],[35.417,32.457],[35.421,32.459],[35.416,32.47],[35.409,32.477],[35.407,32.483],[35.408,32.489],[35.406,32.491],[35.406,32.493],[35.403,32.502],[35.385,32.505],[35.38,32.51],[35.366,32.517],[35.344,32.519],[35.333,32.515],[35.306,32.51],[35.285,32.51],[35.276,32.505],[35.276,32.514],[35.252,32.523],[35.237,32.536],[35.232,32.543]]],"S":[[[34.681,31.883],[34.665,31.855],[34.643,31.809],[34.617,31.766],[34.58,31.709],[34.54,31.654],[34.503,31.611],[34.492,31.595],[34.569,31.54],[34.567,31.532],[34.556,31.52],[34.536,31.505],[34.506,31.492],[34.496,31.485],[34.443,31.442],[34.427,31.427],[34.385,31.392],[34.38,31.383],[34.37,31.372],[34.364,31.362],[34.367,31.335],[34.371,31.316],[34.371,31.299],[34.369,31.294],[34.368,31.292],[34.351,31.283],[34.335,31.264],[34.33,31.26],[34.313,31.249],[34.295,31.243],[34.281,31.23],[34.266,31.22],[34.349,30.988],[34.398,30.859],[34.487,30.697],[34.498,30.667],[34.512,30.618],[34.515,30.597],[34.513,30.554],[34.513,30.534],[34.519,30.524],[34.53,30.512],[34.538,30.505],[34.542,30.504],[34.551,30.488],[34.551,30.467],[34.549,30.459],[34.541,30.444],[34.537,30.425],[34.541,30.414],[34.556,30.399],[34.605,30.371],[34.612,30.361],[34.708,30.104],[34.727,30.063],[34.756,29.99],[34.767,29.957],[34.82,29.814],[34.824,29.807],[34.838,29.776],[34.845,29.754],[34.849,29.744],[34.849,29.717],[34.853,29.703],[34.854,29.686],[34.87,29.656],[34.874,29.643],[34.875,29.619],[34.865,29.6],[34.868,29.58],[34.874,29.569],[34.874,29.544],[34.897,29.505],[34.901,29.5],[34.904,29.493],[34.911,29.496],[34.916,29.502],[34.928,29.52],[34.936,29.527],[34.953,29.548],[34.961,29.549],[34.977,29.543],[34.975,29.557],[34.977,29.579],[34.985,29.598],[34.996,29.612],[35.001,29.625],[35.01,29.636],[35.021,29.656],[35.023,29.667],[35.014,29.69],[35.014,29.699],[35.019,29.723],[35.022,29.733],[35.03,29.745],[35.047,29.792],[35.061,29.821],[35.074,29.842],[35.083,29.872],[35.079,29.88],[35.075,29.892],[35.075,29.902],[35.079,29.915],[35.077,29.932],[35.073,29.941],[35.073,29.947],[35.081,29.957],[35.09,29.967],[35.101,30.002],[35.104,30.029],[35.106,30.035],[35.117,30.05],[35.14,30.069],[35.159,30.091],[35.169,30.118],[35.175,30.128],[35.172,30.145],[35.163,30.174],[35.158,30.202],[35.15,30.222],[35.143,30.23],[35.142,30.236],[35.152,30.254],[35.163,30.285],[35.165,30.293],[35.161,30.301],[35.162,30.304],[35.192,30.346],[35.189,30.355],[35.184,30.364],[35.182,30.382],[35.164,30.403],[35.16,30.411],[35.157,30.425],[35.159,30.434],[35.162,30.441],[35.175,30.457],[35.187,30.485],[35.189,30.511],[35.197,30.536],[35.202,30.541],[35.204,30.548],[35.208,30.579],[35.21,30.586],[35.212,30.591],[35.224,30.605],[35.228,30.617],[35.251,30.646],[35.267,30.676],[35.277,30.684],[35.277,30.69],[35.281,30.699],[35.292,30.715],[35.296,30.725],[35.299,30.738],[35.3,30.772],[35.303,30.781],[35.315,30.798],[35.335,30.814],[35.342,30.823],[35.336,30.84],[35.335,30.847],[35.342,30.873],[35.358,30.902],[35.372,30.921],[35.386,30.926],[35.398,30.928],[35.409,30.934],[35.415,30.945],[35.418,30.955],[35.419,31.004],[35.423,31.026],[35.427,31.043],[35.447,31.072],[35.459,31.118],[35.459,31.139],[35.455,31.153],[35.449,31.167],[35.404,31.224],[35.4,31.238],[35.4,31.258],[35.402,31.269],[35.417,31.301],[35.426,31.315],[35.44,31.332],[35.449,31.345],[35.466,31.381],[35.473,31.409],[35.476,31.457],[35.475,31.494],[35.469,31.496],[35.455,31.497],[35.405,31.496],[35.399,31.493],[35.374,31.472],[35.284,31.408],[35.235,31.371],[35.232,31.37],[35.201,31.368],[35.192,31.363],[35.147,31.357],[35.13,31.351],[35.04,31.352],[35.012,31.356],[34.986,31.349],[34.952,31.346],[34.931,31.34],[34.922,31.341],[34.915,31.345],[34.907,31.356],[34.896,31.366],[34.881,31.393],[34.904,31.435],[34.918,31.45],[34.928,31.464],[34.942,31.49],[34.945,31.505],[34.941,31.525],[34.95,31.582],[34.962,31.601],[34.958,31.603],[34.95,31.611],[34.934,31.613],[34.929,31.615],[34.912,31.629],[34.903,31.639],[34.873,31.654],[34.873,31.663],[34.868,31.684],[34.871,31.686],[34.87,31.694],[34.873,31.713],[34.867,31.73],[34.868,31.733],[34.873,31.738],[34.874,31.742],[34.87,31.747],[34.862,31.75],[34.845,31.754],[34.843,31.765],[34.838,31.772],[34.836,31.78],[34.829,31.788],[34.805,31.768],[34.8,31.756],[34.797,31.755],[34.789,31.761],[34.785,31.766],[34.779,31.778],[34.776,31.788],[34.772,31.793],[34.768,31.79],[34.764,31.782],[34.762,31.783],[34.762,31.79],[34.766,31.801],[34.765,31.804],[34.757,31.808],[34.744,31.811],[34.739,31.815],[34.733,31.806],[34.729,31.804],[34.726,31.804],[34.716,31.808],[34.711,31.807],[34.71,31.804],[34.721,31.792],[34.728,31.789],[34.732,31.785],[34.729,31.779],[34.725,31.777],[34.719,31.777],[34.71,31.77],[34.705,31.768],[34.688,31.781],[34.68,31.778],[34.675,31.779],[34.677,31.783],[34.692,31.798],[34.695,31.808],[34.68,31.818],[34.674,31.823],[34.674,31.826],[34.697,31.827],[34.706,31.823],[34.712,31.823],[34.72,31.834],[34.72,31.838],[34.716,31.841],[34.715,31.846],[34.721,31.851],[34.72,31.853],[34.72,31.856],[34.727,31.863],[34.727,31.868],[34.723,31.871],[34.706,31.877],[34.681,31.883]]],"M":[[[34.829,31.788],[34.838,31.795],[34.866,31.802],[34.876,31.807],[34.913,31.808],[34.919,31.814],[34.915,31.815],[34.914,31.82],[34.915,31.828],[34.926,31.837],[34.935,31.838],[34.95,31.846],[34.992,31.847],[35.007,31.851],[35.031,31.852],[35.039,31.856],[35.043,31.862],[35.044,31.888],[35.04,31.91],[35.038,31.915],[35.031,31.92],[35.014,31.924],[35.008,31.928],[35.006,31.937],[35.009,31.941],[35.009,31.944],[35.004,31.95],[34.998,31.953],[34.989,31.961],[34.989,31.965],[34.995,31.968],[35.0,31.976],[35.002,31.987],[35.001,31.999],[35.006,32.015],[35.007,32.031],[34.994,32.073],[34.987,32.089],[34.989,32.096],[34.995,32.103],[34.996,32.109],[34.994,32.114],[34.99,32.116],[34.988,32.12],[34.988,32.126],[34.991,32.134],[34.991,32.138],[34.989,32.144],[34.982,32.147],[34.978,32.159],[34.966,32.17],[34.96,32.183],[34.969,32.197],[34.979,32.198],[34.984,32.2],[35.007,32.219],[35.022,32.236],[35.034,32.259],[35.034,32.267],[35.029,32.272],[35.02,32.278],[35.013,32.28],[35.012,32.281],[35.015,32.302],[35.02,32.312],[35.023,32.333],[35.027,32.338],[35.044,32.344],[35.047,32.348],[35.049,32.354],[35.055,32.361],[35.056,32.367],[35.052,32.372],[35.041,32.374],[35.035,32.37],[35.025,32.371],[35.012,32.377],[34.99,32.395],[34.979,32.401],[34.964,32.405],[34.925,32.411],[34.92,32.401],[34.876,32.409],[34.871,32.411],[34.866,32.373],[34.853,32.327],[34.826,32.238],[34.812,32.199],[34.824,32.193],[34.835,32.191],[34.841,32.185],[34.853,32.18],[34.867,32.168],[34.867,32.159],[34.864,32.155],[34.858,32.15],[34.856,32.143],[34.867,32.136],[34.869,32.123],[34.867,32.114],[34.861,32.111],[34.857,32.111],[34.849,32.095],[34.847,32.089],[34.849,32.072],[34.853,32.066],[34.868,32.066],[34.871,32.063],[34.873,32.056],[34.872,32.036],[34.877,32.021],[34.877,32.019],[34.871,32.015],[34.863,32.013],[34.856,32.013],[34.84,32.022],[34.831,32.023],[34.81,31.997],[34.803,31.992],[34.791,31.988],[34.755,31.995],[34.737,32.003],[34.73,31.991],[34.713,31.945],[34.681,31.883],[34.706,31.877],[34.723,31.871],[34.727,31.868],[34.727,31.863],[34.72,31.856],[34.72,31.853],[34.721,31.851],[34.715,31.846],[34.716,31.841],[34.72,31.838],[34.72,31.834],[34.712,31.823],[34.706,31.823],[34.697,31.827],[34.674,31.826],[34.674,31.823],[34.68,31.818],[34.695,31.808],[34.692,31.798],[34.677,31.783],[34.675,31.779],[34.68,31.778],[34.688,31.781],[34.705,31.768],[34.71,31.77],[34.719,31.777],[34.725,31.777],[34.729,31.779],[34.732,31.785],[34.728,31.789],[34.721,31.792],[34.71,31.804],[34.711,31.807],[34.716,31.808],[34.726,31.804],[34.729,31.804],[34.733,31.806],[34.739,31.815],[34.744,31.811],[34.757,31.808],[34.765,31.804],[34.766,31.801],[34.762,31.79],[34.762,31.783],[34.764,31.782],[34.768,31.79],[34.772,31.793],[34.776,31.788],[34.779,31.778],[34.785,31.766],[34.789,31.761],[34.797,31.755],[34.8,31.756],[34.805,31.768],[34.829,31.788]]],"J":[[[34.962,31.601],[34.98,31.615],[34.993,31.634],[35.004,31.644],[35.013,31.649],[35.026,31.652],[35.067,31.675],[35.095,31.698],[35.109,31.714],[35.112,31.715],[35.12,31.715],[35.127,31.721],[35.153,31.732],[35.16,31.737],[35.164,31.739],[35.177,31.74],[35.192,31.748],[35.198,31.749],[35.213,31.746],[35.22,31.731],[35.225,31.731],[35.228,31.735],[35.23,31.767],[35.23,31.771],[35.227,31.776],[35.23,31.786],[35.227,31.796],[35.221,31.802],[35.216,31.805],[35.203,31.806],[35.174,31.802],[35.148,31.809],[35.108,31.829],[35.099,31.832],[35.085,31.851],[35.07,31.854],[35.057,31.853],[35.05,31.848],[35.034,31.828],[35.027,31.825],[35.016,31.824],[34.99,31.825],[34.983,31.829],[34.981,31.834],[34.994,31.847],[34.992,31.847],[34.95,31.846],[34.935,31.838],[34.926,31.837],[34.915,31.828],[34.914,31.82],[34.915,31.815],[34.919,31.814],[34.913,31.808],[34.876,31.807],[34.866,31.802],[34.838,31.795],[34.829,31.788],[34.836,31.78],[34.838,31.772],[34.843,31.765],[34.845,31.754],[34.862,31.75],[34.87,31.747],[34.874,31.742],[34.873,31.738],[34.868,31.733],[34.867,31.73],[34.873,31.713],[34.87,31.694],[34.871,31.686],[34.868,31.684],[34.873,31.663],[34.873,31.654],[34.903,31.639],[34.912,31.629],[34.929,31.615],[34.934,31.613],[34.95,31.611],[34.958,31.603],[34.962,31.601]]],"T":[[[34.812,32.199],[34.774,32.094],[34.741,32.016],[34.737,32.003],[34.755,31.995],[34.791,31.988],[34.803,31.992],[34.81,31.997],[34.831,32.023],[34.84,32.022],[34.856,32.013],[34.863,32.013],[34.871,32.015],[34.877,32.019],[34.877,32.021],[34.872,32.036],[34.873,32.056],[34.871,32.063],[34.868,32.066],[34.853,32.066],[34.849,32.072],[34.847,32.089],[34.849,32.095],[34.857,32.111],[34.861,32.111],[34.867,32.114],[34.869,32.123],[34.867,32.136],[34.856,32.143],[34.858,32.15],[34.864,32.155],[34.867,32.159],[34.867,32.168],[34.853,32.18],[34.841,32.185],[34.835,32.191],[34.824,32.193],[34.812,32.199]]],"H":[[[35.041,32.374],[35.047,32.374],[35.05,32.385],[35.058,32.394],[35.063,32.424],[35.072,32.443],[35.083,32.458],[35.093,32.466],[35.116,32.473],[35.133,32.481],[35.168,32.506],[35.18,32.517],[35.2,32.53],[35.212,32.542],[35.198,32.55],[35.188,32.552],[35.181,32.56],[35.179,32.565],[35.175,32.564],[35.164,32.552],[35.143,32.534],[35.138,32.532],[35.117,32.53],[35.092,32.53],[35.087,32.532],[35.086,32.539],[35.082,32.542],[35.076,32.543],[35.062,32.553],[35.057,32.555],[35.044,32.556],[35.034,32.559],[35.033,32.561],[35.034,32.565],[35.049,32.568],[35.054,32.572],[35.054,32.574],[35.046,32.577],[35.044,32.584],[35.034,32.59],[35.03,32.597],[35.039,32.603],[35.054,32.607],[35.058,32.61],[35.061,32.62],[35.061,32.632],[35.063,32.637],[35.068,32.639],[35.087,32.637],[35.092,32.64],[35.094,32.644],[35.09,32.65],[35.091,32.655],[35.106,32.658],[35.112,32.664],[35.124,32.672],[35.125,32.679],[35.114,32.686],[35.113,32.699],[35.116,32.701],[35.128,32.7],[35.131,32.701],[35.135,32.704],[35.141,32.717],[35.155,32.728],[35.155,32.733],[35.15,32.739],[35.159,32.752],[35.16,32.756],[35.157,32.765],[35.163,32.77],[35.165,32.774],[35.164,32.776],[35.157,32.78],[35.154,32.784],[35.153,32.791],[35.142,32.8],[35.142,32.803],[35.147,32.809],[35.151,32.822],[35.132,32.827],[35.12,32.828],[35.111,32.832],[35.102,32.838],[35.104,32.853],[35.108,32.861],[35.108,32.868],[35.091,32.885],[35.08,32.888],[35.08,32.876],[35.076,32.866],[35.057,32.834],[35.046,32.82],[35.031,32.814],[35.025,32.813],[35.014,32.818],[35.0,32.828],[34.984,32.834],[34.967,32.828],[34.96,32.82],[34.959,32.795],[34.954,32.748],[34.94,32.682],[34.926,32.625],[34.921,32.583],[34.909,32.545],[34.901,32.506],[34.894,32.489],[34.871,32.411],[34.876,32.409],[34.92,32.401],[34.925,32.411],[34.964,32.405],[34.979,32.401],[34.99,32.395],[35.012,32.377],[35.025,32.371],[35.035,32.37],[35.041,32.374]]],"N":[[[35.212,32.542],[35.225,32.553],[35.235,32.537],[35.253,32.523],[35.293,32.509],[35.319,32.509],[35.341,32.519],[35.348,32.519],[35.372,32.515],[35.383,32.506],[35.396,32.502],[35.403,32.499],[35.407,32.494],[35.41,32.481],[35.421,32.465],[35.423,32.461],[35.423,32.454],[35.414,32.438],[35.415,32.433],[35.424,32.423],[35.427,32.416],[35.438,32.405],[35.449,32.408],[35.456,32.412],[35.47,32.412],[35.535,32.387],[35.542,32.387],[35.555,32.389],[35.553,32.395],[35.558,32.4],[35.56,32.406],[35.557,32.417],[35.557,32.422],[35.571,32.448],[35.573,32.457],[35.573,32.459],[35.568,32.462],[35.566,32.466],[35.566,32.471],[35.571,32.479],[35.58,32.486],[35.579,32.492],[35.566,32.501],[35.564,32.51],[35.559,32.516],[35.56,32.519],[35.567,32.524],[35.567,32.528],[35.563,32.535],[35.565,32.538],[35.574,32.545],[35.577,32.55],[35.577,32.558],[35.573,32.563],[35.58,32.575],[35.577,32.586],[35.579,32.596],[35.578,32.598],[35.569,32.6],[35.567,32.602],[35.573,32.61],[35.572,32.614],[35.564,32.625],[35.564,32.627],[35.57,32.635],[35.591,32.645],[35.595,32.652],[35.598,32.653],[35.605,32.653],[35.607,32.657],[35.6,32.667],[35.601,32.669],[35.607,32.672],[35.611,32.677],[35.627,32.679],[35.636,32.685],[35.638,32.701],[35.651,32.716],[35.66,32.76],[35.664,32.77],[35.664,32.776],[35.656,32.789],[35.653,32.806],[35.646,32.816],[35.646,32.823],[35.643,32.834],[35.649,32.839],[35.649,32.852],[35.643,32.861],[35.642,32.868],[35.634,32.879],[35.627,32.886],[35.612,32.896],[35.617,32.904],[35.627,32.91],[35.626,32.927],[35.635,32.985],[35.632,33.013],[35.635,33.026],[35.648,33.061],[35.653,33.098],[35.654,33.125],[35.664,33.138],[35.67,33.152],[35.666,33.19],[35.668,33.21],[35.666,33.224],[35.682,33.24],[35.684,33.245],[35.683,33.247],[35.668,33.25],[35.648,33.251],[35.636,33.244],[35.628,33.242],[35.621,33.244],[35.603,33.252],[35.595,33.257],[35.585,33.27],[35.584,33.279],[35.582,33.283],[35.569,33.29],[35.564,33.288],[35.562,33.272],[35.548,33.249],[35.544,33.236],[35.539,33.234],[35.538,33.229],[35.537,33.21],[35.542,33.2],[35.542,33.193],[35.529,33.149],[35.529,33.142],[35.534,33.135],[35.533,33.131],[35.53,33.127],[35.52,33.119],[35.504,33.115],[35.502,33.111],[35.503,33.092],[35.453,33.091],[35.439,33.078],[35.434,33.068],[35.424,33.063],[35.392,33.062],[35.376,33.054],[35.371,33.053],[35.357,33.058],[35.343,33.067],[35.334,33.076],[35.328,33.08],[35.324,33.085],[35.323,33.09],[35.325,33.095],[35.325,33.1],[35.319,33.104],[35.315,33.103],[35.31,33.1],[35.307,33.1],[35.295,33.106],[35.284,33.102],[35.272,33.1],[35.263,33.096],[35.248,33.094],[35.241,33.091],[35.223,33.099],[35.215,33.099],[35.201,33.088],[35.194,33.088],[35.179,33.093],[35.172,33.092],[35.166,33.088],[35.163,33.088],[35.152,33.092],[35.112,33.094],[35.105,33.093],[35.107,33.08],[35.107,33.055],[35.091,33.007],[35.081,32.963],[35.069,32.923],[35.075,32.922],[35.079,32.92],[35.084,32.912],[35.08,32.888],[35.091,32.885],[35.108,32.868],[35.108,32.861],[35.104,32.853],[35.102,32.838],[35.111,32.832],[35.12,32.828],[35.132,32.827],[35.151,32.822],[35.147,32.809],[35.142,32.803],[35.142,32.8],[35.153,32.791],[35.154,32.784],[35.157,32.78],[35.164,32.776],[35.165,32.774],[35.163,32.77],[35.157,32.765],[35.16,32.756],[35.159,32.752],[35.15,32.739],[35.155,32.733],[35.155,32.728],[35.141,32.717],[35.135,32.704],[35.131,32.701],[35.128,32.7],[35.116,32.701],[35.113,32.699],[35.114,32.686],[35.125,32.679],[35.124,32.672],[35.112,32.664],[35.106,32.658],[35.091,32.655],[35.09,32.65],[35.094,32.644],[35.092,32.64],[35.087,32.637],[35.068,32.639],[35.063,32.637],[35.061,32.632],[35.061,32.62],[35.058,32.61],[35.054,32.607],[35.039,32.603],[35.03,32.597],[35.034,32.59],[35.044,32.584],[35.046,32.577],[35.054,32.574],[35.054,32.572],[35.049,32.568],[35.034,32.565],[35.033,32.561],[35.034,32.559],[35.044,32.556],[35.057,32.555],[35.062,32.553],[35.076,32.543],[35.082,32.542],[35.086,32.539],[35.087,32.532],[35.092,32.53],[35.117,32.53],[35.138,32.532],[35.143,32.534],[35.164,32.552],[35.175,32.564],[35.179,32.565],[35.181,32.56],[35.188,32.552],[35.198,32.55],[35.212,32.542]]]};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=new Intl.NumberFormat('he-IL');const f0=v=>v==null?'—':nf.format(Math.round(v));
+const f1=v=>(Math.round(v*10)/10).toLocaleString('he-IL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pc=v=>f1(v*100)+'%';const sum=a=>a.reduce((x,y)=>x+(y||0),0);
+const SC=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)','var(--s7)','var(--s8)','var(--s9)','var(--s10)'];
+const PIEC=['var(--s6)','var(--s1)','var(--s2)','var(--s4)','var(--s5)','var(--s3)','var(--s7)','var(--s10)','var(--s8)'];
+const CC={'סין':'var(--s4)','ד. קוריאה':'var(--s1)','יפן':'var(--s6)','טורקיה':'var(--s7)',"צ'כיה":'var(--s5)','סלובקיה':'var(--s8)','צרפת':'var(--s2)','ספרד':'var(--s3)','גרמניה':'var(--s10)','תאילנד':'var(--s9)','בריטניה':'#7a5af8','הונגריה':'#8d6e63','ארה"ב':'#f5f5f5','הודו':'#a5d6a7'};
+const LAST=Y.length-1, YL=Y.map(y=>y==='2026'?'2026*':y);
+/* shared tooltip */
+const TIP=document.createElement('div');TIP.className='tip';TIP.hidden=true;document.body.appendChild(TIP);
+const tipShow=(e,html)=>{TIP.innerHTML=html;TIP.hidden=false;const w=TIP.offsetWidth,h=TIP.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-6)x=e.clientX-w-14;if(y+h>innerHeight-6)y=e.clientY-h-14;TIP.style.left=Math.max(6,x)+'px';TIP.style.top=Math.max(6,y)+'px'};
+const tipHide=()=>TIP.hidden=true;
+/* donut: SVG geometry only, every label is HTML */
+function donut(items,tot,sel){let a=0;const r=46,cx=50,cy=50;return `<svg viewBox="0 0 100 100" class="pie" role="img" aria-label="עוגת נתחים">${items.map(it=>{const f=it[1]/tot;if(f<=0)return'';const a0=a,a1=a+f*2*Math.PI;a=a1;const L=a1-a0>Math.PI?1:0,p=t=>[cx+r*Math.sin(t),cy-r*Math.cos(t)];const[s,e]=[p(a0),p(Math.min(a1,a0+2*Math.PI-1e-4))];return `<path d="M${cx} ${cy}L${s[0].toFixed(2)} ${s[1].toFixed(2)}A${r} ${r} 0 ${L} 1 ${e[0].toFixed(2)} ${e[1].toFixed(2)}Z" style="fill:${it[2]}${sel&&sel.size&&!sel.has(it[0])?';opacity:.15':''}" data-t="${esc(it[0])}" data-v="${it[1]}"/>`}).join('')}<circle cx="50" cy="50" r="25" class="hole"/></svg>`}
+/* share table (no bars): donut + table label | value | % with total; headers sort both ways */
+function barList(host,items,o={}){const items0=items;
+  if(o.pie&&!o.keepColor){const rk=items.map((x,i)=>[i,x[1]]).sort((p,q)=>q[1]-p[1]).map(p=>p[0]);const col={};rk.forEach((ix,r)=>col[ix]=r<9?PIEC[r]:'var(--s9)');items=items.map((x,i)=>[x[0],x[1],col[i],x[3]])}
+  const shown=sum(items.map(x=>x[1]));const tot=o.total!=null?o.total:shown;const fmt=o.fmt||f0;const np=!!o.nopct;
+  let it=items.slice();if(!o.keep)it.sort((a,b)=>b[1]-a[1]);
+  const sel=host._sel||(host._sel=new Set());
+  let pieH='';if(o.pie){const pi=items.slice().sort((a,b)=>b[1]-a[1]);let top=pi.slice(0,9);const rest=tot-sum(top.map(x=>x[1]));if(rest>tot*0.004)top=top.concat([['אחרים',rest,'var(--s9)']]);pieH=`<div class="pwrap">${donut(top,tot,sel)}<div class="plg flt">${top.map(x=>`<button type="button" class="lgb" data-f="${esc(x[0])}" aria-pressed="${!sel.size||sel.has(x[0])}"><i style="background:${x[2]}"></i>${esc(x[0])} <b>${pc(x[1]/tot)}</b></button>`).join('')}${sel.size?'<button type="button" class="lgb rst" data-f="*">הצג הכול</button>':''}<span class="lgh">לחיצה על צבע מסננת · Ctrl/⌘ מוסיף</span></div></div>`}
+  else if(items.some(x=>x[2])&&!o.nofilter){const cs=[...new Map(items.filter(x=>x[2]).map(x=>[x[2],x])).values()];}
+  const part=o.total!=null&&Math.abs(tot-shown)>1;
+  const lgH=o.legend?`<div class="plg" style="margin-bottom:8px">${o.legend.map(c=>`<span><i style="background:${c[1]}"></i>${esc(c[0])}</span>`).join('')}</div>`:'';
+  host.innerHTML=pieH+lgH+`<div class="scroll stw"><table class="sortable st2"><thead><tr><th>${o.lbl||'פריט'}</th><th class="num">${o.unit||'כמות'}</th>${np?'':'<th class="num">% מהסה"כ</th>'}</tr></thead><tbody>${it.filter(x=>!sel.size||sel.has(x[0])||(sel.has('אחרים')&&!items.slice().sort((p,q)=>q[1]-p[1]).slice(0,9).some(t=>t[0]===x[0]))).map(x=>`<tr data-t="${esc(x[0])}" data-v="${x[1]}"><td>${x[2]?`<i class="cdot" style="background:${x[2]}"></i>`:''}${esc(x[0])}</td><td class="num">${fmt(x[1])}</td>${np?'':`<td class="num">${pc(x[1]/tot)}</td>`}</tr>`).join('')}</tbody><tfoot>${sel.size?(()=>{const sv=sum(items.filter(x=>sel.has(x[0])).map(x=>x[1]))+(sel.has('אחרים')?Math.max(0,tot-sum(items.slice().sort((p,q)=>q[1]-p[1]).slice(0,9).map(x=>x[1]))):0);return `<tr class="selr"><td>נבחרו</td><td class="num">${fmt(sv)}</td>${np?'':`<td class="num">${pc(sv/tot)}</td>`}</tr>`})():''}<tr class="tot"><td>${o.totLabel||'סה"כ'}${(o.totNote||part)?`<div class="tn">${o.totNote||'כולל פריטים שאינם ברשימה'}</div>`:''}</td><td class="num">${o.totFmt?o.totFmt(tot):fmt(tot)}</td>${np?'':`<td class="num">${part?pc(shown/tot)+' מוצג':'100%'}</td>`}</tr></tfoot></table></div>`;
+  host.querySelectorAll('tbody tr,.pie path').forEach(r=>{r.onmousemove=e=>tipShow(e,`<b>${r.dataset.t}</b><br>${fmt(+r.dataset.v)}${np?'':' · '+pc(+r.dataset.v/tot)}<br><span class="na">סה"כ: ${o.totFmt?o.totFmt(tot):fmt(tot)}</span>`);r.onmouseleave=tipHide});
+  host.querySelectorAll('.pie path').forEach(p=>p.addEventListener('click',e=>{const f=p.dataset.t;if(sel.size===1&&sel.has(f))sel.clear();else{if(!(e.ctrlKey||e.metaKey))sel.clear();sel.add(f)}barList(host,items0,o)}));
+  host.querySelectorAll('.plg.flt .lgb').forEach(b=>b.onclick=e=>{const f=b.dataset.f;if(f==='*')sel.clear();else if(e.ctrlKey||e.metaKey){sel.has(f)?sel.delete(f):sel.add(f)}else if(sel.size===1&&sel.has(f))sel.clear();else{sel.clear();sel.add(f)}barList(host,items0,o)});
+  sortable(host);
+}
+/* regression for trend lines */
+const reg=ys=>{const p=ys.map((y,i)=>[i,y]).filter(q=>q[1]!=null);const n=p.length;if(n<3)return null;const mx=sum(p.map(q=>q[0]))/n,my=sum(p.map(q=>q[1]))/n;let a=0,b=0,c=0;p.forEach(([x,y])=>{a+=(x-mx)*(y-my);b+=(x-mx)**2;c+=(y-my)**2});const s=a/b;const f=i=>my+s*(i-mx);f.slope=s;f.r2=c?a*a/(b*c):0;f.x0=p[0][0];f.x1=p[n-1][0];return f};
+const nice=(lo,hi,n=5)=>{const span=hi-lo||1;const raw=span/n;const mag=Math.pow(10,Math.floor(Math.log10(raw)));const st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>span/k<=n)||10*mag;const a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st;const t=[];for(let v=a;v<=b+st/2;v+=st)t.push(+v.toFixed(10));return t};
+/* one chart engine, as in the real-estate dashboard: time runs left to right; lines, stacked areas or 100% areas;
+   legend isolates (Ctrl adds), hover shows every value and the total, trend toggle with slope, numbers + % table below */
+function chart(host,labels,series,o={}){
+  const act=new Set(series.map((_,k)=>k));let trOn=o.trend!==false&&!!(o.trendOn??!o.pct);
+  const draw=()=>{const S=series.map((s,k)=>({n:s[0],d:s[1],c:s[2]||SC[k],k})).filter(s=>act.has(s.k));const n=labels.length;
+   const allT=labels.map((_,i)=>sum(series.map(s=>s[1][i])));const tots=labels.map((_,i)=>sum(S.map(s=>s.d[i])));
+   const stack=o.stack||o.pct;const V=(s,i)=>s.d[i]==null?null:(o.pct?(allT[i]?s.d[i]/allT[i]*100:0):s.d[i]);
+   let lo=Infinity,hi=-Infinity;if(stack){lo=0;hi=Math.max(...labels.map((_,i)=>sum(S.map(s=>V(s,i)))),1e-9)}else S.forEach(s=>s.d.forEach((v,i)=>{if(v==null)return;lo=Math.min(lo,v);hi=Math.max(hi,v)}));
+   if(o.min!=null)lo=o.min;else if(lo>0)lo=0;const T=o.pct?[0,25,50,75,100]:nice(lo,hi*1.04);lo=T[0];hi=T[T.length-1];
+   const W=1000,H=300,X=i=>n<2?W/2:i/(n-1)*W,Yv=v=>H-(v-lo)/(hi-lo)*H;
+   let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${T.map(t=>`<line class="${t===0?'zl':'gl'}" x1="0" x2="${W}" y1="${Yv(t)}" y2="${Yv(t)}"/>`).join('')}`;
+   if(stack&&S.length>1){const acc=labels.map(()=>0);S.forEach(s=>{const b=acc.slice();labels.forEach((_,i)=>acc[i]+=V(s,i)||0);const d='M'+labels.map((_,i)=>X(i).toFixed(1)+','+Yv(acc[i]).toFixed(1)).join('L')+'L'+labels.map((_,i)=>i).reverse().map(i=>X(i).toFixed(1)+','+Yv(b[i]).toFixed(1)).join('L')+'Z';svg+=`<path class="ar" d="${d}" fill="${s.c}"/>`});}
+   else S.forEach(s=>{let d='',pen=false;labels.forEach((_,i)=>{const v=V(s,i);if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Yv(v).toFixed(1);pen=true});if(S.length===1&&!o.noarea)svg+=`<path class="ar sg" d="${d}L${X(n-1)},${Yv(Math.max(lo,0))}L${X(0)},${Yv(Math.max(lo,0))}Z" fill="${s.c}"/>`;svg+=`<path class="ln" d="${d}" stroke="${s.c}"/>`});
+   let trTxt='';if(trOn){const ser=stack&&S.length>1?[{n:'סה"כ',c:'var(--ink)',vals:labels.map((_,i)=>sum(S.map(s=>V(s,i))))}]:S.map(s=>({n:s.n,c:s.c,vals:labels.map((_,i)=>V(s,i))}));const parts=[];
+     ser.forEach(q=>{const f=reg(q.vals.map((v,i)=>o.partial&&i===n-1?null:v));if(!f)return;svg+=`<path class="ln dash" d="M${X(f.x0)},${Yv(f(f.x0))}L${X(f.x1)},${Yv(f(f.x1))}" stroke="${q.c}"/>`;parts.push(`${esc(q.n)} ${f.slope>=0?'+':'−'}${(o.tf||f0)(Math.abs(f.slope))}${o.pct?' נ"א':''} ל${o.step||'שנה'} · R² ${f.r2.toFixed(2)}`)});trTxt=parts.slice(0,3).join(' · ')}
+   svg+='</svg>';
+   const step=Math.max(1,Math.ceil(n/(o.maxTicks||12)));const yf=o.pct?(v=>f0(v)+'%'):(o.yf||f0);
+   host.className='lc'+(o.tall?' tall':'');
+   host.innerHTML=svg+T.map(t=>`<div class="yt" style="top:calc((100% - 22px) * ${(Yv(t)/H).toFixed(4)})">${esc(yf(t))}</div>`).join('')+labels.map((l,i)=>i%step&&i!==n-1?'':`<div class="xt" style="left:calc(48px + (100% - 48px) * ${(X(i)/W).toFixed(4)})">${esc(o.xf?o.xf(l):l)}</div>`).join('')+'<div class="hl"></div>';
+   let lg=host.nextElementSibling;if(!lg||!lg.classList.contains('lg2')){lg=document.createElement('div');lg.className='lg2';host.after(lg)}
+   lg.innerHTML=(series.length>1?series.map((s,k)=>`<button type="button" class="lgb" aria-pressed="${act.has(k)}" data-k="${k}"><i style="background:${s[2]||SC[k]}"></i>${esc(s[0])}</button>`).join('')+(act.size<series.length?'<button type="button" class="lgb rst" data-k="all">הצג הכול</button>':'')+'<span class="lgh">לחיצה מציגה רק את הסדרה · Ctrl/⌘ מוסיף</span>':'')+
+     (o.trend!==false?`<button type="button" class="lgb lgtr" aria-pressed="${trOn}"><i class="trd"></i>קו מגמה</button>${trOn&&trTxt?`<span class="lgh">${trTxt} · חישוב</span>`:''}`:'')+(o.foot?`<div class="note">${o.foot}</div>`:'');
+   lg.querySelectorAll('.lgb').forEach(b=>b.onclick=e=>{if(b.classList.contains('lgtr')){trOn=!trOn;draw();return}const k=b.dataset.k;if(k==='all')series.forEach((_,j)=>act.add(j));else{const j=+k;if(e.ctrlKey||e.metaKey){act.has(j)&&act.size>1?act.delete(j):act.add(j)}else if(act.size===1&&act.has(j))series.forEach((_,q)=>act.add(q));else{act.clear();act.add(j)}}draw()});
+   const hl=host.querySelector('.hl');
+   host.onmousemove=e=>{const r=host.getBoundingClientRect();const px=e.clientX-r.left-48,w=r.width-48;if(px<0){hl.style.display='none';tipHide();return}const i=Math.max(0,Math.min(n-1,Math.round(px/w*(n-1))));hl.style.left=(48+X(i)/W*w)+'px';hl.style.display='block';
+     const vf=o.vf||f0;tipShow(e,`<b>${esc(o.xf?o.xf(labels[i],true):labels[i])}</b>${S.map(s=>`<div class="tr2"><span><i class="sw" style="background:${s.c}"></i>${esc(s.n)}</span><span>${s.d[i]==null?'—':vf(s.d[i])}${stack&&allT[i]?' · '+pc(s.d[i]/allT[i]):''}</span></div>`).join('')}${(stack||o.ttTotal)&&S.length>1?`<div class="tr2 ttt"><span>סה"כ${act.size<series.length?' (המוצגים)':''}</span><span>${vf(tots[i])}</span></div>`:''}`)};
+   host.onmouseleave=()=>{hl.style.display='none';tipHide()};
+   let tb=lg.nextElementSibling;if(!tb||!tb.classList.contains('ytab')){tb=document.createElement('div');tb.className='ytab';lg.after(tb)}
+   const avg=o.sumRows===false;
+   const nar=(host.clientWidth||900)<560;if(!tb._ro){tb._nar=nar;tb._ro=new ResizeObserver(()=>{const n2=(host.clientWidth||900)<560;if(n2!==tb._nar){tb._nar=n2;draw()}});tb._ro.observe(host)}
+   const big=!o.vf&&Math.max(...S.flatMap(s=>s.d.filter(x=>x!=null)),0)>=10000;const K=nar&&big;const F0=K?(v=>v==null?'—':Math.abs(v)>=100000?f0(v/1000):f1(v/1000)):f0;const kN=K?'<div class="note" style="margin:6px 8px">המספרים בטבלה באלפים (מסך צר).</div>':'';
+   if(labels.length>24&&/^\d{6}$/.test(labels[0])){const yrs=[...new Set(labels.map(l=>l.slice(0,4)))];const MN=['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
+    const rows=yrs.map(y=>{const ix=labels.map((l,i)=>l.slice(0,4)===y?i:-1).filter(i=>i>=0);const ss=S.map(s=>sum(ix.map(i=>s.d[i]||0)));const T=sum(ss);const mt=ix.map(i=>tots[i]);const pk=ix[mt.indexOf(Math.max(...mt))];return {y,n:ix.length,ss,T,av:T/ix.length,pk:MN[+labels[pk].slice(4)-1]}});
+    const GS=S.map((_,k)=>sum(rows.map(r=>r.ss[k]))),GT=sum(GS),GN=sum(rows.map(r=>r.n));
+    tb.innerHTML=kN+`<div class="note" style="margin:6px 8px">${labels.length} חודשים מסוכמים לשנים: סה״כ שנתי, ממוצע לחודש וחודש השיא. הפירוט החודשי נמצא בריחוף על הגרף.</div><table class="sortable"><thead><tr><th>שנה</th>${S.map(s=>`<th class="num">${esc(s.n)}</th>`).join('')}${S.length>1?'<th class="num">סה"כ</th>':''}<th class="num">ממוצע לחודש</th><th>חודש שיא</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.y}${r.n<12?`<small class="p2">${r.n} ח׳</small>`:''}</td>${r.ss.map(v=>`<td class="num" data-v="${v}">${F0(v)}${S.length>1&&r.T?'<small class="p2">'+pc(v/r.T)+'</small>':''}</td>`).join('')}${S.length>1?`<td class="num" data-v="${r.T}">${F0(r.T)}</td>`:''}<td class="num" data-v="${r.av}">${F0(r.av)}</td><td>${r.pk}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td>סה"כ</td>${GS.map(v=>`<td class="num">${F0(v)}${S.length>1&&GT?'<small class="p2">'+pc(v/GT)+'</small>':''}</td>`).join('')}${S.length>1?`<td class="num">${F0(GT)}</td>`:''}<td class="num">${F0(GT/GN)}</td><td>—</td></tr></tfoot></table>`;sortable(tb);return}
+   tb.innerHTML=kN+`<table class="sortable"><thead><tr><th>${o.xname||'שנה'}</th>${S.map(s=>`<th class="num">${esc(s.n)}</th>`).join('')}${S.length>1&&!o.nosum?'<th class="num">סה"כ</th>':''}</tr></thead><tbody>${labels.map((l,i)=>`<tr><td>${esc(l)}</td>${S.map(s=>`<td class="num" data-v="${s.d[i]==null?'':s.d[i]}">${s.d[i]==null?'—':(o.vf||F0)(s.d[i])}${S.length>1&&!o.nosum&&allT[i]&&s.d[i]!=null?'<small class="p2">'+pc(s.d[i]/allT[i])+'</small>':''}</td>`).join('')}${S.length>1&&!o.nosum?`<td class="num" data-v="${tots[i]}">${F0(tots[i])}</td>`:''}</tr>`).join('')}</tbody><tfoot><tr class="tot"><td>${avg?'ממוצע':'סה"כ'}${o.totNote?`<div class="tn">${o.totNote}</div>`:''}</td>${S.map(s=>{const v=s.d.filter(x=>x!=null);const t=sum(v),TT=sum(allT);return `<td class="num">${avg?(o.vf||F0)(t/(v.length||1)):F0(t)}${S.length>1&&!o.nosum&&!avg&&TT?'<small class="p2">'+pc(t/TT)+'</small>':''}</td>`}).join('')}${S.length>1&&!o.nosum?`<td class="num">${avg?'—':F0(sum(tots))}</td>`:''}</tr></tfoot></table>`;
+   sortable(tb);};
+  draw();
+}
+const cols=(host,labels,series,o={})=>chart(host,labels,series,Object.assign({stack:true},o));
+function line(host,xhost,labels,series,o={}){if(xhost)xhost.remove();chart(host,labels,series,Object.assign({noarea:series.length>1,ttTotal:false},o))}
+/* sortable tables (both directions) + search on the first two columns */
+function sortable(root){root.querySelectorAll('table.sortable').forEach(t=>{if(t.dataset.sb)return;t.dataset.sb=1;t.querySelectorAll('thead th').forEach((th,ci)=>{th.classList.add('sth');th.tabIndex=0;th.title='מיון: לחיצה מהגדול לקטן, לחיצה נוספת להפך';const go=()=>{const dir=th.dataset.d==='desc'?'asc':'desc';t.querySelectorAll('thead th').forEach(x=>{delete x.dataset.d});th.dataset.d=dir;const tb=t.tBodies[0];const rows=[...tb.rows];const key=r=>{const dv=r.cells[ci].dataset.v;if(dv!==undefined)return dv===''?-Infinity:parseFloat(dv);const s=r.cells[ci].textContent.replace(/[,%₪]/g,'').trim();const m=s.match(/^-?[\d.]+/);return m?parseFloat(m[0]):s};rows.sort((a,b)=>{const x=key(a),y=key(b);const c=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'he');return dir==='desc'?-c:c});rows.forEach(r=>tb.appendChild(r))};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}})})}
+function searchBox(t,ph){const w=document.createElement('div');w.className='srch';w.innerHTML=`<input type="search" placeholder="${ph}" aria-label="${ph}">`;t.closest('.scroll').before(w);w.querySelector('input').oninput=e=>{const q=e.target.value.trim();[...t.closest('.scroll').querySelectorAll('table')].flatMap(x=>[...x.tBodies[0].rows]).forEach(r=>r.hidden=!!q&&!((r.cells[0]?.textContent||'')+' '+(r.cells[1]?.textContent||'')).includes(q))}}
+function table(host,head,rows,tot,numCols){host.classList.add('sortable');host.innerHTML=`<thead><tr>${head.map((h,i)=>`<th${numCols.includes(i)?' class="num"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${String(head[i]).replace(/<[^>]+>/g,'').replace(/"/g,'')}"${numCols.includes(i)?' class="num"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody>${tot?`<tfoot><tr class="tot">${tot.map((c,i)=>`<td data-l="${String(head[i]).replace(/<[^>]+>/g,'').replace(/"/g,'')}"${numCols.includes(i)?' class="num"':''}>${c}</td>`).join('')}</tr></tfoot>`:''}`;sortable(host.parentElement)}
+const kv=(host,rows)=>host.innerHTML='<tbody>'+rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('')+'</tbody>';
+const ins=(id,html)=>$(id).innerHTML=`<span class="tag i">פרשנות</span>${html}`;
+function yearChips(host,years,cur,cb){const draw=()=>{host.innerHTML=years.map(y=>`<button type="button" class="chip" aria-pressed="${y===cur}" data-y="${y}">${y==='2026'?'2026 (עד אוק׳)':y}</button>`).join('');host.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cur=b.dataset.y;draw();cb(cur);reveal()})};draw();cb(cur)}
+
+/* ---------- derived ---------- */
+const NA=(arr,from)=>arr.map((v,i)=>i<from?null:v);
+const DELX=NA(DEL.X,4),NOM={};for(const k in NOMODEL)NOM[k]=NA(NOMODEL[k],4);
+const CHN={};for(const k in CH)CHN[k]=NA(CH[k],3);
+const sliceY=a=>a.slice(4);/* scrap series run 2010–2026; the uniform axis is 2014–2026 */
+const KMY=k=>Y.map((_,i)=>i<KM[k].length?KM[k][i]:null);
+const TOTD=Y.map((_,i)=>DEL.P[i]+DEL.M[i]);
+const fleetP=sum(Object.values(FLEET.own.P)),fleetM=sum(Object.values(FLEET.own.M));
+const p25ytd=sum(MON.filter(m=>m[0]>='202501'&&m[0]<='202510').map(m=>m[1]+m[2]));
+const p26ytd=TOTD[LAST];
+const elec=i=>(TECH['היברידי'][i]+TECH['פלאג-אין'][i]+TECH['חשמלי'][i])/DEL.P[i];
+const cnIdx=COUNTRY.names.indexOf('סין');
+
+const grp=i=>{const u=IMP.names.map((n,k)=>[n.replace(/ \(.*\)/,''),IMP.units[k][i]]);const g={};u.forEach(([n,v])=>g[n]=(g[n]||0)+v);return Object.values(g).sort((a,b)=>b-a)};
+/* ---------- KPIs ---------- */
+const K=[['צי פעיל (פרטי+מסחרי)',f0(fleetP+fleetM),'מאגר הרישוי, 02.12.2026 🟢',''],
+['כל כלי הרכב המנועיים','4,370,695','למ"ס, סוף 2025 🟢','info'],
+['מסירות 2025',f0(TOTD[11]),'פרטי+מסחרי, כולל יבוא מקביל 🟢',''],
+['מסירות 2026 עד אוקטובר',f0(p26ytd),`${(p26ytd/p25ytd-1>=0?'+':'')}${pc(p26ytd/p25ytd-1)} מול התקופה ב-2025 🟢`,'ok'],
+['רכב פרטי חדש מחושמל',pc(elec(LAST)),`2026; היה ${pc(elec(0))} ב-2014 🟢`,'ok'],
+['נתח סין במסירות',pc(COUNTRY.data[cnIdx][LAST]/TOTD[LAST]),`2026; ${pc(COUNTRY.data[cnIdx][6]/TOTD[6])} ב-2020 🟢`,'warn'],
+['מחיר מחירון ממוצע',f0(PRICE.P[LAST])+' ₪',`רכב פרטי 2026; +${pc(PRICE.P[LAST]/PRICE.P[0]-1)} מ-2014 🟢`,''],
+['גיל ממוצע בגריטה',f1(SCRAP.age['פרטי'][15])+' שנים',`רכב פרטי, ${f0(SCRAP.n['פרטי'][15])} נגרטו ב-2025 🟢`,''],
+['נסועה 2025','69.3 מיליארד ק"מ','למ"ס, +2.6% 🟢','info'],
+['הרוגים בתאונות 2025','459','למ"ס; שיא של 19 שנה 🟢','bad']];
+$('kpis').innerHTML=K.map(k=>`<div class="kpi ${k[3]}"><div class="kl">${k[0]}</div><div class="kv">${k[1]}</div><div class="kn">${k[2]}</div></div>`).join('');
+
+/* ---------- 1 segmentation ---------- */
+const truckN=124870,busN=PUB.type['אוטובוס להסעה מיוחדת']+PUB.type['אוטובוס עירוני (כולל מפרקי)']+PUB.type['אוטובוס בין-עירוני']+PUB.type['אוטובוס זעיר הסעות']+PUB.type['אוטובוס זעיר ציבורי']+PUB.type['אוטובוס פרטי וסיור'];
+const TREE=[['רכב פרטי',fleetP,'#3fc1b0',8,4],['מסחרי עד 3.5 טון',fleetM,'#5b9cf5',4,1],['אופנועים וקטנועים',MOTO.total,'#f2c14e',2,1],['משאיות מעל 3.5 טון',truckN,'#7ccf8a',2,1],['טרקטורים וצמ"ה',65431,'#c4d65a',2,1],['גרורים נתמכים',148230,'#2b6cb0',2,1],['אוטובוסים',busN,'#e3645a',2,1],['מוניות',PUB.type['מוניות'],'#b18cf2',2,1]];
+$('tree').innerHTML=TREE.map(t=>`<div style="background:${t[2]};grid-column:span ${t[3]};grid-row:span ${t[4]}">${esc(t[0])}<b>${f0(t[1])}</b></div>`).join('');
+const SEG=[['רכב פרטי (M1)',fleetP,'צי פעיל 🟢',[`${f0(DEL.P[11])} מסירות ב-2025`,`הנעה: ${pc(FLEET.tech.P['בנזין/דיזל']/fleetP)} בנזין/דיזל בצי`,'ערוצים: פרטי · ליסינג תפעולי · השכרה · ציי חברות',`יבואנים: 5 הקבוצות הגדולות מחזיקות ${pc(sum(grp(11).slice(0,5))/TOTD[11])} (2025)`]],
+['מסחרי קל (N1, עד 3.5 טון)',fleetM,'צי פעיל 🟢',[`${f0(DEL.M[11])} מסירות ב-2025`,'94% דיזל; טנדר תא כפול הוא הסוג הנפוץ','מותגים: טויוטה, סיטרואן, איסוזו','בעלות: 73% פרטי, 18% חברה']],
+['משאיות (N2–N3)',truckN,'מעל 3.5 טון 🟢',['3.5–12 טון: 63% מהמשאיות','חשמליות: 6,616 (5%)','מותגים: שברולט, וולוו, דאף, איסוזו','2025: 11,358 משאיות חדשות']],
+['אוטובוסים ומיניבוסים (M2–M3)',busN,'מאגר ציבורי 🟢',['עירוני, בין-עירוני, הסעות, תיור','~9% חשמליים בצי מעל 3.5 טון','יצרנים: מרצדס, וולוו, וסינים במגמת עלייה','רישוי לפי מערך האוטובוסים של משרד התחבורה']],
+['מוניות',PUB.type['מוניות'],'מאגר ציבורי 🟢',['טויוטה: 40% מהמוניות','גיל גריטה ~5 שנים (תקרת גיל)','נסועה גבוהה, ~65 אלף ק"מ בשנה 🟡','נכנס Uber לשוק (2026) 🟡']],
+['דו-גלגלי ממונע (L)',MOTO.total,'צי פעיל 🟢',['2025: 22,414 מסירות, +10% 🟡','חשמלי: 4% מהצי, 3,343 חדשים ב-2026','מותגים: סאן יאנג, ימאהה, הונדה','22% מההרוגים בכבישים ב-2025 🟢']],
+['אופניים וקורקינטים חשמליים',45437+54800,'יבוא 2025 🟡',['אופניים חשמליים: 45,437 יובאו ב-2025','קורקינטים: 54,800 (שיא 73,931 ב-2021)','אופניים רגילים: 390,136','554 הרוגים ופצועים קשה בקורקינטים ב-2025 🟢']],
+['טרקטורים, צמ"ה וגרורים',65431+148230,'מעל 3.5 טון 🟢',['טרקטורים: 65,431 (כולל טרקטורונים)','גרורים נתמכים: 148,230','מאגר צמ"ה נפרד במשרד התחבורה','~5,500 טרקטורים חדשים בשנה']]];
+$('segs').innerHTML=SEG.map(s=>`<div class="sg"><h4>${esc(s[0])}</h4><div class="big n">${f0(s[1])}</div><div class="kn">${s[2]}</div><ul>${s[3].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- 2 deliveries ---------- */
+cols($('c-del'),YL,[['פרטי',DEL.P,'var(--s6)'],['מסחרי',DEL.M,'var(--s1)'],['דו-גלגלי',DELX,'var(--s2)'],['משאיות',NOM['משאיות'],'var(--s3)'],['אוטובוסים',NOM['אוטובוסים'],'var(--s4)']],{partial:true,foot:`סה"כ פרטי+מסחרי 2014–2025: <b>${f0(sum(TOTD.slice(0,12)))}</b> כלי רכב.`});
+line($('c-mon'),$('c-mon-x'),MON.map(m=>m[0]),[['פרטי',MON.map(m=>m[1]),'var(--s6)'],['מסחרי',MON.map(m=>m[2]),'var(--s7)']],{xstep:12,trend:true,xf:(l,full)=>full?l.slice(4)+'/'+l.slice(0,4):l.slice(0,4)});
+const seas=Array.from({length:12},(_,m)=>sum(MON.filter(x=>+x[0].slice(4)===m+1&&x[0]<'202601').map(x=>x[1]))/12);
+const MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+chart($('c-seas'),MN,[['ממוצע חודשי, פרטי',seas,'var(--s6)']],{xname:'חודש',trend:false,totNote:'סכום הממוצעים = ממוצע שנתי'});
+ins('ins-del',`<b>השוק עומד על כ-290–300 אלף כלי רכב בשנה כבר חמש שנים</b>, ו-2026 בדרך לשיא חדש מעל 300 אלף 🟡. ינואר לבדו מביא ${pc(seas[0]/sum(seas))} מהמסירות השנתיות ודצמבר רק ${pc(seas[11]/sum(seas))}: קונים ממתינים לשנת דגם חדשה, והיבואנים מקדימים רישום לפני העלאות מס (דצמבר 2024, דצמבר 2025). ההפרש מול נתוני איגוד היבואנים (293,591 ב-2025) הוא יבוא מקביל ואישי ורכב מסחרי, שנכללים כאן.`);
+
+/* ---------- 3 propulsion ---------- */
+const TC={'בנזין/דיזל':'var(--s9)','היברידי':'var(--s1)','פלאג-אין':'var(--s5)','חשמלי':'var(--s3)'};
+cols($('c-tech'),YL,Object.keys(TECH).map(k=>[k,TECH[k],TC[k]]),{pct:true,foot:`2026: בנזין/דיזל ${pc(TECH['בנזין/דיזל'][LAST]/DEL.P[LAST])} · היברידי ${pc(TECH['היברידי'][LAST]/DEL.P[LAST])} · פלאג-אין ${pc(TECH['פלאג-אין'][LAST]/DEL.P[LAST])} · חשמלי ${pc(TECH['חשמלי'][LAST]/DEL.P[LAST])}`});
+barList($('c-ftech'),Object.entries(FLEET.tech.P).map(([k,v])=>[k,v,TC[k]||'#6b7280']),{pie:true,keepColor:true,lbl:'הנעה',unit:'כלי רכב'});
+cols($('c-diesel'),YL,[['דיזל',DIESEL_P,'var(--s7)']],{partial:true,short:v=>f1(v/1000)+'K'});
+barList($('c-ffuel'),[...Object.entries(FLEET.fuel.P).map(([k,v])=>['פרטי · '+k,v]),...Object.entries(FLEET.fuel.M).map(([k,v])=>['מסחרי · '+k,v,'var(--s1)'])],{lbl:'סוג · דלק',unit:'כלי רכב'});
+ins('ins-tech',`<b>הנעה מחושמלת עלתה מ-${pc(elec(0))} ל-${pc(elec(LAST))} מהרכב הפרטי החדש בתוך 12 שנה</b>, אבל הצי עדיין ${pc(FLEET.tech.P['בנזין/דיזל']/fleetP)} בנזין/דיזל, כי הצי מתחלף בקצב של כ-7% בשנה. החשמלי עצמו ירד מ-25% ב-2024 ל-13% ב-2026 אחרי העלאת מס הקנייה ל-45%; את מקומו תפס הפלאג-אין הסיני, שנהנה מהטבת שווי שימוש לליסינג. הדיזל הפרטי ירד מ-30 אלף ב-2018 לפחות מ-6,000.`);
+
+/* ---------- 4 brands ---------- */
+const BC=n=>SC[n%10];
+yearChips($('yr-brand'),Y.slice(2),'2026',y=>{const i=Y.indexOf(y);
+  $('h-brand').textContent='מותגים מובילים · '+(y==='2026'?'2026 עד אוקטובר':y);
+  const it=BRAND.names.map((n,k)=>[n,BRAND.data[k][i],n==="צ'רי"||n==='BYD'||n==="ג'אקו"?'var(--s4)':'var(--s6)']).filter(x=>x[1]>0);
+  barList($('c-brand'),it,{total:DEL.P[i],pie:true,lbl:'מותג',unit:'כלי רכב',totNote:'כל המותגים, כולל שאינם ברשימה'});
+  const ct=COUNTRY.names.map((n,k)=>[n,COUNTRY.data[k][i],CC[n]]);
+  barList($('c-country'),ct,{total:TOTD[i],pie:true,keepColor:true,lbl:'ארץ ייצור',unit:'כלי רכב',totNote:'כולל ארצות נוספות'});
+  const my=MODELS[y]||MODELS[['2016','2020','2024','2025','2026'].reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a)];
+  const ym=MODELS[y]?y:Object.keys(MODELS).reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);
+  $('h-models').textContent='10 הדגמים הנמכרים · '+ym+(MODELS[y]?'':' (השנה הקרובה שנשמרה)');
+  const mc=MODEL_CTRY[ym];barList($('c-models'),my.map((m,j)=>[m[0]+' · '+mc[j],m[1],CC[mc[j]]]),{total:DEL.P[Y.indexOf(ym)],lbl:'דגם · ארץ ייצור',unit:'כלי רכב',totNote:'כל הדגמים',legend:[...new Set(mc)].map(c=>[c,CC[c]])});
+  barList($('c-brandM'),BRANDM.names.map((n,k)=>[n,BRANDM.data[k][i],'var(--s1)']).filter(x=>x[1]>0),{total:DEL.M[i],pie:true,lbl:'מותג',unit:'כלי רכב',totNote:'כל המותגים'});
+});
+const yi=Y.map((_,i)=>i).slice(2);
+const tbB=$('t-brand'),wB=tbB.parentElement;const drawBrandT=()=>{const W=wB.clientWidth||900;const per=W<420?4:W<640?6:W<900?8:yi.length;const ch=[];for(let s=0;s<yi.length;s+=per)ch.push(yi.slice(s,s+per));
+ wB.querySelectorAll('table.bx').forEach(t=>t.remove());const q=(wB.querySelector('.srch input')||{}).value||'';
+ ch.forEach((c,j)=>{const t=j?document.createElement('table'):tbB;if(j){t.className='bx';wB.appendChild(t)}t.style.marginTop=j?'10px':'';t.dataset.sb='';t.className=(j?'bx ':'')+'fitT';table(t,['מותג',...c.map(i=>YL[i])],BRAND.names.map((n,k)=>[esc(n),...c.map(i=>BRAND.data[k][i]?`<span class="hb" style="background:rgba(63,193,176,${Math.min(.75,BRAND.data[k][i]/DEL.P[i]/0.16*.75).toFixed(2)})">${pc(BRAND.data[k][i]/DEL.P[i])}</span>`:'<span class="na">—</span>')]),['18 המותגים',...c.map(i=>pc(sum(BRAND.data.map(d=>d[i]))/DEL.P[i]))],c.map((_,m)=>m+1))});
+ if(q)wB.querySelectorAll('table').forEach(t=>[...t.tBodies[0].rows].forEach(r=>r.hidden=!r.cells[0].textContent.includes(q)))};
+drawBrandT();let rbT;new ResizeObserver(()=>{clearTimeout(rbT);rbT=setTimeout(()=>{const k=wB.clientWidth<420?4:wB.clientWidth<640?6:wB.clientWidth<900?8:99;if(k!==wB._k){wB._k=k;drawBrandT()}},150)}).observe(wB);
+ins('ins-brand',`<b>סין עברה מפחות מ-0.1% ב-2014 ל-${pc(COUNTRY.data[cnIdx][LAST]/TOTD[LAST])} מהמסירות ב-2026</b>, וג'אקו ו-צ'רי (שתיהן של קבוצת Chery) מובילות את 2026 לפני טויוטה ויונדאי. טורקיה נפלה מ-41 אלף ב-2019 לפחות מאלף, אחרי הפסקת הסחר עם ישראל ב-2024; טויוטה ויונדאי מספקות כעת מיפן, מצ'כיה ומהודו. המותגים הסיניים צריכים 3–4 שנים כדי להראות שמירת ערך ביד שנייה: זה הסיכון המרכזי לקונה ולליסינג.`);
+
+/* ---------- 5 importers ---------- */
+const clm=[0,7,12];
+yearChips($('yr-imp'),Y.slice(2),'2025',y=>{const i=Y.indexOf(y);
+  $('h-imp').textContent='יבואנים לפי יחידות · '+(y==='2026'?'2026 עד אוקטובר':y);$('h-impv').textContent='יבואנים לפי ערך מחירון · '+(y==='2026'?'2026 עד אוקטובר':y);
+  barList($('c-imp'),IMP.names.map((n,k)=>[n,IMP.units[k][i],'var(--s6)']).filter(x=>x[1]>0),{total:TOTD[i],pie:true,lbl:'יבואן',unit:'כלי רכב',totNote:'כולל יבואנים קטנים ויבוא מקביל'});
+  barList($('c-impv'),IMP.names.map((n,k)=>[n,IMP.val[k][i],'var(--s6)']).filter(x=>x[1]>0),{total:IMPVAL_TOT[i],pie:true,lbl:'יבואן',unit:'מיליוני ₪',totNote:'כל היבואנים'});
+});
+cols($('c-mval'),YL,[['שווי מחירון (מיליוני ₪)',IMPVAL_TOT,'var(--s1)']],{partial:true,short:v=>f1(v/1000)+'B'});
+chart($('c-conc'),YL,[['3 הגדולים',Y.map((_,i)=>sum(grp(i).slice(0,3))/TOTD[i]*100),'var(--s6)'],['5 הגדולים',Y.map((_,i)=>sum(grp(i).slice(0,5))/TOTD[i]*100),'var(--s1)']],{noarea:true,min:0,nosum:true,sumRows:false,partial:true,tf:v=>f1(v),step:'שנה (נ"א)',yf:v=>f0(v)+'%',vf:v=>f1(v)+'%',foot:`2025: שלושת הגדולים ${f0(sum(grp(11).slice(0,3))/TOTD[11]*100)}%, חמשת הגדולים ${f0(sum(grp(11).slice(0,5))/TOTD[11]*100)}% מהמסירות. כלמוביל מאוחדת לקבוצה אחת.`});
+ins('ins-imp',`<b>שווי שוק הרכב החדש במחיר מחירון: כ-${f1(IMPVAL_TOT[11]/1000)} מיליארד ₪ ב-2025</b>, כמעט כפול מ-2014 (${f1(IMPVAL_TOT[0]/1000)}). הסיבה: יותר יחידות, מחיר ממוצע גבוה ב-49%, ומעבר ל-SUV. כלמוביל (יונדאי, מיצובישי, צ'רי-ג'אקו-אומודה) היא הקבוצה הגדולה; קרסו (צ'רי, רנו, ניסאן) הגדילה יחידות פי 4.6 בין 2022 ל-2025. דלק מוטורס ירדה ב-37% בין 2021 ל-2025. המחירון מוטה כלפי מעלה: יבואנים נותנים הנחות לציים ורושמים "אפס קילומטר" על חברות קשורות, כך שהכנסות היבואנים בפועל נמוכות מהשווי הזה 🟠.`);
+
+/* ---------- 6 prices ---------- */
+line($('c-price'),null,YL,[['פרטי',PRICE.P,'var(--s6)'],['מסחרי',PRICE.M,'var(--s1)']],{min:100000,nosum:true,sumRows:false,trend:true,vf:v=>f0(v)+' ₪',yf:v=>f0(v/1000)+'K'});
+cols($('c-band'),YL,BAND.names.map((n,k)=>[n,BAND.data[k],SC[k]]),{pct:true});
+ins('ins-price',`<b>המחיר הממוצע של רכב פרטי חדש עלה מ-${f0(PRICE.P[0]/1000)} אלף ל-${f0(PRICE.P[LAST]/1000)} אלף ₪ (+${pc(PRICE.P[LAST]/PRICE.P[0]-1)})</b>. רכב מתחת ל-120 אלף ₪ ירד מ-39% מהשוק ל-3%: הרכב העממי כמעט נעלם. חלק גדול מהעלייה הוא מס: מס הקנייה הממוצע הגיע ל-52.2 אלף ₪ לרכב ב-2025, השיא מאז המיסוי הירוק 🟢 (רשות המסים).`);
+
+/* ---------- 7 channels ---------- */
+const y17=Y.map((_,i)=>i).filter(i=>i>=3);
+const CHC={'פרטי':'var(--s6)','ליסינג':'var(--s1)','השכרה':'var(--s2)','אחר':'var(--s9)'};
+cols($('c-ch'),YL,Object.keys(CH).map(k=>[k,CHN[k],CHC[k]]),{pct:true,foot:'אחר: '+CH_OTHER.map(x=>x[0]+' '+f0(x[1])).join(' · ')+' (2016–2026).'});
+const OWC={'פרטי':'var(--s6)','ליסינג':'var(--s1)','חברה':'var(--s5)','השכרה':'var(--s2)','סוחר':'var(--s9)'};
+cols($('c-own'),YL,Object.keys(FLEET.aliyaOwn).map(k=>[k,FLEET.aliyaOwn[k],OWC[k]]),{pct:true});
+const fc={'בנזין (כולל היברידי רגיל)':'var(--s9)','דיזל':'var(--s7)','פלאג-אין':'var(--s5)','חשמלי':'var(--s3)'};
+let cfSel='ליסינג';const drawCf=()=>{$('chf-pick').innerHTML=Object.keys(CHFUEL).map(c=>`<button type="button" class="chip" aria-pressed="${c===cfSel}" data-c="${c}">${c}</button>`).join('');$('chf-pick').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cfSel=b.dataset.c;drawCf()});const s=$('c-chfuel');while(s.nextElementSibling&&/lg2|ytab/.test(s.nextElementSibling.className))s.nextElementSibling.remove();cols(s,YL,Object.keys(CHFUEL[cfSel]).map(f=>[f,NA(CHFUEL[cfSel][f],3),fc[f]]),{pct:true})};drawCf();
+let chSel='ליסינג';const drawCh=()=>{$('ch-pick').innerHTML=Object.keys(CHBRAND).map(c=>`<button type="button" class="chip" aria-pressed="${c===chSel}" data-c="${c}">${c}</button>`).join('');$('ch-pick').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{chSel=b.dataset.c;drawCh()});barList($('c-chbrand'),CHBRAND[chSel].map(x=>[x[0],x[1]]),{pie:true,lbl:'מותג',unit:'כלי רכב',totLabel:'סה"כ 10 המובילים'})};drawCh();
+ins('ins-ch',`<b>כמעט שליש מהרכב הפרטי החדש עולה לכביש דרך ליסינג (${pc(CH['ליסינג'][11]/(CH['פרטי'][11]+CH['ליסינג'][11]+CH['השכרה'][11]+CH['אחר'][11]))} ב-2025)</b>, ועוד 4% דרך השכרה. אבל הליסינג מכתיב את השוק יותר מחלקו: הוא קונה במרוכז, בונה את מחירוני היד השנייה, ובוחר בפלאג-אין בגלל שווי השימוש (30 אלף פלאג-אין בליסינג ב-2026 מול 1,552 ב-2024). ברכבים שעלו לכביש ב-2025, רק 57% רשומים היום על שם פרטי; 9% על שם חברות, וחלקם "אפס קילומטר" של היבואנים עצמם 🟡.`);
+
+/* ---------- 8 fleet ---------- */
+const AGE_L=Array.from({length:25},(_,i)=>String(i)).concat(['25+']);
+chart($('c-age'),AGE_L,[['רכב פרטי',FLEET.ageP,'var(--s6)'],['מסחרי',FLEET.ageM,'var(--s1)']],{xname:'גיל (שנים)',trend:false,maxTicks:13,stack:true,totNote:`גיל ממוצע ${f1(FLEET.avgAgeP)} שנים · מסחרי ${f1(FLEET.avgAgeM)}`});
+barList($('c-fown'),Object.entries(FLEET.own.P).map(([k,v])=>[k,v,OWC[k]]),{pie:true,keepColor:true,lbl:'בעלות',unit:'כלי רכב'});
+barList($('c-body'),Object.entries(FLEET.body.P),{pie:true,lbl:'מרכב',unit:'כלי רכב'});
+barList($('c-fbrand'),FLEET.brandP.map(x=>[x[0],x[1],'var(--s6)']),{total:fleetP,pie:true,lbl:'מותג',unit:'כלי רכב',totNote:'כל המותגים'});
+barList($('c-fcountry'),FLEET.country.map(x=>[x[0],x[1],CC[x[0]]||'#c5a3ff']),{total:fleetP+fleetM,pie:true,keepColor:true,lbl:'ארץ',unit:'כלי רכב',totNote:'כל הארצות'});
+barList($('c-fimp'),FLEET.imp,{total:fleetP,pie:true,lbl:'יבואן',unit:'כלי רכב',totNote:'כולל דגמים ללא יבואן במחירון'});
+barList($('c-safe'),Object.entries(FLEET.safety),{keep:true,lbl:'רמה',unit:'כלי רכב'});
+barList($('c-color'),FLEET.colors,{total:fleetP+fleetM,pie:true,lbl:'צבע',unit:'כלי רכב',totNote:'כל הצבעים'});
+ins('ins-fleet',`<b>הצי צעיר יחסית (${f1(FLEET.avgAgeP)} שנים) אבל מזדקן</b>: 7.1 ב-2021 ו-7.7 בסוף 2024 לפי הלמ"ס 🟢. ${pc((FLEET.ageP[0]+FLEET.ageP[1]+FLEET.ageP[2])/fleetP)} מהצי בן פחות משלוש שנים, ו-${pc(sum(FLEET.ageP.slice(15))/fleetP)} מעל 15. שלושת המותגים הקוריאניים-יפניים (יונדאי, טויוטה, קיה) מחזיקים ${pc((561075+542113+433021)/fleetP)} מהצי; זה בסיס הלקוחות של מוסכים, חלפים וביטוח לעשור הקרוב.`);
+
+/* ---------- 9 used & finance ---------- */
+const kmY=[3,4,5,6,7,8,9];
+line($('c-km'),null,YL,Object.keys(KM).map((k,j)=>[k,KMY(k),[ 'var(--s6)','var(--s1)','var(--s2)'][j]]),{nosum:true,sumRows:false,yf:v=>f0(v/1000)+'K',vf:v=>f0(v)+' ק"מ'});
+kv($('t-used'),[['העברות בעלות לרכב מודל 2025 בשנת 2025','64,342 — רובן "אפס קילומטר" 🟡 (משרד התחבורה דרך כלכליסט)'],['העברות בעלות לחשמלי משומש','51 אלף ב-2025 מול 33 אלף ב-2024 🟡'],['רכב חדש על שם חברות, מחצית 1 2025','46% (66,676 מתוך 145,834) 🟡'],['מחירי משומשות','ירידה של עד 15% בחודש וחצי בתחילת 2026 🟡 (גלובס)'],['אשראי חוץ-בנקאי (כל המטרות)','~84 מיליארד ₪ בסוף 2025 🟡 (רשות שוק ההון)'],['מימון ישיר, Q3 2025','3.06 מיליארד ₪ הלוואות שהועמדו, +37% 🟡'],['קרסו, מגזר מימון Q3 2025','הכנסות 39.6 מיליון ₪, +21% 🟡'],['ירידת ערך שנתית','חשמלי ~17% מול בנזין ~14% 🟠 (ביזפורטל 2026)']]);
+ins('ins-used',`<b>שוק המשומשות הוא שוק נפרד של מיליוני עסקאות, ואת זרימתו קובעים הליסינג וה"אפס קילומטר"</b>. רכב ליסינג שעלה לכביש ב-2019 הגיע לטסט האחרון עם ${f0(KM['ליסינג'][5])} ק"מ בממוצע, מול ${f0(KM['פרטי'][5])} ברכב פרטי מאותה שנה. שכבת המימון עוברת מבנקים לגופים חוץ-בנקאיים ויבואנים (קרסו, דלק, כלמוביל מחזיקות זרועות מימון) 🟡. העברות בעלות לפי שנה ויתרת אשראי רכב ייעודית אינן במאגר הפתוח — בשלב ב.`);
+
+/* ---------- 10 scrap ---------- */
+const SCC={'פרטי':'var(--s6)','משא/מסחרי':'var(--s1)','דו-גלגלי':'var(--s2)','מונית':'var(--s5)','אוטובוס':'var(--s4)','גרור ואחר':'var(--s9)'};
+cols($('c-scrap'),YL,Object.keys(SCRAP.n).map(k=>[k,sliceY(SCRAP.n[k]),SCC[k]]),{partial:true,short:v=>f0(v/1000)+'K'});
+line($('c-sage'),null,YL,Object.keys(SCRAP.age).map(k=>[k,sliceY(SCRAP.age[k]),SCC[k]]),{min:0,nosum:true,sumRows:false,partial:true,vf:v=>f1(v)+' שנים',yf:v=>f1(v)});
+const dl=SCRAP.distP.map((v,a)=>[a===40?'40+':String(a),v,a<10?'var(--s3)':a<20?'var(--s1)':'var(--s7)']);
+chart($('c-sdist'),dl.map(x=>x[0]),[['רכב פרטי שנגרט',dl.map(x=>x[1]),'var(--s6)']],{xname:'גיל בגריטה',trend:false,maxTicks:11});
+barList($('c-sbrand'),SCRAP.brand,{pie:true,lbl:'מותג',unit:'כלי רכב',totLabel:'סה"כ 14 המובילים'});
+const sc25=sum(Object.values(SCRAP.n).map(a=>a[15]));
+ins('ins-scrap',`<b>כ-${f0(sc25/1000)} אלף כלי רכב יורדים מהכביש בשנה, מול כ-300 אלף שעולים</b>, ולכן הצי גדל בכ-120–150 אלף בשנה 🟢 (למ"ס). רכב פרטי נגרט בגיל ממוצע של ${f1(SCRAP.age['פרטי'][15])} שנים; יציב כבר 15 שנה. המשמעות לשוק החשמלי: הרכבים החשמליים של 2021–2024 יתחילו להיגרט רק בשנות ה-2030, ושאלת החלפת הסוללה תהיה שוק בפני עצמו.`);
+
+/* ---------- 11 heavy ---------- */
+barList($('c-heavy'),Object.entries(HEAVY.grp),{pie:true,lbl:'קבוצה',unit:'כלי רכב'});
+barList($('c-truckw'),Object.entries(HEAVY.truckW),{keep:true,pie:true,lbl:'משקל כולל',unit:'משאיות',totNote:'185 משאיות עד 3.5 טון לא מוצגות'});
+barList($('c-truckb'),HEAVY.brand,{total:truckN,pie:true,lbl:'יצרן',unit:'משאיות',totNote:'כל היצרנים'});
+cols($('c-truckn'),YL,[['משאיות',HEAVY.aliyaTruck,'var(--s3)'],['טרקטורים',HEAVY.aliyaTrac,'var(--s5)']],{partial:true,short:v=>f1(v/1000)+'K'});
+barList($('c-pub'),Object.entries(PUB.type),{pie:true,lbl:'סוג',unit:'כלי רכב'});
+barList($('c-busb'),PUB.busBrand,{total:busN,pie:true,lbl:'יצרן',unit:'אוטובוסים',totNote:'כל היצרנים'});
+barList($('c-taxib'),PUB.taxiBrand,{total:PUB.type['מוניות'],pie:true,lbl:'יצרן',unit:'מוניות',totNote:'כל היצרנים'});
+barList($('c-hfuel'),[...Object.entries(HEAVY.truckFuel).map(([k,v])=>['משאיות · '+k,v,'var(--s3)']),...Object.entries(HEAVY.busFuel).map(([k,v])=>['אוטובוסים · '+k,v,'var(--s4)'])],{lbl:'סוג · הנעה',unit:'כלי רכב'});
+ins('ins-heavy',`<b>משאיות הן כ-7% מהצי אבל 12.4% מהנסועה</b> 🟢 (למ"ס 2024), ומשאיות מעל 16 טון מעורבות בתאונות קטלניות פי 6.3 מחלקן בצי 🟢. החשמול כאן מהיר מהצפוי: 9% מהאוטובוסים כבר חשמליים, בעיקר סינים, בעקבות דרישות המכרזים של משרד התחבורה 🟠.`);
+
+/* ---------- 12 two-wheel ---------- */
+cols($('c-moton'),YL,[['דו-גלגלי חדש',MOTO.aliya,'var(--s2)']],{partial:true,short:v=>f1(v/1000)+'K'});
+barList($('c-motocc'),Object.entries(MOTO.cc),{keep:true,pie:true,lbl:'נפח',unit:'כלים'});
+barList($('c-motob'),MOTO.brand,{total:MOTO.total,pie:true,lbl:'מותג',unit:'כלים',totNote:'כל המותגים'});
+barList($('c-motoc'),MOTO.country,{total:MOTO.total,pie:true,lbl:'ארץ',unit:'כלים',totNote:'כל הארצות'});
+barList($('c-micro'),[['אופניים רגילים 2025',390136,'var(--s9)'],['אופניים רגילים 2024',354410,'var(--s9)'],['אופניים חשמליים 2025',45437,'var(--s3)'],['אופניים חשמליים 2024',43414,'var(--s3)'],['קורקינטים חשמליים 2025',54800,'var(--s6)'],['קורקינטים חשמליים 2024',59774,'var(--s6)'],['קורקינטים חשמליים 2021 (שיא)',73931,'var(--s6)']],{keep:true,nopct:true,lbl:'כלי ושנה',unit:'יחידות',total:390136+45437+54800,totLabel:'סה"כ יבוא 2025',totNote:'סכום של 2025 בלבד; שנים שונות אינן נסכמות',totFmt:t=>f0(t)});
+cols($('c-motoev'),YL,[['חשמלי',MOTO.aliyaEV,'var(--s3)']],{partial:true,short:v=>f1(v/1000)+'K'});
+ins('ins-moto',`<b>הדו-גלגלי הוא תגובת השוק לפקקים</b>: מסירות חדשות זינקו פי 6 מאז 2014, והנסועה הממוצעת לאופנוע עלתה 4.4% ב-2024 בזמן שהרכב הפרטי נסע פחות 🟡. המחיר הוא בטיחות: 101 רוכבי אופנוע נהרגו ב-2025 (22% מההרוגים), וכשליש מהנפגעים קשה רכבו בלי רישיון מתאים 🟢. בקורקינטים השוק רווי והיבוא יורד מאז 2021, אבל ההרוגים והפצועים קשה עלו מ-13 ב-2016 ל-554 ב-2025.`);
+
+/* ---------- 13 map ---------- */
+const DN={N:'צפון',H:'חיפה',T:'תל אביב',M:'מרכז',J:'ירושלים',S:'דרום',JS:'יהודה ושומרון'};
+const HH={N:15.5,H:13.4,T:19.5,M:24.7,J:10.3,S:13.4,JS:3.2};
+const LAB={N:[35.42,32.98],H:[34.55,32.8],T:[34.22,32.22],M:[34.25,31.62],J:[34.72,31.3],S:[34.92,30.75],JS:[35.28,32.12]};
+const MET={ev:['כלי רכב חשמליים',k=>sum(Object.values(EVD[k])),'כלי רכב','מאגר רכב חשמלי לפי נפה 🟢'],evl:['חשמליים בליסינג וחברות',k=>(EVD[k]['ליסינג']||0)+(EVD[k]['חברה']||0),'כלי רכב','🟢'],acc:['תאונות עם נפגעים (5 שנים)',k=>ACCD[k].acc,'תאונות','🟢'],dead:['הרוגים (5 שנים)',k=>ACCD[k].dead,'הרוגים','🟢'],sev:['פצועים קשה (5 שנים)',k=>ACCD[k].sev,'פצועים','🟢'],moto:['אופנועים מעורבים',k=>ACCD[k].moto,'כלים','🟢'],el:['נפגעי כלים חשמליים',k=>ACCD[k].el,'נפגעים','🟢'],deal:['סוחרי רכב רשומים',k=>DEALERS[k]||0,'סוחרים','🟢 (JS לא שויך)']};
+const MS={m:'ev',rel:false,sel:null};
+const COS=Math.cos(31.5*Math.PI/180),LON0=33.9,LAT1=33.4;const PJ=([lon,lat])=>[(lon-LON0)*COS*100,(LAT1-lat)*100];
+const ramp=t=>`color-mix(in srgb, var(--s6) ${Math.round(8+Math.pow(t,.8)*92)}%, var(--card3))`;
+function drawMap(){const f=MET[MS.m][1];const tot=sum(Object.keys(DN).map(f));const val=k=>MS.rel?(f(k)/tot*100)/HH[k]*100:f(k);
+ const vs=Object.keys(DN).map(val);const mx=Math.max(...vs),mn=Math.min(...vs);
+ $('m-met').innerHTML=Object.entries(MET).map(([k,m])=>`<button type="button" class="chip" aria-pressed="${k===MS.m}" data-m="${k}">${m[0]}</button>`).join('');
+ $('m-rel').innerHTML=`<button type="button" class="chip" aria-pressed="${!MS.rel}" data-r="0">מספר מוחלט</button><button type="button" class="chip" aria-pressed="${MS.rel}" data-r="1">מדד למשק בית (100 = ממוצע)</button>`;
+ $('m-head').textContent=MET[MS.m][0]+(MS.rel?' · מדד יחסי למשקי הבית':'')+(MS.sel?' · '+DN[MS.sel]:' · כל הארץ');
+ $('m-svg').innerHTML=Object.keys(GEO).map(k=>GEO[k].map(r=>`<path class="dist${MS.sel===k?' sel':''}" data-k="${k}" tabindex="0" role="button" aria-label="${DN[k]}" d="M${r.map(p=>PJ(p).map(v=>v.toFixed(2)).join(' ')).join('L')}Z" style="fill:${ramp((val(k)-mn)/(mx-mn||1))}"/>`).join('')).join('');
+ $('m-lbl').innerHTML=Object.keys(DN).map(k=>{const[x,y]=PJ(LAB[k]);return `<div class="ml" style="left:${(x/170.5*100).toFixed(2)}%;top:${(y/400*100).toFixed(2)}%">${DN[k]}<b>${MS.rel?f0(val(k)):f0(f(k))}</b></div>`}).join('');
+ $('m-legend').innerHTML=`<span class="ramp">${[0,.25,.5,.75,1].map(t=>`<span style="background:${ramp(t)}"></span>`).join('')}</span> נמוך → גבוה · ${MET[MS.m][3]}`;
+ const items=Object.keys(DN).map(k=>[DN[k],MS.rel?val(k):f(k),MS.sel===k?'var(--s2)':'var(--s6)']);
+ const side=$('m-side');
+ const card=MS.sel?`<div class="box rsel"><h4>${DN[MS.sel]}<button type="button" class="chip" id="m-back">✕ חזרה לכל הארץ</button></h4><table class="kvt"><tbody>
+  <tr><th scope="row">חשמליים רשומים</th><td>${f0(sum(Object.values(EVD[MS.sel])))} (${pc(sum(Object.values(EVD[MS.sel]))/sum(Object.keys(DN).map(k=>sum(Object.values(EVD[k])))))} מהארץ)</td></tr>
+  <tr><th scope="row">תאונות עם נפגעים</th><td>${f0(ACCD[MS.sel].acc)} · הרוגים ${f0(ACCD[MS.sel].dead)} · קשה ${f0(ACCD[MS.sel].sev)}</td></tr>
+  <tr><th scope="row">הולכי רגל נפגעים</th><td>${f0(ACCD[MS.sel].ped)}</td></tr>
+  <tr><th scope="row">אופנועים / משאיות מעורבים</th><td>${f0(ACCD[MS.sel].moto)} / ${f0(ACCD[MS.sel].truck)}</td></tr>
+  <tr><th scope="row">קטלניות לכל 1,000 תאונות</th><td>${f1(ACCD[MS.sel].dead/ACCD[MS.sel].acc*1000)}</td></tr>
+  <tr><th scope="row">חלק במשקי הבית</th><td>${f1(HH[MS.sel])}% 🟡 (למ"ס)</td></tr></tbody></table>
+  <div class="note">ערים מובילות במחוז: ${ACC_CITIES.filter(c=>c[1]===MS.sel).map(c=>esc(c[0])+' '+f0(c[2])+' תאונות').join(' · ')||'—'}</div></div>`:'';
+ side.innerHTML=card+'<div id="m-bars"></div>';
+ barList($('m-bars'),items,{pie:!MS.rel,keepColor:false,nopct:MS.rel,lbl:'מחוז',unit:MS.rel?'מדד (100 = ממוצע)':MET[MS.m][2],totLabel:MS.rel?'ממוצע':'סה"כ',total:MS.rel?100:undefined,totFmt:MS.rel?(()=>'100'):undefined,totNote:MS.rel?'100 = חלק המחוז במדד שווה לחלקו במשקי הבית':''});
+ $('m-svg').querySelectorAll('.dist').forEach(p=>{const go=()=>{MS.sel=MS.sel===p.dataset.k?null:p.dataset.k;drawMap()};p.onclick=go;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ $('m-met').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{MS.m=b.dataset.m;drawMap()});
+ $('m-rel').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{MS.rel=b.dataset.r==='1';drawMap()});
+ if($('m-back'))$('m-back').onclick=()=>{MS.sel=null;drawMap()};
+}
+drawMap();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MS.sel){MS.sel=null;drawMap()}});
+
+/* ---------- 14 TCO ---------- */
+barList($('c-tco'),[['ירידת ערך',71],['דלק',39],['ביטוח חובה+מקיף',25],['טיפולים ותיקונים',14],['צמיגים ושונות',8],['אגרת רישוי',6.5]],{pie:true,lbl:'סעיף',unit:'אלפי ₪',fmt:v=>f1(v),totFmt:t=>f1(t),totNote:'≈ 2,700 ₪ בחודש, לפני מימון'});
+kv($('t-ins'),[['מדד מחיר ביטוח רכב ריאלי','+5% בין 01.2019 ל-10.2025 מול +1.9% באיחוד האירופי 🟢 (מרכז המחקר של הכנסת, 12.2025)'],['רווחי ביטוח מקיף','שיא של ~1.8 מיליארד ₪ ב-2024 🟡'],['הכנסות ביטוח מקיף 2022–2024','+60%, רק חלק קטן מוסבר בגידול הצי 🟡'],['פרמיות 2025','מקיף ירד 10–11% מאמצע השנה; חובה המשיך לעלות 🟡'],['פער בין חברות','עד ~4,900 ₪ לאותה פוליסה 🟡'],['ירידת ערך שנתית','חשמלי ~17%, בנזין ~14% 🟠'],['עלות חודשית כוללת 2026','3,200–4,100 ₪ לרכב משפחתי בנזין 🟡 (ביזפורטל)'],['מס דלק (בלו) 2025','25.55 מיליארד ₪, +37% מ-2022 🟡']]);
+ins('ins-tco',`<b>רכב הוא הנכס שמאבד ערך הכי מהר במשק הבית</b>: רכב ב-150 אלף ₪ עולה בחמש שנים יותר ממחיר הקנייה שלו, וירידת הערך לבדה היא ~45% מהעלות. החלפה מוקדמת (כל 3 שנים) מגדילה את ההפסד; ליסינג תפעולי מעביר את ירידת הערך לחברה, אבל גובה עליה פרמיה של עד 30% 🟡.`);
+
+/* ---------- 15 accidents ---------- */
+barList($('c-accd'),Object.keys(DN).map(k=>[DN[k],ACCD[k].dead+ACCD[k].sev]),{pie:true,lbl:'מחוז',unit:'הרוגים + קשה'});
+barList($('c-accv'),[['אופנועים',sum(Object.keys(DN).map(k=>ACCD[k].moto))],['משאיות',sum(Object.keys(DN).map(k=>ACCD[k].truck))],['אופניים',sum(Object.keys(DN).map(k=>ACCD[k].bike))],['קורקינטים',sum(Object.keys(DN).map(k=>ACCD[k].scoot))],['נפגעי כלים חשמליים',sum(Object.keys(DN).map(k=>ACCD[k].el)),'var(--s3)'],['הולכי רגל נפגעים',sum(Object.keys(DN).map(k=>ACCD[k].ped)),'var(--s4)']],{lbl:'קבוצה',unit:'מעורבים / נפגעים',totNote:'קבוצות חופפות; הסכום להשוואה בלבד'});
+barList($('c-theft'),[['2020',6400],['2023',15000],['2024',13700],['מחצית 1 2025',7926],['מחצית 1 2026',6240]],{keep:true,nopct:true,lbl:'תקופה',unit:'כלי רכב',total:13700,totLabel:'שנה מלאה אחרונה',totNote:'2024; תקופות שונות אינן נסכמות',totFmt:t=>f0(t)});
+kv($('t-acc'),[['הרוגים','459 (למ"ס) / 455 (הרלב"ד) — הגבוה ב-19 שנה 🟢'],['תאונות קטלניות','438, +8.1% 🟢'],['פצועים קשה','2,351 🟡'],['רוכבי אופנוע','101 הרוגים, 22% מההרוגים 🟢'],['קורקינטים חשמליים','554 הרוגים ופצועים קשה (13 ב-2016) 🟢'],['עלות כלכלית (2024)','19.6 מיליארד ₪, יותר מ-1% תוצר 🟢 (הרלב"ד)'],['גניבות 2025','ירידה של 18–21% לפי איתוראן ופוינטר 🟡'],['יעד גנוב','~50% לחלפים, ~50% למכירה בשטחים 🟡 (איתוראן)']]);
+ins('ins-acc',`<b>הדרום ויהודה ושומרון קטלניים פי 2–3 מתל אביב ביחס לתאונה</b>: ${f1(ACCD.S.dead/ACCD.S.acc*1000)} ו-${f1(ACCD.JS.dead/ACCD.JS.acc*1000)} הרוגים לכל 1,000 תאונות מול ${f1(ACCD.T.dead/ACCD.T.acc*1000)} בתל אביב, בגלל מהירות בכבישים בין-עירוניים. בתל אביב, לעומת זאת, אופנועים וכלים חשמליים מעורבים ב-${pc(ACCD.T.moto/sum(Object.keys(DN).map(k=>ACCD[k].moto)))} מתאונות האופנועים בארץ. הגניבות הן מס סמוי על הצי: הן מזינות את מחירי המקיף ואת שוק החלפים.`);
+
+/* ---------- 16 service ---------- */
+barList($('c-gar'),GARAGE.prof,{total:GARAGE.total,pie:true,lbl:'התמחות',unit:'מוסכים',totNote:'כל ההתמחויות והמכונים'});
+barList($('c-fuelst'),FUELST,{total:1273,pie:true,lbl:'חברה',unit:'תחנות',totNote:'כל החברות'});
+barList($('c-charge'),CHARGE.map(c=>[c[0],c[1]]),{total:2261,pie:true,lbl:'מפעיל',unit:'אתרים',totNote:`אתרים · מהירות ${f0(sum(CHARGE.map(c=>c[2])))} עמדות, איטיות ${f0(sum(CHARGE.map(c=>c[3])))} (12 המובילים)`});
+barList($('c-deal'),Object.entries(DEALERS).map(([k,v])=>[DN[k]||k,v]),{pie:true,lbl:'מחוז',unit:'סוחרים'});
+
+/* ---------- 17 links ---------- */
+const LINKS=[['f','מס ← הנעה','העלאת מס הקנייה על חשמלי ל-45% (2025) הורידה את נתחו מ-25% ל-13%, והעבירה את הביקוש לפלאג-אין סיני בליסינג. המדיניות מכתיבה את התמהיל יותר מהטכנולוגיה.'],['f','ליסינג ← יד שנייה','ליסינג קונה ~30% מהרכב החדש ומוכר אותו אחרי 3–4 שנים עם 36% יותר ק"מ. הוא קובע את ההיצע והמחיר ביד שנייה.'],['i','"אפס קילומטר" ← נתוני מכירות','46% מהרישומים במחצית 1 2025 על שם חברות. מסירות ≠ ביקוש פרטי; מדד אמין יותר הוא רישום ראשון לפי ערוץ (סעיף 7).'],['i','סין ← שמירת ערך ← ביטוח','מותגים סיניים בלי היסטוריית יד שנייה: ירידת ערך חדה יותר, תיקונים יקרים יותר, ופרמיה גבוהה יותר. הסיכון עובר לליסינג ולמממנים.'],['r','פקקים ← דו-גלגלי ← תאונות','הצי גדל ב-150 אלף בשנה מול 31% גידול בכבישים מאז 2005. הנהגים עוברים לאופנוע, והאופנועים הם 22% מההרוגים.'],['r','גניבות ← ביטוח ← עלות החזקה','גל גניבות 2021–2024 ייקר את המקיף ב-~40% בשנתיים. 2025 הביאה ירידה בגניבות ובמקיף; חובה ממשיך לעלות.'],['i','גריטה ← סוללות','רכב נגרט בגיל ~14.5. החשמליים של 2021–2024 יגיעו לגריטה ב-2035–2039: שוק מחזור סוללות וחלפים משומשים.'],['f','מחיר ← רכב עממי','רכב מתחת ל-120 אלף ₪ ירד מ-39% ל-3% מהשוק. משקי בית בעשירונים נמוכים נדחקים ליד שנייה ולמימון חוץ-בנקאי יקר.']];
+$('links').innerHTML=LINKS.map(l=>`<div class="card ${l[0]}"><span class="tag ${l[0]}">${l[0]==='f'?'עובדה + השלכה':l[0]==='r'?'סיכון':'פרשנות'}</span><h4 style="margin:2px 0 4px;font-size:14px">${esc(l[1])}</h4><div style="font-size:13px;color:var(--ink2)">${esc(l[2])}</div></div>`).join('');
+
+/* ---------- 18 spec ---------- */
+$('spec').innerHTML=`<ol>
+<li><b>מבנה:</b> שתי לשוניות כמו בסקטורים הקודמים — "כלל השוק" (19 התחנות כאן) ו"חברות ציבוריות" עם בורר חברה ובורר תקופה (שנה, רבעון, מתחילת שנה).</li>
+<li><b>מסנן ראשי אחד לכל הדשבורד:</b> סוג רכב (פרטי / מסחרי / כבד / ציבורי / דו-גלגלי), ואחריו בורר שנה 2014–2026. כל גרף מתעדכן לפיו.</li>
+<li><b>מפה:</b> שכבה נוספת של רישום לפי יישוב (חשמליים לפי נפה כבר כאן); נסועה לפי מחוז מפרסום הלמ"ס.</li>
+<li><b>סנקי:</b> יבואן → ערוץ (פרטי / ליסינג / השכרה) → הנעה, לכל שנה, מתוך שלושת המאגרים שכבר מחוברים.</li>
+<li><b>חברות ציבוריות (לאישור):</b> דלק רכב, קרסו מוטורס, אלדן, שלמה החזקות, אלבר, יו.אם.אי, מימון ישיר, איתוראן. הכנסות ורווח לפי רבעון מהדוחות, מספר כלי רכב, נתח שוק מחושב מהמאגר, רווח ליחידה.</li>
+<li><b>עדכון:</b> המאגרים מתעדכנים יומית/חודשית ב-data.gov.il; הרצה חודשית אחרי פרסום המסירות. אפשר להגדיר משימה מתוזמנת.</li>
+<li><b>חסר במאגרים הפתוחים:</b> העברות בעלות לפי שנה, יתרת אשראי רכב, פרמיות ביטוח ממוצעות לפי שנה, נסועה לפי מחוז, גניבות רשמיות לפי שנה. כל אחד מסומן כפער בבקרה.</li></ol>`;
+
+/* ---------- 19 audit & sources ---------- */
+const AUD=[['מסירות 2025 מול איגוד היבואנים','חישוב','מאגר: 302,751 פרטי+מסחרי · איגוד: 293,591 (בלי יבוא מקביל/אישי)','מאומת · פער מוסבר 🟢'],['נתח חשמלי 2024 ו-2025','נתון מדווח','מאגר: 25.4% / 20.1% · למ"ס 25.4% · אוטו 20.1%','מאומת 🟢'],['מסירות ינואר–אוקטובר 2026','נתון מדווח','מאגר: 287,634 · אוטו (איגוד): 277,880','מאומת · פער מוסבר 🟢'],['צי פעיל במאגר הרישוי','נתון מדווח','4,207,798 רשומות (נמשכו 4,208,002; כפילות שולית בזמן עדכון)','מאומת 🟢'],['צי כולל','נתון מדווח','למ"ס סוף 2025: 4,370,695','לא אומת מול המקור הראשי 🟡'],['יבואן ומחיר לכל מסירה','חישוב','צירוף יצרן-דגם-שנה; כיסוי ~100% ברכב פרטי','חישוב 🟢'],['שווי שוק במחירון','אומדן / מודל','מחיר מחירון × כמות; לא מחיר עסקה','אומדן 🟡'],['ערוץ מכירה','נתון מדווח','מאגר היסטוריה, מ-2017','🟢'],['עלות החזקה','אומדן / מודל','חלוקה פנימית שלי סביב סכום שפורסם','🟠'],['כותרות ו"פרשנות"','פרשנות','—','פרשנות']];
+table($('t-audit'),['מה נבדק','סוג המידע','מקור ותאריך','סטטוס'],AUD.map(r=>r.map(esc)),[`סה"כ ${AUD.length} בדיקות`,'נתון מדווח · חישוב · אומדן / מודל · פרשנות','',''],[]);
+const SRC=[['data.gov.il · משרד התחבורה: מאגר מספרי רישוי (פרטי ומסחרי), נמשך 02.12.2026','https://data.gov.il/dataset/private-and-commercial-vehicles'],['data.gov.il · כמות כלי רכב חדשים העולים לכביש בכל חודש (עם ובלי קוד דגם), עדכון 03.11.2026','https://data.gov.il/dataset/amount_monthly_closures_vehicles'],['data.gov.il · יבואנים ומחירוני רכב חדש','https://data.gov.il/dataset/mehir_yevuan'],['data.gov.il · תוצרים ודגמים (WLTP)','https://data.gov.il/dataset/degem-rechev-wltp'],['data.gov.il · היסטוריית כלי רכב פרטיים','https://data.gov.il/dataset/shinui_mivne'],['data.gov.il · כלי רכב שירדו מהכביש (ביטול סופי)','https://data.gov.il/dataset/reshev_bitul_sofi'],['data.gov.il · דו-גלגליים · מעל 3.5 טון · רכב ציבורי · יבוא אישי','https://data.gov.il/dataset/motorcycle'],['data.gov.il · רכב חשמלי לפי נפה · עמדות טעינה · מוסכים · סוחרים · תחנות דלק','https://data.gov.il/dataset/rechavim_hashmalim'],['data.gov.il · תאונות דרכים לפי רשות מוניציפלית (5 שנים), 22.10.2026','https://data.gov.il/dataset/accidents_municipal'],['רשות המסים · מיסוי ונתונים נבחרים על ענף הרכב 2025, חלק א','https://www.gov.il/BlobFolder/reports/tax-reviewvehicle/he/Publications_VehicleReview_vehicle2025-1.pdf'],['למ"ס · נסועה 2025 (דרך מעריב)','https://www.maariv.co.il/news/israel/article-1378411'],['למ"ס · כלי רכב מנועיים 2024 (פרסום 1978), 11.2025','https://www.cbs.gov.il/he/publications/DocLib/2025/1978/e_print.pdf'],['אוטו · מסירות 2025 ואוקטובר 2026 (איגוד יבואני הרכב)','https://www.auto.co.il/articles/car-news/local-news/car-sales-october-2026/'],['כלכליסט · רישום על שם חברות, מחצית 1 2025','https://www.calcalist.co.il/local_news/car/article/bjt17bddll'],['כלכליסט · העברות בעלות 2025','https://www.calcalist.co.il/local_news/car/article/sjwlh3hhzg'],['מרכז המחקר של הכנסת · מחירי ביטוח רכב, 09.12.2025','https://fs.knesset.gov.il/globaldocs/MMM/693a903b-38d0-f011-a865-005056aa9911/2_693a903b-38d0-f011-a865-005056aa9911_11_21291.pdf'],['ביזפורטל · עלות החזקת רכב 2026','https://www.bizportal.co.il/car/news/article/20038714'],['מעריב · יבוא אופניים וקורקינטים 2025 (רשות המסים)','https://www.maariv.co.il/economy/israel/article-1278581'],['icar · מסירות דו-גלגלי 2025','https://icar.co.il/motorcycle/by0kwcmrzg'],['ישראל היום · 459 הרוגים ב-2025 (למ"ס)','https://www.israelhayom.co.il/news/transportation/article/19750117'],['מעריב · דו"ח הרלב"ד 2025','https://www.maariv.co.il/news/israel/article-1385951'],['כלכליסט · גניבות מחצית 1 2026','https://www.calcalist.co.il/local_news/car/article/hj55qowmme'],['dunsguide · דירוג יבואנים וחברות ליסינג','https://www.duns100.co.il/rating/תחבורה_ורכב/חברות_ליסינג_והשכרת_רכב/'],['funder · אשראי חוץ-בנקאי 2025','https://www.funder.co.il/article/208888']];
+$('src').innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+
+/* ---------- public tab ---------- */
+table($('t-imps'),['קבוצה','מותגים עיקריים','הכנסות (מ׳ ₪, Duns 100 מהדורת 2026)','רווח נקי (מ׳ ₪)','סחירות'],[
+['כלמוביל','יונדאי, מרצדס-בנץ, מיצובישי, ג\'נסיס, אומודה וג\'אקו','13,176','—','פרטית'],['קרסו מוטורס (פריסבי)','צ\'רי, רנו, ניסאן, דאצ\'יה, אקספנג','8,361','327','ציבורית (TASE)'],['מאיר','וולוו, הונדה, פולסטאר, Lynk & Co, משאיות','7,264','—','פרטית'],['דלק מערכות רכב','פורד, מאזדה, ב.מ.וו, מיני, דונגפנג','6,203','-110','ציבורית (TASE)'],['צ\'מפיון מוטורס','פולקסווגן, סקודה, סיאט, אאודי, קופרה','5,400','—','פרטית (אלייד)'],['יו.אם.אי','שברולט, קאדילק, איסוזו; אוויס','4,869','250','ציבורית (TASE)'],['יוניון מוטורס','טויוטה, לקסוס, ג\'ילי','4,300 (מהדורת 2025)','—','פרטית'],['טלקאר','קיה, KGM','3,789 (מהדורת 2025)','—','פרטית'],['שלמה מוטורס','BYD (50% אלייד)','—','—','קבוצה מדווחת (אג"ח)']],['9 קבוצות','','≥53,362','','פירוט הקשרים בלשונית "קשרים עסקיים"'],[2,3]);
+table($('t-lease'),['חברה','כלי רכב','סך מאזן (מ׳ ₪)','בעלות'],[['שלמה SIXT','78,580','13,061','שלמה החזקות'],['פריסבי השכרה וליסינג','40,000','4,377','קרסו מוטורס'],['אוויס ישראל','34,561','4,307','יוניברסל מוטורס'],['אלבר','34,471','6,462','אלעזרא'],['אלדן תחבורה','31,312','3,869','ציבורית (TASE)'],['הרץ','29,662','3,631','קשר מ.י.י'],['אופרייט','14,940','1,619','—']],['7 החברות','263,526','37,326',''],[1,2]);
+table($('t-fin'),['תחום','שחקנים','נתון אחרון'],[['מימון רכב','בנקים, מימון ישיר, כאל, מקס, זרועות היבואנים (קרסו, דלק)','מימון ישיר: 3.06 מיליארד ₪ ב-Q3 2025 🟡'],['ביטוח','הראל, הפניקס, מגדל, כלל, מנורה, איילון, ישיר, AIG, ליברה, 9 מיליון','מקיף: ~1.8 מיליארד ₪ רווח 2024 🟡'],['איתור ומיגון','איתוראן, פוינטר (Powerfleet)','איתוראן: מדגם 980 אלף רכבים 🟡'],['דלק','פז, סונול, דור-אלון, דלק, טן','1,273 תחנות 🟢'],['טעינה','אפקון, סונול EVI, גרינספוט, Scala','2,261 אתרים 🟢'],['דו-גלגלי','מטרו מוטור (קרסו), יבואני הונדה וימאהה','קרסו: 36,652 כלים ב-2025 כולל מטרו 🟡']],['6 תחומים','~40 שחקנים מרכזיים','שלב ב: נתונים רבעוניים'],[]);
+
+['t-imps','t-lease','t-fin'].forEach(id=>$(id)&&$(id).classList.add('cardsm'));searchBox($('t-brand'),'חיפוש מותג');searchBox($('t-imps'),'חיפוש קבוצה או מותג');searchBox($('t-lease'),'חיפוש חברה או בעלות');searchBox($('t-fin'),'חיפוש תחום או שחקן');
+/* ---------- tabs, nav, motion ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>{x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1});document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='panel-'+t.dataset.tab);document.querySelectorAll('nav.lk').forEach(n=>n.hidden=n.dataset.for!==t.dataset.tab);window.scrollTo(0,0);reveal()});
+const setTop=()=>{const h=document.querySelector('.top').offsetHeight;document.documentElement.style.setProperty('--topH',(h+8)+'px')};setTop();addEventListener('resize',setTop);
+document.querySelectorAll('nav.lk a').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.querySelector(a.getAttribute('href'));if(!el)return;const h=document.querySelector('.top').getBoundingClientRect().bottom;scrollTo({top:el.getBoundingClientRect().top+scrollY-(getComputedStyle(document.querySelector('.top')).position==='sticky'?h:0)-8,behavior:'smooth'})});
+const secs=[...document.querySelectorAll('main section[id]')];
+const spy=()=>{const h=document.querySelector('.top').getBoundingClientRect().bottom+20;let cur=null;secs.forEach(s=>{if(!s.closest('.panel').hidden&&s.getBoundingClientRect().top<=h)cur=s.id});document.querySelectorAll('nav.lk a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',spy,{passive:true});spy();
+function reveal(){if(!('IntersectionObserver' in window))return;document.querySelectorAll('.box,.band,.tree').forEach(b=>{if(b.dataset.seen)return;b.classList.add('armed');io.observe(b)})}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;b.dataset.seen=1;requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('armed')));io.unobserve(b)}}),{threshold:.15}):null;
+reveal();
+
+/* ---------- ties tab: importer groups, rental, insurers ---------- */
+const ACT=[['pr','יבוא רכב פרטי','var(--s1)'],['hv','מסחרי וכבד','var(--s7)'],['mo','דו-גלגלי','var(--s5)'],['ls','ליסינג והשכרה','var(--s6)'],['us','יד שנייה','var(--s2)'],['fn','מימון','var(--s3)'],['in','ביטוח','var(--s4)'],['sv','שירות, חלפים, מוסכים','var(--s10)']];
+/* each cell: [text, confidence] ; srcs = indexes into TSRC */
+const GRP=[
+ {n:'כלמוביל',own:'משפחת חרל"פ · פרטית',kind:'יבואן',imp:['כלמוביל (יונדאי)','כלמוביל (מיצובישי)',"כלמוביל (צ'רי-ג'אקו)"],rev:13175.5,
+  pr:["יונדאי · מרצדס-בנץ · מיצובישי · ג'נסיס · אומודה & ג'אקו · smart",'🟢'],hv:['מסחריות, משאיות ואוטובוסים','🟢'],ls:['ליסינג מימוני ותפעולי · השכרת רכבי עבודה (09.2026)','🟢'],us:['כלמוביל טרייד','🟢'],fn:['כלמוביל פתרונות מימון: לדברי החברה, המממן החוץ-בנקאי הגדול לרכב','🟡'],in:['כלמוביל ביטוח סוכנות לביטוח','🟢'],sv:['מרכזי שירות, מוקד 24/7','🟢'],s:[0,1,2]},
+ {n:'קרסו מוטורס (פריסבי)',own:'משפחת קרסו · ציבורית',kind:'יבואן',imp:['קרסו מוטורס'],rev:8360.8,
+  pr:["צ'רי · רנו · ניסאן · דאצ'יה · אקספנג",'🟢'],hv:['רנו מסחריות','🟡'],mo:['מטרו מוטור','🟡'],ls:['פריסבי השכרה וליסינג · 40,000 כלים','🟢'],us:['פריסבי סייל','🟢'],fn:['פריסבי מימון (לשעבר אוטו קאש, שם חדש 01.03.2026)','🟢'],in:['פריסבי ביטוח (לשעבר קרסו סוכנות לביטוח, 25.02.2026)','🟢'],s:[3,4,5]},
+ {n:'מאיר',own:'פרטית',kind:'יבואן',imp:['מאיר'],rev:7264,
+  pr:['וולוו · הונדה · פולסטאר · Lynk & Co','🟢'],hv:["משאיות רנו ווולוו · אוטובוסי זונגטונג · עגורני TREX · ג'ון דיר (07.2026)",'🟢'],mo:['הונדה','🟢'],ls:['אופרייט · מאיר ליסינג','🟢'],us:['מאיר טרייד-אין (פרסום ישן)','🟠'],sv:['מאיר מרכזי שירות','🟢'],s:[6,7,8]},
+ {n:'דלק רכב (דלק מוטורס)',own:'ציבורית',kind:'יבואן',imp:['דלק מוטורס'],rev:6202.7,
+  pr:['פורד · מאזדה · ב.מ.וו · מיני · דונגפנג','🟢'],mo:['ב.מ.וו מוטוראד','🟢'],ls:['יורודרייב: 50.01% (01.2025, 100 מ׳ ₪)','🟢'],s:[3,9]},
+ {n:"צ'מפיון מוטורס (אלייד)",own:'אלייד החזקות',kind:'יבואן',imp:["צ'מפיון מוטורס"],rev:5400,
+  pr:['פולקסווגן · סקודה · סיאט · אאודי · קופרה','🟢'],ls:['פרי (חברה אחות באלייד)','🟢'],s:[3,10]},
+ {n:'UMI (יוניברסל מוטורס)',own:'משפחת עיני · ציבורית',kind:'יבואן',imp:['יוניברסל מוטורס'],rev:4869,
+  pr:['שברולט · קאדילק','🟢'],hv:['טנדרים ומשאיות איסוזו','🟢'],ls:['אוויס ישראל · 34,561 כלים','🟢'],us:['אוויס: מכירת רכב מהצי','🟡'],sv:['המאגר חלפים 65% + המאגר ליסינג (מזכר עקרונות 10.2025)','🟢'],s:[11,12,13]},
+ {n:'יוניון מוטורס',own:'פרטית',kind:'יבואן',imp:['יוניון מוטורס'],rev:4300,
+  pr:["טויוטה · לקסוס · ג'ילי",'🟢'],hv:['יוניון רכב תעשייתי','🟢'],ls:['יוניון מוביליטי: ליסינג והשכרה','🟢'],fn:['Mobility Easy Way: שימוש בתשלום חודשי','🟢'],s:[3,14,15]},
+ {n:'טלקאר',own:'משפחת אונגר · פרטית',kind:'יבואן',imp:['טלקאר'],rev:3789,
+  pr:['קיה · KGM (רשות התחרות המליצה לא לחדש רישיונות נוספים)','🟢'],s:[16,17]},
+ {n:'לובינסקי',own:'פרטית',kind:'יבואן',imp:['דוד לובינסקי'],rev:null,
+  pr:["פיג'ו · סיטרואן · DS · אופל · MG · IM Motors",'🟢'],mo:['ד.ל.ב מוטוספורט: KTM · Polaris · Indian · TGB','🟢'],ls:['פריים ליס','🟢'],us:['לובינסקי טרייד','🟢'],fn:['פתרונות מימון','🟢'],in:['לוביט','🟢'],sv:['מרכזי שירות · מצברים ושמנים','🟢'],s:[18,19]},
+ {n:'סמלת',own:'משפחת לוי · פרטית',kind:'יבואן',imp:[],rev:null,
+  pr:["פיאט · ג'יפ · סובארו · ליפמוטור · פרארי ומזראטי (רכישת אוטו איטליה)",'🟡'],ls:['סמלת ליסינג','🟢'],s:[3,20,21]},
+ {n:'מכשירי תנועה',own:'פרטית',kind:'יבואן',imp:['מכשירי תנועה'],rev:null,
+  pr:['סוזוקי','🟢'],ls:['כספא','🟢'],s:[3,17]},
+ {n:'קבוצת שלמה',own:'משפחת שמלצר',kind:'ליסינג ויבוא',imp:['שלמה מוטורס'],rev:null,
+  pr:['BYD: 50% בשלמה מוטורס, עם אלייד','🟢'],hv:['אוטובוסי BYD','🟢'],ls:['שלמה SIXT · 78,580 כלים · ליסינג פרטי','🟢'],us:['רשת מכירת רכב מהצי','🟢'],in:['שלמה ביטוח: חברת ביטוח','🟢'],sv:['רשת מוסכים חדשה (50 מ׳ ₪)','🟢'],s:[22,10,23,24]},
+ {n:'אלבר',own:'פרטית',kind:'ליסינג עצמאי',imp:[],rev:null,ls:['34,471 כלים','🟢'],s:[2]},
+ {n:'אלדן',own:'ציבורית',kind:'ליסינג עצמאי',imp:[],rev:null,ls:['31,312 כלים','🟢'],us:['אלדן: מכירת רכב','🟢'],s:[2,25]},
+ {n:'הרץ ישראל',own:'קשר מ.י.י השקעות',kind:'ליסינג עצמאי',imp:[],rev:null,ls:['29,662 כלים','🟢'],s:[2]}
+];
+const TSRC=[
+ ['Duns 100 · פרופיל כלמוביל (מימון, ביטוח, טרייד), 2026','https://www.duns100.co.il/%D7%9B%D7%9C%D7%9E%D7%95%D7%91%D7%99%D7%9C'],
+ ['וואלה · מינויים במאיר ובכלמוביל (רשימת מותגי כלמוביל)','https://cars.walla.co.il/item/3676616'],
+ ['Duns 100 · חברות ליסינג והשכרת רכב, מהדורת 2026','https://www.duns100.co.il/rating/%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94_%D7%95%D7%A8%D7%9B%D7%91/%D7%97%D7%91%D7%A8%D7%95%D7%AA_%D7%9C%D7%99%D7%A1%D7%99%D7%A0%D7%92_%D7%95%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%A8%D7%9B%D7%91/'],
+ ['ביזפורטל · הקבוצות בענף הרכב מתארגנות מחדש, 19.01.2025','https://www.bizportal.co.il/car/news/article/20012588'],
+ ['מאיה · קרסו מוטורס: שינויי שם לפריסבי מימון ולפריסבי ביטוח, 2026','https://mayafiles.tase.co.il/rpdf/1732001-1733000/P1732694-00.pdf'],
+ ['ביזפורטל · קרסו: 10,426 רכבי צ\'רי ברבעון הראשון של 2026','https://www.bizportal.co.il/capitalmarket/news/article/20032852'],
+ ['וולוו ישראל · מדיניות פרטיות (מאיר: מותגים, ליסינג, מרכזי שירות), 06.2025','https://www.volvocars.com/il/v/legal/privacy'],
+ ['אוטו · ג\'ון דיר לחברת מאיר, 07.2026','https://www.auto.co.il/articles/car-news/local-news/john-deere-israel/'],
+ ['אוטו · מאיר מקימה מערך טרייד-אין (פרסום ישן)','https://www.auto.co.il/articles/local-news/120818/'],
+ ['TheMarker · דלק רכב: מאזדה, פורד, ב.מ.וו ואופנועי ב.מ.וו, 08.2026','https://finance.themarker.com/stock/829010'],
+ ['אוטו · אלייד תרכוש 50% משלמה מוטורס','https://www.auto.co.il/articles/car-news/industry/134246/'],
+ ['גלובס · משפחת עיני השתלטה על UMI (שברולט, קאדילק, איסוזו)','https://www.globes.co.il/news/article.aspx?did=1001130697'],
+ ['Funder · UMI רוכשת 65% מהמאגר חלפים ואת המאגר ליסינג, 29.10.2025','https://www.funder.co.il/article/189254'],
+ ['גלובס · תגית UMI (מכירת החזקות בהפניקס, 02.09.2022)','https://www.globes.co.il/news/UMI.tag'],
+ ['ice · מינויים ביוניון: יוניון מוביליטי ויוניון רכב תעשייתי','https://www.ice.co.il/positions/news/article/1129362'],
+ ['מלכת הכביש · יוניון מוביליטי: Mobility Easy Way, 2026','https://www.queenoftheroad.co.il/%d7%9c%d7%99%d7%a1%d7%99%d7%a0%d7%92-%d7%a8%d7%9b%d7%91%d7%99-%d7%98%d7%95%d7%99%d7%95%d7%98%d7%94-2026/'],
+ ['ice · הממונה על התחרות: לא לחדש לטלקאר רישיונות נוספים','https://www.ice.co.il/consumerism/news/article/1092344'],
+ ['וואלה · רשות התחרות על יבואנית קיה; סוזוקי במכשירי תנועה, 24.11.2025','https://cars.walla.co.il/item/3796545'],
+ ['גלובס · קבוצת לובינסקי (פריים ליס, לובינסקי טרייד, לוביט, ד.ל.ב)','https://www.globes.co.il/news/home.aspx?fid=11698'],
+ ['וואלה · קבוצת לובינסקי: MG, אופל, DS, סיטרואן, פיג\'ו, IM Motors','https://finance.walla.co.il/item/3866240'],
+ ['וואלה · מנכ"ל חדש לסמלת (ליפמוטור, פיאט, סובארו, ג\'יפ, פרארי), 15.02.2026','https://cars.walla.co.il/item/3816869'],
+ ['מלכת הכביש · סמלת רוכשת את אוטו איטליה (פרארי, מזראטי)','https://www.queenoftheroad.co.il/?p=78638'],
+ ['ביזפורטל · קבוצת שלמה: SIXT, מכירת רכב, מספנות','https://www.bizportal.co.il/bizpoint-sponsored/news/article/20028152'],
+ ['גלובס · שלמה ביטוח, חברת ביטוח מקבוצת שלמה SIXT','https://www.globes.co.il/news/%D7%A9%D7%9C%D7%9E%D7%94_%D7%91%D7%99%D7%98%D7%95%D7%97.tag?nagish=1'],
+ ['ice · קבוצת שלמה הקימה רשת מוסכים (50 מ׳ ₪)','https://www.ice.co.il/auto/news/article/1110843'],
+ ['דפי זהב · אלדן: השכרה, ליסינג ומכירת רכב','https://www.d.co.il/h-c40033419-e3-p0-l0/'],
+ ['כלכליסט · הראל תרכוש 30% מפמה','https://www.calcalist.co.il/market/article/b1lif6siye'],
+ ['גלובס · הראל, פסגות והפניקס: הלוואה של 500 מ׳ ₪ לפריים ליס','https://www.globes.co.il/news/article.aspx?did=1001221363'],
+ ['Duns 100 · סוכנויות יבוא ושיווק רכב, מהדורת 2026','https://www.duns100.co.il/rating/%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94_%D7%95%D7%A8%D7%9B%D7%91/%D7%A1%D7%95%D7%9B%D7%A0%D7%95%D7%99%D7%95%D7%AA_%D7%99%D7%91%D7%95%D7%90_%D7%95%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%A8%D7%9B%D7%91/2026'],
+ ['כלכליסט · מודל חדש יגביל ריבוי מותגים אצל יבואנים גדולים (תקציב 2026)','https://www.calcalist.co.il/local_news/car/article/hksgajmm11x']
+];
+const FINT=[
+ ['הראל','מימון רכב','רכישת 30% מפמה מימון לרכב: 171 מ׳ ₪, לפי שווי 400 מ׳ ₪','מבטח → מממן רכב','🟢',26],
+ ['הראל · הפניקס · פסגות','ליסינג (לובינסקי)','הלוואה של 500 מ׳ ₪ לפריים ליס: הראל 200, הפניקס 150, פסגות 150','מוסדיים → זרוע ליסינג של יבואן','🟢',27],
+ ['שלמה ביטוח','קבוצת שלמה','חברת ביטוח בתוך קבוצה שמחזיקה את SIXT ו-50% מיבואנית BYD','ביטוח בתוך קבוצת ליסינג ויבוא','🟢',23],
+ ['כלמוביל ביטוח','כלמוביל','סוכנות ביטוח בבעלות היבואן הגדול','סוכנות בבעלות יבואן','🟢',0],
+ ['פריסבי ביטוח','קרסו מוטורס','לשעבר קרסו סוכנות לביטוח; שם חדש 25.02.2026','סוכנות בבעלות יבואן','🟢',4],
+ ['לוביט','לובינסקי','זרוע הביטוח של קבוצת לובינסקי','סוכנות בבעלות יבואן','🟢',18],
+ ['כלמוביל פתרונות מימון','כלמוביל','מימון, ליסינג מימוני ותפעולי','מממן בבעלות יבואן','🟢',0],
+ ['פריסבי מימון','קרסו מוטורס','לשעבר אוטו קאש שירותי מימון; שם חדש 01.03.2026','מממן בבעלות יבואן','🟢',4],
+ ['UMI ↔ הפניקס','UMI','UMI מכרה את יתרת החזקותיה בהפניקס (רווח של 160 מ׳ ₪, 2022)','קשר הון שהסתיים','🟢',13]
+];
+/* KPI */
+const has=k=>GRP.filter(g=>g[k]).length;
+$('q-kpi').innerHTML=[[GRP.length,'קבוצות ושחקנים ממופים','12 קבוצות יבוא ו-3 חברות ליסינג עצמאיות'],[has('ls'),'עם זרוע ליסינג או השכרה','כמעט כל יבואן גדול מחזיק צי משלו'],[has('fn'),'עם זרוע מימון','כלמוביל, פריסבי, לובינסקי, יוניון'],[has('in'),'עם ביטוח בבית','שלוש סוכנויות של יבואנים וחברת ביטוח אחת'],[has('us'),'עם ערוץ יד שנייה','טרייד-אין ומכירה מהצי']].map(k=>`<div class="kpi info"><div class="kl">${k[1]}</div><div class="kv">${k[0]}</div><div class="kn">${k[2]}</div></div>`).join('');
+/* filters: activity colours */
+let qSel=new Set();
+const qChips=()=>{$('q-pick').innerHTML=ACT.map(a=>`<button type="button" class="lgb" aria-pressed="${!qSel.size||qSel.has(a[0])}" data-a="${a[0]}"><i style="background:${a[2]}"></i>${a[1]} · ${has(a[0])}</button>`).join('')+(qSel.size?'<button type="button" class="lgb rst" data-a="all">הצג הכול</button>':'')+'<span class="lgh">לחיצה על צבע מסננת קבוצות שיש להן את הפעילות · Ctrl/⌘ מוסיף</span>';
+ $('q-pick').querySelectorAll('.lgb').forEach(b=>b.onclick=e=>{const a=b.dataset.a;if(a==='all')qSel.clear();else if(e.ctrlKey||e.metaKey){qSel.has(a)?qSel.delete(a):qSel.add(a)}else if(qSel.size===1&&qSel.has(a))qSel.clear();else{qSel.clear();qSel.add(a)}qDraw()})};
+const vis=g=>[...qSel].every(a=>g[a]);
+let qG=-1;
+function qDraw(){qChips();
+ const rows=GRP.map((g,i)=>[i,g]).filter(([,g])=>vis(g));
+ const cell=c=>c?`${esc(c[0])} <span class="cf">${c[1]}</span>`:'<span class="na">—</span>';
+ $('t-ties').classList.add('cardsm');table($('t-ties'),['קבוצה',...ACT.map(a=>`<i class="cdot" style="background:${a[2]}"></i>${a[1]}`)],rows.map(([i,g])=>[`<b>${esc(g.n)}</b><small class="p2">${esc(g.kind)} · ${esc(g.own)}</small>`,...ACT.map(a=>cell(g[a[0]]))]),[`${rows.length} מתוך ${GRP.length}`,...ACT.map(a=>`${rows.filter(([,g])=>g[a[0]]).length} קבוצות`)],[]);
+ $('t-ties').querySelectorAll('tbody tr').forEach((tr,j)=>{tr.style.cursor='pointer';tr.onclick=()=>{qG=qG===rows[j][0]?-1:rows[j][0];qNet()}});
+ qNet()}
+/* network: groups (right) -> activities (left) */
+function qNet(){const host=$('q-net');const W=host.clientWidth||900;const nar=W<560;const G=GRP.map((g,i)=>[i,g]).filter(([,g])=>vis(g));const rh=nar?30:34,H=Math.max(G.length,ACT.length)*rh+20;host.style.height=H+'px';
+ const lw=nar?118:210,rw=nar?96:170,x1=W-lw,x0=rw;const ay=k=>10+(k+.5)*(H-20)/ACT.length;
+ const gY=k=>10+(k+.5)*(H-20)/G.length;
+ let p='',lab='';G.forEach(([i,g],k)=>{ACT.forEach((a,m)=>{if(!g[a[0]])return;const on=(qG<0||qG===i);const y0=gY(k),y1=ay(m);p+=`<path d="M${x1-6},${y0} C${(x1+x0)/2},${y0} ${(x1+x0)/2},${y1} ${x0+6},${y1}" stroke="${a[2]}" stroke-width="${on?2.2:1}" fill="none" opacity="${on?(qG<0?.55:.95):.08}"/>`})});
+ G.forEach(([i,g],k)=>lab+=`<button type="button" class="qn qg${qG===i?' on':''}" data-i="${i}" title="${esc(g.n)}" style="top:${gY(k)-11}px;right:0;width:${lw-10}px">${esc(g.n)}</button>`);
+ ACT.forEach((a,m)=>lab+=`<span class="qn qa" title="${a[1]}" style="top:${ay(m)-11}px;left:0;width:${rw-10}px"><i style="background:${a[2]}"></i>${a[1]}</span>`);
+ host.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="true">${p}</svg>${lab}`;
+ host.querySelectorAll('.qg').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;qG=qG===i?-1:i;qNet();qCard()});qCard()}
+function qCard(){const c=$('q-card');if(qG<0){c.innerHTML='<span class="lgh">לחיצה על קבוצה במפה או בשורה בטבלה מציגה את כל הזרועות שלה.</span>';return}const g=GRP[qG];
+ c.innerHTML=`<div class="qcard"><b>${esc(g.n)}</b> · ${esc(g.own)}${g.rev?` · הכנסות ${f1(g.rev/1000)} מיליארד ₪ (Duns 100 מהדורת 2026)`:''}<ul>${ACT.filter(a=>g[a[0]]).map(a=>`<li><i class="cdot" style="background:${a[2]}"></i><b>${a[1]}:</b> ${esc(g[a[0]][0])} ${g[a[0]][1]}</li>`).join('')}</ul><div class="lgh">מקורות: ${g.s.map(k=>`<a href="${TSRC[k][1]}" target="_blank" rel="noopener">${esc(TSRC[k][0].split(' · ')[0])}</a>`).join(' · ')}</div><button type="button" class="lgb rst" id="q-x">✕ חזרה לכל הקבוצות</button></div>`;$('q-x').onclick=()=>{qG=-1;qNet()}}
+qDraw();let qRT;new ResizeObserver(()=>{clearTimeout(qRT);qRT=setTimeout(qNet,150)}).observe($('q-net'));
+/* brand -> group -> 2025 deliveries */
+const BG=[];GRP.forEach(g=>{if(!g.pr)return;g.pr[0].split(/ · /).forEach(b=>{b=b.replace(/\(.*\)|:.*/g,'').trim();if(b)BG.push([b,g.n,[g.pr&&'פרטי',g.hv&&'מסחרי/כבד',g.mo&&'דו-גלגלי'].filter(Boolean).join(' · ')])})});
+const bIdx=n=>BRAND.names.findIndex(x=>n.startsWith(x)||x.startsWith(n.split(' ')[0]));
+const B25=BG.map(r=>{const k=bIdx(r[0]);return [...r,k>=0?BRAND.data[k][11]:null]});
+const b25T=sum(B25.map(r=>r[3]||0));
+table($('t-tbrand'),['מותג','קבוצה','סוגי פעילות בקבוצה','מסירות 2025'],B25.map(r=>[esc(r[0]),esc(r[1]),esc(r[2]),r[3]==null?'<span class="na">—</span>':`${f0(r[3])}<small class="p2">${pc(r[3]/DEL.P[11])}</small>`]),[`${B25.length} מותגים`,`${GRP.filter(g=>g.pr).length} קבוצות`,'',`${f0(b25T)}<small class="p2">${pc(b25T/DEL.P[11])} מהפרטי</small>`],[3]);
+$('t-tbrand').querySelectorAll('tbody td:nth-child(4)').forEach((td,j)=>td.dataset.v=B25[j][3]??'');
+$('t-tbrand').classList.add('cardsm');searchBox($('t-tbrand'),'חיפוש מותג או קבוצה');
+/* rental & leasing fleet by ownership (Duns 2026) */
+const FL=[['בבעלות יבואן',[['פריסבי (קרסו)',40000],['אוויס (UMI)',34561],['אופרייט (מאיר)',14940]],'var(--s1)'],['קבוצת ליסינג עם יבוא (שלמה)',[['שלמה SIXT',78580]],'var(--s6)'],['עצמאיות',[['אלבר',34471],['אלדן',31312],['הרץ',29662]],'var(--s2)']];
+const flT=sum(FL.flatMap(f=>f[1].map(x=>x[1])));
+barList($('c-qfleet'),FL.map(f=>[f[0],sum(f[1].map(x=>x[1])),f[2]]),{total:flT,pie:true,keepColor:true,lbl:'בעלות',unit:'כלי רכב',totNote:'7 החברות הגדולות ב-Duns 100 מהדורת 2026'});
+table($('t-qfleet'),['חברה','בעלות','כלי רכב','% מ-7 החברות'],FL.flatMap(f=>f[1].map(x=>[esc(x[0]),esc(f[0]),f0(x[1]),pc(x[1]/flT)])).sort((a,b)=>parseFloat(b[2].replace(/,/g,''))-parseFloat(a[2].replace(/,/g,''))),['7 חברות','',f0(flT),'100%'],[2,3]);
+$('t-qfleet').classList.add('cardsm');
+/* insurers & financiers */
+table($('t-qfin'),['גוף','מול מי','הקשר','סוג הקשר','ודאות'],FINT.map(r=>[`<a href="${TSRC[r[5]][1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`,esc(r[1]),esc(r[2]),esc(r[3]),r[4]]),[`${FINT.length} קשרים`,'','','',`${FINT.filter(r=>r[4]==='🟢').length} מדווחים`],[]);
+$('t-qfin').classList.add('cardsm');
+ins('ins-ties',`<b>השוק בנוי כאשכולות סגורים.</b> ${has('ls')} מתוך ${GRP.length} השחקנים מחזיקים צי ליסינג או השכרה, ${has('fn')} מממנים בעצמם ו-${has('in')} מוכרים ביטוח. היבואן קונה חלק מהמכוניות לצי שלו, מממן את הלקוח, מבטח אותו ומוכר את הרכב שוב כיד שנייה, כך שהרווח נאסף בכמה נקודות לאורך חיי הרכב. משרד התחבורה והאוצר הודיעו על מודל שיגביל ריבוי מותגים אצל היבואנים הגדולים, ורשות התחרות כבר המליצה לא לחדש לטלקאר רישיונות למותגים נוספים. בצד הפיננסי נכנסים המבטחים: הראל רוכשת 30% ממממנת הרכב פמה, ויחד עם הפניקס ופסגות הלוותה 500 מ׳ ₪ לפריים ליס של לובינסקי.`);
+$('q-src').innerHTML=TSRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
