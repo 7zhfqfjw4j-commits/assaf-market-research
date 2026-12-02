@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assaf Market Research</title>
+<link rel="icon" href="data:,">
 <meta name="application-name" content="Assaf Market Research">
 <meta property="og:site_name" content="Assaf Market Research">
 <meta name="description" content="שני דשבורדים של שוקי קמעונאות בישראל: אופנה ומזון. נתוני החברות הציבוריות מול הערכות השוק הכללי.">
@@ -61,6 +62,14 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
 .cos{align-content:start}
 .go{align-self:end}
 @media(max-width:520px){.kpi b{font-size:17px}}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:6px 0 4px}
+.lgi{background:var(--card);border:1px solid var(--bd);border-inline-start:4px solid var(--lc,var(--bd2));border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink2)}
+.lgi b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.lgi .mk{display:table;margin-top:8px;font-size:12px;color:var(--ink);background:var(--card2);border:1px solid var(--bd2);border-radius:6px;padding:1px 8px}
+.box h4{margin:16px 0 6px;font-size:14.5px;color:var(--ink)}
+.box p{margin:6px 0;color:var(--ink2);font-size:13.5px}
+.conf{display:flex;flex-wrap:wrap;gap:8px}.conf span{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--ink)}
+.legal{font-size:12.5px}.legal ol{margin:0;padding-inline-start:20px;color:var(--ink2)}.legal li{margin:5px 0}
 </style>
 </head>
 <body>
@@ -74,7 +83,7 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
       <span class="tag">אופנה והלבשה</span>
       <h2>שוק האופנה בישראל</h2>
       <p>4 קבוצות ציבוריות מול שוק הלבשה והנעלה של כ-₪25 מיליארד בשנה.</p>
-      <div class="kpis"><div class="kpi"><b class="n">~₪25<small> מיליארד</small></b><span>גודל שוק שנתי 🟡</span></div><div class="kpi"><b class="n">₪11.4<small> מיליארד</small></b><span>הכנסות 2025 🟢</span></div><div class="kpi"><b class="n">₪8.6<small> מיליארד</small></b><span>הכנסות ר1–ר3 2026 🟢</span></div></div>
+      <div class="kpis"><div class="kpi"><b class="n">~₪25<small> מיליארד</small></b><span>גודל שוק שנתי 🟡</span></div><div class="kpi"><b class="n">₪11.4<small> מיליארד</small></b><span>הכנסות 2025 🟢</span></div><div class="kpi"><b class="n">₪8.6<small> מיליארד</small></b><span>הכנסות Q1–Q3 2026 🟢</span></div></div>
       <div class="cos"><span><i style="background:#d2af7c"></i>פוקס</span><span><i style="background:#9dbde4"></i>קסטרו-הודיס</span><span><i style="background:#8fc897"></i>דלתא מותגים</span><span><i style="background:#d08ad8"></i>גולף</span></div>
       <div class="tabs"><span>השוק כולו</span><span>החברות הציבוריות</span><span>מפה וסנקי לפי מחוז</span></div>
       <span class="go">לדשבורד האופנה ←</span>
@@ -83,22 +92,49 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
       <span class="tag">מזון וקמעונאות</span>
       <h2>שוק המזון בישראל</h2>
       <p>6 רשתות ציבוריות מול שוק מזון של ₪75–80 מיליארד בשנה.</p>
-      <div class="kpis"><div class="kpi"><b class="n">₪75–80<small> מיליארד</small></b><span>גודל שוק שנתי 🟠</span></div><div class="kpi"><b class="n">₪35.1<small> מיליארד</small></b><span>הכנסות 2025 🟢</span></div><div class="kpi"><b class="n">₪27.2<small> מיליארד</small></b><span>הכנסות ר1–ר3 2026 🟢</span></div></div>
+      <div class="kpis"><div class="kpi"><b class="n">₪75–80<small> מיליארד</small></b><span>גודל שוק שנתי 🟠</span></div><div class="kpi"><b class="n">₪35.1<small> מיליארד</small></b><span>הכנסות 2025 🟢</span></div><div class="kpi"><b class="n">₪27.2<small> מיליארד</small></b><span>הכנסות Q1–Q3 2026 🟢</span></div></div>
       <div class="cos"><span><i style="background:#f07167"></i>שופרסל</span><span><i style="background:#5b9cf5"></i>רמי לוי</span><span><i style="background:#f2c14e"></i>יוחננוף</span><span><i style="background:#3fc1b0"></i>קרפור</span><span><i style="background:#b18cf2"></i>ויקטורי</span><span><i style="background:#a8d45e"></i>טיב טעם</span></div>
       <div class="tabs"><span>השוק כולו</span><span>החברות הציבוריות</span><span>מפה וסנקי לפי מחוז</span></div>
       <span class="go">לדשבורד המזון ←</span>
     </a>
   </div>
   <section class="box" aria-labelledby="h-trust">
-    <h3 id="h-trust">איך לקרוא את המספרים</h3>
+    <h3 id="h-trust">מקרא: איך לקרוא את הנתונים</h3>
+    <p>לכל מספר באתר יש שני סימונים נפרדים: <b>סוג המידע</b> (מאיפה הוא בא) ו<b>רמת הביטחון</b> (כמה הוא מדויק). נתון מדווח יכול להיות 🟢, ואומדן כמעט אף פעם לא.</p>
+    <h4>1 · סוג המידע</h4>
+    <div class="lg">
+      <div class="lgi" style="--lc:#8fc897"><b>נתון מדווח</b>מספר שהחברה פרסמה בדוח הכספי שלה (מאיה, אתר קשרי משקיעים) או גוף רשמי (הלמ"ס). מועתק כפי שהוא, בלי שינוי.<span class="mk">🟢 + מקור ותאריך פרסום</span></div>
+      <div class="lgi" style="--lc:#9dbde4"><b>חישוב</b>פעולה חשבונית על נתונים מדווחים: סכום, הפרש, אחוז, שינוי מול תקופה קודמת. המקור מדווח, התוצאה שלי.<span class="mk">"(חישוב)" או "*" לרבעון נגזר</span></div>
+      <div class="lgi" style="--lc:#e0b060"><b>אומדן או מודל</b>מספר שאין לו מקור ישיר, כמו גודל השוק, פילוח לפי מחוז או נתח הרשתות הפרטיות. נשען על הנחה שלי או של אנליסט, וההנחה כתובה לידו.<span class="mk">🟠 או 🔴 + "אומדן" / "השערה"</span></div>
+      <div class="lgi" style="--lc:#d08ad8"><b>פרשנות</b>קריאה שלי של המספרים: הכותרות, "מה רואים" והבלוק "קריאה: עובדה, פרשנות, סיכון". דעה מנומקת, לא עובדה.<span class="mk">כותרת "פרשנות", בלי סימן ביטחון</span></div>
+    </div>
+    <h4>2 · רמת הביטחון</h4>
+    <div class="conf"><span>🟢 ודאי, <bdi dir="ltr">≥95%</bdi></span><span>🟡 סביר מאוד, <bdi dir="ltr">75%–95%</bdi></span><span>🟠 השערה מנומקת, <bdi dir="ltr">50%–75%</bdi></span><span>🔴 ניחוש, <bdi dir="ltr">&lt;50%</bdi></span></div>
+    <h4>3 · סימנים ומוסכמות</h4>
     <ul>
-      <li><b>נתון מדווח 🟢</b>: הכנסות ורווח נקי לכל רבעון, מטבלאות הדוחות של החברות. הוצלבו ב-02.12.2026.</li>
-      <li><b>אומדן או מודל 🟠</b>: גודל השוק, פילוח לפי מחוז, פרטי מול רשתות. מסומנים בכל מקום שבו הם מופיעים.</li>
-      <li><b>פרשנות</b>: הכותרות ו"קריאה: עובדה, פרשנות, סיכון". קריאה של המספרים, לא עובדה.</li>
+      <li><b>Q1–Q4</b> = רבעון 1 עד רבעון 4 של השנה הקלנדרית. "Q1–Q3 2026" = ינואר עד ספטמבר 2026.</li>
+      <li><b>*</b> ליד מספר רבעוני = נגזר: שנתי מדווח פחות שלושת הרבעונים המדווחים, כי הרבעון עצמו לא פורסם בנפרד.</li>
+      <li><b>אין נתון</b> = החברה לא פרסמה את המספר לתקופה הזו. לא מוצג אפס ולא מוערך.</li>
+      <li><b>סכומים</b>: ₪ מיליון בטבלאות, ₪ מיליארד בכותרות. רווח נקי כולל זכויות מיעוט, כפי שמופיע בדוח.</li>
+      <li><b>סה"כ שנתי</b> מוצג רק כשכל ארבעת הרבעונים ידועים. מודגש = התקופה שנבחרה.</li>
+      <li><b>תאריכים</b> בפורמט dd.mm.yyyy. תאריך ליד מקור = תאריך הפרסום של המקור, לא תאריך הבדיקה.</li>
       <li>בכל דשבורד, בטאב החברות, טבלת <b>בדיקת נאותות</b> מפרטת מה נבדק, מאיזה מקור ומה נשאר פתוח.</li>
     </ul>
   </section>
-  <div class="foot"><span>עודכן 02.12.2026 · נתוני החברות עד רבעון 3 2026</span><span>אין לראות באמור ייעוץ השקעות</span></div>
+  <section class="box legal" aria-labelledby="h-legal">
+    <h3 id="h-legal">תנאי שימוש והבהרות משפטיות</h3>
+    <ol>
+      <li><b>מידע כללי בלבד.</b> התוכן באתר נועד למחקר ולמידע כללי. אין בו ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואין בו המלצה לקנות, למכור או להחזיק נייר ערך כלשהו. אין הוא מהווה תחליף לייעוץ המתחשב בנתונים ובצרכים של כל אדם.</li>
+      <li><b>אין אחריות לדיוק.</b> הנתונים נאספו ממקורות פומביים ונבדקו ככל האפשר, אך ייתכנו טעויות, השמטות, עיכובים או שינויים בדיווחים. האתר מוצג "כמות שהוא" (AS IS), ללא כל מצג או התחייבות לדיוק, לשלמות או לעדכניות. המקור המחייב הוא הדוח המקורי של החברה.</li>
+      <li><b>אומדנים ופרשנות.</b> אומדנים, מודלים ופרשנות מסומנים ככאלה. הם הערכה של המחבר בלבד, ותוצאות בפועל עשויות להיות שונות מהותית.</li>
+      <li><b>הגבלת אחריות.</b> השימוש במידע הוא באחריות המשתמש בלבד. המחבר לא יישא באחריות לכל נזק, הפסד או החלטה שנעשו בהסתמך על התוכן.</li>
+      <li><b>זכויות וסימני מסחר.</b> שמות החברות, המותגים וסימני המסחר שייכים לבעליהם. אין לאתר קשר, חסות או אישור מאף אחת מהחברות המוזכרות. הנתונים המדווחים שייכים למפרסמיהם. העיבוד, העיצוב והטקסט © 2026 Assaf Shachar. מותר לצטט בציון המקור וקישור לאתר.</li>
+      <li><b>פרטיות.</b> האתר אינו אוסף מידע אישי, אינו משתמש בעוגיות ואינו מפעיל כלי מעקב. הגופנים נטענים מ-Google Fonts, שעשויה לקבל את כתובת ה-IP של הדפדפן.</li>
+      <li><b>עדכונים.</b> התוכן עשוי להשתנות או להימחק בכל עת וללא הודעה מוקדמת. תאריך העדכון האחרון מופיע בתחתית העמוד.</li>
+      <li><b>דין וסמכות.</b> על השימוש באתר יחולו דיני מדינת ישראל. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בתל אביב-יפו.</li>
+    </ol>
+  </section>
+  <div class="foot"><span>גרסה <bdi dir="ltr">2026.12.02</bdi> · עודכן 02.12.2026 · נתוני החברות עד Q3 2026 · עדכון הבא מתוכנן: 16.12.2026</span><span>© 2026 Assaf Shachar · אין לראות באמור ייעוץ השקעות · <a href="#h-legal">תנאי שימוש</a></span></div>
 </main>
 </body>
 </html>
