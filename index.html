@@ -27,12 +27,12 @@ body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;col
 a{color:var(--br2)}
 :focus-visible{outline:2px solid var(--br2);outline-offset:2px}
 .wrap{max-width:1360px;margin:0 auto;padding:22px max(3vw,14px) 40px}
-.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;padding:10px 16px;background:var(--card3);border:1px solid var(--br);border-inline-start:4px solid var(--br);border-radius:10px;font-size:13px}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 16px;padding:10px 16px;background:var(--card3);border:1px solid var(--br);border-radius:10px;font-size:13px}
 .cmade{font-weight:700;color:var(--br2);letter-spacing:.04em;font-size:14px}
 .cmade sup,.fcontact sup{font-size:.7em;margin-inline-start:1px}
 .csep{width:1px;height:20px;background:var(--bd)}
 .cl{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;min-height:28px}
-.cl i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.cl i{font-style:normal;font-size:12px;color:var(--mut)}
 .cl:hover,.cl:focus-visible{color:var(--br2);border-bottom-color:var(--br)}
 .ci{width:18px;height:18px;flex:none;color:var(--br2)}.fcontact .ci{width:21px;height:21px}
 h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
@@ -43,7 +43,7 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
 .card.fa{--acc:#d08ad8;--acc-t:rgba(208,138,216,.14)}.card.fo{--acc:#8fc897;--acc-t:rgba(143,200,151,.14)}
 .card.re{--acc:#f2a65a;--acc-t:rgba(242,166,90,.14)}
 .card.re{animation-delay:.24s}.card.ne{--acc:#6fb3e8;--acc-t:rgba(111,179,232,.14)}.card.ne{animation-delay:.36s}.card.ca{--acc:#3fc1b0;--acc-t:rgba(63,193,176,.14)}.card.ca{animation-delay:.48s}.card.bk{--acc:#9dbde4;--acc-t:rgba(157,189,228,.14)}.card.bk{animation-delay:.6s}.card.cr{--acc:#f0a45c;--acc-t:rgba(240,164,92,.14)}.card.cr{animation-delay:.42s}
-.tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-t);border:1px solid var(--acc);border-radius:999px;padding:2px 11px}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--acc) 62%,#fff);background:var(--acc-t);border:1px solid var(--acc);border-radius:999px;padding:2px 11px}
 .card h2{margin:0;font-size:24px}
 .card p{margin:0;color:var(--ink2)}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0}
@@ -73,7 +73,7 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
 .go{align-self:end}
 @media(max-width:520px){.kpi b{font-size:17px}}
 .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:6px 0 4px}
-.lgi{background:var(--card);border:1px solid var(--bd);border-inline-start:4px solid var(--lc,var(--bd2));border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink2)}
+.lgi{background:color-mix(in srgb,var(--lc,var(--bd2)) 8%,var(--card));border:1px solid color-mix(in srgb,var(--lc,var(--bd2)) 55%,var(--bd));border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink2)}
 .lgi b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
 .lgi .mk{display:table;margin-top:8px;font-size:12px;color:var(--ink);background:var(--card2);border:1px solid var(--bd2);border-radius:6px;padding:1px 8px}
 .box h4{margin:16px 0 6px;font-size:14.5px;color:var(--ink)}
@@ -83,6 +83,9 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
 @media(min-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1180px){.grid{grid-template-columns:repeat(2,1fr)}.kpi{padding:10px 8px}.kpi b{font-size:20px}}
 .tabs{align-items:flex-start;align-content:flex-start}
 .card.in{--acc:#f07167;--acc-t:rgba(240,113,103,.14);animation-delay:.72s}
+:root{--map:#7fb6e6}
+.leadmeta{margin-top:8px;font-size:12px;font-weight:600;color:var(--br2);letter-spacing:.02em}
+.lead .scope{color:var(--br2);font-weight:600}
 </style>
 </head>
 <body>
@@ -204,5 +207,11 @@ h1{font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:700}
   <div class="foot"><span>גרסה <bdi dir="ltr">2026.12.03k</bdi> · עודכן 03.12.2026 · נתוני החברות עד Q3 2026 · עדכון הבא מתוכנן: 16.12.2026</span><span>© 2026 Assaf Shachar · אין לראות באמור ייעוץ השקעות · <a href="#h-legal">תנאי שימוש</a></span></div>
 </main>
 <script>if('serviceWorker' in navigator){let r0=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}</script>
+<script>/* bidi v1: numbers carrying ₪ ~ ≈ ≥ ± + − or a range keep their visual order inside Hebrew text, including content redrawn later */
+(()=>{const RX=/(?:[~≈≥≤±+−]\s?)?₪?\d[\d,.]*%?(?:\s?–\s?[~₪]?\d[\d,.]*%?)?/g,NEED=/[~≈≥≤±+−₪–]/,SKIP='script,style,svg,bdi[data-iso],bdi.n,textarea,input,[dir=ltr]';
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;RX.lastIndex=0;const m=n.data.match(RX);return m&&m.some(x=>NEED.test(x))?1:2}});const L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
+const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
 </body>
 </html>
