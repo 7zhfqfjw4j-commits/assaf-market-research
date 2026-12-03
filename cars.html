@@ -859,7 +859,7 @@ const SEG=[['רכב פרטי (M1)',fleetP,'צי פעיל 🟢',[`${f0(DEL.P[11])
 $('segs').innerHTML=SEG.map(s=>`<div class="sg"><h4>${esc(s[0])}</h4><div class="big n">${f0(s[1])}</div><div class="kn">${s[2]}</div><ul>${s[3].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('');
 
 /* ---------- 2 deliveries ---------- */
-cols($('c-del'),YL,[['פרטי',DEL.P,'var(--s6)'],['מסחרי',DEL.M,'var(--s1)'],['דו-גלגלי',DELX,'var(--s2)'],['משאיות',NOM['משאיות'],'var(--s3)'],['אוטובוסים',NOM['אוטובוסים'],'var(--s4)']],{partial:true,foot:`סה"כ פרטי+מסחרי 2014–2025: <b>${f0(sum(TOTD.slice(0,12)))}</b> כלי רכב.`});
+cols($('c-del'),YL,[['פרטי',DEL.P,'var(--s6)'],['מסחרי',DEL.M,'var(--s1)'],['דו-גלגלי',DELX,'var(--s2)'],['משאיות',NOM['משאיות'],'var(--s3)'],['אוטובוסים',NOM['אוטובוסים'],'var(--s4)']],{partial:true,bars:true,trend:false,foot:`סה"כ פרטי+מסחרי 2014–2025: <b>${f0(sum(TOTD.slice(0,12)))}</b> כלי רכב.`});
 $('c-mon-x')&&$('c-mon-x').remove();
 const monPick=document.createElement('div');monPick.className='lg2';monPick.id='mon-pick';$('c-mon').before(monPick);let monMode='m';
 function monAgg(k){const g={};MON.forEach(m=>{const y=m[0].slice(0,4),mo=+m[0].slice(4);const key=(k==='q'?'Q'+Math.ceil(mo/3):'H'+Math.ceil(mo/6))+' '+y;(g[key]=g[key]||[0,0,0]);g[key][0]+=m[1];g[key][1]+=m[2];g[key][2]++});return Object.entries(g).map(([l,v])=>[l,v[0],v[1],v[2]])}
@@ -876,7 +876,7 @@ ins('ins-del',`<b>השוק עומד על כ-290–300 אלף כלי רכב בש�
 
 /* ---------- 3 propulsion ---------- */
 const TC={'בנזין/דיזל':'var(--s9)','היברידי':'var(--s1)','פלאג-אין':'var(--s5)','חשמלי':'var(--s3)'};
-cols($('c-tech'),YL,Object.keys(TECH).map(k=>[k,TECH[k],TC[k]]),{pct:true,foot:`2026: בנזין/דיזל ${pc(TECH['בנזין/דיזל'][LAST]/DEL.P[LAST])} · היברידי ${pc(TECH['היברידי'][LAST]/DEL.P[LAST])} · פלאג-אין ${pc(TECH['פלאג-אין'][LAST]/DEL.P[LAST])} · חשמלי ${pc(TECH['חשמלי'][LAST]/DEL.P[LAST])}`});
+cols($('c-tech'),YL,Object.keys(TECH).map(k=>[k,TECH[k],TC[k]]),{pct:true,bars:true,trend:false,foot:`2026: בנזין/דיזל ${pc(TECH['בנזין/דיזל'][LAST]/DEL.P[LAST])} · היברידי ${pc(TECH['היברידי'][LAST]/DEL.P[LAST])} · פלאג-אין ${pc(TECH['פלאג-אין'][LAST]/DEL.P[LAST])} · חשמלי ${pc(TECH['חשמלי'][LAST]/DEL.P[LAST])}`});
 barList($('c-ftech'),Object.entries(FLEET.tech.P).map(([k,v])=>[k,v,TC[k]||'#6b7280']),{pie:true,keepColor:true,lbl:'הנעה',unit:'כלי רכב'});
 cols($('c-diesel'),YL,[['דיזל',DIESEL_P,'var(--s7)']],{partial:true,short:v=>f1(v/1000)+'K'});
 barList($('c-ffuel'),[...Object.entries(FLEET.fuel.P).map(([k,v])=>['פרטי · '+k,v]),...Object.entries(FLEET.fuel.M).map(([k,v])=>['מסחרי · '+k,v,'var(--s1)'])],{lbl:'סוג · דלק',unit:'כלי רכב'});
