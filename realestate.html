@@ -1340,7 +1340,7 @@ const LINKEDIN='https://www.linkedin.com/in/assaf-shachar-33784420/';
 /* ================= mode tabs / nav ================= */
 function setMode(m){document.body.classList.toggle('short',m==='short');document.body.classList.toggle('cre',m==='cre');scrollTo(0,0);setTimeout(()=>cardify(),30);setTimeout(()=>cardify(),300);document.querySelectorAll('[data-mode]').forEach(b=>{const on=b.dataset.mode===m;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});try{localStorage.setItem('re-mode',m)}catch(e){}}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-try{const m=localStorage.getItem('re-mode');if(m)setMode(m)}catch(e){}
+try{const q=new URLSearchParams(location.search).get('tab');const m=(q&&['full','short','cre'].includes(q))?q:localStorage.getItem('re-mode');if(m)setMode(m)}catch(e){}
 const hdr=$('top');const setH=()=>document.documentElement.style.setProperty('--topH',hdr.offsetHeight+8+'px');setH();new ResizeObserver(setH).observe(hdr);
 document.querySelectorAll('#navlk a').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();const y=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight-8;scrollTo({top:y,behavior:calm?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))}));
 const secs=[...document.querySelectorAll('main section')];const links=Object.fromEntries([...document.querySelectorAll('#navlk a')].map(a=>[a.getAttribute('href').slice(1),a]));

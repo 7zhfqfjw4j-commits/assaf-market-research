@@ -1,4 +1,4 @@
-const VERSION = 'amr-2026.12.03j';
+const VERSION = 'amr-2026.12.03k';
 const CORE = ['./', './index.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html', './banks.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png'];
