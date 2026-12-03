@@ -379,7 +379,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 .cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px;vertical-align:-1px}
 .tn{font-size:11px;font-weight:500;color:var(--mut)}
 .pwrap{grid-template-columns:150px minmax(0,1fr)}.pie{width:150px;height:150px}
-.plg.flt .lgb{padding:2px 7px}.plg.flt .lgb b{margin-inline-start:3px}.pie path{cursor:pointer}tr.selr>*{background:var(--info-tint);font-weight:600}
+.plg.flt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:4px 12px;align-content:center}.plg.flt .lgb{display:flex;align-items:center;gap:6px;width:100%;padding:3px 8px;text-align:right;min-width:0}.plg.flt .lgb i{flex:none;margin:0}.plg.flt .lgb .nm{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plg.flt .lgb b{flex:none;margin-inline-start:auto}.plg.flt>:not(.lgb){grid-column:1/-1}.pie path{cursor:pointer}tr.selr>*{background:var(--info-tint);font-weight:600}
 </style>
 <main>
 <div class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market">
@@ -701,7 +701,7 @@ function barList(host,items,o={}){const items0=items;
   const shown=sum(items.map(x=>x[1]));const tot=o.total!=null?o.total:shown;const fmt=o.fmt||f0;const np=!!o.nopct;
   let it=items.slice();if(!o.keep)it.sort((a,b)=>b[1]-a[1]);
   const sel=host._sel||(host._sel=new Set());
-  let pieH='';if(o.pie){const pi=items.slice().sort((a,b)=>b[1]-a[1]);let top=pi.slice(0,9);const rest=tot-sum(top.map(x=>x[1]));if(rest>tot*0.004)top=top.concat([['אחרים',rest,'var(--s9)']]);pieH=`<div class="pwrap">${donut(top,tot,sel)}<div class="plg flt">${top.map(x=>`<button type="button" class="lgb" data-f="${esc(x[0])}" aria-pressed="${!sel.size||sel.has(x[0])}"><i style="background:${x[2]}"></i>${esc(x[0])} <b>${pc(x[1]/tot)}</b></button>`).join('')}${sel.size?'<button type="button" class="lgb rst" data-f="*">הצג הכול</button>':''}<span class="lgh">לחיצה על צבע מסננת · Ctrl/⌘ מוסיף</span></div></div>`}
+  let pieH='';if(o.pie){const pi=items.slice().sort((a,b)=>b[1]-a[1]);let top=pi.slice(0,9);const rest=tot-sum(top.map(x=>x[1]));if(rest>tot*0.004)top=top.concat([['אחרים',rest,'var(--s9)']]);pieH=`<div class="pwrap">${donut(top,tot,sel)}<div class="plg flt">${top.map(x=>`<button type="button" class="lgb" data-f="${esc(x[0])}" aria-pressed="${!sel.size||sel.has(x[0])}"><i style="background:${x[2]}"></i><span class="nm">${esc(x[0])}</span><b>${pc(x[1]/tot)}</b></button>`).join('')}${sel.size?'<button type="button" class="lgb rst" data-f="*">הצג הכול</button>':''}<span class="lgh">לחיצה על צבע מסננת · Ctrl/⌘ מוסיף</span></div></div>`}
   else if(items.some(x=>x[2])&&!o.nofilter){const cs=[...new Map(items.filter(x=>x[2]).map(x=>[x[2],x])).values()];}
   const part=o.total!=null&&Math.abs(tot-shown)>1;
   const lgH=o.legend?`<div class="plg" style="margin-bottom:8px">${o.legend.map(c=>`<span><i style="background:${c[1]}"></i>${esc(c[0])}</span>`).join('')}</div>`:'';
@@ -875,7 +875,7 @@ yearChips($('yr-imp'),Y.slice(2),'2025',y=>{const i=Y.indexOf(y);
   barList($('c-impv'),IMP.names.map((n,k)=>[n,IMP.val[k][i],'var(--s6)']).filter(x=>x[1]>0),{total:IMPVAL_TOT[i],pie:true,lbl:'יבואן',unit:'מיליוני ₪',totNote:'כל היבואנים'});
 });
 cols($('c-mval'),YL,[['שווי מחירון (מיליוני ₪)',IMPVAL_TOT,'var(--s1)']],{partial:true,short:v=>f1(v/1000)+'B'});
-chart($('c-conc'),YL,[['3 הגדולים',Y.map((_,i)=>sum(grp(i).slice(0,3))/TOTD[i]*100),'var(--s6)'],['5 הגדולים',Y.map((_,i)=>sum(grp(i).slice(0,5))/TOTD[i]*100),'var(--s1)']],{noarea:true,min:0,nosum:true,sumRows:false,partial:true,tf:v=>f1(v),step:'שנה (נ"א)',yf:v=>f0(v)+'%',vf:v=>f1(v)+'%',foot:`2025: שלושת הגדולים ${f0(sum(grp(11).slice(0,3))/TOTD[11]*100)}%, חמשת הגדולים ${f0(sum(grp(11).slice(0,5))/TOTD[11]*100)}% מהמסירות. כלמוביל מאוחדת לקבוצה אחת.`});
+chart($('c-conc'),YL,[['3 הגדולים',Y.map((_,i)=>sum(grp(i).slice(0,3))/TOTD[i]*100),'var(--s6)'],['5 הגדולים',Y.map((_,i)=>sum(grp(i).slice(0,5))/TOTD[i]*100),'var(--s1)'],['מקום 6 ומטה',Y.map((_,i)=>100-sum(grp(i).slice(0,5))/TOTD[i]*100),'var(--s7)']],{noarea:true,min:0,nosum:true,sumRows:false,partial:true,tf:v=>f1(v),step:'שנה (נ"א)',yf:v=>f0(v)+'%',vf:v=>f1(v)+'%',foot:`2025: שלושת הגדולים ${f0(sum(grp(11).slice(0,3))/TOTD[11]*100)}%, חמשת הגדולים ${f0(sum(grp(11).slice(0,5))/TOTD[11]*100)}%, וכל שאר היבואנים (מקום 6 ומטה) ${f0(100-sum(grp(11).slice(0,5))/TOTD[11]*100)}% מהמסירות. כלמוביל מאוחדת לקבוצה אחת.`});
 ins('ins-imp',`<b>שווי שוק הרכב החדש במחיר מחירון: כ-${f1(IMPVAL_TOT[11]/1000)} מיליארד ₪ ב-2025</b>, כמעט כפול מ-2014 (${f1(IMPVAL_TOT[0]/1000)}). הסיבה: יותר יחידות, מחיר ממוצע גבוה ב-49%, ומעבר ל-SUV. כלמוביל (יונדאי, מיצובישי, צ'רי-ג'אקו-אומודה) היא הקבוצה הגדולה; קרסו (צ'רי, רנו, ניסאן) הגדילה יחידות פי 4.6 בין 2022 ל-2025. דלק מוטורס ירדה ב-37% בין 2021 ל-2025. המחירון מוטה כלפי מעלה: יבואנים נותנים הנחות לציים ורושמים "אפס קילומטר" על חברות קשורות, כך שהכנסות היבואנים בפועל נמוכות מהשווי הזה 🟠.`);
 
 /* ---------- 6 prices ---------- */
