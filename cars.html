@@ -248,11 +248,13 @@ bdi{unicode-bidi:isolate}
       <button type="button" class="tab" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="true" data-tab="market">כלל השוק <span class="cnt">4.2 מיליון כלים</span></button>
       <button type="button" class="tab" role="tab" id="tab-public" aria-controls="panel-public" aria-selected="false" tabindex="-1" data-tab="public">חברות ושחקנים <span class="cnt">שלב א</span></button>
       <button type="button" class="tab" role="tab" id="tab-ties" aria-controls="panel-ties" aria-selected="false" tabindex="-1" data-tab="ties">קשרים עסקיים</button>
+      <button type="button" class="tab" role="tab" id="tab-used" aria-controls="panel-used" aria-selected="false" tabindex="-1" data-tab="used">יד שנייה <span class="cnt">1.3 מיליון העברות</span></button>
     </div>
   </div>
   <nav class="lk" data-for="market" aria-label="ניווט: כלל השוק"><a href="#s1"><i>1</i>פילוח</a><a href="#s2"><i>2</i>מסירות</a><a href="#s3"><i>3</i>הנעה</a><a href="#s4"><i>4</i>מותגים</a><a href="#s5"><i>5</i>יבואנים</a><a href="#s6"><i>6</i>מחירים</a><a href="#s7"><i>7</i>ערוצים</a><a href="#s8"><i>8</i>צי</a><a href="#s9"><i>9</i>יד שנייה</a><a href="#s10"><i>10</i>גריטה</a><a href="#s11"><i>11</i>כבד וציבורי</a><a href="#s12"><i>12</i>דו-גלגלי</a><a href="#s13"><i>13</i>מפה</a><a href="#s14"><i>14</i>עלות</a><a href="#s15"><i>15</i>תאונות</a><a href="#s16"><i>16</i>שירות</a><a href="#s17"><i>17</i>הקשרים</a><a href="#s18"><i>18</i>אפיון</a><a href="#s19"><i>19</i>מקורות</a></nav>
-  <nav class="lk" data-for="public" aria-label="ניווט: חברות" hidden><a href="#p1"><i>1</i>יבואנים</a><a href="#p2"><i>2</i>ליסינג</a><a href="#p3"><i>3</i>מימון ושירותים</a></nav>
+  <nav class="lk" data-for="public" aria-label="ניווט: חברות" hidden><a href="#p1"><i>1</i>יבואנים</a><a href="#p2"><i>2</i>ליסינג</a><a href="#p3"><i>3</i>מימון ושירותים</a><a href="#p4"><i>4</i>יד שנייה</a></nav>
   <nav class="lk" data-for="ties" aria-label="ניווט: קשרים עסקיים" hidden><a href="#q1"><i>1</i>מטריצה</a><a href="#q2"><i>2</i>מפה</a><a href="#q3"><i>3</i>מותגים</a><a href="#q4"><i>4</i>ציים</a><a href="#q5"><i>5</i>מבטחים</a><a href="#q6"><i>6</i>מקורות</a></nav>
+  <nav class="lk" data-for="used" aria-label="ניווט: יד שנייה" hidden><a href="#u1"><i>1</i>לאורך זמן</a><a href="#u2"><i>2</i>מי למי</a><a href="#u3"><i>3</i>גיל</a><a href="#u4"><i>4</i>ידיים</a><a href="#u5"><i>5</i>מקורות</a></nav>
 </header>
 <style>
 .qnet{position:relative;margin-top:10px}.qnet svg{position:absolute;inset:0}
@@ -382,6 +384,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 .tn{font-size:11px;font-weight:500;color:var(--mut)}
 .pwrap{grid-template-columns:150px minmax(0,1fr)}.pie{width:150px;height:150px}
 .plg.flt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:4px 12px;align-content:center}.plg.flt .lgb{display:flex;align-items:center;gap:6px;width:100%;padding:3px 8px;text-align:right;min-width:0}.plg.flt .lgb i{flex:none;margin:0}.plg.flt .lgb .nm{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plg.flt .lgb b{flex:none;margin-inline-start:auto}.plg.flt>:not(.lgb){grid-column:1/-1}.pie path{cursor:pointer}tr.selr>*{background:var(--info-tint);font-weight:600}
+#panel-used .charts>.box:only-child{grid-column:1/-1}
 </style>
 <main>
 <div class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market">
@@ -483,7 +486,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 </section>
 
 <section id="s9"><h3><span class="no">9</span>שוק היד השנייה ומימון</h3>
-<p class="sub">אין במאגר הפתוח טבלת העברות בעלות; הנתונים כאן ממאגר הקילומטראז' ומפרסומים. גופי המימון מפורטים בלשונית "חברות ושחקנים".</p>
+<p class="sub">העברות הבעלות, מי מוכר למי וגיל הרכב בהעברה מפורטים בלשונית "יד שנייה". כאן: קילומטראז' ועובדות מפרסומים. גופי המימון מפורטים בלשונית "חברות ושחקנים".</p>
 <div class="charts">
  <div class="box"><h4>קילומטראז' בטסט האחרון לפי ערוץ ושנת עלייה לכביש</h4><div class="u">ק"מ ממוצע</div><div id="c-km"></div><div class="cap">🟢 מאגר היסטוריית רכב פרטי · רכב ליסינג מגיע ליד שנייה עם ~36% יותר ק"מ</div></div>
  <div class="box"><h4>עובדות שוק המשומשות והמימון</h4><div class="u">ממקורות משניים</div><table class="kvt" id="t-used"></table></div>
@@ -583,6 +586,28 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 <section id="p1"><h3><span class="no">1</span>יבואני רכב</h3><div class="scroll"><table id="t-imps"></table></div></section>
 <section id="p2"><h3><span class="no">2</span>ליסינג והשכרה</h3><div class="scroll"><table id="t-lease"></table></div></section>
 <section id="p3"><h3><span class="no">3</span>מימון, ביטוח, איתור ושירותים</h3><div class="scroll"><table id="t-fin"></table></div></section>
+<section id="p4"><h3><span class="no">4</span>יד שנייה: 10 השחקנים הגדולים</h3><p class="sub">אין פרסום רשמי של מכירות משומשות לפי חברה. ההיצע השנתי של חברות הליסינג מוערך לפי הצי חלקי 3 שנות החזקה (🟠). הנתונים המלאים בלשונית "יד שנייה".</p><div class="scroll"><table id="t-used10"></table></div></section>
+</div>
+<div class="panel" id="panel-used" role="tabpanel" aria-labelledby="tab-used" hidden>
+<div class="lead"><div class="eyebrow">יד שנייה</div><h2>שוק היד השנייה: 1.32 מיליון העברות בעלות בשנה, פי 4.5 מהרכב החדש</h2><p>ספירה רשומה-רשומה של מאגר הבעלויות של משרד התחבורה (5.6 מיליון רשומות, 2.5 מיליון רכבים פרטיים שעלו לכביש מ-2017), שנמשך ב-03.12.2026. כל רשומה אחרי הראשונה של אותו רכב היא העברת בעלות.</p><p class="note" id="u-note"></p></div>
+<div class="band" id="ukpis"></div>
+<section id="u1"><h3><span class="no">1</span>העברות בעלות לאורך זמן</h3>
+<div class="charts"><div class="box"><h4>העברות בעלות ברכב שעלה לכביש מ-2017</h4><div class="u">העברות בחודש · ינואר 2017 עד נובמבר 2026</div><div id="c-umon"></div><div class="cap">🟢 מאגר בעלויות · אפריל 2020 = סגר הקורונה</div></div></div>
+</section>
+<section id="u2"><h3><span class="no">2</span>מי מוכר למי</h3>
+<div class="charts"><div class="box"><h4>זרימת ההעברות לפי סוג המוכר והקונה</h4><div class="u">% מההעברות בשנה · מוכר ← קונה</div><div id="c-uflow"></div><div class="cap">🟢 "ליסינג" = בעלות מסוג החכר · "אחר" = חברה, השכרה וזרימות קטנות</div></div></div>
+</section>
+<section id="u3"><h3><span class="no">3</span>גיל הרכב בהעברה</h3>
+<div class="charts"><div class="box"><h4>העברות לפי הזמן מהרישום הראשון</h4><div class="u">העברות בשנה</div><div id="c-uage"></div><div class="cap">🟢 2026 = ינואר–נובמבר · השוואה בין שנים רק בתוך אותה קבוצת גיל</div></div></div>
+</section>
+<section id="u4"><h3><span class="no">4</span>ידיים ובעלות היום</h3>
+<div class="charts">
+ <div class="box"><h4>כמה ידיים עבר הרכב</h4><div class="u">רכבים שעלו לכביש מ-2017</div><div id="c-uhands"></div><div class="cap">🟢 כולל רכבים שירדו מהכביש</div></div>
+ <div class="box"><h4>בעלות נוכחית</h4><div class="u">הבעלות האחרונה הרשומה</div><div id="c-ucur"></div><div class="cap">🟢</div></div>
+</div>
+<div class="ins" id="ins-used2"></div>
+</section>
+<section id="u5"><h3><span class="no">5</span>מקורות לשונית זו</h3><p class="sub">השחקנים הגדולים בשוק היד השנייה מפורטים בלשונית "חברות ושחקנים", סעיף 4.</p><ol class="src" id="u-src"></ol></section>
 </div>
 <div class="panel" id="panel-ties" role="tabpanel" aria-labelledby="tab-ties" hidden>
 <div class="lead"><div class="eyebrow">קשרים עסקיים</div><h2>מי מחזיק את מה: יבואנים, מותגים, ליסינג, מימון וביטוח</h2><p>מפת האשכולות של שוק הרכב. לכל קבוצה: המותגים, סוג הרכב, והזרועות שלה לאורך חיי הרכב — ליסינג והשכרה, יד שנייה, מימון, ביטוח ושירות. כל תא נושא סימן ודאות ומקור.</p></div>
@@ -742,9 +767,9 @@ function chart(host,labels,series,o={}){
    let trTxt='';if(trOn){const ser=stack&&S.length>1?[{n:'סה"כ',c:'var(--ink)',vals:labels.map((_,i)=>sum(S.map(s=>V(s,i))))}]:S.map(s=>({n:s.n,c:s.c,vals:labels.map((_,i)=>V(s,i))}));const parts=[];
      ser.forEach(q=>{const f=reg(q.vals.map((v,i)=>o.partial&&i===n-1?null:v));if(!f)return;svg+=`<path class="ln dash" d="M${X(f.x0)},${Yv(f(f.x0))}L${X(f.x1)},${Yv(f(f.x1))}" stroke="${q.c}"/>`;parts.push(`${esc(q.n)} ${f.slope>=0?'+':'−'}${(o.tf||f0)(Math.abs(f.slope))}${o.pct?' נ"א':''} ל${o.step||'שנה'} · R² ${f.r2.toFixed(2)}`)});trTxt=parts.slice(0,3).join(' · ')}
    svg+='</svg>';
-   const step=Math.max(1,Math.ceil(n/(o.maxTicks||12)));const yf=o.pct?(v=>f0(v)+'%'):(o.yf||f0);
+   const step=(s0=>o.xstep?o.xstep*Math.ceil(s0/o.xstep):s0)(Math.max(1,Math.ceil(n/(o.maxTicks||((host.clientWidth||900)<560?6:12)))));const lastT=Math.floor((n-1)/step)*step,showLast=(n-1-lastT)>=step/2;const yf=o.pct?(v=>f0(v)+'%'):(o.yf||f0);
    host.className='lc'+(o.tall?' tall':'');
-   host.innerHTML=svg+T.map(t=>`<div class="yt" style="top:calc((100% - 22px) * ${(Yv(t)/H).toFixed(4)})">${esc(yf(t))}</div>`).join('')+labels.map((l,i)=>i%step&&i!==n-1?'':`<div class="xt" style="left:calc(48px + (100% - 48px) * ${(X(i)/W).toFixed(4)})">${esc(o.xf?o.xf(l):l)}</div>`).join('')+blab+'<div class="hl"></div>';
+   host.innerHTML=svg+T.map(t=>`<div class="yt" style="top:calc((100% - 22px) * ${(Yv(t)/H).toFixed(4)})">${esc(yf(t))}</div>`).join('')+labels.map((l,i)=>i%step&&!(i===n-1&&showLast)?'':`<div class="xt" style="left:calc(48px + (100% - 48px) * ${(X(i)/W).toFixed(4)})">${esc(o.xf?o.xf(l):l)}</div>`).join('')+blab+'<div class="hl"></div>';
    let lg=host.nextElementSibling;if(!lg||!lg.classList.contains('lg2')){lg=document.createElement('div');lg.className='lg2';host.after(lg)}
    lg.innerHTML=(series.length>1?series.map((s,k)=>`<button type="button" class="lgb" aria-pressed="${act.has(k)}" data-k="${k}"><i style="background:${s[2]||SC[k]}"></i>${esc(s[0])}</button>`).join('')+(act.size<series.length?'<button type="button" class="lgb rst" data-k="all">הצג הכול</button>':'')+'<span class="lgh">לחיצה מציגה רק את הסדרה · Ctrl/⌘ מוסיף</span>':'')+
      (o.trend!==false?`<button type="button" class="lgb lgtr" aria-pressed="${trOn}"><i class="trd"></i>קו מגמה</button>${trOn&&trTxt?`<span class="lgh">${trTxt} · חישוב</span>`:''}`:'')+(o.foot?`<div class="note">${o.foot}</div>`:'');
@@ -840,7 +865,7 @@ const monPick=document.createElement('div');monPick.className='lg2';monPick.id='
 function monAgg(k){const g={};MON.forEach(m=>{const y=m[0].slice(0,4),mo=+m[0].slice(4);const key=(k==='q'?'Q'+Math.ceil(mo/3):'H'+Math.ceil(mo/6))+' '+y;(g[key]=g[key]||[0,0,0]);g[key][0]+=m[1];g[key][1]+=m[2];g[key][2]++});return Object.entries(g).map(([l,v])=>[l,v[0],v[1],v[2]])}
 function drawMon(){monPick.innerHTML=[['m','חודשי'],['q','רבעוני'],['h','חצי שנתי']].map(([k,t])=>`<button type="button" class="segb" aria-pressed="${monMode===k}" data-k="${k}">${t}</button>`).join('')+'<span class="lgh">תקופה חלקית אינה מוצגת בגרף ומסומנת * בטבלה</span>';
  monPick.querySelectorAll('button').forEach(b=>b.onclick=()=>{monMode=b.dataset.k;drawMon()});
- if(monMode==='m'){line($('c-mon'),null,MON.map(m=>m[0]),[['פרטי',MON.map(m=>m[1]),'var(--s6)'],['מסחרי',MON.map(m=>m[2]),'var(--s7)']],{xstep:12,trend:true,xf:(l,full)=>full?l.slice(4)+'/'+l.slice(0,4):l.slice(0,4)});return}
+ if(monMode==='m'){line($('c-mon'),null,MON.map(m=>m[0]),[['פרטי',MON.map(m=>m[1]),'var(--s6)'],['מסחרי',MON.map(m=>m[2]),'var(--s7)']],{xstep:12,trend:true,xf:(l,full)=>full?l.slice(4)+'/'+l.slice(0,4):(l.slice(4)==='01'?l.slice(0,4):l.slice(4)+'/'+l.slice(2,4))});return}
  const A0=monAgg(monMode),q=monMode==='q',full=q?3:6,A=A0.filter(r=>r[3]===full);
  line($('c-mon'),null,A.map(r=>r[0]),[['פרטי',A.map(r=>r[1]),'var(--s6)'],['מסחרי',A.map(r=>r[2]),'var(--s7)']],{xstep:q?4:2,trend:true,xf:(l,f)=>f?l:l.slice(3),pivot:{data:A0,full,cols:q?['Q1','Q2','Q3','Q4']:['H1','H2'],note:(q?'מסירות לפי רבעון':'מסירות לפי מחצית')+': פרטי + מסחרי; השורה הקטנה = נתח הפרטי. * = תקופה חלקית (הנתונים עד אוקטובר 2026), לא מוצגת בגרף.'}})}
 drawMon();
@@ -1051,10 +1076,11 @@ const shown=sum(rows.map(r=>r[1])),rest=TOTD[11]-shown,flShown=sum(rows.map(r=>r
 table($('t-imps'),['יבואן','מותגים (מסירות 2024–2026)','מסירות 2025','צי פרטי פעיל','הכנסות (מ׳ ₪, Duns 100)','סחירות'],rows.map(r=>[esc(r[0]),esc(IB[r[0]]||'—'),`${f0(r[1])}<small class="p2">${pc(r[1]/TOTD[11])}</small>`,`${f0(r[2])}<small class="p2">${pc(r[2]/fleetP)}</small>`,REV[r[0]]||'—',TR[r[0]]||'פרטית'])
  .concat([['464 יבואנים קטנים ויבוא מקביל/אישי','שאר היבואנים במחירון',`${f0(rest)}<small class="p2">${pc(rest/TOTD[11])}</small>`,`${f0(fleetP-flShown)}<small class="p2">${pc((fleetP-flShown)/fleetP)}</small>`,'—','—']]),[`${rows.length} קבוצות + קטנים`,'',`${f0(TOTD[11])}<small class="p2">100%</small>`,`${f0(fleetP)}<small class="p2">100%</small>`,'≥53,362','שלב ב: דוחות רבעוניים'],[2,3]);
 $('t-imps').querySelectorAll('tbody tr').forEach((tr,j)=>{const r=rows[j];if(!r)return;tr.cells[2].dataset.v=r[1];tr.cells[3].dataset.v=r[2]})}
-table($('t-lease'),['חברה','כלי רכב','סך מאזן (מ׳ ₪)','בעלות'],[['שלמה SIXT','78,580','13,061','שלמה החזקות'],['פריסבי השכרה וליסינג','40,000','4,377','קרסו מוטורס'],['אוויס ישראל','34,561','4,307','יוניברסל מוטורס'],['אלבר','34,471','6,462','אלעזרא'],['אלדן תחבורה','31,312','3,869','ציבורית (TASE)'],['הרץ','29,662','3,631','קשר מ.י.י'],['אופרייט','14,940','1,619','—']],['7 החברות','263,526','37,326',''],[1,2]);
+table($('t-lease'),['חברה','כלי רכב','סך מאזן (מ׳ ₪)','בעלות','פעילות ומקור'],[["שלמה SIXT", "78,580", "13,061", "קבוצת שלמה (משפחת שמלצר)", "ליסינג · השכרה (Sixt) · מכירת רכב מהצי · Duns 2026 🟢"], ["פריסבי השכרה וליסינג", "40,000", "4,377", "קרסו מוטורס", "ליסינג · השכרה · פריסבי סייל · Duns 2026 🟢"], ["אוויס ישראל", "34,561", "4,307", "יוניברסל מוטורס (UMI)", "ליסינג · השכרה (Avis) · Duns 2026 🟢"], ["אלבר", "34,471", "6,462", "אלעזרא החזקות", "ליסינג · השכרה · Duns 2026 🟢"], ["אלדן תחבורה", "31,312", "3,869", "ציבורית (TASE)", "ליסינג (27,451 תפעולי ב-2025) · השכרה · מכירת רכב · Duns 2026 🟢"], ["הרץ", "29,662", "3,631", "קשר מ.י.י השקעות", "השכרה (Hertz) · ליסינג · Duns 2026 🟢"], ["אופרייט", "14,940", "1,619", "קבוצת מאיר", "ליסינג · Duns 2026 🟢 · בעלות 🟡"], ["פריים ליס", "13,400", "1,396", "לובינסקי (מנור אחזקות)", "ליסינג · נתוני Duns 2025 🟢"], ["יוניון מוביליטי", "—", "—", "יוניון מוטורס", "ליסינג למותגי הקבוצה בלבד: טויוטה, לקסוס, ג'ילי 🟡"], ["פרי", "—", "—", "צ'מפיון מוטורס (אלייד)", "ליסינג 🟡"], ["כלמוביל פתרונות מימון", "—", "—", "כלמוביל", "ליסינג מימוני ותפעולי · השכרת רכבי עבודה 🟢"], ["קל אוטו", "—", "—", "קרסו מוטורס (לפי Duns 2022)", "ליסינג פרטי ותפעולי 🟡"], ["חברות קטנות", "—", "—", "עצמאיות", "דורנט · ליסקאר · תמיר · ישראקאר: ציים של מאות עד אלפים בודדים 🟡"], ["מותגי השכרה בינלאומיים נוספים", "—", "—", "זכיין לא אומת", "Budget · Europcar · Thrifty · Dollar · Enterprise · Alamo 🟠"]],["8 המדורגות + 6 נוספות", "276,926", "38,722", "", "הצי של 8 המדורגות; לשאר אין נתון פומבי"],[1,2]);
+table($('t-used10'),['שחקן','תפקיד בשוק','צי (Duns)','היצע משומשות בשנה 🟠','בעלות'],[["שלמה SIXT", "מוכר הרכב המשומש הגדול: רשת מכירת רכב מהצי", "78,580", "~26,000", "קבוצת שלמה"], ["פריסבי (פריסבי סייל)", "מכירת רכב מהצי ויד ראשונה 0 ק\"מ", "40,000", "~13,300", "קרסו מוטורס"], ["אוויס", "מכירת רכב מהצי", "34,561", "~11,500", "יוניברסל מוטורס"], ["אלבר", "מכירת רכב מהצי", "34,471", "~11,500", "אלעזרא החזקות"], ["אלדן", "מגרשי מכירה ארציים", "31,312", "~10,400", "ציבורית"], ["הרץ", "מכירת רכב מהצי", "29,662", "~9,900", "קשר מ.י.י"], ["אופרייט", "מכירת רכב מהצי", "14,940", "~5,000", "קבוצת מאיר"], ["פריים ליס / לובינסקי טרייד", "מכירת רכב מהצי וטרייד-אין", "13,400", "~4,500", "לובינסקי"], ["כלמוביל טרייד", "טרייד-אין ומכירת משומשות של היבואן הגדול", "—", "אין נתון", "כלמוביל"], ["יד2", "לוח המודעות: לפי הערכת פרשן, יותר מ-50% משוק הלוחות לרכב 🟡", "—", "פלטפורמה", "פרטית"]],["8 חברות הליסינג", "", "276,926", "~92,000", "מול 96,065 יציאות מליסינג ב-2025 🟢"],[2,3]);
 table($('t-fin'),['תחום','שחקנים','נתון אחרון'],[['מימון רכב','בנקים, מימון ישיר, כאל, מקס, זרועות היבואנים (קרסו, דלק)','מימון ישיר: 3.06 מיליארד ₪ ב-Q3 2025 🟡'],['ביטוח','הראל, הפניקס, מגדל, כלל, מנורה, איילון, ישיר, AIG, ליברה, 9 מיליון','מקיף: ~1.8 מיליארד ₪ רווח 2024 🟡'],['איתור ומיגון','איתוראן, פוינטר (Powerfleet)','איתוראן: מדגם 980 אלף רכבים 🟡'],['דלק','פז, סונול, דור-אלון, דלק, טן','1,273 תחנות 🟢'],['טעינה','אפקון, סונול EVI, גרינספוט, Scala','2,261 אתרים 🟢'],['דו-גלגלי','מטרו מוטור (קרסו), יבואני הונדה וימאהה','קרסו: 36,652 כלים ב-2025 כולל מטרו 🟡']],['6 תחומים','~40 שחקנים מרכזיים','שלב ב: נתונים רבעוניים'],[]);
 
-['t-imps','t-lease','t-fin'].forEach(id=>$(id)&&$(id).classList.add('cardsm'));searchBox($('t-brand'),'חיפוש מותג');searchBox($('t-imps'),'חיפוש קבוצה או מותג');searchBox($('t-lease'),'חיפוש חברה או בעלות');searchBox($('t-fin'),'חיפוש תחום או שחקן');
+['t-imps','t-lease','t-fin','t-used10'].forEach(id=>$(id)&&$(id).classList.add('cardsm'));searchBox($('t-brand'),'חיפוש מותג');searchBox($('t-imps'),'חיפוש קבוצה או מותג');searchBox($('t-lease'),'חיפוש חברה או בעלות');searchBox($('t-fin'),'חיפוש תחום או שחקן');searchBox($('t-used10'),'חיפוש שחקן');
 /* ---------- tabs, nav, motion ---------- */
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>{x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1});document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='panel-'+t.dataset.tab);document.querySelectorAll('nav.lk').forEach(n=>n.hidden=n.dataset.for!==t.dataset.tab);window.scrollTo(0,0);reveal()});
 const setTop=()=>{const h=document.querySelector('.top').offsetHeight;document.documentElement.style.setProperty('--topH',(h+8)+'px')};setTop();addEventListener('resize',setTop);
@@ -1187,6 +1213,54 @@ table($('t-qfin'),['גוף','מול מי','הקשר','סוג הקשר','ודאו
 $('t-qfin').classList.add('cardsm');
 ins('ins-ties',`<b>השוק בנוי כאשכולות סגורים.</b> ${has('ls')} מתוך ${GRP.length} השחקנים מחזיקים צי ליסינג או השכרה, ${has('fn')} מממנים בעצמם ו-${has('in')} מוכרים ביטוח. היבואן קונה חלק מהמכוניות לצי שלו, מממן את הלקוח, מבטח אותו ומוכר את הרכב שוב כיד שנייה, כך שהרווח נאסף בכמה נקודות לאורך חיי הרכב. משרד התחבורה והאוצר הודיעו על מודל שיגביל ריבוי מותגים אצל היבואנים הגדולים, ורשות התחרות כבר המליצה לא לחדש לטלקאר רישיונות למותגים נוספים. בצד הפיננסי נכנסים המבטחים: הראל רוכשת 30% ממממנת הרכב פמה, ויחד עם הפניקס ופסגות הלוותה 500 מ׳ ₪ לפריים ליס של לובינסקי.`);
 $('q-src').innerHTML=TSRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+
+/* ---------- used-car tab: ownership history (data.gov.il bb2355dc, pulled 03.12.2026) ---------- */
+(function(){
+const UM=[["201701",795],["201702",1840],["201703",2173],["201704",1949],["201705",2364],["201706",2206],["201707",2569],["201708",3135],["201709",2594],["201710",2969],["201711",3628],["201712",3161],["201801",3799],["201802",3833],["201803",4317],["201804",4099],["201805",4846],["201806",4714],["201807",5265],["201808",5382],["201809",3730],["201810",6018],["201811",5568],["201812",5175],["201901",6696],["201902",6818],["201903",7212],["201904",6795],["201905",7143],["201906",6908],["201907",8382],["201908",7505],["201909",7859],["201910",7109],["201911",8552],["201912",10114],["202001",12919],["202002",13354],["202003",11603],["202004",3281],["202005",12288],["202006",19703],["202007",19360],["202008",20076],["202009",17228],["202010",14609],["202011",20854],["202012",20321],["202101",20772],["202102",21476],["202103",25344],["202104",25385],["202105",24641],["202106",28642],["202107",27327],["202108",28826],["202109",18727],["202110",26379],["202111",24122],["202112",20732],["202201",23260],["202202",25111],["202203",29074],["202204",23485],["202205",28319],["202206",28256],["202207",27615],["202208",29293],["202209",24754],["202210",22249],["202211",28216],["202212",26108],["202301",32693],["202302",29356],["202303",33134],["202304",24984],["202305",35251],["202306",32669],["202307",34859],["202308",38830],["202309",32033],["202310",24315],["202311",30751],["202312",36048],["202401",42751],["202402",41122],["202403",43355],["202404",36364],["202405",45308],["202406",40628],["202407",47879],["202408",43752],["202409",46364],["202410",35826],["202411",43988],["202412",49326],["202501",49955],["202502",45561],["202503",49390],["202504",45225],["202505",50556],["202506",38957],["202507",57358],["202508",54286],["202509",47463],["202510",45450],["202511",58061],["202512",57629],["202601",58498],["202602",55787],["202603",51517],["202604",48936],["202605",59796],["202606",63553],["202607",63830],["202608",64867],["202609",55507],["202610",59994],["202611",62380]];
+const UY=['2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
+const ser=o=>UY.map(y=>o[y]==null?null:o[y]);
+const FL={'פרטי ← פרטי':{"2017":2269,"2018":8312,"2019":16677,"2020":28630,"2021":52832,"2022":65942,"2023":79439,"2024":115638,"2025":123495,"2026":125232},
+'סוחר ← פרטי':{"2017":2808,"2018":8392,"2019":17754,"2020":46018,"2021":71579,"2022":79875,"2023":102149,"2024":136570,"2025":161985,"2026":175646},
+'פרטי ← סוחר':{"2017":2634,"2018":6578,"2019":14759,"2020":27455,"2021":45675,"2022":65546,"2023":73781,"2024":97377,"2025":130381,"2026":138596},
+'סוחר ← סוחר':{"2017":411,"2018":2119,"2019":4740,"2020":10903,"2021":16204,"2022":24169,"2023":33038,"2024":48224,"2025":64961,"2026":83032},
+'ליסינג ← פרטי':{"2017":15833,"2018":22794,"2019":24353,"2020":40797,"2021":65303,"2022":42552,"2023":42327,"2024":53270,"2025":48379,"2026":45108},
+'ליסינג ← סוחר':{"2017":1052,"2018":1988,"2019":5197,"2020":23377,"2021":27857,"2022":23765,"2023":39090,"2024":44364,"2025":47686,"2026":50677},
+'אחר':{"2017":4376,"2018":6563,"2019":7613,"2020":8416,"2021":12923,"2022":13891,"2023":15099,"2024":21220,"2025":23004,"2026":26374}};
+const FLC={'פרטי ← פרטי':'var(--s6)','סוחר ← פרטי':'var(--s1)','פרטי ← סוחר':'var(--s2)','סוחר ← סוחר':'var(--s4)','ליסינג ← פרטי':'var(--s5)','ליסינג ← סוחר':'var(--s3)','אחר':'var(--s9)'};
+const AG={'עד שנה (״0 ק״מ״)':{"2017":29383,"2018":42857,"2019":39437,"2020":30465,"2021":50087,"2022":38220,"2023":33363,"2024":44912,"2025":62845,"2026":86695},
+'1–3 שנים':{"2018":13889,"2019":51656,"2020":72862,"2021":77768,"2022":72744,"2023":76714,"2024":86754,"2025":91659,"2026":76864},
+'3–4 שנים (סוף ליסינג)':{"2020":82269,"2021":114786,"2022":96144,"2023":99093,"2024":129830,"2025":124698,"2026":125417},
+'4–6 שנים':{"2021":49732,"2022":108632,"2023":139516,"2024":148721,"2025":152513,"2026":149267},
+'6+ שנים':{"2023":36237,"2024":106446,"2025":168176,"2026":206422}};
+const AGC=['var(--s2)','var(--s6)','var(--s5)','var(--s1)','var(--s4)'];
+const HANDS=[['יד ראשונה',1192463],['יד שנייה',506604],['יד שלישית',392946],['יד רביעית',188032],['יד חמישית',108814],['יד שישית ומעלה',133479]];
+const CUR=[['פרטי',1980800,'var(--s6)'],['ליסינג (החכר)',295151,'var(--s1)'],['חברה',126843,'var(--s5)'],['סוחר',78385,'var(--s2)'],['השכרה',41159,'var(--s4)']];
+const VEH=2522338,TOT25=599891,ALL25=1316302,ALL24=1293862;
+const k=[['העברות בעלות 2025, כל הצי','1,316,302','משרד התחבורה דרך כלכליסט · +1.7% מ-2024 🟡','s1'],
+['העברות 2025 ברכב שעלה לכביש מ-2017',f0(TOT25),`${pc(TOT25/ALL25)} מכל ההעברות · ספירה ממאגר הבעלויות 🟢`,'s6'],
+['עדיין אצל הבעלים הראשון',pc(1192463/VEH),`מתוך ${f0(VEH)} רכבים שעלו לכביש מ-2017 🟢`,'s2'],
+['"0 ק"מ": נמכרו בשנה הראשונה','62,845','2025 · ו-86,695 בינואר–נובמבר 2026 🟢','s5'],
+['יוצאים מליסינג בשנה',f0(48379+47686),'2025: ליסינג ← פרטי או סוחר 🟢','s4'],
+['סוחרים בשרשרת',pc((161985+130381+64961+47686)/TOT25),'מההעברות ב-2025 נכנסות לסוחר או יוצאות ממנו 🟢','s3']];
+$('ukpis').innerHTML=k.map(x=>`<div class="kpi ${x[3]}"><div class="kl">${x[0]}</div><div class="kv">${x[1]}</div><div class="kn">${x[2]}</div></div>`).join('');
+/* monthly with m/q/h */
+const pick=document.createElement('div');pick.className='lg2';pick.id='umon-pick';$('c-umon').before(pick);let mode='m';
+function agg(k2){const g={};UM.forEach(m=>{const y=m[0].slice(0,4),mo=+m[0].slice(4);const key=(k2==='q'?'Q'+Math.ceil(mo/3):'H'+Math.ceil(mo/6))+' '+y;(g[key]=g[key]||[0,0]);g[key][0]+=m[1];g[key][1]++});return Object.entries(g).map(([l,v])=>[l,v[0],0,v[1]])}
+function draw(){pick.innerHTML=[['m','חודשי'],['q','רבעוני'],['h','חצי שנתי']].map(([kk,t])=>`<button type="button" class="segb" aria-pressed="${mode===kk}" data-k="${kk}">${t}</button>`).join('')+'<span class="lgh">תקופה חלקית אינה מוצגת בגרף ומסומנת * בטבלה</span>';
+ pick.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.k;draw()});
+ if(mode==='m'){line($('c-umon'),null,UM.map(m=>m[0]),[['העברות בעלות',UM.map(m=>m[1]),'var(--s1)']],{xstep:12,trend:true,xf:(l,full)=>full?l.slice(4)+'/'+l.slice(0,4):(l.slice(4)==='01'?l.slice(0,4):l.slice(4)+'/'+l.slice(2,4))});return}
+ const A0=agg(mode),q=mode==='q',full=q?3:6,A=A0.filter(r=>r[3]===full);
+ line($('c-umon'),null,A.map(r=>r[0]),[['העברות בעלות',A.map(r=>r[1]),'var(--s1)']],{xstep:q?4:2,trend:true,xf:(l,f)=>f?l:l.slice(3),pivot:{data:A0,full,cols:q?['Q1','Q2','Q3','Q4']:['H1','H2'],note:(q?'העברות לפי רבעון':'העברות לפי מחצית')+'; השורה הקטנה = נתח מהשנה. * = תקופה חלקית (הנתונים עד נובמבר 2026), לא מוצגת בגרף.'}})}
+draw();
+cols($('c-uflow'),UY,Object.keys(FL).map(n=>[n,ser(FL[n]),FLC[n]]),{pct:true,bars:true,trend:false});
+cols($('c-uage'),UY,Object.keys(AG).map((n,i)=>[n,ser(AG[n]),AGC[i]]),{bars:true,trend:false});
+barList($('c-uhands'),HANDS.map((h,i)=>[h[0],h[1],PIEC[i]]),{pie:true,keepColor:true,keep:true,lbl:'מספר ידיים',unit:'רכבים'});
+barList($('c-ucur'),CUR,{pie:true,keepColor:true,lbl:'בעלות נוכחית',unit:'רכבים'});
+ins('ins-used2',`<b>שוק היד השנייה גדול פי 4.5 משוק הרכב החדש</b>: 1.32 מיליון העברות בעלות ב-2025 מול כ-300 אלף מסירות 🟡. ברכב שעלה לכביש מ-2017 נספרו ${f0(TOT25)} העברות ב-2025; שני שלישים מהן נכנסות לסוחר או יוצאות ממנו, ורק 21% הן עסקה ישירה בין שני פרטיים. ה"0 ק"מ" הפך לערוץ: 62,845 רכבים החליפו בעלים בשנה הראשונה שלהם ב-2025, ו-86,695 כבר ב-11 חודשי 2026, פי 2.6 מ-2023. הליסינג מוציא כ-96 אלף רכבים בשנה, והתיקוף מבחוץ מתאים: 8 החברות המדורגות מחזיקות 277 אלף כלים, כלומר כ-92 אלף בשנה במחזור של 3 שנים 🟠.`);
+$('u-note').innerHTML='המאגר כולל רק רכב פרטי שעלה לכביש מינואר 2017. לכן הגידול לאורך השנים משקף בעיקר את ההזדקנות של הקבוצה הזאת, ולא גידול בשוק: ב-2017 כל הרכבים בה היו בני שנה לכל היותר. להשוואה בין שנים, השוו את אותה קבוצת גיל (גרף הגיל). ההיקף הכולל של השוק, 1.32 מיליון העברות, מגיע מפרסום של משרד התחבורה.';
+const US=[['data.gov.il · משרד התחבורה: בעלויות לרכבים פרטיים (5,644,544 רשומות), נמשך 03.12.2026','https://data.gov.il/dataset/private-and-commercial-vehicles'],['כלכליסט · 1,316,302 העברות בעלות ב-2025 (משרד התחבורה)','https://www.calcalist.co.il/local_news/car/article/sjwlh3hhzg'],['Duns 100 · חברות ליסינג והשכרת רכב 2026','https://www.duns100.co.il/rating/תחבורה_ורכב/חברות_ליסינג_והשכרת_רכב/'],['N12 · כוחו של יד2 בשוק הלוחות','https://www.mako.co.il/news-money/consumer/Article-690e882977d3891027.htm'],['כלכליסט · דוחות אלדן 2025','https://www.calcalist.co.il/local_news/car/article/bkf11lvliwx'],['גלובס · מחירי המשומשות נחתכים','https://www.globes.co.il/news/article.aspx?did=1001535053']];
+$('u-src').innerHTML=US.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+})();
 
 </script>
 <script>if('serviceWorker' in navigator){let r0=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}</script>
