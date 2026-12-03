@@ -345,6 +345,7 @@ table.cardsm td:not(:first-child)::before{content:attr(data-l);display:block;fon
 .fitT{width:100%;table-layout:fixed}.fitT td:first-child,.fitT th:first-child{width:7.5em}.fitT td,.fitT th{padding:4px 4px}
 .ytab{margin-top:10px;border:1px solid var(--bd);border-radius:6px;overflow:visible}
 .ytab table{width:100%;table-layout:fixed}.ytab td,.ytab th{white-space:normal;overflow-wrap:anywhere}.ytab td:first-child,.ytab th:first-child{width:4.2em}
+.lc .bl{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:700;color:#1d232b;pointer-events:none;font-feature-settings:"tnum" 1}@media(max-width:600px){.lc .bl{display:none}}.lc svg .cb{stroke:var(--card3);stroke-width:1;vector-effect:non-scaling-stroke}
 .segb{font:inherit;font-size:12.5px;padding:4px 12px;border:1px solid var(--bd);background:transparent;color:var(--ink2);border-radius:999px;cursor:pointer}.segb[aria-pressed=true]{background:var(--br);border-color:var(--br);color:#1d232b;font-weight:600}
 .ytab td.num{white-space:nowrap;overflow-wrap:normal}
 .ytab:has(table.cmp){display:inline-block;max-width:100%;vertical-align:top}.ytab table.cmp{width:auto;min-width:min(100%,300px);margin-inline-start:0}.ytab table.cmp td:first-child,.ytab table.cmp th:first-child{width:auto;padding-inline-end:28px}
@@ -717,28 +718,30 @@ const nice=(lo,hi,n=5)=>{const span=hi-lo||1;const raw=span/n;const mag=Math.pow
 /* one chart engine, as in the real-estate dashboard: time runs left to right; lines, stacked areas or 100% areas;
    legend isolates (Ctrl adds), hover shows every value and the total, trend toggle with slope, numbers + % table below */
 function chart(host,labels,series,o={}){
+  if(!o.noTrim&&labels.length>2){const has=i=>series.some(s=>s[1][i]!=null&&s[1][i]!==0);let f=0,l=labels.length-1;while(f<l&&!has(f))f++;while(l>f&&!has(l))l--;if(f>0||l<labels.length-1){labels=labels.slice(f,l+1);series=series.map(s=>[s[0],s[1].slice(f,l+1),s[2]])}}
   const act=new Set(series.map((_,k)=>k));let trOn=o.trend!==false&&!!(o.trendOn??!o.pct);
   const draw=()=>{const S=series.map((s,k)=>({n:s[0],d:s[1],c:s[2]||SC[k],k})).filter(s=>act.has(s.k));const n=labels.length;
    const allT=labels.map((_,i)=>sum(series.map(s=>s[1][i])));const tots=labels.map((_,i)=>sum(S.map(s=>s.d[i])));
    const stack=o.stack||o.pct;const V=(s,i)=>s.d[i]==null?null:(o.pct?(allT[i]?s.d[i]/allT[i]*100:0):s.d[i]);
    let lo=Infinity,hi=-Infinity;if(stack){lo=0;hi=Math.max(...labels.map((_,i)=>sum(S.map(s=>V(s,i)))),1e-9)}else S.forEach(s=>s.d.forEach((v,i)=>{if(v==null)return;lo=Math.min(lo,v);hi=Math.max(hi,v)}));
    if(o.min!=null)lo=o.min;else if(lo>0)lo=0;const T=o.pct?[0,25,50,75,100]:nice(lo,hi*1.04);lo=T[0];hi=T[T.length-1];
-   const W=1000,H=300,X=i=>n<2?W/2:i/(n-1)*W,Yv=v=>H-(v-lo)/(hi-lo)*H;
+   const W=1000,H=300,X=o.bars?(i=>(i+.5)/n*W):(i=>n<2?W/2:i/(n-1)*W),Yv=v=>H-(v-lo)/(hi-lo)*H;let blab='';
    let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${T.map(t=>`<line class="${t===0?'zl':'gl'}" x1="0" x2="${W}" y1="${Yv(t)}" y2="${Yv(t)}"/>`).join('')}`;
-   if(stack&&S.length>1){const acc=labels.map(()=>0);S.forEach(s=>{const b=acc.slice();labels.forEach((_,i)=>acc[i]+=V(s,i)||0);const d='M'+labels.map((_,i)=>X(i).toFixed(1)+','+Yv(acc[i]).toFixed(1)).join('L')+'L'+labels.map((_,i)=>i).reverse().map(i=>X(i).toFixed(1)+','+Yv(b[i]).toFixed(1)).join('L')+'Z';svg+=`<path class="ar" d="${d}" fill="${s.c}"/>`});}
+   if(o.bars){const bw=W/n*0.64,acc=labels.map(()=>0);S.forEach(s=>{labels.forEach((_,i)=>{const v=V(s,i)||0;if(!v)return;const y0=Yv(acc[i]),y1=Yv(acc[i]+v);acc[i]+=v;svg+=`<rect class="cb" x="${(X(i)-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y0-y1).toFixed(1)}" fill="${s.c}"/>`;const sh=o.pct?v:(v/(hi-lo)*100);if(sh>=9)blab+=`<div class="bl" style="left:calc(48px + (100% - 48px) * ${(X(i)/W).toFixed(4)});top:calc((100% - 22px) * ${(((y0+y1)/2)/H).toFixed(4)})">${o.pct?f0(v)+'%':''}</div>`})})}
+   else if(stack&&S.length>1){const acc=labels.map(()=>0);S.forEach(s=>{const b=acc.slice();labels.forEach((_,i)=>acc[i]+=V(s,i)||0);const d='M'+labels.map((_,i)=>X(i).toFixed(1)+','+Yv(acc[i]).toFixed(1)).join('L')+'L'+labels.map((_,i)=>i).reverse().map(i=>X(i).toFixed(1)+','+Yv(b[i]).toFixed(1)).join('L')+'Z';svg+=`<path class="ar" d="${d}" fill="${s.c}"/>`});}
    else S.forEach(s=>{let d='',pen=false;labels.forEach((_,i)=>{const v=V(s,i);if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Yv(v).toFixed(1);pen=true});if(S.length===1&&!o.noarea)svg+=`<path class="ar sg" d="${d}L${X(n-1)},${Yv(Math.max(lo,0))}L${X(0)},${Yv(Math.max(lo,0))}Z" fill="${s.c}"/>`;svg+=`<path class="ln" d="${d}" stroke="${s.c}"/>`});
    let trTxt='';if(trOn){const ser=stack&&S.length>1?[{n:'סה"כ',c:'var(--ink)',vals:labels.map((_,i)=>sum(S.map(s=>V(s,i))))}]:S.map(s=>({n:s.n,c:s.c,vals:labels.map((_,i)=>V(s,i))}));const parts=[];
      ser.forEach(q=>{const f=reg(q.vals.map((v,i)=>o.partial&&i===n-1?null:v));if(!f)return;svg+=`<path class="ln dash" d="M${X(f.x0)},${Yv(f(f.x0))}L${X(f.x1)},${Yv(f(f.x1))}" stroke="${q.c}"/>`;parts.push(`${esc(q.n)} ${f.slope>=0?'+':'−'}${(o.tf||f0)(Math.abs(f.slope))}${o.pct?' נ"א':''} ל${o.step||'שנה'} · R² ${f.r2.toFixed(2)}`)});trTxt=parts.slice(0,3).join(' · ')}
    svg+='</svg>';
    const step=Math.max(1,Math.ceil(n/(o.maxTicks||12)));const yf=o.pct?(v=>f0(v)+'%'):(o.yf||f0);
    host.className='lc'+(o.tall?' tall':'');
-   host.innerHTML=svg+T.map(t=>`<div class="yt" style="top:calc((100% - 22px) * ${(Yv(t)/H).toFixed(4)})">${esc(yf(t))}</div>`).join('')+labels.map((l,i)=>i%step&&i!==n-1?'':`<div class="xt" style="left:calc(48px + (100% - 48px) * ${(X(i)/W).toFixed(4)})">${esc(o.xf?o.xf(l):l)}</div>`).join('')+'<div class="hl"></div>';
+   host.innerHTML=svg+T.map(t=>`<div class="yt" style="top:calc((100% - 22px) * ${(Yv(t)/H).toFixed(4)})">${esc(yf(t))}</div>`).join('')+labels.map((l,i)=>i%step&&i!==n-1?'':`<div class="xt" style="left:calc(48px + (100% - 48px) * ${(X(i)/W).toFixed(4)})">${esc(o.xf?o.xf(l):l)}</div>`).join('')+blab+'<div class="hl"></div>';
    let lg=host.nextElementSibling;if(!lg||!lg.classList.contains('lg2')){lg=document.createElement('div');lg.className='lg2';host.after(lg)}
    lg.innerHTML=(series.length>1?series.map((s,k)=>`<button type="button" class="lgb" aria-pressed="${act.has(k)}" data-k="${k}"><i style="background:${s[2]||SC[k]}"></i>${esc(s[0])}</button>`).join('')+(act.size<series.length?'<button type="button" class="lgb rst" data-k="all">הצג הכול</button>':'')+'<span class="lgh">לחיצה מציגה רק את הסדרה · Ctrl/⌘ מוסיף</span>':'')+
      (o.trend!==false?`<button type="button" class="lgb lgtr" aria-pressed="${trOn}"><i class="trd"></i>קו מגמה</button>${trOn&&trTxt?`<span class="lgh">${trTxt} · חישוב</span>`:''}`:'')+(o.foot?`<div class="note">${o.foot}</div>`:'');
    lg.querySelectorAll('.lgb').forEach(b=>b.onclick=e=>{if(b.classList.contains('lgtr')){trOn=!trOn;draw();return}const k=b.dataset.k;if(k==='all')series.forEach((_,j)=>act.add(j));else{const j=+k;if(e.ctrlKey||e.metaKey){act.has(j)&&act.size>1?act.delete(j):act.add(j)}else if(act.size===1&&act.has(j))series.forEach((_,q)=>act.add(q));else{act.clear();act.add(j)}}draw()});
    const hl=host.querySelector('.hl');
-   host.onmousemove=e=>{const r=host.getBoundingClientRect();const px=e.clientX-r.left-48,w=r.width-48;if(px<0){hl.style.display='none';tipHide();return}const i=Math.max(0,Math.min(n-1,Math.round(px/w*(n-1))));hl.style.left=(48+X(i)/W*w)+'px';hl.style.display='block';
+   host.onmousemove=e=>{const r=host.getBoundingClientRect();const px=e.clientX-r.left-48,w=r.width-48;if(px<0){hl.style.display='none';tipHide();return}const i=Math.max(0,Math.min(n-1,o.bars?Math.floor(px/w*n):Math.round(px/w*(n-1))));hl.style.left=(48+X(i)/W*w)+'px';hl.style.display='block';
      const vf=o.vf||f0;tipShow(e,`<b>${esc(o.xf?o.xf(labels[i],true):labels[i])}</b>${S.map(s=>`<div class="tr2"><span><i class="sw" style="background:${s.c}"></i>${esc(s.n)}</span><span>${s.d[i]==null?'—':vf(s.d[i])}${stack&&allT[i]?' · '+pc(s.d[i]/allT[i]):''}</span></div>`).join('')}${(stack||o.ttTotal)&&S.length>1?`<div class="tr2 ttt"><span>סה"כ${act.size<series.length?' (המוצגים)':''}</span><span>${vf(tots[i])}</span></div>`:''}`)};
    host.onmouseleave=()=>{hl.style.display='none';tipHide()};
    let tb=lg.nextElementSibling;if(!tb||!tb.classList.contains('ytab')){tb=document.createElement('div');tb.className='ytab';lg.after(tb)}
@@ -886,7 +889,7 @@ ins('ins-price',`<b>המחיר הממוצע של רכב פרטי חדש עלה �
 /* ---------- 7 channels ---------- */
 const y17=Y.map((_,i)=>i).filter(i=>i>=3);
 const CHC={'פרטי':'var(--s6)','ליסינג':'var(--s1)','השכרה':'var(--s2)','אחר':'var(--s9)'};
-cols($('c-ch'),YL,Object.keys(CH).map(k=>[k,CHN[k],CHC[k]]),{pct:true,foot:'אחר: '+CH_OTHER.map(x=>x[0]+' '+f0(x[1])).join(' · ')+' (2016–2026).'});
+cols($('c-ch'),YL,Object.keys(CH).map(k=>[k,CHN[k],CHC[k]]),{pct:true,bars:true,trend:false,foot:'אחר: '+CH_OTHER.map(x=>x[0]+' '+f0(x[1])).join(' · ')+' (2016–2026).'});
 const OWC={'פרטי':'var(--s6)','ליסינג':'var(--s1)','חברה':'var(--s5)','השכרה':'var(--s2)','סוחר':'var(--s9)'};
 cols($('c-own'),YL,Object.keys(FLEET.aliyaOwn).map(k=>[k,FLEET.aliyaOwn[k],OWC[k]]),{pct:true});
 const fc={'בנזין (כולל היברידי רגיל)':'var(--s9)','דיזל':'var(--s7)','פלאג-אין':'var(--s5)','חשמלי':'var(--s3)'};
