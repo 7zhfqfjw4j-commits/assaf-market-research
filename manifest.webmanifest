@@ -8,19 +8,60 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "background_color": "#2a333f",
   "theme_color": "#232c37",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "שוק האופנה", "url": "./fashion.html"},
-    {"name": "שוק המזון", "url": "./food.html"},
-    {"name": "שוק המסעדנות", "url": "./restaurants.html"},
-    {"name": "שוק הנדל״ן", "url": "./realestate.html"},
-    {"name": "שוק הרכב", "url": "./cars.html"}
+    {
+      "name": "שוק האופנה",
+      "url": "./fashion.html"
+    },
+    {
+      "name": "שוק המזון",
+      "url": "./food.html"
+    },
+    {
+      "name": "שוק המסעדנות",
+      "url": "./restaurants.html"
+    },
+    {
+      "name": "שוק הנדל״ן",
+      "url": "./realestate.html"
+    },
+    {
+      "name": "שוק הרכב",
+      "url": "./cars.html"
+    },
+    {
+      "name": "שוק הבנקאות",
+      "url": "./banks.html"
+    },
+    {
+      "name": "ביטוח ופיננסים",
+      "url": "./insurance.html"
+    }
   ]
 }
