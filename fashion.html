@@ -678,7 +678,7 @@ function renderPublic(){
   {l:'צמיחה מול התקופה המקבילה',v:grT==null?NA:signed(grT),n:PER.y===2026?'מול אותם רבעונים ב-2025, משוקלל בהכנסות':'שנתי מול 2024; לרבעוני 2025 אין בסיס 2024 כאן',c:grT==null?'':grT>=0?'ok':'bad'},
   {l:'חנויות בסוף התקופה',v:st==null?NA:fmt(st),n:'הקבוצות מפרסמות ספירת חנויות רק בחלק מהרבעונים',c:'info'},
   {l:'מועסקים',v:em==null?NA:fmt(em),n:"Dun's 100 שנתי 2025 בלבד",c:''},
-  {l:'נתח שוק פוקס + קסטרו',v:PER.y===2025&&PER.p==='all'?'34%':NA,n:'25% + 9% · גלובס 18.02.2026, שנתי 🟡',c:'warn'}]);
+  {l:'נתח שוק פוקס + קסטרו',v:PER.y===2025&&PER.p==='all'?'34%':'34% (2025)',n:'25% + 9% · גלובס 18.02.2026, נתון שנתי ל-2025 בלבד 🟡',c:'warn'}]);
  $('pRev').innerHTML=vBars(PG.map(g=>[g.n+(PD.der(g.k,'rev')?' *':''),PD.rev(g.k),g.col]),fm)+totOrNA('סה"כ',rv,fmt,'סכום ארבע הקבוצות');
  $('pGr').innerHTML=sBars(PG.map(g=>[g.n,PD.gr(g.k)]),25,signed)+totOrNA('משוקלל',grT,signed,'משוקלל בהכנסות (חישוב שלי)');
  $('pNet').innerHTML=sBars(PG.map(g=>[g.n+(PD.der(g.k,'net')?' *':''),PD.net(g.k)]),Math.max(1,...PG.map(g=>Math.abs(PD.net(g.k)||0))),x=>(x<0?'−':'')+fmt(Math.abs(x)))+totOrNA('סה"כ',nt,x=>(x<0?'−':'')+fmt(Math.abs(x)),'סכום מאוחד, כולל זכויות מיעוט בפוקס');
