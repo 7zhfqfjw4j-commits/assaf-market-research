@@ -297,9 +297,10 @@ section h3 .no{display:inline-grid;place-items:center;min-width:26px;height:26px
 .sg .big{font-size:24px;font-weight:600;font-feature-settings:"tnum" 1}
 .sg ul{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}
 .sg li{margin-bottom:3px}
-.tree{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:64px;gap:4px;margin-top:6px}
+.tree{position:relative;margin-top:6px}.tree .tm{position:absolute}
+.treelg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:var(--ink2)}.treelg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}.treelg b{color:var(--ink);font-feature-settings:"tnum" 1}.treelg .tot{border-inline-start:1px solid var(--bd);padding-inline-start:12px}
 .tree div{border-radius:6px;padding:6px 8px;color:#1d232b;font-size:12px;font-weight:600;overflow:hidden;line-height:1.25}
-.tree div b{display:block;font-size:15px;font-feature-settings:"tnum" 1}
+.tree div b{display:block;font-size:15px;font-feature-settings:"tnum" 1}.tree div small{display:block;font-size:11px;font-weight:500;opacity:.85}
 .ins{border-inline-start:3px solid var(--info);background:var(--card3);border-radius:6px;padding:10px 12px;margin-top:12px;font-size:13px;color:var(--ink2)}
 .ins b{color:var(--ink)}
 .ins .tag{margin-inline-end:6px}
@@ -343,7 +344,9 @@ table.cardsm td:not(:first-child)::before{content:attr(data-l);display:block;fon
 .fitT{width:100%;table-layout:fixed}.fitT td:first-child,.fitT th:first-child{width:7.5em}.fitT td,.fitT th{padding:4px 4px}
 .ytab{margin-top:10px;border:1px solid var(--bd);border-radius:6px;overflow:visible}
 .ytab table{width:100%;table-layout:fixed}.ytab td,.ytab th{white-space:normal;overflow-wrap:anywhere}.ytab td:first-child,.ytab th:first-child{width:4.2em}
+.segb{font:inherit;font-size:12.5px;padding:4px 12px;border:1px solid var(--bd);background:transparent;color:var(--ink2);border-radius:999px;cursor:pointer}.segb[aria-pressed=true]{background:var(--br);border-color:var(--br);color:#1d232b;font-weight:600}
 .ytab td.num{white-space:nowrap;overflow-wrap:normal}
+.ytab:has(table.cmp){display:inline-block;max-width:100%;vertical-align:top}.ytab table.cmp{width:auto;min-width:min(100%,300px);margin-inline-start:0}.ytab table.cmp td:first-child,.ytab table.cmp th:first-child{width:auto;padding-inline-end:28px}
 .ytab small.p2{display:block;font-size:.82em;color:var(--mut,#9aa4b2);font-weight:400;line-height:1.15}
 .ytab th{background:var(--card2)}.ytab tfoot td{background:var(--card2)}
 .ytab table{font-size:11.5px}.ytab td,.ytab th{padding:4px 6px;line-height:1.25}
@@ -390,7 +393,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 <div class="part"><b>חלק א</b><span>פילוח ומבנה השוק</span></div>
 <section id="s1"><h3><span class="no">1</span>מפת הפילוח: כל מה שמתגלגל</h3>
 <p class="sub">הצי לפי קבוצת כלי רכב, כפי שנספר במאגרי משרד התחבורה (כלי רכב פעילים, 02.12.2026). גודל כל משבצת יחסי למספר כלי הרכב. אופניים וקורקינטים אינם חייבים ברישוי ולכן מוצגים לפי יבוא שנתי.</p>
-<div class="tree" id="tree"></div>
+<div class="tree" id="tree"></div><div class="treelg" id="tree-lg"></div>
 <div class="seg-grid" id="segs" style="margin-top:14px"></div>
 </section>
 
@@ -740,11 +743,15 @@ function chart(host,labels,series,o={}){
    const avg=o.sumRows===false;
    const nar=(host.clientWidth||900)<560;if(!tb._ro){tb._nar=nar;tb._ro=new ResizeObserver(()=>{const n2=(host.clientWidth||900)<560;if(n2!==tb._nar){tb._nar=n2;draw()}});tb._ro.observe(host)}
    const big=!o.vf&&Math.max(...S.flatMap(s=>s.d.filter(x=>x!=null)),0)>=10000;const K=nar&&big;const F0=K?(v=>v==null?'—':Math.abs(v)>=100000?f0(v/1000):f1(v/1000)):f0;const kN=K?'<div class="note" style="margin:6px 8px">המספרים בטבלה באלפים (מסך צר).</div>':'';
+   if(o.pivot){const P=o.pivot,yrs=[...new Set(labels.map(l=>l.slice(-4)))],cols=P.cols,ci=l=>cols.indexOf(l.slice(0,2));
+    const cell=(y,c)=>{const r=P.data.find(d=>d[0].slice(-4)===y&&ci(d[0])===c);if(!r)return null;return {t:r[1]+r[2],p:r[1],part:r[3]<P.full}};
+    const rows=yrs.map(y=>({y,c:cols.map((_,c)=>cell(y,c))}));const colT=cols.map((_,c)=>sum(rows.map(r=>r.c[c]?r.c[c].t:0)));const GT=sum(colT);
+    tb.innerHTML=kN+`<div class="note" style="margin:6px 8px">${esc(P.note)}</div><table class="sortable"><thead><tr><th>שנה</th>${cols.map(c=>`<th class="num">${c}</th>`).join('')}<th class="num">סה"כ</th></tr></thead><tbody>${rows.map(r=>{const T=sum(r.c.map(x=>x?x.t:0));return `<tr><td>${r.y}${r.c.some(x=>!x)?'<small class="p2">חלקי</small>':''}</td>${r.c.map(x=>x?`<td class="num" data-v="${x.t}">${F0(x.t)}${x.part?'*':''}<small class="p2">${S.length>1?'פרטי '+pc(x.p/x.t):pc(x.t/T)}</small></td>`:'<td class="num" data-v="">—</td>').join('')}<td class="num" data-v="${T}">${F0(T)}</td></tr>`}).join('')}</tbody><tfoot><tr class="tot"><td>סה"כ</td>${colT.map(v=>`<td class="num">${F0(v)}<small class="p2">${pc(v/GT)}</small></td>`).join('')}<td class="num">${F0(GT)}</td></tr></tfoot></table>`;sortable(tb);return}
    if(labels.length>24&&/^\d{6}$/.test(labels[0])){const yrs=[...new Set(labels.map(l=>l.slice(0,4)))];const MN=['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
     const rows=yrs.map(y=>{const ix=labels.map((l,i)=>l.slice(0,4)===y?i:-1).filter(i=>i>=0);const ss=S.map(s=>sum(ix.map(i=>s.d[i]||0)));const T=sum(ss);const mt=ix.map(i=>tots[i]);const pk=ix[mt.indexOf(Math.max(...mt))];return {y,n:ix.length,ss,T,av:T/ix.length,pk:MN[+labels[pk].slice(4)-1]}});
     const GS=S.map((_,k)=>sum(rows.map(r=>r.ss[k]))),GT=sum(GS),GN=sum(rows.map(r=>r.n));
     tb.innerHTML=kN+`<div class="note" style="margin:6px 8px">${labels.length} חודשים מסוכמים לשנים: סה״כ שנתי, ממוצע לחודש וחודש השיא. הפירוט החודשי נמצא בריחוף על הגרף.</div><table class="sortable"><thead><tr><th>שנה</th>${S.map(s=>`<th class="num">${esc(s.n)}</th>`).join('')}${S.length>1?'<th class="num">סה"כ</th>':''}<th class="num">ממוצע לחודש</th><th>חודש שיא</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.y}${r.n<12?`<small class="p2">${r.n} ח׳</small>`:''}</td>${r.ss.map(v=>`<td class="num" data-v="${v}">${F0(v)}${S.length>1&&r.T?'<small class="p2">'+pc(v/r.T)+'</small>':''}</td>`).join('')}${S.length>1?`<td class="num" data-v="${r.T}">${F0(r.T)}</td>`:''}<td class="num" data-v="${r.av}">${F0(r.av)}</td><td>${r.pk}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td>סה"כ</td>${GS.map(v=>`<td class="num">${F0(v)}${S.length>1&&GT?'<small class="p2">'+pc(v/GT)+'</small>':''}</td>`).join('')}${S.length>1?`<td class="num">${F0(GT)}</td>`:''}<td class="num">${F0(GT/GN)}</td><td>—</td></tr></tfoot></table>`;sortable(tb);return}
-   tb.innerHTML=kN+`<table class="sortable"><thead><tr><th>${o.xname||'שנה'}</th>${S.map(s=>`<th class="num">${esc(s.n)}</th>`).join('')}${S.length>1&&!o.nosum?'<th class="num">סה"כ</th>':''}</tr></thead><tbody>${labels.map((l,i)=>`<tr><td>${esc(l)}</td>${S.map(s=>`<td class="num" data-v="${s.d[i]==null?'':s.d[i]}">${s.d[i]==null?'—':(o.vf||F0)(s.d[i])}${S.length>1&&!o.nosum&&allT[i]&&s.d[i]!=null?'<small class="p2">'+pc(s.d[i]/allT[i])+'</small>':''}</td>`).join('')}${S.length>1&&!o.nosum?`<td class="num" data-v="${tots[i]}">${F0(tots[i])}</td>`:''}</tr>`).join('')}</tbody><tfoot><tr class="tot"><td>${avg?'ממוצע':'סה"כ'}${o.totNote?`<div class="tn">${o.totNote}</div>`:''}</td>${S.map(s=>{const v=s.d.filter(x=>x!=null);const t=sum(v),TT=sum(allT);return `<td class="num">${avg?(o.vf||F0)(t/(v.length||1)):F0(t)}${S.length>1&&!o.nosum&&!avg&&TT?'<small class="p2">'+pc(t/TT)+'</small>':''}</td>`}).join('')}${S.length>1&&!o.nosum?`<td class="num">${avg?'—':F0(sum(tots))}</td>`:''}</tr></tfoot></table>`;
+   tb.innerHTML=kN+`<table class="sortable${S.length===1?' cmp':''}"><thead><tr><th>${o.xname||'שנה'}</th>${S.map(s=>`<th class="num">${esc(s.n)}</th>`).join('')}${S.length>1&&!o.nosum?'<th class="num">סה"כ</th>':''}</tr></thead><tbody>${labels.map((l,i)=>`<tr><td>${esc(l)}</td>${S.map(s=>`<td class="num" data-v="${s.d[i]==null?'':s.d[i]}">${s.d[i]==null?'—':(o.vf||F0)(s.d[i])}${S.length>1&&!o.nosum&&allT[i]&&s.d[i]!=null?'<small class="p2">'+pc(s.d[i]/allT[i])+'</small>':''}</td>`).join('')}${S.length>1&&!o.nosum?`<td class="num" data-v="${tots[i]}">${F0(tots[i])}</td>`:''}</tr>`).join('')}</tbody><tfoot><tr class="tot"><td>${avg?'ממוצע':'סה"כ'}${o.totNote?`<div class="tn">${o.totNote}</div>`:''}</td>${S.map(s=>{const v=s.d.filter(x=>x!=null);const t=sum(v),TT=sum(allT);return `<td class="num">${avg?(o.vf||F0)(t/(v.length||1)):F0(t)}${S.length>1&&!o.nosum&&!avg&&TT?'<small class="p2">'+pc(t/TT)+'</small>':''}</td>`}).join('')}${S.length>1&&!o.nosum?`<td class="num">${avg?'—':F0(sum(tots))}</td>`:''}</tr></tfoot></table>`;
    sortable(tb);};
   draw();
 }
@@ -788,7 +795,19 @@ $('kpis').innerHTML=K.map(k=>`<div class="kpi ${k[3]}"><div class="kl">${k[0]}</
 /* ---------- 1 segmentation ---------- */
 const truckN=124870,busN=PUB.type['אוטובוס להסעה מיוחדת']+PUB.type['אוטובוס עירוני (כולל מפרקי)']+PUB.type['אוטובוס בין-עירוני']+PUB.type['אוטובוס זעיר הסעות']+PUB.type['אוטובוס זעיר ציבורי']+PUB.type['אוטובוס פרטי וסיור'];
 const TREE=[['רכב פרטי',fleetP,'#3fc1b0',8,4],['מסחרי עד 3.5 טון',fleetM,'#5b9cf5',4,1],['אופנועים וקטנועים',MOTO.total,'#f2c14e',2,1],['משאיות מעל 3.5 טון',truckN,'#7ccf8a',2,1],['טרקטורים וצמ"ה',65431,'#c4d65a',2,1],['גרורים נתמכים',148230,'#2b6cb0',2,1],['אוטובוסים',busN,'#e3645a',2,1],['מוניות',PUB.type['מוניות'],'#b18cf2',2,1]];
-$('tree').innerHTML=TREE.map(t=>`<div style="background:${t[2]};grid-column:span ${t[3]};grid-row:span ${t[4]}">${esc(t[0])}<b>${f0(t[1])}</b></div>`).join('');
+/* squarified treemap: tile area proportional to the count */
+function sqz(items,x,y,w,h,out){if(!items.length)return;const tot=sum(items.map(i=>i.v));if(items.length===1){out.push({...items[0],x,y,w,h});return}
+ const short=Math.min(w,h),A=w*h;let row=[],best=Infinity,i=0;
+ const worst=r=>{const s=sum(r.map(q=>q.v))/tot*A;const mx=Math.max(...r.map(q=>q.v/tot*A)),mn=Math.min(...r.map(q=>q.v/tot*A));return Math.max(short*short*mx/(s*s),s*s/(short*short*mn))};
+ while(i<items.length){const t=[...row,items[i]];const wv=worst(t);if(row.length&&wv>best)break;row=t;best=wv;i++}
+ const rs=sum(row.map(q=>q.v))/tot;if(w>=h){const rw=w*rs;let yy=y;row.forEach(q=>{const hh=h*q.v/sum(row.map(z=>z.v));out.push({...q,x,y:yy,w:rw,h:hh});yy+=hh});sqz(items.slice(i),x+rw,y,w-rw,h,out)}
+ else{const rh=h*rs;let xx=x;row.forEach(q=>{const ww=w*q.v/sum(row.map(z=>z.v));out.push({...q,x:xx,y,w:ww,h:rh});xx+=ww});sqz(items.slice(i),x,y+rh,w,h-rh,out)}}
+const treeT=sum(TREE.map(t=>t[1]));
+function drawTree(){const host=$('tree');const W=host.clientWidth||900,H=W<560?260:300;host.style.height=H+'px';const out=[];
+ sqz(TREE.map(t=>({n:t[0],v:t[1],c:t[2]})).sort((p,q)=>q.v-p.v),0,0,W,H,out);
+ host.innerHTML=out.map(t=>{const big=t.w>=92&&t.h>=46,mid=!big&&t.w>=46&&t.h>=26;const dark=t.c==='#2b6cb0';return `<div class="tm" style="left:${(W-t.x-t.w).toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${(t.w-3).toFixed(1)}px;height:${(t.h-3).toFixed(1)}px;background:${t.c};color:${dark?'#fff':'#1d232b'}" title="${esc(t.n)}: ${f0(t.v)} (${pc(t.v/treeT)})">${big?`${esc(t.n)}<b>${f0(t.v)}</b><small>${pc(t.v/treeT)}</small>`:mid?`<small>${pc(t.v/treeT)}</small>`:''}</div>`}).join('');
+ $('tree-lg').innerHTML=TREE.slice().sort((p,q)=>q[1]-p[1]).map(t=>`<span><i style="background:${t[2]}"></i>${esc(t[0])} <b>${f0(t[1])}</b> · ${pc(t[1]/treeT)}</span>`).join('')+`<span class="tot">סה"כ <b>${f0(treeT)}</b> · 100%</span>`}
+drawTree();let trT;new ResizeObserver(()=>{clearTimeout(trT);trT=setTimeout(drawTree,150)}).observe($('tree'));
 const SEG=[['רכב פרטי (M1)',fleetP,'צי פעיל 🟢',[`${f0(DEL.P[11])} מסירות ב-2025`,`הנעה: ${pc(FLEET.tech.P['בנזין/דיזל']/fleetP)} בנזין/דיזל בצי`,'ערוצים: פרטי · ליסינג תפעולי · השכרה · ציי חברות',`יבואנים: 5 הקבוצות הגדולות מחזיקות ${pc(sum(grp(11).slice(0,5))/TOTD[11])} (2025)`]],
 ['מסחרי קל (N1, עד 3.5 טון)',fleetM,'צי פעיל 🟢',[`${f0(DEL.M[11])} מסירות ב-2025`,'94% דיזל; טנדר תא כפול הוא הסוג הנפוץ','מותגים: טויוטה, סיטרואן, איסוזו','בעלות: 73% פרטי, 18% חברה']],
 ['משאיות (N2–N3)',truckN,'מעל 3.5 טון 🟢',['3.5–12 טון: 63% מהמשאיות','חשמליות: 6,616 (5%)','מותגים: שברולט, וולוו, דאף, איסוזו','2025: 11,358 משאיות חדשות']],
@@ -801,10 +820,18 @@ $('segs').innerHTML=SEG.map(s=>`<div class="sg"><h4>${esc(s[0])}</h4><div class=
 
 /* ---------- 2 deliveries ---------- */
 cols($('c-del'),YL,[['פרטי',DEL.P,'var(--s6)'],['מסחרי',DEL.M,'var(--s1)'],['דו-גלגלי',DELX,'var(--s2)'],['משאיות',NOM['משאיות'],'var(--s3)'],['אוטובוסים',NOM['אוטובוסים'],'var(--s4)']],{partial:true,foot:`סה"כ פרטי+מסחרי 2014–2025: <b>${f0(sum(TOTD.slice(0,12)))}</b> כלי רכב.`});
-line($('c-mon'),$('c-mon-x'),MON.map(m=>m[0]),[['פרטי',MON.map(m=>m[1]),'var(--s6)'],['מסחרי',MON.map(m=>m[2]),'var(--s7)']],{xstep:12,trend:true,xf:(l,full)=>full?l.slice(4)+'/'+l.slice(0,4):l.slice(0,4)});
+$('c-mon-x')&&$('c-mon-x').remove();
+const monPick=document.createElement('div');monPick.className='lg2';monPick.id='mon-pick';$('c-mon').before(monPick);let monMode='m';
+function monAgg(k){const g={};MON.forEach(m=>{const y=m[0].slice(0,4),mo=+m[0].slice(4);const key=(k==='q'?'Q'+Math.ceil(mo/3):'H'+Math.ceil(mo/6))+' '+y;(g[key]=g[key]||[0,0,0]);g[key][0]+=m[1];g[key][1]+=m[2];g[key][2]++});return Object.entries(g).map(([l,v])=>[l,v[0],v[1],v[2]])}
+function drawMon(){monPick.innerHTML=[['m','חודשי'],['q','רבעוני'],['h','חצי שנתי']].map(([k,t])=>`<button type="button" class="segb" aria-pressed="${monMode===k}" data-k="${k}">${t}</button>`).join('')+'<span class="lgh">תקופה חלקית אינה מוצגת בגרף ומסומנת * בטבלה</span>';
+ monPick.querySelectorAll('button').forEach(b=>b.onclick=()=>{monMode=b.dataset.k;drawMon()});
+ if(monMode==='m'){line($('c-mon'),null,MON.map(m=>m[0]),[['פרטי',MON.map(m=>m[1]),'var(--s6)'],['מסחרי',MON.map(m=>m[2]),'var(--s7)']],{xstep:12,trend:true,xf:(l,full)=>full?l.slice(4)+'/'+l.slice(0,4):l.slice(0,4)});return}
+ const A0=monAgg(monMode),q=monMode==='q',full=q?3:6,A=A0.filter(r=>r[3]===full);
+ line($('c-mon'),null,A.map(r=>r[0]),[['פרטי',A.map(r=>r[1]),'var(--s6)'],['מסחרי',A.map(r=>r[2]),'var(--s7)']],{xstep:q?4:2,trend:true,xf:(l,f)=>f?l:l.slice(3),pivot:{data:A0,full,cols:q?['Q1','Q2','Q3','Q4']:['H1','H2'],note:(q?'מסירות לפי רבעון':'מסירות לפי מחצית')+': פרטי + מסחרי; השורה הקטנה = נתח הפרטי. * = תקופה חלקית (הנתונים עד אוקטובר 2026), לא מוצגת בגרף.'}})}
+drawMon();
 const seas=Array.from({length:12},(_,m)=>sum(MON.filter(x=>+x[0].slice(4)===m+1&&x[0]<'202601').map(x=>x[1]))/12);
 const MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-chart($('c-seas'),MN,[['ממוצע חודשי, פרטי',seas,'var(--s6)']],{xname:'חודש',trend:false,totNote:'סכום הממוצעים = ממוצע שנתי'});
+chart($('c-seas'),MN,[['ממוצע חודשי, פרטי',seas,'var(--s6)']],{xname:'חודש',trend:false,xf:(l,f)=>f||$('c-seas').clientWidth>620?l:l.slice(0,3),totNote:'סכום הממוצעים = ממוצע שנתי'});
 ins('ins-del',`<b>השוק עומד על כ-290–300 אלף כלי רכב בשנה כבר חמש שנים</b>, ו-2026 בדרך לשיא חדש מעל 300 אלף 🟡. ינואר לבדו מביא ${pc(seas[0]/sum(seas))} מהמסירות השנתיות ודצמבר רק ${pc(seas[11]/sum(seas))}: קונים ממתינים לשנת דגם חדשה, והיבואנים מקדימים רישום לפני העלאות מס (דצמבר 2024, דצמבר 2025). ההפרש מול נתוני איגוד היבואנים (293,591 ב-2025) הוא יבוא מקביל ואישי ורכב מסחרי, שנכללים כאן.`);
 
 /* ---------- 3 propulsion ---------- */
