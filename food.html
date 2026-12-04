@@ -245,6 +245,9 @@ bdi{unicode-bidi:isolate}
 
 
 
+
+
+
 <style id="amr-polish">
 .tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
 .tk b{color:var(--br2,#e2c692);font-weight:700}
@@ -1197,6 +1200,9 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run
 
 
 
+
+
+
 <script id="amr-polish-js">
 (function(){var TK={"m-map": "שוק של כ-₪78 מיליארד; שש הרשתות הציבוריות כ-46% ממנו, מ-28% בצפון עד 64% ביהודה ושומרון.", "m-struct": "מכולת כללי היא 63% מסל המזון לבית, כ-₪49 מיליארד (אומדן).", "m-chan": "הרשתות הארציות מוכרות 63% מהמכולת ו-54% מהירקות והפירות; השאר אצל פרטיים, ירקניות ושווקים.", "m-pub": "שופרסל ורמי לוי יחד 63% מהכנסות שש הרשתות.", "m-price": "ב-2025 המחירים עלו 4.6% והכמות ירדה 0.3%: כל הצמיחה היא מחיר.", "m-pos": "כ-7,500 סופרמרקטים ומכולות רשומים, 28% מהם בצפון."};
 function tk(){Object.keys(TK).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope .tk'))return;var a=s.querySelector('.sub')||s.querySelector('h2,h3');if(!a)return;var p=document.createElement('p');p.className='tk';p.innerHTML='<b>בשורה אחת (פרשנות):</b> '+TK[id];a.insertAdjacentElement('afterend',p);});}
@@ -1211,7 +1217,8 @@ function tot(){[].forEach.call(document.querySelectorAll('table'),function(t){if
   r.appendChild(td);}
  if(!any)r.cells[0].innerHTML+='<span class="why">טקסט או ערכים שאינם מצטברים (אחוזים, מחירים, ממוצעים): אין סכום</span>';});}
 function lab(){[].forEach.call(document.querySelectorAll('input,select'),function(e){if(e.getAttribute('aria-label')||e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]')))return;var p=e.previousElementSibling;var t=(p&&p.textContent.trim())||e.getAttribute('placeholder')||(e.parentElement&&e.parentElement.textContent.trim().slice(0,40))||'בחירה';e.setAttribute('aria-label',t.slice(0,60));});}
-function run(){try{tk();tot();lab();}catch(_){}}
+function px(){}
+function run(){try{px();tk();tot();lab();}catch(_){}}
 var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run();},120);}
 if(document.readyState!=='loading')setTimeout(run,0);else addEventListener('DOMContentLoaded',run);
 addEventListener('load',run);new MutationObserver(later).observe(document.body,{childList:true,subtree:true});

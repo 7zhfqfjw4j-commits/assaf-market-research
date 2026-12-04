@@ -382,6 +382,9 @@ html{background:#2a333f}
 
 
 
+
+
+
 <style id="amr-polish">
 .tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
 .tk b{color:var(--br2,#e2c692);font-weight:700}
@@ -1041,6 +1044,9 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run
 
 
 
+
+
+
 <script id="amr-polish-js">
 (function(){var TK={"s1": "ביטוח רכב (רכוש וחובה) הוא 38% מכל הפרמיות, והוצאות רפואיות וסיעודי עוד 26%.", "s2": "רכב רכוש ורכב חובה הם 59% מהביטוח הכללי.", "s3": "הוצאות רפואיות וסיעודי הם 72% מפרמיות הבריאות.", "s4": "הנכסים המנוהלים יותר מהוכפלו מ-2016 ל-2023 (₪0.92 ל-1.93 טריליון), וקרנות הפנסיה החדשות עלו ל-39% מהם.", "s5": "הצבירה נטו ב-2025: כ-₪120 מיליארד, יותר ממחציתה (57%) בקרנות הפנסיה החדשות.", "s6": "דמי הניהול מהפקדה בפנסיה ירדו מ-3.12% ל-1.52%, ובכל זאת הכנסות דמי הניהול יותר מהוכפלו.", "s7": "51% מהרווח לפני מס הגיע מהשקעות ולא מביטוח: מבטחת היא גם קרן השקעות.", "s8": "המרכז לבדו 24% מהתאונות עם נפגעים, והצפון 19%."};
 function tk(){Object.keys(TK).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope .tk'))return;var a=s.querySelector('.sub')||s.querySelector('h2,h3');if(!a)return;var p=document.createElement('p');p.className='tk';p.innerHTML='<b>בשורה אחת (פרשנות):</b> '+TK[id];a.insertAdjacentElement('afterend',p);});}
@@ -1055,7 +1061,8 @@ function tot(){[].forEach.call(document.querySelectorAll('table'),function(t){if
   r.appendChild(td);}
  if(!any)r.cells[0].innerHTML+='<span class="why">טקסט או ערכים שאינם מצטברים (אחוזים, מחירים, ממוצעים): אין סכום</span>';});}
 function lab(){[].forEach.call(document.querySelectorAll('input,select'),function(e){if(e.getAttribute('aria-label')||e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]')))return;var p=e.previousElementSibling;var t=(p&&p.textContent.trim())||e.getAttribute('placeholder')||(e.parentElement&&e.parentElement.textContent.trim().slice(0,40))||'בחירה';e.setAttribute('aria-label',t.slice(0,60));});}
-function run(){try{tk();tot();lab();}catch(_){}}
+function px(){}
+function run(){try{px();tk();tot();lab();}catch(_){}}
 var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run();},120);}
 if(document.readyState!=='loading')setTimeout(run,0);else addEventListener('DOMContentLoaded',run);
 addEventListener('load',run);new MutationObserver(later).observe(document.body,{childList:true,subtree:true});

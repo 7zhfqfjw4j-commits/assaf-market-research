@@ -317,6 +317,9 @@ table.sortable thead th[aria-sort=ascending]::after{content:" ▲";font-size:11p
 
 
 
+
+
+
 <style id="amr-polish">
 .tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
 .tk b{color:var(--br2,#e2c692);font-weight:700}
@@ -1335,6 +1338,9 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run
 
 
 
+
+
+
 <script id="amr-polish-js">
 (function(){var TK={"m-ov": "כללית, פיצה וקפה הן יותר ממחצית מנקודות ההסעדה (55%).", "m-flow": "יותר ממחצית הנקודות הן הושבה (52%); קיוסקים ופיצוציות 11%.", "m-map": "המרכז ותל אביב מחזיקים 46% מנקודות ההסעדה.", "m-ladder": "שני רבדים מחזיקים כמעט מחצית השוק: ביסטרו פרימיום (25%) ומזון מהיר (24%).", "m-cats": "כללית וקפה הן הקטגוריות הגדולות בכסף: כ-₪7.7 ו-₪4.8 מיליארד בשנה (אומדן).", "m-deep": "בהמבורגר 95% מהנקודות הן מזון מהיר, ורשתות מחזיקות 20% מהן.", "m-street": "נקודת הושבה מגלגלת פי 2.5 מנקודת אוכל רחוב (₪1.53 מול ₪0.61 מיליון, אומדן).", "m-fr": "לרבע מסניפי הרשתות זיכיון-על בינלאומי; ל-52% לא נמצא מקור למודל הבעלות.", "m-price": "אין מדד מחירים לענף: מנת שווארמה כ-₪56, ארוחת רשת ₪42–79.", "m-close": "כ-4.6% מהמסעדות נסגרו ב-2025 והפתיחות ירדו 41%; 45% מהסגירות בצפון."};
 function tk(){Object.keys(TK).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope .tk'))return;var a=s.querySelector('.sub')||s.querySelector('h2,h3');if(!a)return;var p=document.createElement('p');p.className='tk';p.innerHTML='<b>בשורה אחת (פרשנות):</b> '+TK[id];a.insertAdjacentElement('afterend',p);});}
@@ -1349,7 +1355,8 @@ function tot(){[].forEach.call(document.querySelectorAll('table'),function(t){if
   r.appendChild(td);}
  if(!any)r.cells[0].innerHTML+='<span class="why">טקסט או ערכים שאינם מצטברים (אחוזים, מחירים, ממוצעים): אין סכום</span>';});}
 function lab(){[].forEach.call(document.querySelectorAll('input,select'),function(e){if(e.getAttribute('aria-label')||e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]')))return;var p=e.previousElementSibling;var t=(p&&p.textContent.trim())||e.getAttribute('placeholder')||(e.parentElement&&e.parentElement.textContent.trim().slice(0,40))||'בחירה';e.setAttribute('aria-label',t.slice(0,60));});}
-function run(){try{tk();tot();lab();}catch(_){}}
+function px(){[['dnOwn','נקודות הסעדה · % מהסך · לפי הפילטרים'],['dnSvc','נקודות הסעדה · % מהסך · לפי הפילטרים'],['dnPrice','נקודות הסעדה · % מהסך · לפי הפילטרים'],['dnDist','נקודות הסעדה · % מהסך · לפי הפילטרים'],['dnMod','סניפי 26 הרשתות · % מהסך']].forEach(function(x){var d=document.getElementById(x[0]);if(!d)return;var b=d.closest('.box');if(!b||b.querySelector('.u'))return;var h=b.querySelector('h4');if(!h)return;var u=document.createElement('div');u.className='u';u.textContent=x[1];h.insertAdjacentElement('afterend',u);});}
+function run(){try{px();tk();tot();lab();}catch(_){}}
 var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run();},120);}
 if(document.readyState!=='loading')setTimeout(run,0);else addEventListener('DOMContentLoaded',run);
 addEventListener('load',run);new MutationObserver(later).observe(document.body,{childList:true,subtree:true});

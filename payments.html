@@ -234,6 +234,9 @@ html{background:#2a333f}
 
 
 
+
+
+
 <style>.sector .sx-pm-x i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}
 #tm-cat{position:relative;height:420px}
 @media(min-width:521px) and (max-width:900px){#tb-mix table.cardify thead,#tb-geo table.cardify thead{display:none}#tb-mix table.cardify tr,#tb-geo table.cardify tr{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}#tb-mix table.cardify td,#tb-geo table.cardify td{border:0;padding:3px 6px}#tb-mix table.cardify td:first-child,#tb-geo table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}#tb-mix table.cardify td[data-l]::before,#tb-geo table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}#tb-mix table.cardify td.num,#tb-geo table.cardify td.num{text-align:right}}
@@ -1432,8 +1435,11 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run
 
 
 
+
+
+
 <script id="amr-polish-js">
-(function(){var TK={"s-hub": "בנקים מעבירים 91% מהכסף; הכרטיסים הם 4% מהכסף אבל 79% מהעסקאות.", "s-month": "האונליין (בלי נוכחות כרטיס) גדול מהחנות ומוביל את הצמיחה.", "s-issuers": "ישראכרט מובילה במספר כרטיסים (39%), אבל הפער מכאל ומקס קטן.", "s-more": "הרשתות הסגורות קטנות מול הבנקים (הסעדה ₪4.5–6 מיליארד, תווים ₪3 מיליארד), אבל העמלה בהן גבוהה: 6%–10% למסעדה.", "s-reg": "העמלה הצולבת (0.5%) היא רצפת המחיר של כל עסקה בכרטיס."};
+(function(){var TK={"c-cards": "ישראכרט מובילה בהכנסות (39%) אבל הרווחית פחות: שולי רווח של 2% ברבעון האחרון, מול 11%–13% בכאל ובמקס.", "c-tech": "פיוניר כפולה מנאייקס בהכנסות; השקל החזק מוחק חלק מהצמיחה שלהן בדולר.", "s-hub": "בנקים מעבירים 91% מהכסף; הכרטיסים הם 4% מהכסף אבל 79% מהעסקאות.", "s-month": "האונליין (בלי נוכחות כרטיס) גדול מהחנות ומוביל את הצמיחה.", "s-issuers": "ישראכרט מובילה במספר כרטיסים (39%), אבל הפער מכאל ומקס קטן.", "s-more": "הרשתות הסגורות קטנות מול הבנקים (הסעדה ₪4.5–6 מיליארד, תווים ₪3 מיליארד), אבל העמלה בהן גבוהה: 6%–10% למסעדה.", "s-reg": "העמלה הצולבת (0.5%) היא רצפת המחיר של כל עסקה בכרטיס."};
 function tk(){Object.keys(TK).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope .tk'))return;var a=s.querySelector('.sub')||s.querySelector('h2,h3');if(!a)return;var p=document.createElement('p');p.className='tk';p.innerHTML='<b>בשורה אחת (פרשנות):</b> '+TK[id];a.insertAdjacentElement('afterend',p);});}
 var NO=/%|ממוצע|מחיר|שיעור|יחס|ריבית|דמי|תשואה|גיל|לנקודה|למנה|לחודש|לשנה|R²|מדד|שנה|דירוג|#|ק"מ|נתח|שינוי|צמיחה|תאריך|שעה|נכון/;
 function num(t){if(/\d{1,2}[.\/]\d{4}|\d{4}[-–]\d/.test(t))return null;t=t.replace(/[\s,₪⁦⁩‎]/g,'').replace('−','-');return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):null;}
@@ -1446,7 +1452,8 @@ function tot(){[].forEach.call(document.querySelectorAll('table'),function(t){if
   r.appendChild(td);}
  if(!any)r.cells[0].innerHTML+='<span class="why">טקסט או ערכים שאינם מצטברים (אחוזים, מחירים, ממוצעים): אין סכום</span>';});}
 function lab(){[].forEach.call(document.querySelectorAll('input,select'),function(e){if(e.getAttribute('aria-label')||e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]')))return;var p=e.previousElementSibling;var t=(p&&p.textContent.trim())||e.getAttribute('placeholder')||(e.parentElement&&e.parentElement.textContent.trim().slice(0,40))||'בחירה';e.setAttribute('aria-label',t.slice(0,60));});}
-function run(){try{tk();tot();lab();}catch(_){}}
+function px(){}
+function run(){try{px();tk();tot();lab();}catch(_){}}
 var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run();},120);}
 if(document.readyState!=='loading')setTimeout(run,0);else addEventListener('DOMContentLoaded',run);
 addEventListener('load',run);new MutationObserver(later).observe(document.body,{childList:true,subtree:true});

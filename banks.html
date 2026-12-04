@@ -378,6 +378,9 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 
 
 
+
+
+
 <style id="amr-polish">
 .tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
 .tk b{color:var(--br2,#e2c692);font-weight:700}
@@ -390,7 +393,7 @@ small.p2{font-size:max(11px,.82em)!important}
 .lgb .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
 tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
 tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
-</style>
+#kpis .kpi:nth-child(-n+4){grid-column:span 2}#kpis .kpi:nth-child(-n+4) .kv{font-size:30px}</style>
 <body>
 <nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx sx-bk" href="banks.html" aria-current="page"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
 <header class="top" id="top">
@@ -969,6 +972,9 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run
 
 
 
+
+
+
 <script id="amr-polish-js">
 (function(){var TK={"s1": "חמישה בנקים מחזיקים כמעט את כל הנכסים (99%), ולאומי והפועלים לבדם 55%.", "s2": "דיור הוא 36% מכל האשראי, ועם בינוי ונדל\"ן 56%: הבנקים הם בעיקר מממני נדל\"ן.", "s3": "בעשור התשואה להון כמעט הוכפלה (8.1% ל-15.5%) ויחס היעילות ירד מ-66.9% ל-37.0%.", "s4": "הרווח הנקי עלה מ-25.8 ל-32.3 מיליארד ₪ בשנתיים, מהר הרבה יותר מהכנסות הריבית.", "s5": "המרכז ותל אביב מחזיקים 44% מהסניפים; יהודה ושומרון 2%.", "s6": "שליש מהאשראי לדיור ועוד חמישית לבינוי ונדל\"ן: הסיכון המרוכז של הבנקים הוא נדל\"ן.", "s6d": "הפיקדונות (₪2.3 טריליון) גדולים מהאשראי לציבור (₪1.9 טריליון): לבנקים עודף נזילות, והעו\"ש הוא כסף זול.", "s6l": "החשיפה לבינוי ונדל\"ן היא 23.4% מהמערכת, צמודה לתקרת הענף של 20%–24% לכל בנק.", "s7": "הריבית ירדה ל-3.25%, וכל ירידה של נקודת אחוז מורידה כ-3.2 מיליארד ₪ מהרווח השנתי.", "s8": "המס המיוחד: עד 3 מיליארד ₪ ב-2026, כ-9% מרווח שנה (חישוב).", "s8o": "שלושה מששת הבנקים בלי בעל שליטה; זרועות ההשקעה הריאלית מחזיקות כ-16 מיליארד ₪."};
 function tk(){Object.keys(TK).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope .tk'))return;var a=s.querySelector('.sub')||s.querySelector('h2,h3');if(!a)return;var p=document.createElement('p');p.className='tk';p.innerHTML='<b>בשורה אחת (פרשנות):</b> '+TK[id];a.insertAdjacentElement('afterend',p);});}
@@ -983,7 +989,8 @@ function tot(){[].forEach.call(document.querySelectorAll('table'),function(t){if
   r.appendChild(td);}
  if(!any)r.cells[0].innerHTML+='<span class="why">טקסט או ערכים שאינם מצטברים (אחוזים, מחירים, ממוצעים): אין סכום</span>';});}
 function lab(){[].forEach.call(document.querySelectorAll('input,select'),function(e){if(e.getAttribute('aria-label')||e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]')))return;var p=e.previousElementSibling;var t=(p&&p.textContent.trim())||e.getAttribute('placeholder')||(e.parentElement&&e.parentElement.textContent.trim().slice(0,40))||'בחירה';e.setAttribute('aria-label',t.slice(0,60));});}
-function run(){try{tk();tot();lab();}catch(_){}}
+function px(){}
+function run(){try{px();tk();tot();lab();}catch(_){}}
 var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run();},120);}
 if(document.readyState!=='loading')setTimeout(run,0);else addEventListener('DOMContentLoaded',run);
 addEventListener('load',run);new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
