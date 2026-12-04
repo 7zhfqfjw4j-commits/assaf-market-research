@@ -1310,5 +1310,17 @@ const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{ac
 L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
 const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+<script>/* split-wide v1: at any width, a table wider than its box is split into column blocks, so nothing scrolls inside */
+(()=>{const MQ={matches:true};let busy=false;
+const undo=()=>{document.querySelectorAll('[data-split-clone]').forEach(n=>n.remove());document.querySelectorAll('table[data-split-orig]').forEach(t=>{t.hidden=false;t.removeAttribute('data-split-orig')})};
+const cols=t=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r?r.cells.length:0};
+const keep=(t,set)=>{[...t.rows].forEach(r=>{const cs=[...r.cells];if(cs.length===1&&cs[0].colSpan>1)return;let c=0;cs.forEach(cell=>{const span=cell.colSpan||1;if(!set.has(c))cell.remove();c+=span})})};
+const run=()=>{if(busy)return;busy=true;undo();if(MQ.matches){document.querySelectorAll('table').forEach(t=>{const box=t.parentElement;if(!t.offsetParent||t.closest('[data-split-clone]'))return;if(box.scrollWidth<=box.clientWidth+2)return;const n=cols(t);if(n<4)return;
+ let k=2;for(;k<=6;k++){const per=Math.ceil((n-1)/k);const probe=t.cloneNode(true);keep(probe,new Set([0,...Array.from({length:per},(_,i)=>i+1)]));probe.style.visibility='hidden';box.appendChild(probe);const ok=box.scrollWidth<=box.clientWidth+2;probe.remove();if(ok)break}
+ const per=Math.ceil((n-1)/k),frag=document.createDocumentFragment();for(let b=0;b<k;b++){const set=new Set([0]);for(let i=1+b*per;i<Math.min(n,1+(b+1)*per);i++)set.add(i);if(set.size<2)continue;const c=t.cloneNode(true);c.removeAttribute('id');c.dataset.splitClone='';c.style.marginTop=b?'10px':'';keep(c,set);frag.appendChild(c)}
+ const tn=t.tFoot&&t.tFoot.querySelector('tr>td:first-child .tn, tr>th:first-child .tn');if(tn){frag.querySelectorAll('tfoot .tn').forEach(x=>x.remove());const d=document.createElement('div');d.className='note';d.dataset.splitClone='';d.textContent=tn.textContent;frag.appendChild(d)}t.dataset.splitOrig='';t.hidden=true;t.after(frag)})}busy=false};
+let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},250)};
+addEventListener('resize',sched);document.addEventListener('click',()=>setTimeout(sched,300),true);
+(document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();</script>
 </body>
 </html>

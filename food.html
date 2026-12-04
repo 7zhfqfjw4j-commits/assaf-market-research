@@ -237,6 +237,16 @@ bdi{unicode-bidi:isolate}
 .leadmeta{margin-top:8px;font-size:12px;font-weight:600;color:var(--br2);letter-spacing:.02em}
 .lead .scope{color:var(--br2);font-weight:600}
 .sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+.dnt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.dnt svg{width:150px;height:150px;display:block}
+.dnt .sg{transition:stroke-dasharray .9s cubic-bezier(.22,.61,.36,1),opacity .2s;cursor:pointer}
+.dnt.iso .sg:not(.on){opacity:.18}
+.dnt .ctr{font:600 15px "IBM Plex Sans Hebrew",sans-serif;fill:var(--ink)}.dnt .ctr2{font:500 12px "IBM Plex Sans Hebrew",sans-serif;fill:var(--mut)}
+.dnt table{font-size:12.5px}.dnt td{padding:4px 6px}.dnt tr[data-i]{cursor:pointer}.dnt.iso tr[data-i]:not(.on){opacity:.45}
+.dnt td.num{text-align:left}
+@media(max-width:600px){.dnt{grid-template-columns:minmax(0,1fr)}.dnt svg{margin:0 auto}}
+.lc2{position:relative}.lc2 svg{width:100%;height:auto;display:block;overflow:visible}
+.lc2 .ax{font:500 12px "IBM Plex Sans Hebrew",sans-serif;fill:var(--mut)}.lc2 .vl{font:600 12px "IBM Plex Sans Hebrew",sans-serif;fill:var(--ink)}
 </style>
 <style>.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{border-bottom-color:#f07167;background:rgba(240,113,103,.12)}</style><style>.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}</style>
 </head>
@@ -312,8 +322,8 @@ bdi{unicode-bidi:isolate}
     <div class="tables">
       <div class="tw"><h4>אטלס הקטגוריות</h4><div class="chips" id="fam" role="group" aria-label="סינון לפי משפחה"></div>
         <div class="scroll"><table class="stack"><thead><tr><th>קטגוריה</th><th>גודל ושנה</th><th>מגמה</th><th>שחקנים וסימנים</th><th>ביטחון</th></tr></thead><tbody id="catt"></tbody><tfoot><tr class="tot"><td colspan="5" id="cattF"></td></tr></tfoot></table></div><div class="note" id="famN"></div></div>
-      <div class="tw"><h4>2026 רבעון אחר רבעון, שינוי בהכנסות מול הרבעון המקביל</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">רבעון 1</th><th class="num">רבעון 2</th><th class="num">רבעון 3</th><th class="num">חנויות זהות Q3</th></tr></thead><tbody id="q26"></tbody></table></div>
-        <div class="note">פסח 2026 נפל ברבעון 1, ב-2025 התחלק בין רבעון 1 ל-2, ולכן רבעון 1 חזק ורבעון 2 חלש. רבעון 4 2026 טרם פורסם.</div></div>
+      <div class="tw"><h4>2026 רבעון אחר רבעון, שינוי בהכנסות מול הרבעון המקביל</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">Q1</th><th class="num">Q2</th><th class="num">Q3</th><th class="num">חנויות זהות Q3</th></tr></thead><tbody id="q26"></tbody></table></div>
+        <div class="note">פסח 2026 נפל ב-Q1, ב-2025 התחלק בין Q1 ל-2, ולכן Q1 חזק ו-Q2 חלש. Q4 2026 טרם פורסם.</div></div>
       <div class="tw"><h4>סניפים לפי רשת</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">סניפים</th><th>נכון ל</th><th>פורמטים והערות</th></tr></thead><tbody id="posT"></tbody></table></div></div>
     </div></section>
 
@@ -359,29 +369,29 @@ bdi{unicode-bidi:isolate}
     <div class="charts">
       <div class="box"><h4>סניפים בסוף התקופה</h4><div class="u">ספירה אחרונה שפורסמה</div><div id="pPos"></div><div class="cap">שופרסל כוללת סניפי פארם. רמי לוי: דיסקאונט ושכונה, בלי גוד פארם וסטוק. 🟢</div></div>
       <div class="box"><h4>הכנסה לסניף</h4><div class="u">₪ מיליון לסניף בתקופה</div><div id="pRps"></div><div class="cap">הכנסות חלקי סניפים (חישוב שלי). ההכנסות כוללות אונליין ופעילות שאינה מזון. 🟠</div></div>
-      <div class="box"><h4>חנויות זהות, רבעון 3 2026</h4><div class="u">% מול רבעון 3 2025</div><div id="pSss"></div><div class="cap">דוחות החברות, 11.2026. לא משתנה עם בורר התקופה. 🟢</div></div>
+      <div class="box"><h4>חנויות זהות, Q3 2026</h4><div class="u">% מול Q3 2025</div><div id="pSss"></div><div class="cap">דוחות החברות, 11.2026. לא משתנה עם בורר התקופה. 🟢</div></div>
     </div></section>
 
   <section id="p-ops"><h3><span class="no">4</span>יעילות ותפעול</h3>
-    <p class="sub">הנתון האחרון שפורסם לכל רשת, לרוב רבעון 3 2026. לא משתנה עם בורר התקופה, כן משתנה עם בורר הרשתות. כל ערך מסומן בתאריך ובביטחון; 🟠 = חישוב שלי או נתון ישן. ההגדרות שונות בין הרשתות, ולכן ההשוואה זהירה.</p>
+    <p class="sub">הנתון האחרון שפורסם לכל רשת, לרוב Q3 2026. לא משתנה עם בורר התקופה, כן משתנה עם בורר הרשתות. כל ערך מסומן בתאריך ובביטחון; 🟠 = חישוב שלי או נתון ישן. ההגדרות שונות בין הרשתות, ולכן ההשוואה זהירה.</p>
     <div class="charts">
-      <div class="box"><h4>מכירות למ"ר</h4><div class="u">₪ אלף למ"ר נטו, בקצב שנתי</div><div id="oSpy"></div><div class="cap">רבעוני × 4 כשהרשת מדווחת רבעוני. שופרסל מדווחת בהגדרה אחרת (5,892 ₪ ברבעון 3), שאינה בת השוואה. 🟠</div></div>
+      <div class="box"><h4>מכירות למ"ר</h4><div class="u">₪ אלף למ"ר נטו, בקצב שנתי</div><div id="oSpy"></div><div class="cap">רבעוני × 4 כשהרשת מדווחת רבעוני. שופרסל מדווחת בהגדרה אחרת (5,892 ₪ ב-Q3), שאינה בת השוואה. 🟠</div></div>
       <div class="box"><h4>שטח מסחר</h4><div class="u">אלף מ"ר נטו</div><div id="oSqm"></div><div class="cap">שופרסל כוללת זכיינות; טיב טעם 2024, ברוטו. 🟡</div></div>
       <div class="box"><h4>מועסקים</h4><div class="u">עובדים</div><div id="oEmp"></div><div class="cap">שופרסל וקרפור: עובדי סניפים (שופרסל גם מטה); רמי לוי: קמעונאות בלי קבלן; יוחננוף: ויקיפדיה. 🟡</div></div>
-      <div class="box"><h4>מכירות לעובד סניף</h4><div class="u">₪ אלף ברבעון 3 2026</div><div id="oSpe"></div><div class="cap">Bizportal 30.11.2026 לשופרסל, רמי לוי וקרפור; ויקטורי חישוב שלי על כלל העובדים. 🟠</div></div>
-      <div class="box"><h4>שכר כחלק מהמכירות</h4><div class="u">% · רבעון 3 2026</div><div id="oPay"></div><div class="cap">הוצאות שכר קמעונאי כולל קבלן חלקי מכירות הקמעונאות. רק 3 רשתות מפרסמות שכר. 🟡</div></div>
-      <div class="box"><h4>שיעור רווח גולמי</h4><div class="u">% מההכנסות</div><div id="oGm"></div><div class="cap">טיב טעם כוללת מגזר סחר; קרפור רבעון 1. 🟢</div></div>
+      <div class="box"><h4>מכירות לעובד סניף</h4><div class="u">₪ אלף ב-Q3 2026</div><div id="oSpe"></div><div class="cap">Bizportal 30.11.2026 לשופרסל, רמי לוי וקרפור; ויקטורי חישוב שלי על כלל העובדים. 🟠</div></div>
+      <div class="box"><h4>שכר כחלק מהמכירות</h4><div class="u">% · Q3 2026</div><div id="oPay"></div><div class="cap">הוצאות שכר קמעונאי כולל קבלן חלקי מכירות הקמעונאות. רק 3 רשתות מפרסמות שכר. 🟡</div></div>
+      <div class="box"><h4>שיעור רווח גולמי</h4><div class="u">% מההכנסות</div><div id="oGm"></div><div class="cap">טיב טעם כוללת מגזר סחר; קרפור Q1. 🟢</div></div>
       <div class="box"><h4>הוצאות תפעול</h4><div class="u">% מההכנסות · מכירה, שיווק, הנהלה</div><div id="oOpex"></div><div class="cap">שופרסל ורמי לוי מדווחות; השאר = רווח גולמי פחות רווח תפעולי (חישוב). 🟠</div></div>
       <div class="box"><h4>EBITDA</h4><div class="u">% מההכנסות</div><div id="oEb"></div><div class="cap">כולל השפעת IFRS16 (שכירות). קרפור בנטרול IFRS16 בלבד, ולכן לא הוצגה. 🟡</div></div>
     </div>
     <h4 style="margin:20px 0 6px">אונליין: כמה מהמכירות של הרשתות עובר דרך האתר</h4>
     <div class="band" id="oOnlK" style="margin:8px 0 14px"></div>
     <div class="charts">
-      <div class="box"><h4>שיעור האונליין מהמכירות</h4><div class="u">% · כפי שכל רשת מדווחת</div><div id="oOnl"></div><div class="cap">שופרסל ורמי לוי רבעון 3 2026; ויקטורי 9 חודשים; טיב טעם מחצית 1, לפי המנכ"ל. יוחננוף וקרפור לא מפרסמות. 🟡</div></div>
-      <div class="box"><h4>מכירות אונליין ברבעון 3 2026</h4><div class="u">₪ מיליון · אומדן</div><div id="oOnlM"></div><div class="cap">השיעור כפול הבסיס שהרשת מדווחת עליו: רמי לוי מכירות קמעונאות; טיב טעם מגזר קמעונאות; שופרסל וויקטורי הכנסות. שופרסל 2025 בפועל: ₪2.73 מיליארד, 18.2%. 🟠</div></div>
+      <div class="box"><h4>שיעור האונליין מהמכירות</h4><div class="u">% · כפי שכל רשת מדווחת</div><div id="oOnl"></div><div class="cap">שופרסל ורמי לוי Q3 2026; ויקטורי 9 חודשים; טיב טעם מחצית 1, לפי המנכ"ל. יוחננוף וקרפור לא מפרסמות. 🟡</div></div>
+      <div class="box"><h4>מכירות אונליין ב-Q3 2026</h4><div class="u">₪ מיליון · אומדן</div><div id="oOnlM"></div><div class="cap">השיעור כפול הבסיס שהרשת מדווחת עליו: רמי לוי מכירות קמעונאות; טיב טעם מגזר קמעונאות; שופרסל וויקטורי הכנסות. שופרסל 2025 בפועל: ₪2.73 מיליארד, 18.2%. 🟠</div></div>
     </div>
     <div class="tables" style="margin-top:16px">
-      <div class="tw"><h4>תמונה תפעולית לפי רשת</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">שטח נטו, אלף מ"ר</th><th class="num">עובדים</th><th class="num">שכר ברבעון 3, ₪ מיליון</th><th class="num">רווח תפעולי</th><th class="num">אונליין</th><th class="num">מותג פרטי</th></tr></thead><tbody id="oT"></tbody></table></div>
+      <div class="tw"><h4>תמונה תפעולית לפי רשת</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">שטח נטו, אלף מ"ר</th><th class="num">עובדים</th><th class="num">שכר ב-Q3, ₪ מיליון</th><th class="num">רווח תפעולי</th><th class="num">אונליין</th><th class="num">מותג פרטי</th></tr></thead><tbody id="oT"></tbody></table></div>
         <div class="note">סה"כ = סכום הרשתות שפרסמו; אחוזים = ממוצע פשוט 🔴.</div></div>
       <div class="tw"><h4>הגדרות ומקור לכל רשת</h4><table class="kvt"><tbody id="oNotes"></tbody></table></div>
     </div></section>
@@ -391,8 +401,8 @@ bdi{unicode-bidi:isolate}
     <div class="tables">
       <div class="tw"><h4>הכנסות לפי רבעון, ₪ מיליון</h4><div class="scroll"><table class="stack qt"><thead><tr><th>רשת</th><th class="num">Q1 2025</th><th class="num">Q2 2025</th><th class="num">Q3 2025</th><th class="num">Q4 2025</th><th class="num">Q1 2026</th><th class="num">Q2 2026</th><th class="num">Q3 2026</th><th class="num">Q4 2026</th><th class="num">סה"כ 2025</th><th class="num">2026 עד כה</th></tr></thead><tbody id="pQRev"></tbody></table></div><div class="note">מודגש = התקופה שנבחרה. * = נגזר מסכום מצטבר מדווח. סה"כ שנתי מוצג רק כשכל הרבעונים ידועים.</div></div>
       <div class="tw"><h4>רווח נקי לפי רבעון, ₪ מיליון</h4><div class="scroll"><table class="stack qt"><thead><tr><th>רשת</th><th class="num">Q1 2025</th><th class="num">Q2 2025</th><th class="num">Q3 2025</th><th class="num">Q4 2025</th><th class="num">Q1 2026</th><th class="num">Q2 2026</th><th class="num">Q3 2026</th><th class="num">Q4 2026</th><th class="num">סה"כ 2025</th><th class="num">2026 עד כה</th></tr></thead><tbody id="pQNet"></tbody></table></div></div>
-      <div class="tw"><h4>2026 רבעון אחר רבעון, שינוי בהכנסות מול הרבעון המקביל</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">רבעון 1</th><th class="num">רבעון 2</th><th class="num">רבעון 3</th><th class="num">חנויות זהות Q3</th></tr></thead><tbody id="pQ26"></tbody></table></div>
-        <div class="note">פסח 2026 נפל ברבעון 1. רבעון 4 2026 טרם פורסם.</div></div>
+      <div class="tw"><h4>2026 רבעון אחר רבעון, שינוי בהכנסות מול הרבעון המקביל</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">Q1</th><th class="num">Q2</th><th class="num">Q3</th><th class="num">חנויות זהות Q3</th></tr></thead><tbody id="pQ26"></tbody></table></div>
+        <div class="note">פסח 2026 נפל ב-Q1. Q4 2026 טרם פורסם.</div></div>
       <div class="tw"><h4>סניפים, דיווח אחרון</h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">סניפים</th><th>נכון ל</th><th>פורמטים והערות</th></tr></thead><tbody id="pPosT"></tbody></table></div></div>
       <div class="tw"><h4>סיכום התקופה שנבחרה: <span class="perlab"></span></h4><div class="scroll"><table class="stack"><thead><tr><th>רשת</th><th class="num">הכנסות ₪ מיליון</th><th class="num">רווח נקי ₪ מיליון</th><th class="num">שיעור רווח</th><th class="num">סניפים</th><th class="num">צמיחה</th></tr></thead><tbody id="pKpiT"></tbody></table></div></div>
     </div></section>
@@ -461,14 +471,14 @@ const mixAll=()=>{const t=GRP.map((_,i)=>sum(Object.keys(CAT3).map(k=>CAT3[k].w*
 const ONL_SH=[5,7],ONL_MID=6;
 const BASKET=[['ירקות ופירות טריים',15,'veg'],['ארוחות מחוץ לבית',13,'oth'],['חלב וביצים',12,'groc'],['לחם ודגנים',12,'groc'],['מוצרי מזון שונים',12,'groc'],['כבש ועופות',10,'meat'],['בקר',7,'meat'],['ירקות ופירות אחרים',5,'groc'],['דגים',4,'groc'],['סוכר ומוצריו',3,'groc'],['משקאות קלים',3,'groc'],['שמנים',2,'groc'],['משקאות חריפים',2,'groc']];
 const PQ=[['מחיר (מדד סטורנקסט)',4.6],['כמות',-0.3],['ערך המכירות',3.9]];
-const PQQ=[['רבעון 1 2025',-1.9],['רבעון 2 2025',4.0],['רבעון 3 2025',3.1],['רבעון 4 2025',1.3],['רבעון 1 2026',11.5],['רבעון 2 2026',-1.5],['רבעון 3 2026',null]];
+const PQQ=[['Q1 2025',-1.9],['Q2 2025',4.0],['Q3 2025',3.1],['Q4 2025',1.3],['Q1 2026',11.5],['Q2 2026',-1.5],['Q3 2026',null]];
 const DNB_REG=[['צפון',2118],['מרכז',1896],['דרום',980],['שרון',907],['ירושלים והסביבה',724],['שפלה',674],['שאר (לא משויך)',164]];
 const DNB_TYPE=[['רשתות מינימרקטים',2583],['חנויות מזון',1877],['סופרמרקטים',1628],['פירות וירקות',1314],['מינימרקטים',144]];
 const KPI=[
  {l:'גודל השוק',v:'₪75–80 מיליארד',n:'קמעונאות מזון, כולל אונליין ורשתות פרטיות · מעריב 07.04.2026 🟠',c:''},
  {l:'נתח הרשתות',v:'~61%',n:'ממוצע משוקלל של שלוש הקטגוריות · חישוב שלי 🟠',c:'info'},
  {l:'מחירים 2025',v:'+4.6%',n:'מדד סטורנקסט; הכמויות ירדו 0.3% 🟡',c:'bad'},
- {l:'מוצרי צריכה, רבעון 2 2026',v:'₪16 מיליארד',n:'−1.5% מול רבעון 2 2025 · סטורנקסט 🟡',c:'warn'},
+ {l:'מוצרי צריכה, Q2 2026',v:'₪16 מיליארד',n:'−1.5% מול Q2 2025 · סטורנקסט 🟡',c:'warn'},
  {l:'6 הרשתות, 9 חודשים 2026',v:'₪27.1 מיליארד',n:'סכום הדוחות · כולל פארם, נדל"ן וסחר 🟢',c:'ok'},
  {l:'עסקי מזון קטנים',v:'~10,000',n:'מכולות, מינימרקטים, פיצוציות · הערכה 2021 🟠',c:''},
  {l:'אונליין בשוק',v:'~₪4.7 מיליארד',n:'כ-6% מהשוק (טווח 5%–7%) · מעריב 10.2025 🟠',c:'info'}
@@ -476,7 +486,7 @@ const KPI=[
 const FAMS=['הכול','מכולת כללי','בשר ועוף','ירקות ופירות','ערוצים'];
 const CATT=[
  ['מכולת כללי','מכולת כללי, סך הכול','~₪49 מיליארד (55/87 × ₪78 מיליארד, חישוב)','2025: מחיר +4.6%, כמות −0.3% (סטורנקסט)','שופרסל, רמי לוי, יוחננוף, קרפור','🟠'],
- ['מכולת כללי','מוצרי צריכה במדידת סטורנקסט','~₪16 מיליארד ברבעון 2 2026','−1.5% מול רבעון 2 2025; מחיר +2.4%','שופרסל ורמי לוי לא משדרות נתונים מאז 2024','🟡'],
+ ['מכולת כללי','מוצרי צריכה במדידת סטורנקסט','~₪16 מיליארד ב-Q2 2026','−1.5% מול Q2 2025; מחיר +2.4%','שופרסל ורמי לוי לא משדרות נתונים מאז 2024','🟡'],
  ['מכולת כללי','מותג פרטי','27% ממחזור שופרסל, 22.5% ברמי לוי (2025)','הרשתות מגדילות מותג פרטי מול עליות מחירי הספקים','שופרסל, רמי לוי','🟡'],
  ['מכולת כללי','מכולות, מינימרקטים ופיצוציות','~10,000 עסקים (הערכה 2021)','2018: השוק הפרטי 33.9% ממכר מוצרי הצריכה','עצמאיים; מפיצים ("גלגלים")','🟠'],
  ['מכולת כללי','חנויות נוחות','2.8% ממכר מוצרי הצריכה (2018)','—','yellow (פז), AM:PM','🟡'],
@@ -493,8 +503,8 @@ const CATT=[
  ['ירקות ופירות','פירות וירקות מעובדים','₪5.1 מיליארד, 2022','—','—','🟢'],
  ['ירקות ופירות','ירקניות','~24% מרכישות משקי הבית (2016)','הסל בירקניות היקר ביותר בבדיקות המועצה לצרכנות','1,314 עסקי פירות וירקות במדריך D&B','🟡'],
  ['ירקות ופירות','שווקים פתוחים','~13% מרכישות משקי הבית (2016)','ירדו מ-36% ל-24% בשני עשורים עד 2016 (כולל מוסדי)','—','🟡'],
- ['ערוצים','רשתות ארציות','63.3% ממכר מוצרי הצריכה (2018)','שופרסל ירדה ל-41.5% ממכירות שש הרשתות ברבעון 3 2025','שופרסל, רמי לוי, יוחננוף','🟡'],
- ['ערוצים','אונליין','~6% מהשוק (5%–7%), ~₪4.7 מיליארד; שופרסל 2025: ₪2.73 מיליארד','שופרסל −13.6% באונליין ב-2025; רמי לוי ירדה ל-8.14% ברבעון 3 2026; טיב טעם בונה ליקוט רובוטי','שופרסל, רמי לוי, טיב טעם, ויקטורי','🟠']
+ ['ערוצים','רשתות ארציות','63.3% ממכר מוצרי הצריכה (2018)','שופרסל ירדה ל-41.5% ממכירות שש הרשתות ב-Q3 2025','שופרסל, רמי לוי, יוחננוף','🟡'],
+ ['ערוצים','אונליין','~6% מהשוק (5%–7%), ~₪4.7 מיליארד; שופרסל 2025: ₪2.73 מיליארד','שופרסל −13.6% באונליין ב-2025; רמי לוי ירדה ל-8.14% ב-Q3 2026; טיב טעם בונה ליקוט רובוטי','שופרסל, רמי לוי, טיב טעם, ויקטורי','🟠']
 ];
 const SCOPE=[['כלול','מזון ומשקאות לבית, בשר ועוף, ירקות ופירות, מוצרי צריכה שוטפת ברשתות'],['לא כלול','מסעדות, השוק המוסדי, ארוחות מחוץ לבית'],['ערוצים','רשתות, מכולות ומינימרקטים, אטליזים, ירקניות, שווקים, נוחות, אונליין'],['אמידה חלופית','למ"ס 2023: מזון 17.9% מ-₪18,088 ≈ ₪3,238 למשק בית בחודש, כולל ארוחות בחוץ (חישוב) 🟡']];
 const POS_ALL=[
@@ -507,18 +517,18 @@ const CHS=[
  ['נתוני שוק','מאז המחצית השנייה של 2024 שופרסל ורמי לוי לא משדרות לסטורנקסט, ונתוני שוק חודשיים לא מתפרסמים'],
  ['דיסקאונט','רמי לוי ויוחננוף מגדילות נתח; יוחננוף 8.1% מהשוק ב-2025 לפי סטורנקסט, מול 7.9% ב-2024'],
  ['שופרסל','מחזירה את "היפר נטו" ומסבה סניפים ל"יוניברס"; סגרה את הסניפים במוצאי שבת'],
- ['רמי לוי','"רמי לוי בשכונה" (30 סניפים) וסטוק; פעילות אחרת +115% ברבעון 3 2026'],
+ ['רמי לוי','"רמי לוי בשכונה" (30 סניפים) וסטוק; פעילות אחרת +115% ב-Q3 2026'],
  ['קרפור','"הסל של ישראל" הגדיל תנועה ושחק רווחיות; 144 סניפים, מכינה הנפקה']
 ];
 const PQ_T=[
  ['2025','מחיר +4.6%, כמות −0.3%, ערך +3.9% (סטורנקסט, כלכליסט)'],
- ['רבעון 2 2026','מכירות ₪16 מיליארד, −1.5%; מחיר +2.4% (סטורנקסט)'],
+ ['Q2 2026','מכירות ₪16 מיליארד, −1.5%; מחיר +2.4% (סטורנקסט)'],
  ['ספקים','אסם +9%, שטראוס עד +18% בקפה ושוקולד, יוניליוור עד +16% (נובמבר 2024–אביב 2025)'],
- ['נסיעות לחו"ל','+21% ברבעון 3 2026 לפי שופרסל, מוזכר כגורם לירידה במכירות'],
- ['עיתוי חגים','פסח 2026 כולו ברבעון 1; חגי תשרי 2026 נפלו על סופי שבוע']
+ ['נסיעות לחו"ל','+21% ב-Q3 2026 לפי שופרסל, מוזכר כגורם לירידה במכירות'],
+ ['עיתוי חגים','פסח 2026 כולו ב-Q1; חגי תשרי 2026 נפלו על סופי שבוע']
 ];
 const DRV=[
- ['שופרסל','9 חודשים 2026: ₪10.65 מיליארד, −2.7%; חנויות זהות −8.5% ברבעון 2 ו-−4.3% ברבעון 3'],
+ ['שופרסל','9 חודשים 2026: ₪10.65 מיליארד, −2.7%; חנויות זהות −8.5% ב-Q2 ו-−4.3% ב-Q3'],
  ['רמי לוי','9 חודשים 2026: ~₪6.4 מיליארד; רווח נקי ₪215 מיליון, +25%; עגלות חכמות והתייעלות'],
  ['יוחננוף','מחזור 9 חודשים ₪4.2 מיליארד, +6.1%; 47 סניפים, יעד 77 לפחות'],
  ['קרפור','9 חודשים 2026: ₪2.54 מיליארד, +1.9%; חנויות זהות −2.3%; 17% פחות עובדי סניפים מתחילת השנה'],
@@ -536,11 +546,11 @@ const TL=[
  ['07.2024','שופרסל, ובעקבותיה רמי לוי, מפסיקות לשדר נתוני מכר לסטורנקסט'],
  ['11.2024–04.2025','גל העלאות מחירים של ספקים, לפני כניסת כללי חוק המזון החדשים'],
  ['01.01.2025','המע"מ עולה ל-18%'],
- ['06.2025','"עם כלביא": 12 ימי מלחמה, קניות חירום; מכירות רבעון 2 2025 +5.5%'],
+ ['06.2025','"עם כלביא": 12 ימי מלחמה, קניות חירום; מכירות Q2 2025 +5.5%'],
  ['11.2025','עיצומים: ₪12 מיליון על יפאורה-תבורי, ₪13 מיליון על ליימן שליסל בגין הפרות חוק המזון'],
- ['28.02–04.03.2026','"שאגת הארי"; פסח בתחילת אפריל: רבעון 1 2026 חזק לכל הרשתות'],
- ['08.2026','שופרסל: חנויות זהות −8.5% ברבעון 2; הסבת 30 סניפים ל"יוניברס"'],
- ['11.2026','דוחות רבעון 3: רמי לוי רווח +50%, יוחננוף +48%, שופרסל −21%, ויקטורי −40%; קרפור מגישה טיוטת תשקיף']
+ ['28.02–04.03.2026','"שאגת הארי"; פסח בתחילת אפריל: Q1 2026 חזק לכל הרשתות'],
+ ['08.2026','שופרסל: חנויות זהות −8.5% ב-Q2; הסבת 30 סניפים ל"יוניברס"'],
+ ['11.2026','דוחות Q3: רמי לוי רווח +50%, יוחננוף +48%, שופרסל −21%, ויקטורי −40%; קרפור מגישה טיוטת תשקיף']
 ];
 const FIR=[
  ['f','עובדה','מחירי המזון עלו ב-2025 בכ-4.6% והכמויות ירדו. הצמיחה בשוק היא מחיר, לא נפח.'],
@@ -552,17 +562,17 @@ const FIR=[
 ];
 const SRC=[
  ['Bizportal, דוחות רווח והפסד רבעוניים: שופרסל, רמי לוי, יוחננוף, ויקטורי, טיב טעם (מתוך הדוחות לבורסה)','02.12.2026','https://www.bizportal.co.il/capitalmarket/quote/reports/777037'],
- ['כלכליסט, סטורנקסט: רבעון 1 2026 +11.5%, רבעון 2 −1.5%, מחצית +4.7%','07.2026','https://www.calcalist.co.il/shopping/article/r1bdj11tvgx'],
- ['אייס, חמש הרשתות ברבעון 3 2026: הכנסות +1.0% ל-₪8.33 מיליארד','02.12.2026','https://www.ice.co.il/consumerism/news/article/1139950'],
- ['אייס, קרפור רבעון 3 2026: ₪859 מיליון, חנויות זהות −1.6%, 144 סניפים','29.11.2026','https://www.ice.co.il/finance/news/article/1139542'],
- ['TheMarker, ויקטורי רבעון 3 2026: חנויות זהות +3.5%, בלי עזה +1.4%','26.11.2026','https://www.themarker.com/markets/2026-11-26/ty-article-live/000001a2-16de-d62f-a5ff-dfdf65590000'],
+ ['כלכליסט, סטורנקסט: Q1 2026 +11.5%, Q2 −1.5%, מחצית +4.7%','07.2026','https://www.calcalist.co.il/shopping/article/r1bdj11tvgx'],
+ ['אייס, חמש הרשתות ב-Q3 2026: הכנסות +1.0% ל-₪8.33 מיליארד','02.12.2026','https://www.ice.co.il/consumerism/news/article/1139950'],
+ ['אייס, קרפור Q3 2026: ₪859 מיליון, חנויות זהות −1.6%, 144 סניפים','29.11.2026','https://www.ice.co.il/finance/news/article/1139542'],
+ ['TheMarker, ויקטורי Q3 2026: חנויות זהות +3.5%, בלי עזה +1.4%','26.11.2026','https://www.themarker.com/markets/2026-11-26/ty-article-live/000001a2-16de-d62f-a5ff-dfdf65590000'],
  ['Ice, ניתוח Points: מפת רשתות המזון, 327 סניפי שופרסל לפי עיר','10.09.2026','https://www.ice.co.il/consumerism/news/article/1129412'],
  ['savy, סניפי יוחננוף לפי עיר (51 סניפים)','12.2026','https://www.savy.co.il/chain/Yochananof'],
  ['שירות פלוס, פריסה ארצית לפי אזור: קרפור 138 (18.09.2026), טיב טעם 42 (10.06.2026)','09.2026','https://www.sherutplus.com'],
  ['מעריב, ד"ר חזי גור מזרחי: הדוחות של רשתות המזון ל-2025 מטעים','04.2026','https://www.maariv.co.il/economy/consumerism/article-1305846'],
  ['כלכליסט, סטורנקסט: מחירי המזון עלו ב-2025 ב-4.6%','2026','https://www.calcalist.co.il/shopping/article/r1ehdhrjwx'],
- ['כלכליסט, הישראלים מצביעים בארנק: מכירות רבעון 2 2026','07.2026','https://www.calcalist.co.il/shopping/article/r1bdj11tvgx'],
- ['כלכליסט, הממשלה נטשה את שוק המזון (שש הרשתות, רבעון 3 2025)','11.2025','https://www.calcalist.co.il/shopping/article/bjjyrj00z11e'],
+ ['כלכליסט, הישראלים מצביעים בארנק: מכירות Q2 2026','07.2026','https://www.calcalist.co.il/shopping/article/r1bdj11tvgx'],
+ ['כלכליסט, הממשלה נטשה את שוק המזון (שש הרשתות, Q3 2025)','11.2025','https://www.calcalist.co.il/shopping/article/bjjyrj00z11e'],
  ['מאיה, דוח תקופתי: ערוצי מכירה לפי סטורנקסט 2017–2018','2019','https://mayafiles.tase.co.il/rpdf/1217001-1218000/P1217630-00.pdf'],
  ['משרד החקלאות, RIA פערי כוח בשיווק פירות וירקות','06.2019','https://www.gov.il/BlobFolder/reports/wholesaler-fruits-veg/he/prices_ria_fruit_veg_market.pdf'],
  ['הכנסת, מרכז המחקר: משקל המקטע הסיטונאי והקמעונאי בפירות וירקות','20.06.2023','https://fs.knesset.gov.il/globaldocs/MMM/f2c2fa0f-6b0f-ee11-8159-005056aac6c3/2_f2c2fa0f-6b0f-ee11-8159-005056aac6c3_11_20191.pdf'],
@@ -576,78 +586,103 @@ const SRC=[
  ['וואלה, מחירי הבשר ויבוא בשר טרי','2025','https://finance.walla.co.il/item/3745480'],
  ['ice, CofaceBDi: שוק חנויות הסטוק 2025','2026','https://www.ice.co.il/finance/news/article/1098842'],
  ['ice, רשות התחרות: הקמעונאים הגדולים 2025','2026','https://www.ice.co.il/consumerism/news/article/1122355'],
- ['Sponser, שופרסל רבעון 3 2026','26.11.2026','https://www.sponser.co.il/Article.aspx?ArticleId=124139'],
- ['Bizportal, שופרסל רבעון 3 2026 (9 חודשים 10.65 מיליארד)','26.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20050388'],
- ['פואנטה, שופרסל רבעון 1 2026 (3,688 מול 3,529)','05.2026','https://www.poenta.co.il/article/shufersal-q1-2026/'],
- ['mako, שופרסל רבעון 2 2026 (3.41 מיליארד, רווח 135)','08.2026','https://www.mako.co.il/news-money/2026_q3/Article-7bfa28d77d240a1026.htm'],
- ['TV10, שופרסל 2025 (14.4 מיליארד, רבעון 4)','03.2026','https://tv10.co.il/capital-market/tel-aviv/84826/'],
- ['ynet, שופרסל רבעון 1 2026 (436 סניפים)','05.2026','https://www.ynet.co.il/economy/article/rjpurobefx'],
- ['ice, שופרסל רבעון 3 2026 (חנויות זהות −4.3%)','26.11.2026','https://www.ice.co.il/finance/news/article/1139191'],
- ['Funder, רמי לוי רבעון 3 2026','30.11.2026','https://www.funder.co.il/article/216343'],
- ['כלכליסט, רמי לוי רבעון 3 2026 (67 דיסקאונט, 30 שכונה)','30.11.2026','https://www.calcalist.co.il/market/article/r1vvuh5yxg'],
- ['ice, רמי לוי רבעון 2 2026 (מחצית 4.18 מיליארד)','08.2026','https://www.ice.co.il/finance/news/article/1126295'],
+ ['Sponser, שופרסל Q3 2026','26.11.2026','https://www.sponser.co.il/Article.aspx?ArticleId=124139'],
+ ['Bizportal, שופרסל Q3 2026 (9 חודשים 10.65 מיליארד)','26.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20050388'],
+ ['פואנטה, שופרסל Q1 2026 (3,688 מול 3,529)','05.2026','https://www.poenta.co.il/article/shufersal-q1-2026/'],
+ ['mako, שופרסל Q2 2026 (3.41 מיליארד, רווח 135)','08.2026','https://www.mako.co.il/news-money/2026_q3/Article-7bfa28d77d240a1026.htm'],
+ ['TV10, שופרסל 2025 (14.4 מיליארד, Q4)','03.2026','https://tv10.co.il/capital-market/tel-aviv/84826/'],
+ ['ynet, שופרסל Q1 2026 (436 סניפים)','05.2026','https://www.ynet.co.il/economy/article/rjpurobefx'],
+ ['ice, שופרסל Q3 2026 (חנויות זהות −4.3%)','26.11.2026','https://www.ice.co.il/finance/news/article/1139191'],
+ ['Funder, רמי לוי Q3 2026','30.11.2026','https://www.funder.co.il/article/216343'],
+ ['כלכליסט, רמי לוי Q3 2026 (67 דיסקאונט, 30 שכונה)','30.11.2026','https://www.calcalist.co.il/market/article/r1vvuh5yxg'],
+ ['ice, רמי לוי Q2 2026 (מחצית 4.18 מיליארד)','08.2026','https://www.ice.co.il/finance/news/article/1126295'],
  ['Bizportal, רמי לוי טבלת רבעונים 2025','03.2026','https://www.bizportal.co.il/capitalmarket/quote/reports/1104249'],
- ['TheMarker, רמי לוי רבעון 3 2026 (חנויות זהות +2.3%)','30.11.2026','https://www.themarker.com/markets/2026-11-30/ty-article/000001a2-2b74-d445-a3ab-efffa8300000'],
+ ['TheMarker, רמי לוי Q3 2026 (חנויות זהות +2.3%)','30.11.2026','https://www.themarker.com/markets/2026-11-30/ty-article/000001a2-2b74-d445-a3ab-efffa8300000'],
  ['Bizportal, יוחננוף טבלת רבעונים','07.2026','https://www.bizportal.co.il/capitalmarket/quote/reports/1161264'],
- ['Bizportal, יוחננוף רבעון 2 2026 (1,233 מיליון)','08.2026','https://www.bizportal.co.il/capitalmarket/quote/generalview/1161264'],
- ['ice, יוחננוף רבעון 3 2026','30.11.2026','https://www.ice.co.il/finance/news/article/1139605'],
- ['Funder, יוחננוף רבעון 3 2026 (47 סניפים, 102 אלף מ"ר)','30.11.2026','https://www.funder.co.il/article/216313'],
- ['גלובס, קרפור רבעון 1 2026 (860 מיליון, 151 סניפים)','05.2026','https://www.globes.co.il/news/article.aspx?did=1001544086'],
- ['ice, קרפור רבעון 3 2026 (859 מיליון)','30.11.2026','https://www.ice.co.il/finance/news/article/1139542'],
+ ['Bizportal, יוחננוף Q2 2026 (1,233 מיליון)','08.2026','https://www.bizportal.co.il/capitalmarket/quote/generalview/1161264'],
+ ['ice, יוחננוף Q3 2026','30.11.2026','https://www.ice.co.il/finance/news/article/1139605'],
+ ['Funder, יוחננוף Q3 2026 (47 סניפים, 102 אלף מ"ר)','30.11.2026','https://www.funder.co.il/article/216313'],
+ ['גלובס, קרפור Q1 2026 (860 מיליון, 151 סניפים)','05.2026','https://www.globes.co.il/news/article.aspx?did=1001544086'],
+ ['ice, קרפור Q3 2026 (859 מיליון)','30.11.2026','https://www.ice.co.il/finance/news/article/1139542'],
  ['TheMarker, קרפור: 144 סניפים, 9 חודשים 2.5 מיליארד','29.11.2026','https://www.themarker.com/markets/2026-11-29/ty-article/000001a2-27fc-d4e3-a3a6-f7ff1eda0000'],
- ['גלובס, קרפור רבעון 3 2025 (852 מיליון)','12.2025','https://www.globes.co.il/news/article.aspx?did=1001527558'],
+ ['גלובס, קרפור Q3 2025 (852 מיליון)','12.2025','https://www.globes.co.il/news/article.aspx?did=1001527558'],
  ['Bizportal, ויקטורי טבלת רבעונים 2025','11.2025','https://www.bizportal.co.il/capitalmarket/quote/reports/1123777'],
  ['כלכליסט, ויקטורי 2025 (רווח נקי 23.9 מיליון)','25.03.2026','https://www.calcalist.co.il/market/article/b1su2tbi11x'],
  ['Bizportal, ויקטורי 2025 (2.52 מיליארד)','03.2026','https://www.bizportal.co.il/capitalmarket/news/article/20029562'],
- ['Bizportal, ויקטורי רבעון 2 2026','08.2026','https://www.bizportal.co.il/capitalmarket/news/article/20039686'],
- ['ice, ויקטורי רבעון 3 2026','26.11.2026','https://www.ice.co.il/finance/news/article/1139234'],
+ ['Bizportal, ויקטורי Q2 2026','08.2026','https://www.bizportal.co.il/capitalmarket/news/article/20039686'],
+ ['ice, ויקטורי Q3 2026','26.11.2026','https://www.ice.co.il/finance/news/article/1139234'],
  ['ויקטורי, אתר המשקיעים (67 סניפים)','2026','https://ir.victory.co.il/en/investors/'],
- ['ice, טיב טעם רבעון 3 2026','25.11.2026','https://www.ice.co.il/finance/news/article/1139055'],
- ['Bizportal, טיב טעם רבעון 2 2026','08.2026','https://www.bizportal.co.il/capitalmarket/news/article/20040460'],
- ['Bizportal, טיב טעם רבעון 3 2025','11.2025','https://www.bizportal.co.il/capitalmarket/news/article/20024246'],
- ['Funder, טיב טעם רבעון 4 2025 (543.8 מיליון)','25.03.2026','https://www.funder.co.il/article/198591'],
- ['ice, טיב טעם 2025 (רווח נקי 73.3, רבעון 4 22.1)','03.2026','https://www.ice.co.il/finance/news/article/1107408'],
- ['מעריב, פוקס, שופרסל וקרפור (טיב טעם רבעון 1 2026)','05.2026','https://www.maariv.co.il/economy/consumerism/article-1327237'],
+ ['ice, טיב טעם Q3 2026','25.11.2026','https://www.ice.co.il/finance/news/article/1139055'],
+ ['Bizportal, טיב טעם Q2 2026','08.2026','https://www.bizportal.co.il/capitalmarket/news/article/20040460'],
+ ['Bizportal, טיב טעם Q3 2025','11.2025','https://www.bizportal.co.il/capitalmarket/news/article/20024246'],
+ ['Funder, טיב טעם Q4 2025 (543.8 מיליון)','25.03.2026','https://www.funder.co.il/article/198591'],
+ ['ice, טיב טעם 2025 (רווח נקי 73.3, Q4 22.1)','03.2026','https://www.ice.co.il/finance/news/article/1107408'],
+ ['מעריב, פוקס, שופרסל וקרפור (טיב טעם Q1 2026)','05.2026','https://www.maariv.co.il/economy/consumerism/article-1327237'],
  ['Bizportal, מהפכת כוח האדם בסופרמרקטים (עובדים, שכר, מכירות לעובד)','30.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20051015'],
  ['Bizportal, קרפור דוחה את ההנפקה (שופרסל: עובדים ושטח 2023–2026)','30.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20050956'],
- ['ice, שופרסל רבעון 3 2026 (מכירות למ"ר, שכר)','26.11.2026','https://www.ice.co.il/finance/news/article/1139191'],
- ['פואנטה, שופרסל רבעון 3 2026 (EBITDA, הוצאות, מותג פרטי)','26.11.2026','https://www.poenta.co.il/article/shufersal-q3-2026/'],
- ['ice, רמי לוי רבעון 3 2026 (מכירות למ"ר, רווח גולמי)','30.11.2026','https://www.ice.co.il/finance/news/article/1139610'],
- ['Funder, IBI על רמי לוי רבעון 3 2026 (הוצאות תפעול 18.5%)','01.12.2026','https://www.funder.co.il/article/216502'],
- ['רמי לוי, דוח דירקטוריון רבעון 3 2025 (שטח, מותג פרטי)','11.2025','https://img.rami-levy.co.il/public/files/a081476a-e7fb-4a13-97cf-e5136f4e3e6d.pdf'],
- ['TheMarker, יוחננוף רבעון 3 2026 (102 אלף מ"ר)','30.11.2026','https://www.themarker.com/markets/2026-11-30/ty-article-live/.premium/000001a2-2b1f-d763-a5aa-6bbf8b070000'],
- ['ynet, קרפור רבעון 3 2026 (פדיון למ"ר)','30.11.2026','https://www.ynet.co.il/economy/article/b13sf0fjxx'],
- ['ynet, קרפור 2025 (3.3 מיליארד, רבעון 4 795 מיליון)','03.2026','https://www.ynet.co.il/economy/article/rj2lwhbjzx'],
- ['ice, קרפור רבעון 2 2026 (818 מיליון, רווח 8)','08.2026','https://www.ice.co.il/finance/news/article/1126401'],
- ['כלכליסט, קרפור רבעון 1 2025 (799 מיליון)','2025','https://www.calcalist.co.il/market/article/skk2p1qfeg'],
- ['Sponser, ויקטורי רבעון 1 2026 (76.4 אלף מ"ר)','05.2026','https://www.sponser.co.il/Article.aspx?ArticleId=121989'],
+ ['ice, שופרסל Q3 2026 (מכירות למ"ר, שכר)','26.11.2026','https://www.ice.co.il/finance/news/article/1139191'],
+ ['פואנטה, שופרסל Q3 2026 (EBITDA, הוצאות, מותג פרטי)','26.11.2026','https://www.poenta.co.il/article/shufersal-q3-2026/'],
+ ['ice, רמי לוי Q3 2026 (מכירות למ"ר, רווח גולמי)','30.11.2026','https://www.ice.co.il/finance/news/article/1139610'],
+ ['Funder, IBI על רמי לוי Q3 2026 (הוצאות תפעול 18.5%)','01.12.2026','https://www.funder.co.il/article/216502'],
+ ['רמי לוי, דוח דירקטוריון Q3 2025 (שטח, מותג פרטי)','11.2025','https://img.rami-levy.co.il/public/files/a081476a-e7fb-4a13-97cf-e5136f4e3e6d.pdf'],
+ ['TheMarker, יוחננוף Q3 2026 (102 אלף מ"ר)','30.11.2026','https://www.themarker.com/markets/2026-11-30/ty-article-live/.premium/000001a2-2b1f-d763-a5aa-6bbf8b070000'],
+ ['ynet, קרפור Q3 2026 (פדיון למ"ר)','30.11.2026','https://www.ynet.co.il/economy/article/b13sf0fjxx'],
+ ['ynet, קרפור 2025 (3.3 מיליארד, Q4 795 מיליון)','03.2026','https://www.ynet.co.il/economy/article/rj2lwhbjzx'],
+ ['ice, קרפור Q2 2026 (818 מיליון, רווח 8)','08.2026','https://www.ice.co.il/finance/news/article/1126401'],
+ ['כלכליסט, קרפור Q1 2025 (799 מיליון)','2025','https://www.calcalist.co.il/market/article/skk2p1qfeg'],
+ ['Sponser, ויקטורי Q1 2026 (76.4 אלף מ"ר)','05.2026','https://www.sponser.co.il/Article.aspx?ArticleId=121989'],
  ['ice, ויקטורי: כ-2,350 עובדים, רבע זרים','26.11.2026','https://www.ice.co.il/finance/news/article/1139234'],
- ['כלכליסט, טיב טעם רבעון 2 2026 (פדיון למ"ר 12 אלף)','08.2026','https://www.calcalist.co.il/market/article/hkw11c82pgl'],
+ ['כלכליסט, טיב טעם Q2 2026 (פדיון למ"ר 12 אלף)','08.2026','https://www.calcalist.co.il/market/article/hkw11c82pgl'],
  ['ynet, טיב טעם: 2,500 עובדים','07.2026','https://www.ynet.co.il/economy/article/hj74dq4rzg'],
  ['מעריב, ד"ר חזי גור מזרחי: 5%–7% ממכירות המזון באונליין','10.2025','https://www.maariv.co.il/economy/consumerism/article-1244155'],
  ['כלכליסט, שופרסל 2025: אונליין ₪2.73 מיליארד, 18.2%','2026','https://www.calcalist.co.il/shopping/article/r1ehdhrjwx'],
- ['ice, רמי לוי רבעון 3 2026: אונליין 8.14%','01.12.2026','https://www.ice.co.il/finance/news/article/1139782'],
- ['News1, רמי לוי רבעון 1 2026: אונליין 9.96%','05.2026','https://www.news1.co.il/Archive/001-D-519264-00.html'],
- ['Bizportal, טיב טעם רבעון 3 2026: אונליין 10%–11%','25.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20050094'],
+ ['ice, רמי לוי Q3 2026: אונליין 8.14%','01.12.2026','https://www.ice.co.il/finance/news/article/1139782'],
+ ['News1, רמי לוי Q1 2026: אונליין 9.96%','05.2026','https://www.news1.co.il/Archive/001-D-519264-00.html'],
+ ['Bizportal, טיב טעם Q3 2026: אונליין 10%–11%','25.11.2026','https://www.bizportal.co.il/capitalmarket/news/article/20050094'],
  ['ישראל היום, ויקטורי 9 חודשים 2026: אונליין 6.9%','27.11.2026','https://www.israelhayom.co.il/business/consumers/article/21940857']
 ];
+
+/* ---------- donut (share charts) + line (quarterly series) ---------- */
+const shade=(c,k)=>k?`color-mix(in srgb, ${col(c)}, ${k%2?'#ffffff':'#1b222b'} ${Math.min(48,Math.ceil(k/2)*16)}%)`:col(c);
+let DNID=0;
+function donut(parts,o={}){const id='dn'+(++DNID),T=sum(parts.map(p=>p[1])),f=o.fmt||(v=>fmt(v)),R=54,C=2*Math.PI*R;let acc=0;
+ const rows=parts.map((p,i)=>({n:p[0],v:p[1],c:p[3]||col(p[2]),i})),srt=rows.slice().sort((a,b)=>b.v-a.v);
+ const segs=rows.map(r=>{const len=r.v/T*C,gap=rows.length>1?Math.min(1.2,len*.3):0,d=`<circle class="sg" data-i="${r.i}" r="${R}" cx="75" cy="75" fill="none" stroke="${r.c}" stroke-width="22" stroke-dasharray="0 ${C.toFixed(2)}" data-da="${Math.max(0,len-gap).toFixed(2)} ${(C-len+gap).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 75 75)"><title>${esc(r.n)}: ${esc(f(r.v))} · ${(r.v/T*100).toFixed(1)}% מתוך ${esc(o.totTxt||f(T))}</title></circle>`;acc+=len;return d}).join('');
+ const tb=`<table><tbody>${srt.map(r=>`<tr data-i="${r.i}"><td><span class="cdot" style="background:${r.c}"></span>${esc(r.n)}</td><td class="num"><bdi>${f(r.v)}</bdi></td><td class="num"><bdi>${(r.v/T*100).toFixed(1)}%</bdi></td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td>${esc(o.totLabel||'סה"כ')}</td><td class="num"><bdi>${o.totTxt||f(T)}</bdi></td><td class="num"><bdi>100%</bdi></td></tr></tfoot></table>`;
+ return `<div class="dnt" id="${id}"><svg viewBox="0 0 150 150" role="img" aria-label="${esc(o.aria||'התפלגות')}">${segs}<text class="ctr" x="75" y="76" text-anchor="middle">${esc(o.center||f(T))}</text><text class="ctr2" x="75" y="93" text-anchor="middle">${esc(o.center2||'סה"כ')}</text></svg><div>${tb}</div></div>`+(o.note?`<div class="note">${o.note}</div>`:'')}
+function lineQ(pts,o={}){const W=Math.max(260,Math.round(o.w||520)),H=W<420?190:210,L=42,Rr=22,Tp=18,B=38,vals=pts.filter(p=>p[1]!=null),ys=vals.map(p=>p[1]),mx=Math.max(0,...ys)+1.5,mn=Math.min(0,...ys)-1.5,n=pts.length;
+ const X=i=>L+(W-L-Rr)*i/(n-1),Y=v=>Tp+(H-Tp-B)*(mx-v)/(mx-mn);let g='';
+ for(let t=Math.ceil(mn/4)*4;t<=mx;t+=4)g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t===0?'var(--ink2)':'var(--track)'}" stroke-width="${t===0?1.2:1}"/><text class="ax" x="${L-6}" y="${Y(t)+4}" text-anchor="end">${t>0?'+':''}${t}%</text>`;
+ const idx=pts.map((p,i)=>[i,p[1]]).filter(p=>p[1]!=null),mxI=sum(idx.map(p=>p[0]))/idx.length,myV=sum(idx.map(p=>p[1]))/idx.length,sl=sum(idx.map(p=>(p[0]-mxI)*(p[1]-myV)))/sum(idx.map(p=>(p[0]-mxI)**2)),a=myV-sl*mxI;
+ g+=`<line x1="${X(idx[0][0])}" y1="${Y(a+sl*idx[0][0])}" x2="${X(idx[idx.length-1][0])}" y2="${Y(a+sl*idx[idx.length-1][0])}" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.3"><title>קו מגמה (רגרסיה ליניארית)</title></line>`;
+ g+=`<polyline class="ln" fill="none" stroke="var(--info)" stroke-width="2.4" stroke-linejoin="round" points="${idx.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+ pts.forEach((p,i)=>{const [qq,yy]=p[0].split(' '),py=i?pts[i-1][0].split(' ')[1]:null;g+=`<text class="ax" x="${X(i)}" y="${H-22}" text-anchor="middle">${esc(qq)}</text>`+(yy!==py?`<text class="ax" x="${X(i)}" y="${H-6}" text-anchor="middle">${esc(yy)}</text>`:'');if(p[1]==null){g+=`<text class="ax" x="${X(i)+12}" y="${Y(0)-8}" text-anchor="end">אין נתון</text>`;return}
+  g+=`<circle cx="${X(i)}" cy="${Y(p[1])}" r="4.5" fill="${p[1]>=0?'var(--ok)':'var(--bad)'}" stroke="var(--card3)" stroke-width="1.5"><title>${esc(p[0])}: ${p[1]>0?'+':''}${p[1].toFixed(1)}% מול הרבעון המקביל</title></circle><text class="vl" x="${X(i)}" y="${Y(p[1])+(p[1]>=0?-10:18)}" text-anchor="middle">${p[1]>0?'+':''}${p[1].toFixed(1)}%</text>`});
+ return `<div class="lc2" dir="ltr"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||'סדרה רבעונית')}">${g}</svg></div><div class="mlegend" style="margin:6px 0 4px"><span><span class="sw" style="background:var(--info)"></span>שינוי מול הרבעון המקביל</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--mut) 0 4px,transparent 4px 7px)"></span>קו מגמה</span></div>`}
+/* donut: a legend row or segment isolates that slice, a second click restores. Entrance: segments draw when in view */
+document.addEventListener('click',e=>{const t=e.target.closest('.dnt [data-i]');if(!t)return;const d=t.closest('.dnt'),i=t.dataset.i,on=d.classList.contains('iso')&&d.querySelector(`tr.on[data-i="${i}"]`);d.classList.toggle('iso',!on);d.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',!on&&x.dataset.i===i))});
+const dnDraw=d=>d.querySelectorAll('.sg').forEach(c=>c.setAttribute('stroke-dasharray',c.dataset.da));
+const dnCalm=/[?&]motion=off\b/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window);
+const dnIO=dnCalm?null:new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){setTimeout(()=>dnDraw(x.target),120);dnIO.unobserve(x.target)}}),{threshold:.35});
+const dnArm=()=>document.querySelectorAll('.dnt:not([data-armed])').forEach(d=>{d.dataset.armed='1';if(dnCalm)dnDraw(d);else dnIO.observe(d)});
 
 /* ---------- market tab render ---------- */
 $('kpis').innerHTML=kpiHtml(KPI);
 {const ks=Object.keys(CAT3);
- $('catSize').innerHTML=ks.map(k=>bar(CAT3[k].n,catB(k),catB('groc'),`<bdi class="n">${catB(k).toFixed(1)}</bdi>`,CAT3[k].c,catB(k)/MARKET_B)).join('')+tot('סה"כ',`₪${MARKET_B} מיליארד`,'שלוש הקטגוריות = 100% מהשוק לבית');
+ $('catSize').innerHTML=donut(ks.map(k=>[CAT3[k].n,catB(k),CAT3[k].c]),{fmt:v=>'₪'+v.toFixed(1),totTxt:`₪${MARKET_B} מיליארד`,center:'₪'+MARKET_B,center2:'מיליארד',aria:'גודל הקטגוריות'});
  const mix=mixAll(),parts=GRP.map((g,i)=>[g[0],CHG.groc[i],g[1]]);
  $('catSplit').innerHTML=legendOf(GRP.map(g=>[g[0],0,g[1]]))+ks.map(k=>stackRow(CAT3[k].n,GRP.map((g,i)=>[g[0],CHG[k][i],g[1]]).filter(p=>p[1]>0))).join('')
   +`<div class="row tot"><span>כל השוק, משוקלל</span><div class="trk mtrk"><div class="fl stk" style="width:100%"><div class="segs">${GRP.map((g,i)=>`<span class="seg" style="width:${mix[i].toFixed(2)}%;background:${col(g[1])}" title="${esc(g[0])}: ${mix[i].toFixed(1)}%">${mix[i]>=9?`<i>${Math.round(mix[i])}%</i>`:''}</span>`).join('')}</div></div></div><span class="bv"><bdi>100%</bdi></span></div><div class="note" style="margin:-4px 0 6px">רשתות ${mix[0].toFixed(0)}% · פרטי ${(100-mix[0]).toFixed(0)}% · משוקלל בגודל הקטגוריה (חישוב שלי) 🟠</div>`;}
-const chBars=(a)=>a.map(c=>bar(c[0],c[1],Math.max(...a.map(x=>x[1])),`<bdi class="n">${c[1].toFixed(1)}%</bdi>`,c[2])).join('')+tot('סה"כ',sum(a.map(c=>c[1])).toFixed(0)+'%','');
-$('chGroc').innerHTML=chBars(CH_GROC);$('chVeg').innerHTML=chBars(CH_VEG);$('chMeat').innerHTML=chBars(CH_MEAT);
+const chBars=(a,cat)=>donut(a.map(c=>[c[0],catB(cat)*c[1]/100,c[2]]),{fmt:v=>'₪'+v.toFixed(1),totTxt:'₪'+catB(cat).toFixed(1)+' מיליארד',center:'₪'+catB(cat).toFixed(0),center2:'מיליארד',aria:'ערוצי מכירה'})+'<div class="note">₪ מיליארד = גודל הקטגוריה × חלק הערוץ (חישוב שלי) 🟠</div>';
+$('chGroc').innerHTML=chBars(CH_GROC,'groc');$('chVeg').innerHTML=chBars(CH_VEG,'veg');$('chMeat').innerHTML=chBars(CH_MEAT,'meat');
 {const on=MARKET_B*ONL_MID/100,lo=MARKET_B*ONL_SH[0]/100,hi=MARKET_B*ONL_SH[1]/100;
- $('mOnl').innerHTML=bar('חנויות פיזיות',MARKET_B-on,MARKET_B,`<bdi class="n">${(MARKET_B-on).toFixed(1)}</bdi> · ${100-ONL_MID}%`,'groc')+bar('אונליין',on,MARKET_B,`<bdi class="n">${on.toFixed(1)}</bdi> · ${ONL_MID}%`,'info')+tot('סה"כ',`₪${MARKET_B} מיליארד`,`טווח האונליין: ₪${lo.toFixed(1)}–${hi.toFixed(1)} מיליארד (5%–7%)`)
+ $('mOnl').innerHTML=donut([['חנויות פיזיות',MARKET_B-on,'groc'],['אונליין',on,'info']],{fmt:v=>'₪'+v.toFixed(1),totTxt:`₪${MARKET_B} מיליארד`,center:ONL_MID+'%',center2:'אונליין',aria:'אונליין מול חנויות',note:`טווח האונליין: ₪${lo.toFixed(1)}–${hi.toFixed(1)} מיליארד (5%–7%)`})
   +`<div class="note">בדיקת כיוון: שופרסל לבדה מכרה ב-2025 ₪2.73 מיליארד באונליין; רמי לוי, ויקטורי וטיב טעם מוסיפות יחד ~₪1 מיליארד בשנה (חישוב). לכן ₪4–5 מיליארד סביר. הערכת eCommerceDB (~$740 מיליון לכל מוצרי הצריכה ב-2025) נמוכה משופרסל לבדה, ולא אומצה. 🟠</div>`;}
-$('basket').innerHTML=BASKET.map(b=>bar(b[0],b[1],15,`<bdi class="n">${b[1]}%</bdi>`,b[2])).join('')+tot('סה"כ',sum(BASKET.map(b=>b[1]))+'%','= ₪2,824 לחודש למשק בית (2021)')+legendOf([['ירקות ופירות',0,'veg'],['בשר ועוף',0,'meat'],['מכולת',0,'groc'],['מחוץ לשוק',0,'oth']]);
+$('basket').innerHTML=(()=>{const seen={};return donut(BASKET.map(b=>{const k=seen[b[2]]=(seen[b[2]]??-1)+1;return [b[0],2824*b[1]/100,b[2],shade(b[2],k)]}),{fmt:v=>'₪'+fmt(v),totTxt:'₪2,824 לחודש',center:'₪2,824',center2:'לחודש',aria:'סל המזון'})})()+'<div class="note">₪ לחודש = ₪2,824 × חלק הסעיף (חישוב). גוונים של אותו צבע = אותה קבוצה.</div>'+legendOf([['ירקות ופירות',0,'veg'],['בשר ועוף',0,'meat'],['מכולת',0,'groc'],['מחוץ לשוק',0,'oth']]);
 $('pq').innerHTML=divBars(PQ,5)+tot('ערך ≈ מחיר + כמות','+3.9%','אחוזי שינוי, לא סכום')+'<div class="note">ימין = עלייה · שמאל = ירידה</div>';
-$('pqQ').innerHTML=PQQ.map(q=>q[1]==null?naRow(q[0]):divBars([q],12)).join('')+`<div class="note" style="margin:2px 0 8px">רבעון 3 2026: סטורנקסט לא פורסם בתקשורת עד 02.12.2026. אינדיקציה: הכנסות 5 הרשתות הציבוריות (בלי קרפור) +1.0% ל-₪8.33 מיליארד (אייס, 02.12.2026); קרפור +0.8%. 🟡</div>`+tot('מחצית 1 2026','+4.7%','סטורנקסט: ₪32.6 מיליארד, מוצרי צריכה (מזון, משקאות, טואלטיקה, ניקיון). רבעון 1 ₪16.5 מיליארד, רבעון 2 ~₪16.1 מיליארד')+tot('שנת 2025','+3.9%','סטורנקסט: ₪63.2 מיליארד. סדרת 2025 הרבעונית (גור מזרחי) אינה סטורנקסט ואינה מתחברת לשיעור השנתי');
-$('dnbReg').innerHTML=DNB_REG.map(r=>bar(r[0],r[1],2118,`<bdi class="n">${fmt(r[1])}</bdi>`,'groc',r[1]/sum(DNB_REG.map(x=>x[1])))).join('')+tot('סה"כ',fmt(sum(DNB_REG.map(r=>r[1]))),'עסקים רשומים, לא נקודות מכירה');
+const pqQhead=()=>lineQ(PQQ,{aria:'מכירות מזון לפי רבעון',w:$('pqQ').clientWidth});
+$('pqQ').innerHTML='<div id="pqQc"></div>'+`<div class="note" style="margin:2px 0 8px">Q3 2026: סטורנקסט לא פורסם בתקשורת עד 02.12.2026. אינדיקציה: הכנסות 5 הרשתות הציבוריות (בלי קרפור) +1.0% ל-₪8.33 מיליארד (אייס, 02.12.2026); קרפור +0.8%. 🟡</div>`+tot('מחצית 1 2026','+4.7%','סטורנקסט: ₪32.6 מיליארד, מוצרי צריכה (מזון, משקאות, טואלטיקה, ניקיון). Q1 ₪16.5 מיליארד, Q2 ~₪16.1 מיליארד')+tot('שנת 2025','+3.9%','סטורנקסט: ₪63.2 מיליארד. סדרת 2025 הרבעונית (גור מזרחי) אינה סטורנקסט ואינה מתחברת לשיעור השנתי');
+$('dnbReg').innerHTML=donut(DNB_REG.map((r,i)=>[r[0],r[1],'groc',col(['groc','info','veg','vio','yo','ca','oth'][i]||'oth')]),{center:fmt(sum(DNB_REG.map(r=>r[1]))),center2:'עסקים',aria:'עסקים לפי אזור',note:'עסקים רשומים, לא נקודות מכירה'});
 $('dnbType').innerHTML=DNB_TYPE.map(r=>bar(r[0],r[1],2583,`<bdi class="n">${fmt(r[1])}</bdi>`,r[0]==='פירות וירקות'?'veg':'groc')).join('')+tot('סכום הסוגים',fmt(sum(DNB_TYPE.map(r=>r[1]))),`גבוה מ-7,463 כי עסק מסווג ביותר מסוג אחד`);
 $('posK').innerHTML=kpiHtml([
  {l:'סופרמרקטים ומכולות',v:'7,463',n:'רשומים ב-D&B · 12.2026 🟡',c:''},
@@ -694,7 +729,7 @@ const DER=new Set(['ca:net:2025:3']);
 const STORES={2025:{Q4:{ca:150}},2026:{Q1:{sh:436,ca:151,yo:46},Q2:{vi:67},Q3:{rl:97,yo:47,ca:144,tt:47}}};
 const PER={y:2026,p:'all'};
 const qIdx=()=>PER.p==='all'?(PER.y===2025?[0,1,2,3]:[0,1,2]):[+PER.p.slice(1)-1];
-const perLabel=()=>PER.y===2025?(PER.p==='all'?'שנת 2025':`רבעון ${PER.p.slice(1)} 2025`):(PER.p==='all'?'2026, רבעונים 1–3 (מתחילת השנה)':`רבעון ${PER.p.slice(1)} 2026`);
+const perLabel=()=>PER.y===2025?(PER.p==='all'?'שנת 2025':`Q${PER.p.slice(1)} 2025`):(PER.p==='all'?'2026, Q1–Q3 (מתחילת השנה)':`Q${PER.p.slice(1)} 2026`);
 const selLabel=()=>SEL.size===ALLG.length?'כל 6 הרשתות':PG.map(g=>g.n).join(', ');
 const qsum=(T,k,y,ix)=>{let s=0;for(const i of ix){const v=T[k][y][i];if(v==null)return null;s+=v}return s};
 const PD={
@@ -714,10 +749,12 @@ const nq=()=>qIdx().length;
 
 /* ---------- market tab: chains section (static, all six) ---------- */
 {const r9=ALLG.map(g=>[g.n,sum(QR[g.k][2026].slice(0,3)),g.col]);
- $('rev').innerHTML=r9.map(r=>bar(r[0],r[1],r9[0][1],`<bdi class="n">${fmt(r[1])}</bdi>`,r[2],r[1]/sum(r9.map(x=>x[1])))).join('')+tot('סה"כ 6 הרשתות',fmt(sum(r9.map(r=>r[1]))),`≈ ${(sum(r9.map(r=>r[1]))/(MARKET_B*1000*0.75)*100).toFixed(0)}% מ-¾ של ₪78 מיליארד (חישוב גס; ההכנסות כוללות פעילות שאינה מזון) 🟠`);
+ $('rev').innerHTML=donut(r9,{totLabel:'סה"כ 6 הרשתות',center:'₪'+(sum(r9.map(r=>r[1]))/1000).toFixed(1),center2:'מיליארד',aria:'הכנסות הרשתות'})+`<div class="note">≈ ${(sum(r9.map(r=>r[1]))/(MARKET_B*1000*0.75)*100).toFixed(0)}% מ-¾ של ₪78 מיליארד (חישוב גס; ההכנסות כוללות פעילות שאינה מזון) 🟠</div>`;
  const st=ALLG.filter(g=>g.st!=null);
- $('posBars').innerHTML=ALLG.map(g=>g.st==null?naRow(g.n):bar(g.n,g.st,436,`<bdi class="n">${g.st}</bdi>`,g.col,g.st/sum(st.map(x=>x.st)))).join('')+tot(`סה"כ ${st.length} רשתות`,fmt(sum(st.map(g=>g.st))),'ספירה אחרונה של כל רשת');}
-const H5=['רשת','רבעון 1','רבעון 2','רבעון 3','חנויות זהות Q3'];
+ $('posBars').innerHTML=donut(st.map(g=>[g.n,g.st,g.col]),{totLabel:`סה"כ ${st.length} רשתות`,center:fmt(sum(st.map(g=>g.st))),center2:'סניפים',aria:'סניפים לפי רשת',note:'ספירה אחרונה של כל רשת'});}
+dnArm();
+$('pqQc').innerHTML=pqQhead();{let lw=$('pqQ').clientWidth;addEventListener('resize',()=>{const w=$('pqQ').clientWidth;if(w&&Math.abs(w-lw)>20){lw=w;$('pqQc').innerHTML=pqQhead()}})}
+const H5=['רשת','Q1','Q2','Q3','חנויות זהות Q3'];
 const yoyQ=(k,i)=>{const a=QR[k][2026][i],b=QR[k][2025][i];return a==null||b==null?null:(a/b-1)*100};
 const cls=x=>x==null?'na':x>=0?'up':'dn';
 function q26Html(list){return list.map(g=>`<tr><td data-l="${H5[0]}"><b><span class="cdot" style="background:${col(g.col)}"></span>${esc(g.n)}</b></td>${[0,1,2].map(i=>{const v=yoyQ(g.k,i);return `<td data-l="${H5[i+1]}" class="num ${cls(v)}"><bdi>${v==null?NA:signed(v)}${DER.has(`${g.k}:rev:2026:${i}`)||DER.has(`${g.k}:rev:2025:${i}`)?'*':''}</bdi></td>`}).join('')}<td data-l="${H5[4]}" class="num ${cls(g.sss)}"><bdi>${g.sss==null?NA:signed(g.sss)}</bdi></td></tr>`).join('')
@@ -736,7 +773,7 @@ const derMark=f=>PG.some(g=>PD.der(g.k,f))?' *':'';
 const emptySel='<div class="note">לא נבחרה אף רשת. בחרו רשת בבורר שלמעלה.</div>';
 
 function perBar(){$('pPer').innerHTML=`<div class="prow"><span class="mlab">רשתות</span>${ALLG.map(g=>`<button type="button" class="chip fchip" data-g="${g.k}" aria-pressed="${SEL.has(g.k)}"><span class="cdot" style="background:${col(g.col)}"></span>${esc(g.n)}</button>`).join('')}<button type="button" class="chip rst" data-g="*" aria-pressed="${SEL.size===ALLG.length}">כל 6 הרשתות</button><span class="plab" style="margin-inline-start:6px">לחיצה על רשת מציגה רק אותה · לחיצה על רשת נוספת מוסיפה אותה, לחיצה חוזרת מסירה</span></div>
- <div class="prow"><span class="mlab">שנה</span>${[2025,2026].map(y=>`<button type="button" class="chip" data-y="${y}" aria-pressed="${PER.y===y}">${y}</button>`).join('')}<span class="psep"></span><span class="mlab">תקופה</span>${['all','Q1','Q2','Q3','Q4'].map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="${PER.p===p}">${p==='all'?(PER.y===2025?'שנה מלאה':'מתחילת השנה'):'רבעון '+p.slice(1)}${p==='Q4'&&PER.y===2026?' <span class="cn">טרם פורסם</span>':''}</button>`).join('')}<span class="plab" aria-live="polite">מוצג: <b>${esc(perLabel())}</b> · <b>${SEL.size}</b> רשתות</span></div>`;}
+ <div class="prow"><span class="mlab">שנה</span>${[2025,2026].map(y=>`<button type="button" class="chip" data-y="${y}" aria-pressed="${PER.y===y}">${y}</button>`).join('')}<span class="psep"></span><span class="mlab">תקופה</span>${['all','Q1','Q2','Q3','Q4'].map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="${PER.p===p}">${p==='all'?(PER.y===2025?'שנה מלאה':'מתחילת השנה'):'Q'+p.slice(1)}${p==='Q4'&&PER.y===2026?' <span class="cn">טרם פורסם</span>':''}</button>`).join('')}<span class="plab" aria-live="polite">מוצג: <b>${esc(perLabel())}</b> · <b>${SEL.size}</b> רשתות</span></div>`;}
 function renderPublic(){
  PG=ALLG.filter(g=>SEL.has(g.k));
  const L=perLabel();document.querySelectorAll('.perlab').forEach(e=>e.textContent=L);document.querySelectorAll('.sellab').forEach(e=>e.textContent=selLabel());
@@ -783,12 +820,12 @@ function renderPublic(){
 /* ---------- operations & efficiency (latest published, not period-driven) ---------- */
 /* each cell: [value, as-of, confidence, note]; null = not published */
 const OPS={
- sh:{sqm:[389,'09.2026','🟢','כולל זכיינות; 294 סניפים בהפעלה ישירה + 137 זכיינות'],spy:[null,'09.2026','','שופרסל מדווחת 5,892 ₪ למ"ר ברבעון 3 2026 (6,141 אשתקד) לפי הגדרה משלה, לא בת השוואה'],
+ sh:{sqm:[389,'09.2026','🟢','כולל זכיינות; 294 סניפים בהפעלה ישירה + 137 זכיינות'],spy:[null,'09.2026','','שופרסל מדווחת 5,892 ₪ למ"ר ב-Q3 2026 (6,141 אשתקד) לפי הגדרה משלה, לא בת השוואה'],
   emp:[13821,'09.2026','🟢','13,353 סניפים ויחידות תומכות + 468 מטה'],pay:[572,'Q3 2026','🟢','שכר קמעונאי כולל עובדי קבלן'],payPct:[17.6,'Q3 2026','🟠','572 חלקי הכנסות הפעלה ישירה 3,256 (חישוב)'],spe:[244,'Q3 2026','🟢','Bizportal, מכירות לעובד סניף'],
   gm:[29.8,'Q3 2026','🟢',''],opex:[24.5,'Q3 2026','🟢','הוצאות מכירה, שיווק, הנהלה 871 מיליון'],om:[5.3,'Q3 2026','🟢','רווח תפעולי לפני אחרות 189'],ebitda:[12.1,'Q3 2026','🟢','430 מיליון'],online:[17.3,'Q3 2026','🟢','17.9% אשתקד; שנת 2025: ₪2.73 מיליארד, 18.2%'],pl:[20.7,'Q3 2026','🟢','18.2% אשתקד']},
  rl:{sqm:[121,'Q3 2026','🟠','נגזר: מכירות קמעונאיות 1,865 מיליון ÷ 15,400 ₪ למ"ר; 111.3 אלף ב-Q3 2025 לפי הדוח, +7%'],spy:[61.6,'Q3 2026','🟠','15,400 ₪ למ"ר ברבעון × 4 (15,650 אשתקד)'],
   emp:[6254,'09.2026','🟢','עובדי קמעונאות בלי קבלן; כ-8,000 בקבוצה'],pay:[226,'Q3 2026','🟢','ללא שינוי מול אשתקד'],payPct:[11.5,'Q3 2026','🟢','12.1% אשתקד'],spe:[305,'Q3 2026','🟢','291 אשתקד'],
-  gm:[23.7,'Q3 2026','🟢','24.2% אשתקד'],opex:[18.5,'Q3 2026','🟢','19.2% אשתקד (IBI)'],om:[5.2,'Q3 2026','🟢','115 מיליון'],ebitda:[9.5,'Q3 2026','🟢','211 מיליון'],online:[8.14,'Q3 2026','🟢','ממכירות הקמעונאות; 8.98% אשתקד, 9.96% ברבעון 1'],pl:[27.45,'Q3 2026','🟢','26.49% אשתקד']},
+  gm:[23.7,'Q3 2026','🟢','24.2% אשתקד'],opex:[18.5,'Q3 2026','🟢','19.2% אשתקד (IBI)'],om:[5.2,'Q3 2026','🟢','115 מיליון'],ebitda:[9.5,'Q3 2026','🟢','211 מיליון'],online:[8.14,'Q3 2026','🟢','ממכירות הקמעונאות; 8.98% אשתקד, 9.96% ב-Q1'],pl:[27.45,'Q3 2026','🟢','26.49% אשתקד']},
  yo:{sqm:[102,'11.2026','🟢','47 סניפים; יעד 116 אלף ב-2027'],spy:[58,'Q3 2026','🟠','מחזור 1,480 מיליון ÷ 102 אלף מ"ר × 4 (חישוב)'],
   emp:[3000,'2026','🟠','כ-3,000 (ויקיפדיה, לא מהדוח)'],pay:[null,'','',''],payPct:[null,'','',''],spe:[null,'','',''],
   gm:[20.8,'Q3 2026','🟢','21.6% אשתקד'],opex:[14.5,'Q3 2026','🟠','רווח גולמי 288 פחות רווח תפעולי 88, חלקי 1,380 (חישוב)'],om:[5.9,'Q3 2026','🟢','87 מיליון, ממחזור המכירות'],ebitda:[10,'Q3 2026','🟢','147 מיליון, ממחזור המכירות'],online:[null,'','',''],pl:[null,'','','']},
@@ -807,7 +844,7 @@ const OPSF=[
  {f:'sqm',id:'oSqm',u:'אלף מ"ר',fmt:x=>fmt(x),agg:'sum'},
  {f:'emp',id:'oEmp',u:'עובדים',fmt:x=>fmt(x),agg:'sum'},
  {f:'spe',id:'oSpe',u:'₪ אלף לעובד סניף ברבעון',fmt:x=>fmt(x),agg:'avg'},
- {f:'payPct',id:'oPay',u:'% מהמכירות הקמעונאיות, רבעון 3 2026',fmt:x=>x.toFixed(1)+'%',agg:'avg'},
+ {f:'payPct',id:'oPay',u:'% מהמכירות הקמעונאיות, Q3 2026',fmt:x=>x.toFixed(1)+'%',agg:'avg'},
  {f:'gm',id:'oGm',u:'% מההכנסות',fmt:x=>x.toFixed(1)+'%',agg:'avg'},
  {f:'opex',id:'oOpex',u:'% מההכנסות',fmt:x=>x.toFixed(1)+'%',agg:'avg'},
  {f:'ebitda',id:'oEb',u:'% מההכנסות',fmt:x=>x.toFixed(1)+'%',agg:'avg'}
@@ -825,10 +862,10 @@ function renderOnline(){
  const totM=sum(hm.map(g=>onlM(g.k))),baseKnown=sum(hm.map(g=>QR[g.k][2026][2])),baseAll=sum(PG.map(g=>QR[g.k][2026][2]));
  $('oOnlM').innerHTML=vBars(mr,x=>fmt(x),Math.max(1,...hm.map(g=>onlM(g.k))),1)+(hm.length?tot(`סה"כ ${hm.length} רשתות`,fmt(totM),`${(totM/baseKnown*100).toFixed(1)}% מהכנסות הרשתות שפרסמו · ${(totM/baseAll*100).toFixed(1)}% מכלל הכנסות הרשתות שנבחרו (רצפה, כי ליוחננוף ולקרפור אין נתון)`):tot('—',NA,'אף רשת שנבחרה לא פרסמה'));
  $('oOnlK').innerHTML=kpiHtml([
-  {l:'אונליין, רבעון 3 2026',v:hm.length?'₪'+fmt(totM)+' מיליון':NA,n:'שיעור מדווח × בסיס המכירות של כל רשת (חישוב) 🟠',c:'info'},
+  {l:'אונליין, Q3 2026',v:hm.length?'₪'+fmt(totM)+' מיליון':NA,n:'שיעור מדווח × בסיס המכירות של כל רשת (חישוב) 🟠',c:'info'},
   {l:'מתוך הכנסות הרשתות שפרסמו',v:hm.length?(totM/baseKnown*100).toFixed(1)+'%':NA,n:hm.map(g=>g.n).join(', ')||'—',c:''},
   {l:'מתוך כל הרשתות שנבחרו',v:hm.length?'≥'+(totM/baseAll*100).toFixed(1)+'%':NA,n:'רצפה: רשת בלי נתון נספרת כאפס',c:'warn'},
-  {l:'בקצב שנתי',v:hm.length?'~₪'+(totM*4/1000).toFixed(1)+' מיליארד':NA,n:'רבעון 3 × 4 (חישוב גס) 🔴',c:''}]);}
+  {l:'בקצב שנתי',v:hm.length?'~₪'+(totM*4/1000).toFixed(1)+' מיליארד':NA,n:'Q3 × 4 (חישוב גס) 🔴',c:''}]);}
 function renderOps(){
  if(!PG.length){OPSF.forEach(o=>$(o.id).innerHTML=emptySel);$('oT').innerHTML='';return}
  OPSF.forEach(o=>{const rows=PG.map(g=>{const c=OPS[g.k][o.f];return [g.n+(c&&c[2]==='🟠'?' 🟠':''),c?c[0]:null,g.col]});
@@ -837,7 +874,7 @@ function renderOps(){
   else if(o.agg==='sum'){const s=sum(have.map(r=>r[1]));t=tot(`סה"כ ${have.length} רשתות`,o.fmt(s),have.length<rows.length?'רק הרשתות שפרסמו; השאר "אין נתון"':'כל הרשתות שנבחרו')}
   else{const a=sum(have.map(r=>r[1]))/have.length;t=tot('ממוצע פשוט',o.fmt(a),`${have.length} רשתות שפרסמו · ממוצע לא משוקלל 🔴`)}
   $(o.id).innerHTML=vBars(rows,o.fmt,mx,o.agg==='sum')+t;});
- const H=['רשת','שטח נטו, אלף מ"ר','עובדים','שכר ברבעון 3, ₪ מיליון','רווח תפעולי','אונליין','מותג פרטי'];
+ const H=['רשת','שטח נטו, אלף מ"ר','עובדים','שכר ב-Q3, ₪ מיליון','רווח תפעולי','אונליין','מותג פרטי'];
  const cell=(c,f)=>c&&c[0]!=null?`<bdi>${f(c[0])}</bdi><div class="kn">${esc(c[1])} ${c[2]}</div>`:`<bdi class="na">${NA}</bdi>`;
  const pc=x=>x.toFixed(1)+'%';
  const ss=k=>{const v=PG.map(g=>OPS[g.k][k]).filter(c=>c&&c[0]!=null);return v};
@@ -850,7 +887,7 @@ function initPublic(){perBar();renderPublic();
  $('pPer').addEventListener('click',e=>{const b=e.target.closest('button.chip');if(!b)return;
   if(b.dataset.g){const k=b.dataset.g;if(k==='*'){ALLG.forEach(g=>SEL.add(g.k))}else if(SEL.size===ALLG.length){SEL.clear();SEL.add(k)}else if(SEL.has(k)){SEL.delete(k);if(!SEL.size)ALLG.forEach(g=>SEL.add(g.k))}else SEL.add(k)}
   if(b.dataset.y)PER.y=+b.dataset.y;if(b.dataset.p)PER.p=b.dataset.p;perBar();renderPublic();});}
-$('pGaps').innerHTML=kvRows([['מפה לפי מחוז','הרשתות לא מפרסמות מכירות לפי אזור. המפה מחלקת את נתוני האמת לפי פריסת הסניפים של כל רשת: קרפור, טיב טעם ויוחננוף לפי רשימות סניפים 🟡; שופרסל, רמי לוי וויקטורי אומדן 🟠'],['רבעון 4 2026','טרם פורסם (הדוחות השנתיים יוצאים במרץ 2027)'],['אימות נתונים 02.12.2026','כל ההכנסות והרווח הנקי הרבעוניים הוצלבו מול טבלאות הדוחות ב-Bizportal. תוקנו: שופרסל Q2 ו-Q4 2025, Q2 2026; רמי לוי Q1–Q3 2026; ויקטורי Q4 2025; קרפור Q2 2025. אין עוד רבעונים נגזרים'],['רווח נקי','סך הרווח הנקי כולל זכויות מיעוט, כפי שמופיע בדוח. קרפור: רק רבעונים שבהם פורסם רווח גלובל ריטייל (Q3 2026 לא פורסם)'],['ויקטורי','מכירות לרצועת עזה מ-01.2026: ₪99 מיליון ב-Q1, ₪11.3 מיליון ב-Q2, ~₪13 מיליון ב-Q3. חנויות זהות Q3 +3.5%, בלי עזה +1.4%'],['קרפור','מדווחת כמגזר באלקטרה צריכה: רווח נקי פורסם רק לחלק מהרבעונים (2025 כולה: 15.5 מיליון)'],['יוחננוף','רבעון 3 2026: הכנסות מדווחות ₪1.38 מיליארד; מחזור המכירות ₪1.48 מיליארד כולל קונסיגנציה'],['תפעול','רק שופרסל, רמי לוי וקרפור מפרסמות שכר רבעוני; מכירות למ"ר מוגדרות אחרת בכל רשת'],['השוואה','שופרסל כוללת פארם ונדל"ן, רמי לוי פארם וסלולר, טיב טעם סחר. היחסים אינם בני השוואה מלאה']]);
+$('pGaps').innerHTML=kvRows([['מפה לפי מחוז','הרשתות לא מפרסמות מכירות לפי אזור. המפה מחלקת את נתוני האמת לפי פריסת הסניפים של כל רשת: קרפור, טיב טעם ויוחננוף לפי רשימות סניפים 🟡; שופרסל, רמי לוי וויקטורי אומדן 🟠'],['Q4 2026','טרם פורסם (הדוחות השנתיים יוצאים במרץ 2027)'],['אימות נתונים 02.12.2026','כל ההכנסות והרווח הנקי הרבעוניים הוצלבו מול טבלאות הדוחות ב-Bizportal. תוקנו: שופרסל Q2 ו-Q4 2025, Q2 2026; רמי לוי Q1–Q3 2026; ויקטורי Q4 2025; קרפור Q2 2025. אין עוד רבעונים נגזרים'],['רווח נקי','סך הרווח הנקי כולל זכויות מיעוט, כפי שמופיע בדוח. קרפור: רק רבעונים שבהם פורסם רווח גלובל ריטייל (Q3 2026 לא פורסם)'],['ויקטורי','מכירות לרצועת עזה מ-01.2026: ₪99 מיליון ב-Q1, ₪11.3 מיליון ב-Q2, ~₪13 מיליון ב-Q3. חנויות זהות Q3 +3.5%, בלי עזה +1.4%'],['קרפור','מדווחת כמגזר באלקטרה צריכה: רווח נקי פורסם רק לחלק מהרבעונים (2025 כולה: 15.5 מיליון)'],['יוחננוף','Q3 2026: הכנסות מדווחות ₪1.38 מיליארד; מחזור המכירות ₪1.48 מיליארד כולל קונסיגנציה'],['תפעול','רק שופרסל, רמי לוי וקרפור מפרסמות שכר רבעוני; מכירות למ"ר מוגדרות אחרת בכל רשת'],['השוואה','שופרסל כוללת פארם ונדל"ן, רמי לוי פארם וסלולר, טיב טעם סחר. היחסים אינם בני השוואה מלאה']]);
 $('pTl').innerHTML=tlHtml(TL.filter(t=>/שופרסל|רמי לוי|קרפור|ויקטורי|יוחננוף|טיב טעם|רבעון|פסח/.test(t[1])));
 $('pFir').innerHTML=firHtml(FIR.filter(f=>/שופרסל|רמי לוי|רשת|נתוני הרשתות/.test(f[2])));
 $('pSrc').innerHTML=srcHtml(SRC.filter(s=>/שופרסל|רמי לוי|יוחננוף|קרפור|ויקטורי|טיב טעם|שש הרשתות/.test(s[0])));
@@ -935,7 +972,7 @@ const SCOPES={
   pieParts(c,m){return this.parts(c,m)||[]},
   flowAt(k,c,m){return this.partsAt(k,c,m)},
   flowTitle:(m,c)=>m==='sales'&&c==='all'?'מחוז ← רשת':'מחוז ← ערוץ',
-  flowNote(st){return st.met==='sales'&&st.cat==='all'?`מה רואים: כמה מכל ₪ במחוז עובר לכל אחת משש הרשתות הציבוריות, ומה נשאר לשאר השוק. הכנסות 12 חודשים אחרונים (רבעון 4 2025 עד רבעון 3 2026) חולקו למחוזות לפי פריסת הסניפים של כל רשת. שופרסל כוללת פארם, ולכן חלקה מנופח. 🟠`:`מה רואים: חלק הרשתות בכל מחוז נגזר מצפיפות הרשתות הציבוריות בו (שורש היחס לממוצע הארצי), מכויל כך שהממוצע הארצי נשמר. ככל שהרשתות צפופות יותר, הפרטיים קטנים יותר. מודל, לא מדידה. 🟠`},
+  flowNote(st){return st.met==='sales'&&st.cat==='all'?`מה רואים: כמה מכל ₪ במחוז עובר לכל אחת משש הרשתות הציבוריות, ומה נשאר לשאר השוק. הכנסות 12 חודשים אחרונים (Q4 2025 עד Q3 2026) חולקו למחוזות לפי פריסת הסניפים של כל רשת. שופרסל כוללת פארם, ולכן חלקה מנופח. 🟠`:`מה רואים: חלק הרשתות בכל מחוז נגזר מצפיפות הרשתות הציבוריות בו (שורש היחס לממוצע הארצי), מכויל כך שהממוצע הארצי נשמר. ככל שהרשתות צפופות יותר, הפרטיים קטנים יותר. מודל, לא מדידה. 🟠`},
   varNote(st){return st.met==='pos'?'':'החלוקה הפנימית משתנה בין המחוזות: היא נגזרת מפריסת הסניפים של שש הרשתות בכל מחוז. 🟠'},
   headline(st){const c=st.cat,cn=MCATS[c].n,m=st.met;
    if(m==='sales'){const r=penRange();return c==='all'?`כל השוק: כ-₪${bn(mTotal(c))} מיליארד בשנה. שש הרשתות הציבוריות ≈ ${pc0(PEN)} מהמכירות, מ-${pc0(r.lo[1])} ב${D[r.lo[0]].n} עד ${pc0(r.hi[1])} ב${D[r.hi[0]].n}.`:`${cn}: כ-₪${bn(mTotal(c))} מיליארד בשנה. חלק הרשתות נע בין המחוזות לפי צפיפות הסניפים.`}
@@ -1172,5 +1209,17 @@ const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{ac
 L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
 const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+<script>/* split-wide v1: at any width, a table wider than its box is split into column blocks, so nothing scrolls inside */
+(()=>{const MQ={matches:true};let busy=false;
+const undo=()=>{document.querySelectorAll('[data-split-clone]').forEach(n=>n.remove());document.querySelectorAll('table[data-split-orig]').forEach(t=>{t.hidden=false;t.removeAttribute('data-split-orig')})};
+const cols=t=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r?r.cells.length:0};
+const keep=(t,set)=>{[...t.rows].forEach(r=>{const cs=[...r.cells];if(cs.length===1&&cs[0].colSpan>1)return;let c=0;cs.forEach(cell=>{const span=cell.colSpan||1;if(!set.has(c))cell.remove();c+=span})})};
+const run=()=>{if(busy)return;busy=true;undo();if(MQ.matches){document.querySelectorAll('table').forEach(t=>{const box=t.parentElement;if(!t.offsetParent||t.closest('[data-split-clone]'))return;if(box.scrollWidth<=box.clientWidth+2)return;const n=cols(t);if(n<4)return;
+ let k=2;for(;k<=6;k++){const per=Math.ceil((n-1)/k);const probe=t.cloneNode(true);keep(probe,new Set([0,...Array.from({length:per},(_,i)=>i+1)]));probe.style.visibility='hidden';box.appendChild(probe);const ok=box.scrollWidth<=box.clientWidth+2;probe.remove();if(ok)break}
+ const per=Math.ceil((n-1)/k),frag=document.createDocumentFragment();for(let b=0;b<k;b++){const set=new Set([0]);for(let i=1+b*per;i<Math.min(n,1+(b+1)*per);i++)set.add(i);if(set.size<2)continue;const c=t.cloneNode(true);c.removeAttribute('id');c.dataset.splitClone='';c.style.marginTop=b?'10px':'';keep(c,set);frag.appendChild(c)}
+ const tn=t.tFoot&&t.tFoot.querySelector('tr>td:first-child .tn, tr>th:first-child .tn');if(tn){frag.querySelectorAll('tfoot .tn').forEach(x=>x.remove());const d=document.createElement('div');d.className='note';d.dataset.splitClone='';d.textContent=tn.textContent;frag.appendChild(d)}t.dataset.splitOrig='';t.hidden=true;t.after(frag)})}busy=false};
+let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},250)};
+addEventListener('resize',sched);document.addEventListener('click',()=>setTimeout(sched,300),true);
+(document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();</script>
 </body>
 </html>
