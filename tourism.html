@@ -228,9 +228,28 @@ html{background:#2a333f}
 .sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
 </style>
 <style>.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}</style>
+
+
+
+
+
+
+<style id="amr-polish">
+.tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
+.tk b{color:var(--br2,#e2c692);font-weight:700}
+small.p2{font-size:max(11px,.82em)!important}
+@media(max-width:600px){.ytab table.sortable{font-size:11px!important}}
+.lg button[aria-label]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
+.sbt{min-height:28px}
+.mrow{min-height:28px}
+[id="p-m"] section>h3,[id="p-p"] section>h3{font-size:21px;line-height:1.3}
+.lgb .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
+tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
+</style>
 </head>
 <body>
-<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>שוק האופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>שוק המזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>שוק המסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>שוק הנדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>שוק הרכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>שוק הבנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html" aria-current="page"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>שוק התשלומים</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html" aria-current="page"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
 <header class="top" id="top">
  <div class="tr1">
   <div class="brand"><h1>תיירות, תעופה ומלונאות בישראל</h1><span class="made">Assaf Market Research</span></div>
@@ -937,5 +956,31 @@ L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.re
 const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
 <script>if('serviceWorker' in navigator){let r0=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}</script>
+
+
+
+
+
+
+<script id="amr-polish-js">
+(function(){var TK={"s-month": "מרץ 2026 היה השפל (9.4 אלף תיירים), ואוקטובר 2026 כבר עקף את אוקטובר 2025.", "s-origin": "ארה\"ב לבדה שליש מהתיירים; צרפת 13%."};
+function tk(){Object.keys(TK).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope .tk'))return;var a=s.querySelector('.sub')||s.querySelector('h2,h3');if(!a)return;var p=document.createElement('p');p.className='tk';p.innerHTML='<b>בשורה אחת (פרשנות):</b> '+TK[id];a.insertAdjacentElement('afterend',p);});}
+var NO=/%|ממוצע|מחיר|שיעור|יחס|ריבית|דמי|תשואה|גיל|לנקודה|למנה|לחודש|לשנה|R²|מדד|שנה|דירוג|#|ק"מ|נתח|שינוי|צמיחה|תאריך|שעה|נכון/;
+function num(t){if(/\d{1,2}[.\/]\d{4}|\d{4}[-–]\d/.test(t))return null;t=t.replace(/[\s,₪⁦⁩‎]/g,'').replace('−','-');return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):null;}
+function tot(){[].forEach.call(document.querySelectorAll('table'),function(t){if(t.tFoot||!t.tBodies.length||t.closest('.hubtip'))return;var rows=[].slice.call(t.tBodies[0].rows);if(rows.length<2)return;var L=rows[rows.length-1];if(/tot|sum/.test(L.className)||/סה"כ|סה״כ|סך |סך־|ממוצע|סכום|כל ה|סה\"כ/.test((L.cells[0]&&L.cells[0].textContent)||''))return;var hd=t.tHead&&t.tHead.rows.length?t.tHead.rows[t.tHead.rows.length-1].cells:rows[0].cells;var n=hd.length;if(!n)return;
+ var f=t.createTFoot(),r=f.insertRow();r.className='amr-tot';var any=false;
+ for(var c=0;c<n;c++){var td=document.createElement('td');var h=(hd[c]&&hd[c].textContent)||'';
+  if(c===0){td.innerHTML='סך הכול · '+rows.length+' שורות';}
+  else{var s=0,ok=true,k=0;rows.forEach(function(rw){var cell=rw.cells[c];if(!cell)return;var tx=(cell.childNodes[0]&&cell.childNodes[0].textContent)||cell.textContent;var v=num(tx);if(v===null){if(tx.trim()&&tx.trim()!=='—')ok=false;}else{s+=v;k++;}});
+   if(ok&&k>1&&!NO.test(h)){td.textContent=Math.round(s*100)/100>=1000?Math.round(s).toLocaleString('en-US'):String(Math.round(s*100)/100);any=true;}else td.innerHTML='—';}
+  r.appendChild(td);}
+ if(!any)r.cells[0].innerHTML+='<span class="why">טקסט או ערכים שאינם מצטברים (אחוזים, מחירים, ממוצעים): אין סכום</span>';});}
+function lab(){[].forEach.call(document.querySelectorAll('input,select'),function(e){if(e.getAttribute('aria-label')||e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]')))return;var p=e.previousElementSibling;var t=(p&&p.textContent.trim())||e.getAttribute('placeholder')||(e.parentElement&&e.parentElement.textContent.trim().slice(0,40))||'בחירה';e.setAttribute('aria-label',t.slice(0,60));});}
+function run(){try{tk();tot();lab();}catch(_){}}
+var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run();},120);}
+if(document.readyState!=='loading')setTimeout(run,0);else addEventListener('DOMContentLoaded',run);
+addEventListener('load',run);new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
