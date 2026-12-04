@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaf Market Research · תיירות, תעופה ומלונאות</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tv{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:7px max(3vw,10px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:16px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--br2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font-size:13px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:5px 12px;min-height:32px;cursor:pointer}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+nav.lk{display:flex;flex-wrap:wrap;gap:3px;max-width:1500px;margin:5px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;min-height:26px;display:inline-flex;align-items:center}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+main{max-width:1500px;margin:0 auto;padding:16px max(3vw,10px) 48px}
+.panel[hidden]{display:none}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2)}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:92ch;margin:0;font-size:14.5px}
+.conf{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.info{border-top-color:var(--info)}.kpi.warn{border-top-color:var(--warn)}
+.kl{font-size:12px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:12px;color:var(--mut)}
+.part{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;scroll-margin-top:var(--topH,90px)}
+section h3{font-size:18px;font-weight:600;color:var(--br2);margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:104ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:12px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:12px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.read{background:var(--br-wash);border:1px solid var(--br);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);margin:10px 0 0}
+.read b{color:var(--br2)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.ctl .lab{font-size:12px;color:var(--mut)}
+.chip{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:3px 10px;min-height:28px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chip[aria-pressed=true]{border-color:var(--br);color:var(--ink);background:var(--br-tint)}
+.chip.off{opacity:.45}
+.seg{display:inline-flex;border:1px solid var(--bd-control);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--ink2);font-size:12px;padding:3px 10px;min-height:28px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--onbr);font-weight:600}
+/* line chart */
+.ch{position:relative;direction:ltr;height:270px;margin:4px 0 0}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch .yl,.ch .xl,.ch .ev{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap;pointer-events:none}
+.ch .yl{transform:translateY(-50%);text-align:right}
+.ch .xl{transform:translateX(-50%);top:calc(100% - 18px)}
+.ch .ev{font-size:11px;color:var(--warn);transform:translateX(-50%);background:var(--card3);padding:0 3px;border-radius:3px}
+.ch .hit{position:absolute;inset:0;cursor:crosshair}
+.tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tip b{color:var(--br2)}
+.tip .tr{display:flex;justify-content:space-between;gap:12px}
+.tip .tr i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
+.tip .tt{border-top:1px solid var(--bd);margin-top:4px;padding-top:4px;font-weight:600}
+/* bar list */
+.bl .hd{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em 3.9em;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.row .pc{font-size:12px;color:var(--mut);text-align:left}
+.trk{height:13px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;transform-origin:right center}
+.bv{text-align:left;font-weight:600}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.colh{font-size:12px;color:var(--mut);margin:0}
+/* dumbbell */
+.db{position:relative;height:13px;background:var(--track);border-radius:4px}
+.db .dt{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(50%,-50%);border:2px solid var(--card3)}
+.db .ln{position:absolute;top:50%;height:2px;background:var(--bd-control);transform:translateY(-50%)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:12px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:6px 7px;border-bottom:1px solid var(--bd)}
+th.sort{cursor:pointer;user-select:none}
+th.sort::after{content:" ⇅";color:var(--mut);font-weight:400}
+th.sort[data-dir=asc]::after{content:" ↑";color:var(--br2)}
+th.sort[data-dir=desc]::after{content:" ↓";color:var(--br2)}
+td{padding:6px 7px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+td.num small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+tr[hidden]{display:none}
+.srch{background:var(--card3);border:1px solid var(--bd-control);border-radius:6px;color:var(--ink);padding:4px 8px;font-size:12.5px;min-height:28px;width:min(100%,220px)}
+.gap td{color:var(--mut)}
+/* donut, stack, treemap */
+.dn{display:grid;grid-template-columns:minmax(0,190px) minmax(0,440px);gap:14px;align-items:center}
+.dn svg{width:100%;height:auto;max-width:190px}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 10px;font-size:12.5px;align-items:center}
+.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lg .v,.lg .p{text-align:left}
+.lg .p{color:var(--mut);font-size:12px}
+.lg .t{border-top:2px solid var(--br);padding-top:4px;font-weight:700}
+.lg button{all:unset;cursor:pointer}
+.stk{display:flex;gap:12px;align-items:flex-end;height:210px;direction:ltr;padding-top:6px}
+.stk .col{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%;min-width:30px}
+.stk .bar{flex:1;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
+.stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d242d;transform-origin:bottom}
+.stk .yr{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.tm{position:relative;height:300px;direction:ltr}
+.tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#1d242d;font-size:12px;line-height:1.25;cursor:default}
+.tm .c b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm .c>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .c span{font-size:11px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px}
+.card.f{background:rgba(143,200,151,.08);border-color:rgba(143,200,151,.45)}.card.r{background:rgba(224,176,96,.08);border-color:rgba(224,176,96,.45)}.card.b{background:rgba(234,158,142,.08);border-color:rgba(234,158,142,.45)}
+.card h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.card p{margin:0;font-size:12.5px;color:var(--ink2)}
+.card .s{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 11px;position:relative;font-size:13px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.gapsbox{background:var(--card3);border:1px dashed var(--warn);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.gapsbox li{margin:0 0 5px}
+.perbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+@media (max-width:640px){
+ .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em 3.4em;font-size:12px}
+ .dn{grid-template-columns:1fr}.dn svg{margin:0 auto}
+ .ch{height:230px}
+ .tm{height:340px}
+ nav.lk a{font-size:12px;padding:1px 6px;min-height:24px}
+ .tab{padding:4px 9px;font-size:12.5px}
+ table.cardify thead{display:none}
+ table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}
+ table.cardify td{border:0;padding:3px 6px}
+ table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}
+ table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+ table.cardify td.num{text-align:right}
+}
+/* motion */
+.mvw .plot{clip-path:inset(0 100% 0 0)}
+.mvw.in .plot{clip-path:inset(0 0 0 0);transition:clip-path 1700ms cubic-bezier(.33,0,.15,1)}
+.mvb .fl{transform:scaleX(0)}
+.mvb.in .fl{transform:scaleX(1);transition:transform 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvb .bv,.mvb .pc{opacity:0}.mvb.in .bv,.mvb.in .pc{opacity:1;transition:opacity 300ms;transition-delay:calc(var(--i,0)*90ms + 850ms)}
+.mvs .sg{transform:scaleY(0)}
+.mvs.in .sg{transform:scaleY(1);transition:transform 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*110ms)}
+.mvs .sg span{opacity:0}.mvs.in .sg span{opacity:1;transition:opacity 250ms;transition-delay:calc(var(--i,0)*110ms + 830ms)}
+.mvd .arc{stroke-dashoffset:100}
+.mvd.in .arc{stroke-dashoffset:0;transition:stroke-dashoffset 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*120ms)}
+.mvt .c{opacity:0;transform:scale(.9)}
+.mvt.in .c{opacity:1;transform:none;transition:opacity 520ms,transform 520ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*70ms)}
+.mvp .dt{right:0 !important;opacity:0}.mvp .ln{width:0 !important}
+.mvp.in .dt{transition:right 1000ms cubic-bezier(.22,.61,.36,1),opacity 300ms;opacity:1;transition-delay:calc(var(--i,0)*90ms)}
+.mvp.in .dt{right:var(--x) !important}.mvp.in .ln{width:var(--w) !important;transition:width 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvr{opacity:0;transform:translateY(14px)}
+.mvr.in{opacity:1;transform:none;transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)}
+html.mvoff .mvw .plot{clip-path:none}html.mvoff .mvb .fl{transform:none}html.mvoff .mvb .bv,html.mvoff .mvb .pc,html.mvoff .mvs .sg span{opacity:1}
+html.mvoff .mvs .sg{transform:none}html.mvoff .mvd .arc{stroke-dashoffset:0}html.mvoff .mvt .c{opacity:1;transform:none}
+html.mvoff .mvp .dt{right:var(--x) !important;opacity:1}html.mvoff .mvp .ln{width:var(--w) !important}html.mvoff .mvr{opacity:1;transform:none}
+html.mvoff *{transition:none !important}
+@media print{.top{position:static}}
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-brand{font-weight:700}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+</style><style>
+.sector .sx-bk i{background:#9dbde4}.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{color:var(--ink);border-bottom-color:#f07167;background:rgba(240,113,103,.12)}
+.box.wide{grid-column:1/-1}
+.tm{position:absolute}
+#t-prof small.p2,#t-crate small.p2,#t-csm small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+html{background:#2a333f}
+@media(max-width:600px){.ytab table.sortable{font-size:10.5px}.ytab table.sortable td,.ytab table.sortable th{padding:3px 2px}.ytab td.num{letter-spacing:-.03em}}
+</style>
+<style>
+.sector .sx-tc i{background:#b4e07a}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#b4e07a;background:rgba(180,224,122,.12)}
+.sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+</style>
+</head>
+<body>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>שוק האופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>שוק המזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>שוק המסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>שוק הנדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>שוק הרכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>שוק הבנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html" aria-current="page"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<header class="top" id="top">
+ <div class="tr1">
+  <div class="brand"><h1>תיירות, תעופה ומלונאות בישראל</h1><span class="made">Assaf Market Research</span></div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-m" aria-selected="true" aria-controls="p-m">שוק</button>
+   <button class="tab" role="tab" id="t-p" aria-selected="false" aria-controls="p-p">חברות ציבוריות</button>
+  </div>
+ </div>
+ <nav class="lk" id="nav-m" aria-label="ניווט בלשונית השוק">
+  <a href="#s-flow">תנועה</a><a href="#s-three">פנים · יוצאת · נכנסת</a><a href="#s-month">חודשי</a><a href="#s-hotels">מלונות</a><a href="#s-geo">אזורים</a><a href="#s-air">תעופה</a><a href="#s-origin">מקורות</a><a href="#s-hidden">זוויות נסתרות</a><a href="#s-links">קשרים</a><a href="#s-time">ציר זמן</a><a href="#s-src">מקורות וביקורת</a>
+ </nav>
+ <nav class="lk" id="nav-p" aria-label="ניווט בלשונית החברות" hidden>
+  <a href="#c-seg">שלושה תחומים</a><a href="#c-air">תעופה</a><a href="#c-agency">סוכנויות נסיעות</a><a href="#c-hotel">מלונאות</a><a href="#c-ops">תפעול</a><a href="#c-audit">ביקורת</a>
+ </nav>
+</header>
+<main>
+<!-- ========== MARKET TAB ========== -->
+<div class="panel" id="p-m" role="tabpanel" aria-labelledby="t-m">
+ <div class="lead">
+  <div class="eyebrow">שוק · נתונים עד אוקטובר 2026</div>
+  <h2>ענף שחי מזעזוע לזעזוע: הישראלים מחזיקים את המלונות, התיירים עוד לא חזרו</h2>
+  <p>תיירות נכנסת, תיירות יוצאת, מלונאות ותעופה בתמונה אחת, מנתוני הלמ"ס, רשות שדות התעופה, רשות התעופה האזרחית ומשרד התיירות. ב-2025 נכנסו 1.32 מיליון תיירים, פחות משליש מ-2019, ובאותה שנה יצאו לחו"ל 9.4 מיליון ישראלים, שיא כל הזמנים. ההבדל הזה הוא הסיפור של הענף.</p>
+  <div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div>
+ </div>
+ <div class="band" id="kpiM"></div>
+
+ <div class="part"><b>1</b><span>תנועת אנשים</span></div>
+ <section id="s-flow">
+  <h3>תיירים נכנסים מול ישראלים יוצאים</h3>
+  <p class="sub">כניסות תיירים (לא כולל מבקרי יום) ויציאות ישראלים לחו"ל, באלפים, לפי שנה. הקו המקווקו הוא מגמה ליניארית. סימוני האירועים מראים את הזעזועים.</p>
+  <div class="box">
+   <div class="ctl" id="lg-flow"></div>
+   <div class="ch" id="ch-flow"></div>
+   <div id="tb-flow"></div>
+   <div class="cap">מקור: הלמ"ס, לוח כניסות מבקרים (28.10.2026 · נתוני 2026 ארעיים) ולוח יציאות ישראלים (06.01.2026). 2015: יציאות 5,891 אלף, כניסות תיירים לא בלוח שנאסף. 🟢</div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> עד 2019 שני הקווים עלו יחד. מאז 2023 הם נפרדו: היציאות חזרו לשיא תוך שנה, הכניסות תקועות ברבע מהשיא. ב-2025 על כל תייר שנכנס יצאו כ-7 ישראלים, לעומת 2 ב-2019. הענף המקומי חי היום על הכיס הישראלי.</p>
+ </section>
+
+
+ <section id="s-three">
+  <h3>שלוש תיירויות: פנים, יוצאת ונכנסת</h3>
+  <p class="sub">תיירות פנים = ישראלים שנופשים בישראל. תיירות יוצאת = ישראלים בחו"ל. תיירות נכנסת = זרים בישראל. שלושה שווקים שונים עם לקוחות, ספקים ורגישויות שונים, ולכן הם מוצגים בנפרד.</p>
+  <div class="cards" id="cards-three"></div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box">
+    <h4>הכסף שיוצא מול הכסף שנכנס</h4><div class="u">מיליוני דולר לשנה · הוצאת ישראלים בחו"ל (בלי כרטיסי טיסה) מול הכנסות מתיירות נכנסת</div>
+    <div class="ctl" id="lg-money"></div>
+    <div class="ch" id="ch-money"></div>
+    <div id="tb-money"></div>
+    <div class="cap">מקור: הלמ"ס, תיירות 2024, לוח 23 (2014–2024) 🟢. 2025: הוצאה בחו"ל 11,312 מהלמ"ס דרך ביזפורטל (04.08.2026) 🟡; הכנסות נכנסת 2,100 לפי OECD דרך mako 🟡. ההכנסות כוללות הוצאת עובדים זרים.</div>
+   </div>
+   <div class="box">
+    <h4>במה מוציאים: חשבון התיירות של ישראל, 2019</h4><div class="u">מיליוני ₪ · צריכה תיירותית לפי ענף · שטח = היקף</div>
+    <div class="tm mvt" id="tm-tsa"></div>
+    <div id="tb-tsa"></div>
+    <div class="cap">מקור: הלמ"ס, תיירות 2024, לוח 75 (חשבון לווין 2019, השנה המלאה האחרונה לפני הזעזועים) 🟢. פנים 28,634 · נכנסת 25,980.</div>
+   </div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> ב-2025 ישראלים הוציאו בחו"ל פי 5.4 ממה שתיירים הוציאו בישראל, ו"גירעון התיירות" הגיע לכ-9.2 מיליארד דולר, שיא. ב-2019 היחס היה 1.2. הכסף של הישראלי התפצל לשניים: מה שנשאר בארץ מחזיק את המלונות, ומה שיוצא מחזיק את חברות התעופה ואת סוכנויות הנסיעות.</p>
+ </section>
+ <section id="s-month">
+  <h3>כניסות תיירים לפי חודש, 2024 עד אוקטובר 2026</h3>
+  <p class="sub">באלפים. מרץ 2026 ("שאגת הארי") הוא החודש החלש בסדרה: 9.4 אלף תיירים. מאז ההתאוששות מהירה, ואוקטובר 2026 עקף את אוקטובר 2025.</p>
+  <div class="box">
+   <div class="ctl"><span class="lab">תצוגה</span><span class="seg" id="seg-month"><button aria-pressed="true" data-v="m">חודשי</button><button aria-pressed="false" data-v="q">רבעוני</button><button aria-pressed="false" data-v="h">חצי שנתי</button></span></div>
+   <div class="ctl" id="lg-month"></div>
+   <div class="ch" id="ch-month"></div>
+   <div id="tb-month"></div>
+   <div class="cap">מקור: הלמ"ס, כניסות מבקרים, לוח 1 (פורסם 28.10.2026). 2026 ארעי. רבעון רביעי 2026 חלקי (אוקטובר בלבד) ומסומן. 🟢</div>
+  </div>
+ </section>
+
+ <div class="part"><b>2</b><span>מלונאות</span></div>
+ <section id="s-hotels">
+  <h3>לינות במלונות תיירות: מי ישן במלון</h3>
+  <p class="sub">באלפי לינות לפי שנה, ישראלים ותיירים. מאוקטובר 2023 עד יוני 2025 לינות הישראלים כוללות לינות מפונים במימון המדינה, ולכן 2024 נראית חזקה מכפי שהייתה.</p>
+  <div class="grid2">
+   <div class="box">
+    <h4>לינות לפי שנה</h4><div class="u">אלפי לינות · שטח מוערם</div>
+    <div class="ctl" id="lg-nights"></div>
+    <div class="ch" id="ch-nights"></div>
+    <div id="tb-nights"></div>
+    <div class="cap">מקור: הלמ"ס, לינות במלונות תיירות, לוח 1 (28.01.2026). 2025 ארעי. 2016–2017 לא פורסם פיצול בלוח שנאסף, לכן הגרף מתחיל ב-2018. 2015: 21,686 אלף. 🟢</div>
+   </div>
+   <div class="box">
+    <h4>ממי מגיע הכסף של המלונות</h4><div class="u">פדיון מלונות התיירות, % מישראלים ומתיירים</div>
+    <div class="stk mvs" id="stk-mix"></div>
+    <div id="tb-mix"></div>
+    <div class="cap">מקור: הלמ"ס, פדיון ותעסוקה במלונות תיירות 2025 (26.03.2026) ו-2023. 🟢</div>
+   </div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box">
+    <h4>פדיון המלונות ב-2025 לפי יישוב</h4><div class="u">מיליוני ₪, מחירים שוטפים · שטח = פדיון</div>
+    <div class="tm mvt" id="tm-rev"></div>
+    <div class="cap">מקור: הלמ"ס, לוח א בהודעה 096/2026. "שאר הארץ" = סך הכול פחות היישובים בלוח (חישוב). 🟢</div>
+   </div>
+   <div class="box bl" id="bl-rev">
+    <div class="hd"><h4>פדיון לפי יישוב, 2025 מול 2024</h4></div>
+    <div class="u">מיליוני ₪ · כולל חלק התיירים</div>
+    <div id="bl-rev-body"></div>
+   </div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> אילת לבדה היא 27% מפדיון המלונות בארץ, וכמעט כולו מישראלים (51 מיליון ₪ מתיירים מתוך 3.7 מיליארד). ירושלים ותל אביב, הערים של התייר הזר, הן הנפגעות. מי שבוחן מלון בישראל צריך קודם לשאול איזה קהל הוא משרת.</p>
+ </section>
+
+ <section id="s-geo">
+  <h3>תפוסת חדרים לפי מחוז, ינואר–ספטמבר</h3>
+  <p class="sub">2026 מול 2025, באחוזים. התפוסה היא שיעור ולא כמות, לכן השורה האחרונה היא הממוצע הארצי המשוקלל כפי שפורסם, לא סכום.</p>
+  <div class="box">
+   <div class="ctl" id="srt-geo"></div>
+   <div class="mvp" id="db-geo"></div>
+   <div id="tb-geo"></div>
+   <div class="cap">מקור: הלמ"ס, לינות במלונות תיירות ינואר–ספטמבר 2026, לוח א (28.10.2026, ארעי). 🟢</div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> הדרום (אילת וים המלח) ב-65%, הצפון וירושלים ב-36%–37%. ירידה בכל המחוזות, והחדה ביותר במרכז (‎-8.7 נקודות) ובצפון (‎-6.3). בתוך כך מספר החדרים הפעילים עלה לכ-54 אלף באוגוסט 2026, כלומר היצע גדל מול ביקוש שירד.</p>
+ </section>
+
+ <div class="part"><b>3</b><span>תעופה</span></div>
+ <section id="s-air">
+  <h3>נוסעים בנתב"ג ונתח החברות הישראליות</h3>
+  <p class="sub">כשהחברות הזרות עזבו, החברות הישראליות לקחו את השוק. ב-2025 הנתח ירד מעט עם חזרת הזרות, אבל נשאר כמעט כפול מ-2023.</p>
+  <div class="grid2">
+   <div class="box">
+    <h4>נוסעים בנתב"ג</h4><div class="u">מיליוני נוסעים לשנה</div>
+    <div class="ctl" id="lg-bgn"></div>
+    <div class="ch" id="ch-bgn"></div>
+    <div id="tb-bgn"></div>
+    <div class="cap">מקור: רשות שדות התעופה, סיכומי שנה. 2020: טיסות בינלאומיות בלבד. 2026: ינואר–ספטמבר לא סוכם; אוקטובר 2026: 1.96 מיליון. 🟡 (הגדרות שונות בין שנים)</div>
+   </div>
+   <div class="box">
+    <h4>נתח החברות הישראליות בנתב"ג</h4><div class="u">% מתנועת הנוסעים · עמודות 100%</div>
+    <div class="stk mvs" id="stk-isr"></div>
+    <div id="tb-isr"></div>
+    <div class="cap">מקור: רש"ת (2021–2023), רת"א, דוח 20 שנה לשמיים פתוחים (2024–2025). שני מקורות, הגדרה קרובה. 🟡</div>
+   </div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> נתח אל על לבדה בתנועה הבינלאומית עלה מ-21.1% בספטמבר 2023 ל-30.1% בספטמבר 2026. ב-2025 כ-27.8% מהטיסות של החברות הישראליות בוצעו במטוסים וצוותים חכורים מחו"ל, שיא היסטורי. החברות הישראליות גדלו מהר יותר מהצי שלהן.</p>
+ </section>
+
+ <section id="s-origin">
+  <h3>מאיפה מגיעים התיירים, ולאן הישראלים טסים</h3>
+  <div class="grid2">
+   <div class="box">
+    <h4>כניסות מבקרים לפי מדינה, 2025</h4><div class="u">% מסך הכניסות</div>
+    <div class="dn mvd" id="dn-origin"></div>
+    <div class="cap">מקור: הלמ"ס דרך ישראל היום (06.01.2026). "אחרות" = 100% פחות ארבע המדינות (חישוב). 🟡</div>
+   </div>
+   <div class="box bl" id="bl-dest">
+    <div class="hd"><h4>יעדי הנוסעים מנתב"ג, 2025</h4></div>
+    <div class="u">מיליוני נוסעים (יוצאים ונכנסים)</div>
+    <div id="bl-dest-body"></div>
+    <div class="cap">מקור: רשות שדות התעופה, סיכום 2025. איטליה וקפריסין דווחו כבאות אחריהן, בלי מספר שנאסף. 🟡</div>
+   </div>
+  </div>
+ </section>
+
+ <div class="part"><b>4</b><span>מה לא רואים בממוצע</span></div>
+ <section id="s-hidden">
+  <h3>הזוויות הנסתרות</h3>
+  <p class="sub">כל כרטיס: נתון, מקור ותאריך. אלה הדברים שמשנים את הקריאה של כל מספר אחר בדשבורד.</p>
+  <div class="cards" id="cards-hidden"></div>
+ </section>
+
+ <section id="s-links">
+  <h3>קשרים עסקיים בענף</h3>
+  <p class="sub">בעלי שליטה, אחזקות והסכמים בין השחקנים. רק מה שנמצא במקור פומבי, עם תאריך.</p>
+  <div class="ctl"><input class="srch" id="lk-search" type="search" placeholder="חיפוש חברה או תחום" aria-label="חיפוש בקשרים"></div>
+  <div id="tb-links"></div>
+ </section>
+
+ <section id="s-time">
+  <h3>ציר הזעזועים</h3>
+  <ul class="tl" id="tl"></ul>
+ </section>
+
+ <section id="s-src">
+  <h3>מקורות, פערים וביקורת</h3>
+  <div class="grid2">
+   <div><h4>פערים ידועים</h4><ul class="gapsbox" id="gaps"></ul></div>
+   <div><h4>מקורות</h4><ol class="src" id="srcs"></ol></div>
+  </div>
+ </section>
+</div>
+
+<!-- ========== PUBLIC COMPANIES TAB ========== -->
+<div class="panel" id="p-p" role="tabpanel" aria-labelledby="t-p" hidden>
+ <div class="lead">
+  <div class="eyebrow">חברות ציבוריות · דוחות עד Q3 2026</div>
+  <h2>שלושה תחומים, שלושה מודלים: תעופה חיה על הישראלי שיוצא, מלונות על הישראלי שנשאר, הסוכנות על שניהם</h2>
+  <p>תעופה: אל על וישראייר. סוכנויות נסיעות: איסתא. מלונאות: פתאל, ישרוטל ומלונות דן. הכנסות ורווח נקי לפי רבעון, במיליוני ₪, כפי שביזפורטל מציג את הדוחות. אל על וישראייר מדווחות בדולר, ולכן הסכום בשקלים הוא המרה. רווח נקי = סך הרווח הנקי כולל זכויות מיעוט, לכל החברות באותה הגדרה.</p>
+ </div>
+ <div class="perbar" id="perbar">
+  <span class="lab" style="font-size:12px;color:var(--mut)">תחום</span><span id="segfilt" class="ctl" style="margin:0"></span>
+  <span style="width:1px;height:22px;background:var(--bd);margin:0 4px"></span>
+  <span class="lab" style="font-size:12px;color:var(--mut)">חברות</span><span id="cofilt" class="ctl" style="margin:0"></span>
+  <span style="width:1px;height:22px;background:var(--bd);margin:0 4px"></span>
+  <span class="lab" style="font-size:12px;color:var(--mut)">תקופה</span><span class="seg" id="perseg"></span>
+ </div>
+ <div class="band" id="kpiP" style="margin-top:14px"></div>
+ <section id="c-seg">
+  <h3>שלושת התחומים זה מול זה</h3>
+  <p class="sub">סך ההכנסות והרווח של כל תחום בתקופה הנבחרת, מהחברות הנבחרות. לחיצה על תחום בטבלה או בעוגה מסננת אליו.</p>
+  <div class="grid2">
+   <div class="dn mvd" id="dn-seg"></div>
+   <div id="tb-seg"></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h4>הכנסות לפי תחום, רבעון אחרי רבעון</h4><div class="u">מיליוני ₪ · שטח מוערם</div><div class="ctl" id="lg-segq"></div><div class="ch" id="ch-segq"></div><div id="tb-segq"></div></div>
+  <p class="read" id="read-seg"></p>
+ </section>
+ <section id="c-air">
+  <h3>תעופה</h3>
+  <p class="sub">אל על (ת"א 35) וישראייר גרופ. ארקיע פרטית ואינה מדווחת. הכנסות התעופה תלויות בעיקר בישראלים שיוצאים, והרווח רגיש לדלק סילוני, לשער הדולר ולחזרת החברות הזרות.</p>
+  <div class="grid2"><div class="box"><h4>הכנסות</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-air-r"></div><div class="ch" id="ch-air-r"></div></div><div class="box"><h4>רווח נקי</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-air-n"></div><div class="ch" id="ch-air-n"></div></div></div>
+  <div class="ctl" style="margin-top:10px"><input class="srch" data-tb="tb-air" type="search" placeholder="חיפוש חברה" aria-label="חיפוש בטבלת התעופה"></div>
+  <div id="tb-air"></div>
+ </section>
+ <section id="c-agency">
+  <h3>סוכנויות נסיעות</h3>
+  <p class="sub">איסתא היא סוכנות הנסיעות הבורסאית היחידה. אופיר טורס, דיזנהויז ושאר הסוכנויות הגדולות פרטיות. גם ישראייר מוכרת חבילות, אבל היא מסווגת כאן בתעופה לפי עיקר הפעילות. אצל איסתא חלק מהרווח בא מנדל"ן ומשערוכים, לא מתיירות.</p>
+  <div class="grid2"><div class="box"><h4>הכנסות</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-agency-r"></div><div class="ch" id="ch-agency-r"></div></div><div class="box"><h4>רווח נקי</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-agency-n"></div><div class="ch" id="ch-agency-n"></div></div></div>
+  <div class="ctl" style="margin-top:10px"><input class="srch" data-tb="tb-agency" type="search" placeholder="חיפוש חברה" aria-label="חיפוש בטבלת הסוכנויות"></div>
+  <div id="tb-agency"></div>
+ </section>
+ <section id="c-hotel">
+  <h3>מלונאות</h3>
+  <p class="sub">פתאל (רוב ההכנסות באירופה ובבריטניה), ישרוטל (ישראל ויוון) ומלונות דן (ישראל ומלון בבנגלור). פתאל אינה מדד לשוק המלונות בישראל. דן וישרוטל קרובות אליו יותר.</p>
+  <div class="grid2"><div class="box"><h4>הכנסות</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-hotel-r"></div><div class="ch" id="ch-hotel-r"></div></div><div class="box"><h4>רווח נקי</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-hotel-n"></div><div class="ch" id="ch-hotel-n"></div></div></div>
+  <div class="ctl" style="margin-top:10px"><input class="srch" data-tb="tb-hotel" type="search" placeholder="חיפוש חברה" aria-label="חיפוש בטבלת המלונאות"></div>
+  <div id="tb-hotel"></div>
+ </section>
+ <section id="c-ops">
+  <h3>נתונים תפעוליים מהדוחות</h3>
+  <p class="sub">מה שהחברות עצמן מסרו ברבעון האחרון, לפי תחום. לא כל חברה מוסרת את אותם מדדים, ולכן אין כאן השוואה ישירה.</p>
+  <div class="cards" id="cards-ops"></div>
+ </section>
+ <section id="c-audit">
+  <h3>טבלת ביקורת</h3>
+  <p class="sub">כל נתון רבעוני, מאיפה הגיע ומה מצבו. נבדק ב-04.12.2026.</p>
+  <div id="tb-audit"></div>
+ </section>
+</div>
+
+<footer class="foot"><span lang="en" dir="ltr" style="font-weight:700;color:var(--br2)">Made for Assaf Shachar<sup>™</sup></span><span>Assaf Market Research · תיירות, תעופה ומלונאות · גרסה 2 · 04.12.2026</span><span>הדשבורד מציג נתונים ופרשנות. הוא אינו ייעוץ השקעות.</span></footer>
+</main>
+
+<script>
+/* ===================== DATA ===================== */
+var C={blue:'#6fa8dc',green:'#8fc897',coral:'#ef7f78',violet:'#b48ee0',teal:'#4fc1b0',sand:'#e6d27a',steel:'#8796ab',rose:'#d98cb3',lime:'#b5d86a',sky:'#9fd6f0'};
+var D={
+ flowYears:[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],
+ tourists:[2900.0,3613.2,4120.9,4551.6,831.5,396.5,2675.0,3010.3,961.3,1318.1],
+ departures:[6780.9,7597.4,8472.7,9178.6,1543.8,3022.3,8431.9,9047.7,7084.1,9420.5],
+ mLabels:[],mVals:[],
+ nYears:[2018,2019,2020,2021,2022,2023,2024,2025],
+ nIsr:[13576.9,13689.8,6997.3,14715.5,15948.5,18394.5,20676.6,17818.3],
+ nTour:[11579.9,12126.2,2190.8,801.7,7111.5,7678.5,1853.7,3135.1],
+ mix:[{y:'2023',isr:69,tour:31},{y:'2024',isr:90,tour:10},{y:'2025',isr:83,tour:17}],
+ mixAbs:{'2023':{t:14200},'2024':{t:13496,i:12177,o:1319},'2025':{t:13688,i:11410,o:2279}},
+ rev:[{n:'אילת',v25:3708,v24:3336,t25:51},{n:'תל אביב-יפו',v25:2524,v24:2505,t25:970},{n:'ירושלים',v25:1737,v24:1792,t25:651},{n:'ים המלח',v25:1182,v24:1192,t25:42},{n:'טבריה',v25:859,v24:908,t25:65},{n:'נתניה',v25:274,v24:405,t25:33},{n:'שאר הארץ',v25:3404,v24:3358,t25:467,calc:true}],
+ occ:[{n:'הדרום',a:65.5,b:68.4},{n:'תל אביב',a:50.1,b:51.3},{n:'המרכז',a:49.6,b:58.3},{n:'חיפה',a:48.5,b:51.2},{n:'ירושלים',a:37.2,b:37.8},{n:'הצפון',a:36.1,b:42.4}],
+ occNat:{a:50.2,b:52.7},
+ bgnYears:[2018,2019,2020,2021,2022,2023,2024,2025],
+ bgn:[22.36,24.04,4.46,6.09,19.22,21.88,13.88,18.47],
+ isr:[{y:'2021',v:32.7},{y:'2022',v:29.8},{y:'2023',v:34.5},{y:'2024',v:65.7},{y:'2025',v:57.9}],
+ origin:[{n:'ארצות הברית',v:33.5},{n:'צרפת',v:13.2},{n:'בריטניה',v:7.8},{n:'רוסיה',v:5.6},{n:'אחרות',v:39.9,calc:true}],
+ dest:[{n:'יוון',v:2.2},{n:'ארצות הברית',v:1.6},{n:'איחוד האמירויות',v:1.5}]
+};
+(function(){var m24=[58.6,67.5,78.6,80.1,114.0,96.0,108.3,68.8,85.1,66.8,61.5,75.9],m25=[78.8,88.2,100.7,164.0,124.0,55.3,85.0,118.2,113.7,128.8,122.6,138.8],m26=[119.6,115.9,9.4,36.6,64.4,81.9,109.3,115.9,135.5,150.1];
+ var mn=['ינו','פבר','מרץ','אפר','מאי','יוני','יולי','אוג','ספט','אוק','נוב','דצמ'];
+ [[2024,m24],[2025,m25],[2026,m26]].forEach(function(p){p[1].forEach(function(v,i){D.mLabels.push({y:p[0],m:i,l:mn[i]+' '+String(p[0]).slice(2)});D.mVals.push(v);});});})();
+
+/* companies: quarterly, ₪ millions. q index 0=Q1 2025 ... 6=Q3 2026 */
+var Q=['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026'];
+var SEG=[{k:'air',n:'תעופה',c:C.sky},{k:'agency',n:'סוכנויות נסיעות',c:C.sand},{k:'hotel',n:'מלונאות',c:C.green}];
+var CO=[
+ {id:'elal',n:'אל על',seg:'air',segn:'תעופה',c:C.blue,cur:'USD',rev:[2876.6,2618.7,3550.6,2716.9,1780.0,2936.3,3886.6],net:[355.4,222.2,669.8,145.0,-211.1,393.4,535.4],flag:[0,0,0,0,0,0,0]},
+ {id:'israir',n:'ישראייר',seg:'air',segn:'תעופה (וחבילות)',c:C.coral,cur:'USD',rev:[null,462.5,853.8,506.0,344.4,418.9,902.1],net:[null,-35.1,116.6,-5.8,-44.2,-55.2,112.0],flag:[0,0,0,0,0,0,2]},
+ {id:'issta',n:'איסתא',seg:'agency',segn:'סוכנות נסיעות ונדל"ן',c:C.sand,cur:'ILS',rev:[93.8,112.0,226.8,154.2,73.4,122.5,259.0],net:[26.4,8.4,129.2,48.4,14.5,35.0,79.7],flag:[0,0,0,0,0,0,0]},
+ {id:'fattal',n:'פתאל',seg:'hotel',segn:'מלונאות (רובה באירופה)',c:C.green,cur:'ILS',rev:[1399.2,2078.0,2307.4,1865.1,1333.3,1899.8,2224.0],net:[-254.2,121.3,182.2,10.0,-315.4,141.7,199.9],flag:[0,0,0,0,0,0,1]},
+ {id:'isrotel',n:'ישרוטל',seg:'hotel',segn:'מלונאות',c:C.violet,cur:'ILS',rev:[368.2,542.1,709.9,556.1,324.8,602.5,705.7],net:[2.5,54.8,137.5,61.9,-35.0,82.1,178.0],flag:[0,0,0,0,0,0,1]},
+ {id:'dan',n:'מלונות דן',seg:'hotel',segn:'מלונאות',c:'#3fc7a0',cur:'ILS',rev:[295.8,378.2,465.2,417.3,295.4,418.9,545.6],net:[-52.0,5.4,28.6,16.0,-79.3,-2.3,53.4],flag:[0,0,0,0,0,0,0]}
+];
+var PER=[{k:'q6',l:'Q3 2026',q:[6],p:[2]},{k:'q5',l:'Q2 2026',q:[5],p:[1]},{k:'q4',l:'Q1 2026',q:[4],p:[0]},{k:'ytd',l:'9M 2026',q:[4,5,6],p:[0,1,2]},{k:'q3',l:'Q4 2025',q:[3],p:null}];
+
+/* ===================== UTIL ===================== */
+function $(s,r){return (r||document).querySelector(s);}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a){if(k==='cls')e.className=a[k];else if(k==='style')e.style.cssText=a[k];else e.setAttribute(k,a[k]);}if(h!=null)e.innerHTML=h;return e;}
+function f0(v){return v==null?'—':Math.round(v).toLocaleString('en-US');}
+function f1(v){return v==null?'—':(Math.round(v*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});}
+function f2(v){return v==null?'—':(Math.round(v*100)/100).toFixed(2);}
+function pc(a,b){return b?f1(a/b*100)+'%':'—';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function sum(a){var s=0,n=0;a.forEach(function(v){if(v!=null&&isFinite(v)){s+=v;n++;}});return n?s:null;}
+function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+function trendFit(vals){var xs=[],ys=[];vals.forEach(function(v,i){if(v!=null){xs.push(i);ys.push(v);}});var n=xs.length;if(n<3)return null;var mx=sum(xs)/n,my=sum(ys)/n,sxy=0,sxx=0;for(var i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}var b=sxy/sxx;return {a:my-b*mx,b:b};}
+
+/* multi-select legend: first click = only that, click another = add, click selected = remove, empty = all */
+function Sel(n,onChange){this.n=n;this.on=null;this.cb=onChange;}
+Sel.prototype.click=function(i){if(this.on===null){this.on=[i];}else{var k=this.on.indexOf(i);if(k>=0)this.on.splice(k,1);else this.on.push(i);if(!this.on.length||this.on.length===this.n)this.on=null;}this.cb();};
+Sel.prototype.has=function(i){return this.on===null||this.on.indexOf(i)>=0;};
+Sel.prototype.reset=function(){this.on=null;this.cb();};
+function legend(host,items,sel){host.innerHTML='';items.forEach(function(it,i){var b=el('button',{cls:'chip','aria-pressed':String(sel.on!==null&&sel.has(i))},'<i style="background:'+it.c+'"></i>'+esc(it.n));if(sel.on!==null&&!sel.has(i))b.classList.add('off');b.onclick=function(){sel.click(i);};host.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(sel.on===null)},'הכול');a.onclick=function(){sel.reset();};host.appendChild(a);}
+
+/* ===================== MOTION ===================== */
+var MV=(function(){
+ var OFF=/[?&]motion=off\b/.test(location.search)||!('IntersectionObserver' in window);
+ var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ function calm(){return OFF||(mq&&mq.matches);}
+ var io=null,pend=[];
+ function go(e){if(e.classList.contains('in'))return;e.classList.add('in');}
+ function finishAll(){document.documentElement.classList.add('mvoff');document.querySelectorAll('.mvw,.mvb,.mvs,.mvd,.mvt,.mvp,.mvr').forEach(function(e){e.classList.add('in');});}
+ function seen(es){es.forEach(function(en){var e=en.target;if(e.classList.contains('in')||e._b)return;var r=e.getBoundingClientRect(),vh=innerHeight||1,vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+   var ok=en.isIntersecting&&r.height>0&&(vis/r.height>=0.6||vis/vh>=0.55);
+   if(e.classList.contains('mvr'))ok=en.isIntersecting&&r.top<vh*0.9;
+   if(ok){e._b=setTimeout(function(){e._b=0;go(e);io.unobserve(e);},150+(e._d||0));}});}
+ function arm(e,delay){if(!e)return;if(calm()){e.classList.add('in');return;}if(e.classList.contains('in'))return;e._d=delay||0;
+   if(!io)io=new IntersectionObserver(seen,{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});io.observe(e);pend.push(e);}
+ function sweep(){var vh=innerHeight;pend=pend.filter(function(e){if(e.classList.contains('in'))return false;var r=e.getBoundingClientRect();if(!r.width&&!r.height)return true;if(r.bottom<0){e.classList.add('mvskip');go(e);return false;}
+   if(e.classList.contains('mvr')&&r.top<vh*0.9&&!e._b){e._b=setTimeout(function(){e._b=0;go(e);},150+(e._d||0));}return true;});}
+ function rows(host){if(calm())return;var groups=new Map();host.querySelectorAll('tbody tr, .kpi, .card, .tl li, .lg > *').forEach(function(r){var p=r.parentElement,g=groups.get(p)||0;groups.set(p,g+1);r.classList.add('mvr');arm(r,Math.min(g,16)*55);});}
+ if(calm())document.documentElement.classList.add('mvoff');
+ if(mq){var on=function(){if(mq.matches)finishAll();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}
+ addEventListener('beforeprint',finishAll);addEventListener('scroll',function(){requestAnimationFrame(sweep);},{passive:true});setInterval(sweep,700);
+ return {arm:arm,rows:rows,finishAll:finishAll,calm:calm};
+})();
+window.CHART_GROW=MV;
+
+/* ===================== LINE / AREA CHART ===================== */
+/* cfg: {labels:[], series:[{n,c,v:[]}], stacked:bool, fmt:fn, trend:bool, events:[{i,t}], zero:bool, sel:Sel, unit:'' } */
+function lineChart(host,cfg){
+ var done=host.classList.contains('in')||MV.calm();
+ host.innerHTML='';host.classList.add('mvw');if(done)host.classList.add('in');
+ var W=host.clientWidth||600,H=host.clientHeight||260,pl=52,pr=16,pt=14,pb=26;
+ var iw=W-pl-pr,ih=H-pt-pb,n=cfg.labels.length;
+ var vis=cfg.series.map(function(s,i){return !cfg.sel||cfg.sel.has(i);});
+ var mx=0,mn=0;
+ for(var j=0;j<n;j++){var st=0;cfg.series.forEach(function(s,i){if(!vis[i]||s.v[j]==null)return;if(cfg.stacked){st+=s.v[j];mx=Math.max(mx,st);}else{mx=Math.max(mx,s.v[j]);mn=Math.min(mn,s.v[j]);}});}
+ var span=(mx-(mn<0?mn:0))*1.05||1,stp=niceMax(span/5),top=Math.ceil(mx*1.02/stp)*stp||stp,bot=mn<0?Math.floor(mn*1.02/stp)*stp:0;
+ function X(i){return pl+(n<=1?iw/2:iw*i/(n-1));}
+ function Y(v){return pt+ih*(1-(v-bot)/(top-bot));}
+ var ns='http://www.w3.org/2000/svg';
+ var bg=document.createElementNS(ns,'svg'),fg=document.createElementNS(ns,'svg');
+ bg.setAttribute('viewBox','0 0 '+W+' '+H);fg.setAttribute('viewBox','0 0 '+W+' '+H);bg.setAttribute('aria-hidden','true');fg.setAttribute('aria-hidden','true');
+ var gp=document.createElementNS(ns,'g');gp.setAttribute('class','plot');fg.appendChild(gp);
+ var ticks=Math.round((top-bot)/stp);for(var t=0;t<=ticks;t++){var v=bot+stp*t,y=Y(v);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',pl);ln.setAttribute('x2',W-pr);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke',Math.abs(v)<1e-9&&bot<0?'#919daf':'rgba(255,255,255,.08)');ln.setAttribute('stroke-width',Math.abs(v)<1e-9&&bot<0?1.4:1);bg.appendChild(ln);
+  var yl=el('div',{cls:'yl',style:'left:0;width:'+(pl-6)+'px;top:'+y+'px'},(cfg.fmt||f0)(v));host.appendChild(yl);}
+ var step=Math.max(1,Math.ceil(n/(W<500?6:12)));
+ cfg.labels.forEach(function(l,i){if(i%step&&i!==n-1)return;if(i===n-1&&i%step&&(n-1)%step<step*0.6)return;host.appendChild(el('div',{cls:'xl',style:'left:'+X(i)+'px'},esc(l)));});
+ (cfg.events||[]).forEach(function(ev){var x=X(ev.i);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',pt);ln.setAttribute('y2',pt+ih);ln.setAttribute('stroke','#e0b060');ln.setAttribute('stroke-dasharray','3 3');ln.setAttribute('stroke-width','1');bg.appendChild(ln);host.appendChild(el('div',{cls:'ev',style:'left:'+x+'px;top:'+(pt-2)+'px'},esc(ev.t)));});
+ var base=new Array(n).fill(0);
+ cfg.series.forEach(function(s,si){if(!vis[si])return;
+  var pts=[],lo=[];for(var i=0;i<n;i++){if(s.v[i]==null){pts.push(null);lo.push(null);continue;}var b=cfg.stacked?base[i]:0,v=s.v[i]+b;pts.push([X(i),Y(v)]);lo.push([X(i),Y(b)]);if(cfg.stacked)base[i]=v;}
+  var segs=[],cur=[];pts.forEach(function(p,i){if(p){cur.push(i);}else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
+  segs.forEach(function(sg){var d=sg.map(function(i,k){return (k?'L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1);}).join(' ');
+   if(cfg.stacked){var a=d+' '+sg.slice().reverse().map(function(i){return 'L'+lo[i][0].toFixed(1)+' '+lo[i][1].toFixed(1);}).join(' ')+' Z';var ar=document.createElementNS(ns,'path');ar.setAttribute('d',a);ar.setAttribute('fill',s.c);ar.setAttribute('fill-opacity','.55');gp.appendChild(ar);}
+   var p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',s.c);p.setAttribute('stroke-width','2.4');p.setAttribute('stroke-linejoin','round');gp.appendChild(p);
+   if(sg.length===1||n<=14)sg.forEach(function(i){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1]);c.setAttribute('r','3');c.setAttribute('fill',s.c);gp.appendChild(c);});});
+  if(cfg.trend&&!cfg.stacked){var tv=s.v.slice();if(cfg.trendSkipLast)tv[tv.length-1]=null;var fit=trendFit(tv);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',s.c);tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');tl.setAttribute('stroke-opacity','.8');gp.appendChild(tl);}}
+ });
+ if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#f1ede4');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
+ host.insertBefore(bg,host.firstChild);host.appendChild(fg);
+ var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#d2af7c');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
+ var hit=el('div',{cls:'hit',tabindex:'0','aria-label':'גרף: העבירו עכבר או חיצים לקריאת ערכים'}),tip=el('div',{cls:'tip'});tip.style.display='none';host.appendChild(hit);host.appendChild(tip);
+ function show(i){cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.display='';var tot=0,h='<b>'+esc(cfg.labels[i])+'</b>',any=false;
+  cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null){tot+=s.v[i];any=true;}});
+  cfg.series.forEach(function(s,si){if(!vis[si])return;var v=s.v[i];h+='<div class="tr"><span><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span><span class="tv">'+(v==null?'אין נתון':(cfg.fmt||f0)(v)+(tot>0&&v>=0?' · '+pc(v,tot):''))+'</span></div>';});
+  h+='<div class="tr tt"><span>'+(cfg.totLabel||'סך הכול')+'</span><span class="tv">'+(any?(cfg.fmt||f0)(tot):'—')+'</span></div>';
+  tip.innerHTML=h;tip.style.display='';var x=X(i),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x+(x>W/2?-tw-12:12)))+'px';tip.style.top='8px';hit._i=i;}
+ function idx(cx){var r=host.getBoundingClientRect(),x=cx-r.left;return Math.max(0,Math.min(n-1,Math.round((x-pl)/(iw/(Math.max(1,n-1))))));}
+ hit.addEventListener('mousemove',function(e){show(idx(e.clientX));});
+ hit.addEventListener('touchstart',function(e){show(idx(e.touches[0].clientX));},{passive:true});
+ hit.addEventListener('mouseleave',function(){tip.style.display='none';cur.style.display='none';});
+ hit.addEventListener('keydown',function(e){var i=hit._i==null?n-1:hit._i;if(e.key==='ArrowLeft')show(Math.max(0,i-1));else if(e.key==='ArrowRight')show(Math.min(n-1,i+1));});
+ hit.addEventListener('blur',function(){tip.style.display='none';cur.style.display='none';});
+ if(!done)MV.arm(host);
+}
+var RS=[];function onResize(fn){RS.push(fn);}var rsT=0;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){RS.forEach(function(f){f();});},150);});
+
+/* ===================== TABLE ===================== */
+/* cols:[{h,num,fmt,key,pct:true}] rows:[{...}] tot:{...} opts:{search:true,sort:true,cardify} */
+function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
+ var t=el('table',{cls:'cardify'}),th=el('thead'),tr=el('tr');
+ cols.forEach(function(c,ci){var h=el('th',{cls:(c.num?'num ':'')+(opts.sort!==false?'sort':''),scope:'col'},esc(c.h));if(opts.sort!==false){h.onclick=function(){var d=h.getAttribute('data-dir')==='desc'?'asc':'desc';t.querySelectorAll('th').forEach(function(x){x.removeAttribute('data-dir');});h.setAttribute('data-dir',d);
+   var bodyRows=[].slice.call(tb.querySelectorAll('tr'));bodyRows.sort(function(a,b){var x=a._r[c.key],y=b._r[c.key];if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return d==='asc'?x.localeCompare(y,'he'):y.localeCompare(x,'he');return d==='asc'?x-y:y-x;});bodyRows.forEach(function(r){tb.appendChild(r);});};}
+  tr.appendChild(h);});th.appendChild(tr);t.appendChild(th);
+ var tb=el('tbody');
+ function cell(c,r,isTot){var v=r[c.key],td=el('td',{cls:c.num?'num':''});if(c.num)td.setAttribute('data-l',c.h);
+  var txt=c.fmt?c.fmt(v,r):(v==null?'—':esc(v));if(c.pct&&v!=null&&r!==tot&&c.base!=null){txt+='<small>'+pc(v,c.base)+'</small>';}if(c.pct&&r===tot&&v!=null)txt+='<small>100%</small>';td.innerHTML=txt;return td;}
+ rows.forEach(function(r){var row=el('tr');row._r=r;cols.forEach(function(c){row.appendChild(cell(c,r));});tb.appendChild(row);});t.appendChild(tb);
+ if(tot){var tf=el('tfoot'),rr=el('tr',{cls:'tot'});cols.forEach(function(c){rr.appendChild(cell(c,tot,true));});tf.appendChild(rr);t.appendChild(tf);}
+ host.appendChild(t);if(opts.search){var inp=$(opts.search);inp.oninput=function(){var q=inp.value.trim();[].forEach.call(tb.rows,function(r){var s=(r.cells[0].textContent+' '+(r.cells[1]?r.cells[1].textContent:''));r.hidden=q&&s.indexOf(q)<0;});};}
+ MV.rows(host);return t;}
+
+/* year table under a time chart: rows = periods, cols = series + total, with % small line */
+function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
+ series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
+ totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
+ if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ var cardify=labels.length>6;
+ if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+   var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
+ table(host,cols,rows,totals,{cardify:cardify});}
+
+/* ===================== BAR LIST ===================== */
+function barList(host,items,opts){opts=opts||{};var mode=host._mode||'desc';
+ function draw(){host.innerHTML='';host.classList.add('mvb');var done=host.classList.contains('in');
+  var ctl=el('div',{cls:'ctl'});ctl.appendChild(el('span',{cls:'lab'},'מיון'));var sg=el('span',{cls:'seg'});[['desc','גדול לקטן'],['asc','קטן לגדול'],['az','א–ת']].forEach(function(m){var b=el('button',{'aria-pressed':String(mode===m[0])},m[1]);b.onclick=function(){mode=host._mode=m[0];draw();};sg.appendChild(b);});ctl.appendChild(sg);host.appendChild(ctl);
+  var hdr=el('div',{cls:'row colh'},'<span>'+esc(opts.lh||'')+'</span><span></span><span class="bv" style="font-weight:400">'+esc(opts.vh||'ערך')+'</span><span class="pc">% מהסך</span>');host.appendChild(hdr);
+  var tot=sum(items.map(function(x){return x.v;})),mx=Math.max.apply(null,items.map(function(x){return x.v;}));
+  var arr=items.slice();if(mode==='desc')arr.sort(function(a,b){return b.v-a.v;});else if(mode==='asc')arr.sort(function(a,b){return a.v-b.v;});else arr.sort(function(a,b){return a.n.localeCompare(b.n,'he');});
+  arr.forEach(function(x,i){var r=el('div',{cls:'row',style:'--i:'+i,title:x.tip||''});r.innerHTML='<span>'+esc(x.n)+(x.calc?' <span class="na">*</span>':'')+'</span><span class="trk"><span class="fl" style="display:block;width:'+(x.v/mx*100).toFixed(1)+'%;background:'+(x.c||C.blue)+'"></span>'+(x.part!=null?'<span class="fl" style="display:block;position:absolute;top:0;right:0;height:100%;width:'+(x.part/mx*100).toFixed(1)+'%;background:'+C.sand+'"></span>':'')+'</span><span class="bv">'+(opts.fmt||f0)(x.v)+'</span><span class="pc">'+pc(x.v,tot)+'</span>';host.appendChild(r);});
+  var t=el('div',{cls:'row tot'});t.innerHTML='<span>סך הכול</span><span></span><span class="bv">'+(opts.fmt||f0)(tot)+'</span><span class="pc">100%</span>';host.appendChild(t);
+  if(opts.note)host.appendChild(el('div',{cls:'cap',style:'border:0;padding-top:4px;font-size:12px;color:var(--mut)'},opts.note));
+  if(done)host.classList.add('in');else MV.arm(host);}
+ draw();}
+
+/* ===================== DONUT ===================== */
+function donut(host,items,opts){opts=opts||{};host.innerHTML='';host.classList.add('mvd');var tot=sum(items.map(function(x){return x.v;}));
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.setAttribute('aria-label',opts.label||'תרשים עוגה');
+ var a0=-Math.PI/2,R=46,r=28;
+ var sel=host._sel;
+ items.forEach(function(x,i){var f=x.v/tot,a1=a0+f*2*Math.PI,large=f>0.5?1:0;
+  var p=document.createElementNS(ns,'path');var cx=60,cy=60,rm=(R+r)/2;
+  var d='M'+(cx+rm*Math.cos(a0))+' '+(cy+rm*Math.sin(a0))+' A'+rm+' '+rm+' 0 '+large+' 1 '+(cx+rm*Math.cos(a1-0.0001))+' '+(cy+rm*Math.sin(a1-0.0001));
+  p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',x.c);p.setAttribute('stroke-width',R-r);p.setAttribute('pathLength','100');p.setAttribute('stroke-dasharray','100 100');p.setAttribute('class','arc');p.style.setProperty('--i',i);
+  if(sel&&!sel.has(i))p.setAttribute('stroke-opacity','.18');
+  var ttl=document.createElementNS(ns,'title');ttl.textContent=x.n+': '+(opts.fmt||f1)(x.v)+' · '+pc(x.v,tot)+' מסך '+(opts.fmt||f1)(tot);p.appendChild(ttl);
+  p.style.cursor='pointer';p.addEventListener('click',function(){if(sel)sel.click(i);});svg.appendChild(p);a0=a1;});
+ host.appendChild(svg);
+ var lg=el('div',{cls:'lg'});items.forEach(function(x,i){var b=el('button',{'aria-label':x.n},'<i style="background:'+x.c+'"></i>');b.onclick=function(){if(sel)sel.click(i);};lg.appendChild(b);lg.appendChild(el('span',null,esc(x.n)+(x.calc?' <span class="na">*</span>':'')));lg.appendChild(el('span',{cls:'v tv'},(opts.fmt||f1)(x.v)));lg.appendChild(el('span',{cls:'p tv'},pc(x.v,tot)));});
+ lg.appendChild(el('span',{cls:'t'},''));lg.appendChild(el('span',{cls:'t'},'סך הכול'));lg.appendChild(el('span',{cls:'t v tv'},(opts.fmt||f1)(tot)));lg.appendChild(el('span',{cls:'t p tv'},'100%'));
+ host.appendChild(lg);MV.arm(host);}
+
+/* ===================== 100% STACK ===================== */
+function stack100(host,cols,segs){host.innerHTML='';cols.forEach(function(c,i){var col=el('div',{cls:'col'}),bar=el('div',{cls:'bar'});segs.forEach(function(s){var v=c[s.k];var g=el('div',{cls:'sg',style:'flex:'+v+' 0 0;background:'+s.c+';--i:'+i,title:s.n+' '+c.y+': '+f1(v)+'%'},v>=8?'<span>'+f1(v)+'%</span>':'');bar.appendChild(g);});col.appendChild(bar);col.appendChild(el('div',{cls:'yr'},esc(c.y)));host.appendChild(col);});MV.arm(host);}
+
+/* ===================== TREEMAP (squarified) ===================== */
+function treemap(host,items,opts){host.innerHTML='';var W=100,H=100,tot=sum(items.map(function(x){return x.v;}));var arr=items.slice().sort(function(a,b){return b.v-a.v;}),out=[];
+ function worst(row,w){var s=sum(row.map(function(r){return r.a;})),mx=Math.max.apply(null,row.map(function(r){return r.a;})),mn=Math.min.apply(null,row.map(function(r){return r.a;}));return Math.max(w*w*mx/(s*s),(s*s)/(w*w*mn));}
+ function lay(row,x,y,w,h){var s=sum(row.map(function(r){return r.a;}));if(w>=h){var cw=s/h,yy=y;row.forEach(function(r){var rh=r.a/cw;out.push({it:r.it,x:x,y:yy,w:cw,h:rh});yy+=rh;});return [x+cw,y,w-cw,h];}else{var ch=s/w,xx=x;row.forEach(function(r){var rw=r.a/ch;out.push({it:r.it,x:xx,y:y,w:rw,h:ch});xx+=rw;});return [x,y+ch,w,h-ch];}}
+ var rects=arr.map(function(it){return {it:it,a:it.v/tot*W*H};}),x=0,y=0,w=W,h=H,row=[];
+ while(rects.length){var c=rects[0],side=Math.min(w,h);if(!row.length||worst(row.concat([c]),side)<=worst(row,side)){row.push(c);rects.shift();}else{var r=lay(row,x,y,w,h);x=r[0];y=r[1];w=r[2];h=r[3];row=[];}}
+ if(row.length)lay(row,x,y,w,h);
+ out.forEach(function(o,i){var d=el('div',{cls:'c',style:'left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;background:'+o.it.c+';--i:'+i,title:o.it.n+': '+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+(o.it.tip?' · '+o.it.tip:'')});
+  var ar=o.w*o.h;d.innerHTML=(ar>150&&o.w>14?'<b>'+esc(o.it.n)+'</b><span>'+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+'</span>':ar>45&&o.w>9?'<span>'+esc(o.it.n)+'</span>':'');host.appendChild(d);});
+ MV.arm(host);}
+
+/* ===================== MARKET TAB ===================== */
+function kpis(host,list){host.innerHTML='';list.forEach(function(k){host.appendChild(el('div',{cls:'kpi '+(k.cls||'')},'<div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="kn">'+k.n+'</div>'));});MV.rows(host);}
+kpis($('#kpiM'),[
+ {l:'פדיון מלונות התיירות 2025',v:'₪13.7 מיליארד',n:'גודל השוק · הלמ"ס 🟢 · 2024: ₪13.5 מיליארד'},
+ {l:'הכנסות מתיירות נכנסת 2025',v:'₪7.8 מיליארד',n:'אומדן משרד התיירות 🟡 · 1,711$ לתייר',cls:'info'},
+ {l:'כניסות תיירים 2025',v:'1.32 מיליון',n:'‎-71% מ-2019 · I–X 2026: 939 אלף (‎-11%) 🟢',cls:'bad'},
+ {l:'יציאות ישראלים 2025',v:'9.42 מיליון',n:'שיא כל הזמנים · 2019: 9.18 מיליון 🟢',cls:'ok'},
+ {l:'נוסעים בנתב"ג 2025',v:'18.5 מיליון',n:'‎+33% מ-2024 · 2019: 24.0 מיליון 🟡',cls:'info'},
+ {l:'לינות במלונות 2025',v:'21.0 מיליון',n:'85% ישראלים · תפוסה I–IX 2026: 50% 🟢',cls:'warn'}
+]);
+
+var selFlow=new Sel(2,drawFlow);
+function drawFlow(){var s=[{n:'כניסות תיירים',c:C.blue,v:D.tourists},{n:'יציאות ישראלים',c:C.coral,v:D.departures}];legend($('#lg-flow'),s,selFlow);
+ lineChart($('#ch-flow'),{labels:D.flowYears,series:s,sel:selFlow,trend:true,fmt:f0,totLabel:'סך התנועה',events:[{i:4,t:'קורונה'},{i:7,t:'אוק׳ 23 מלחמה'}]});
+ yearTable($('#tb-flow'),D.flowYears,s.filter(function(x,i){return selFlow.has(i);}),{fmt:f0});}
+drawFlow();onResize(function(){lineChart($('#ch-flow'),{labels:D.flowYears,series:[{n:'כניסות תיירים',c:C.blue,v:D.tourists},{n:'יציאות ישראלים',c:C.coral,v:D.departures}],sel:selFlow,trend:true,fmt:f0,totLabel:'סך התנועה',events:[{i:4,t:'קורונה'},{i:7,t:'אוק׳ 23 מלחמה'}]});});
+
+var monthView='m',selMonth=new Sel(1,drawMonth);
+function monthSeries(){var L=[],V=[];if(monthView==='m'){D.mLabels.forEach(function(x,i){L.push(x.l);V.push(D.mVals[i]);});return {L:L,V:V,part:-1};}
+ var g={};D.mLabels.forEach(function(x,i){var k=monthView==='q'?'Q'+(Math.floor(x.m/3)+1)+' '+x.y:'H'+(x.m<6?1:2)+' '+x.y;if(!(k in g)){g[k]={v:0,n:0};L.push(k);}g[k].v+=D.mVals[i];g[k].n++;});
+ L.forEach(function(k){V.push(Math.round(g[k].v*10)/10);});var last=L[L.length-1];var lab=L.slice();if(g[last].n<(monthView==='q'?3:6))lab[lab.length-1]=last+' (חלקי)';return {L:lab,V:V,part:L.length-1};}
+function drawMonth(){var ms=monthSeries();var s=[{n:'כניסות תיירים (אלפים)',c:C.blue,v:ms.V}];legend($('#lg-month'),s,selMonth);
+ var ev=[];ms.L.forEach(function(l,i){if(/יוני 25|Q2 2025|H1 2025/.test(l)&&!ev.some(function(e){return e.t==='עם כלביא';}))ev.push({i:i,t:'עם כלביא'});if(/מרץ 26|Q1 2026|H1 2026/.test(l)&&!ev.some(function(e){return e.t==='שאגת הארי';}))ev.push({i:i,t:'שאגת הארי'});});
+ lineChart($('#ch-month'),{labels:ms.L,series:s,sel:selMonth,trend:true,trendSkipLast:monthView!=='m',fmt:f1,events:ev});
+ var host=$('#tb-month');
+ if(monthView==='m'){var yrs=[2024,2025,2026],rows=yrs.map(function(y){var v=[];D.mLabels.forEach(function(x,i){if(x.y===y)v.push(D.mVals[i]);});var r={y:String(y)+(y===2026?' (I–X)':''),t:sum(v),avg:sum(v)/v.length,mx:Math.max.apply(null,v),mn:Math.min.apply(null,v)};return r;});
+  table(host,[{h:'שנה',key:'y'},{h:'סך שנתי',key:'t',num:true,fmt:f1},{h:'ממוצע לחודש',key:'avg',num:true,fmt:f1},{h:'החודש החזק',key:'mx',num:true,fmt:f1},{h:'החודש החלש',key:'mn',num:true,fmt:f1}],rows,{y:'סך 34 חודשים',t:sum(D.mVals),avg:sum(D.mVals)/D.mVals.length,mx:Math.max.apply(null,D.mVals),mn:Math.min.apply(null,D.mVals)});}
+ else yearTable(host,ms.L,[{n:'כניסות תיירים (אלפים)',v:ms.V}],{fmt:f1,first:'תקופה'});}
+$('#seg-month').querySelectorAll('button').forEach(function(b){b.onclick=function(){monthView=b.getAttribute('data-v');$('#seg-month').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});drawMonth();};});
+drawMonth();onResize(drawMonth);
+
+var selN=new Sel(2,drawNights);
+function drawNights(){var s=[{n:'ישראלים',c:C.green,v:D.nIsr},{n:'תיירים',c:C.blue,v:D.nTour}];legend($('#lg-nights'),s,selN);
+ lineChart($('#ch-nights'),{labels:D.nYears,series:s,sel:selN,stacked:true,trend:true,fmt:f0,events:[{i:2,t:'קורונה'},{i:6,t:'מפונים'}]});
+ yearTable($('#tb-nights'),D.nYears,s.filter(function(x,i){return selN.has(i);}),{fmt:f0});}
+drawNights();onResize(drawNights);
+
+stack100($('#stk-mix'),D.mix,[{k:'isr',n:'מישראלים',c:C.green},{k:'tour',n:'מתיירים',c:C.blue}]);
+table($('#tb-mix'),[{h:'שנה',key:'y'},{h:'סך פדיון (₪ מיליון)',key:'t',num:true,fmt:f0},{h:'מישראלים',key:'i',num:true,fmt:function(v,r){return v==null?'—':f0(v)+'<small>'+pc(v,r.t)+'</small>';}},{h:'מתיירים',key:'o',num:true,fmt:function(v,r){return v==null?'—':f0(v)+'<small>'+pc(v,r.t)+'</small>';}}],
+ [{y:'2023',t:14200,i:Math.round(14200*.69),o:Math.round(14200*.31)},{y:'2024',t:13496,i:12177,o:1319},{y:'2025',t:13688,i:11410,o:2279}],
+ {y:'סך 3 שנים',t:14200+13496+13688,i:Math.round(14200*.69)+12177+11410,o:Math.round(14200*.31)+1319+2279});
+$('#tb-mix').appendChild(el('div',{cls:'colh',style:'margin-top:6px'},'2023: הפיצול בש"ח מחושב מאחוזי הלמ"ס (69%/31%) על פדיון של 14.2 מיליארד, מעוגל. 🟡'));
+
+var revCol=[C.green,C.blue,C.violet,C.teal,C.coral,C.rose,C.steel];
+treemap($('#tm-rev'),D.rev.map(function(r,i){return {n:r.n,v:r.v25,c:revCol[i],tip:'מתיירים: '+f0(r.t25)+' ('+pc(r.t25,r.v25)+')'};}),{fmt:f0});
+barList($('#bl-rev-body'),D.rev.map(function(r,i){return {n:r.n,v:r.v25,c:revCol[i],calc:r.calc,part:r.t25,tip:'2024: '+f0(r.v24)+' · שינוי '+pc(r.v25-r.v24,r.v24)};}),{lh:'יישוב',vh:'₪ מיליון 2025',note:'הפס הצהוב בתוך כל שורה = הפדיון מתיירים. * חישוב (סך פחות היישובים). העבירו עכבר על שורה לראות את 2024.'});
+
+var geoMode='a';
+function drawGeo(){var host=$('#db-geo');host.innerHTML='';host.classList.add('mvp');var arr=D.occ.slice();
+ if(geoMode==='a')arr.sort(function(x,y){return y.a-x.a;});else if(geoMode==='d')arr.sort(function(x,y){return (x.a-x.b)-(y.a-y.b);});else arr.sort(function(x,y){return x.n.localeCompare(y.n,'he');});
+ host.appendChild(el('div',{cls:'row colh'},'<span>מחוז</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+C.steel+'"></i> 2025 · <i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+C.teal+'"></i> 2026</span><span class="bv" style="font-weight:400">2026</span><span class="pc">שינוי</span>'));
+ arr.forEach(function(o,i){var lo=Math.min(o.a,o.b),hi=Math.max(o.a,o.b);var r=el('div',{cls:'row',title:o.n+': 2026 '+f1(o.a)+'% · 2025 '+f1(o.b)+'%'});
+  r.innerHTML='<span>'+esc(o.n)+'</span><span class="db" style="--i:'+i+'"><span class="ln" style="right:'+lo+'%;--w:'+(hi-lo)+'%;width:'+(hi-lo)+'%"></span><span class="dt" style="--x:'+o.b+'%;right:'+o.b+'%;background:'+C.steel+'"></span><span class="dt" style="--x:'+o.a+'%;right:'+o.a+'%;background:'+C.teal+'"></span></span><span class="bv">'+f1(o.a)+'%</span><span class="pc '+(o.a<o.b?'':'up')+'">'+(o.a-o.b>0?'+':'')+f1(o.a-o.b)+'</span>';
+  r.querySelector('.db').style.setProperty('--i',i);host.appendChild(r);});
+ var t=el('div',{cls:'row tot'});t.innerHTML='<span>ארצי (ממוצע משוקלל)</span><span class="colh">ממוצע ולא סכום: תפוסה היא שיעור</span><span class="bv">'+f1(D.occNat.a)+'%</span><span class="pc">'+f1(D.occNat.a-D.occNat.b)+'</span>';host.appendChild(t);
+ MV.arm(host);}
+(function(){var c=$('#srt-geo');c.appendChild(el('span',{cls:'lab'},'מיון'));var sg=el('span',{cls:'seg'});[['a','תפוסה גבוהה לנמוכה'],['d','ירידה חדה קודם'],['z','א–ת']].forEach(function(m){var b=el('button',{'aria-pressed':String(m[0]==='a')},m[1]);b.onclick=function(){geoMode=m[0];sg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});drawGeo();};sg.appendChild(b);});c.appendChild(sg);})();
+drawGeo();
+table($('#tb-geo'),[{h:'מחוז',key:'n'},{h:'I–IX 2026',key:'a',num:true,fmt:function(v){return f1(v)+'%';}},{h:'I–IX 2025',key:'b',num:true,fmt:function(v){return f1(v)+'%';}},{h:'שינוי (נק׳)',key:'d',num:true,fmt:function(v){return (v>0?'+':'')+f1(v);}}],
+ D.occ.map(function(o){return {n:o.n,a:o.a,b:o.b,d:Math.round((o.a-o.b)*10)/10};}),{n:'ארצי (ממוצע משוקלל, מהמקור)',a:D.occNat.a,b:D.occNat.b,d:Math.round((D.occNat.a-D.occNat.b)*10)/10});
+
+var selB=new Sel(1,drawBgn);
+function drawBgn(){var s=[{n:'נוסעים (מיליונים)',c:C.sky,v:D.bgn}];legend($('#lg-bgn'),s,selB);
+ lineChart($('#ch-bgn'),{labels:D.bgnYears,series:s,sel:selB,trend:true,fmt:f1,events:[{i:2,t:'קורונה'},{i:6,t:'הזרות עוזבות'}]});
+ yearTable($('#tb-bgn'),D.bgnYears,s,{fmt:f2,avg:true,avgWhy:'סכום שנים אינו נתון שימושי'});}
+drawBgn();onResize(drawBgn);
+stack100($('#stk-isr'),D.isr.map(function(x){return {y:x.y,a:x.v,b:Math.round((100-x.v)*10)/10};}),[{k:'a',n:'חברות ישראליות',c:C.blue},{k:'b',n:'חברות זרות',c:C.steel}]);
+table($('#tb-isr'),[{h:'שנה',key:'y'},{h:'ישראליות',key:'a',num:true,fmt:function(v){return f1(v)+'%';}},{h:'זרות',key:'b',num:true,fmt:function(v){return f1(v)+'%';}}],D.isr.map(function(x){return {y:x.y,a:x.v,b:Math.round((100-x.v)*10)/10};}),{y:'ממוצע 5 שנים (שיעור, לא סכום)',a:sum(D.isr.map(function(x){return x.v;}))/5,b:100-sum(D.isr.map(function(x){return x.v;}))/5});
+
+var oc=[C.blue,C.violet,C.coral,C.sand,C.steel];
+var selO=new Sel(5,function(){drawOrigin();});
+function drawOrigin(){var h=$('#dn-origin');h._sel=selO;donut(h,D.origin.map(function(x,i){return {n:x.n,v:x.v,c:oc[i],calc:x.calc};}),{fmt:function(v){return f1(v)+'%';},label:'כניסות לפי מדינה'});}
+drawOrigin();
+barList($('#bl-dest-body'),D.dest.map(function(x,i){return {n:x.n,v:x.v,c:[C.sky,C.blue,C.teal][i]};}),{lh:'יעד',vh:'מיליון נוסעים',fmt:f1,note:'הסך הוא של שלושת היעדים שנאספו בלבד, לא של כל הנוסעים.'});
+
+
+var TT={y:[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],out:[5189,6012,6447,7057,7878,8154,1746,3193,8577,10203,8670,11312],inc:[4895,4978,5030,5946,6351,6737,1724,1410,4738,5220,2257,2100]};
+(function(){var h=$('#cards-three');[
+ {k:'f',t:'תיירות פנים (ישראלים בישראל)',p:'17.8 מיליון לינות ישראלים במלונות ב-2025, 85% מכל הלינות. 11.4 מיליארד ₪ מפדיון המלונות הגיע מישראלים. כולל אירועים ומפונים עד יוני 2025.',s:'הלמ"ס 030/2026, 096/2026 🟢'},
+ {k:'r',t:'תיירות יוצאת (ישראלים בחו"ל)',p:'9.42 מיליון יציאות ב-2025, שיא. הוצאה בחו"ל 11.3 מיליארד דולר בלי כרטיסי טיסה, ‎+30.5% מ-2024. מניעה את התעופה ואת הסוכנויות.',s:'הלמ"ס 007/2026 🟢 · הלמ"ס דרך ביזפורטל (04.08.2026) 🟡'},
+ {k:'b',t:'תיירות נכנסת (זרים בישראל)',p:'1.32 מיליון תיירים ב-2025, ‎-71% מ-2019. הכנסות כ-2.1 מיליארד דולר (משרד התיירות: 7.8 מיליארד ₪, 1,711 דולר לתייר). במחצית הראשונה של 2026: 1.315 מיליארד דולר, ‎-9%.',s:'הלמ"ס 🟢 · משרד התיירות 🟡 · ביזפורטל (2026)'}
+].forEach(function(c){h.appendChild(el('div',{cls:'card '+c.k},'<h5>'+esc(c.t)+'</h5><p>'+esc(c.p)+'</p><span class="s">מקור: '+esc(c.s)+'</span>'));});MV.rows(h);})();
+var selM=new Sel(2,drawMoney);
+function drawMoney(){var s=[{n:'הוצאת ישראלים בחו"ל',c:C.coral,v:TT.out},{n:'הכנסות מתיירות נכנסת',c:C.blue,v:TT.inc}];legend($('#lg-money'),s,selM);
+ lineChart($('#ch-money'),{labels:TT.y,series:s,sel:selM,trend:true,fmt:f0,totLabel:'סך התנועה',events:[{i:6,t:'קורונה'},{i:9,t:'אוק׳ 23'}]});
+ var host=$('#tb-money');var rows=TT.y.map(function(y,i){return {y:String(y)+(y===2025?' 🟡':''),o:TT.out[i],n:TT.inc[i],g:TT.out[i]-TT.inc[i],r:TT.out[i]/TT.inc[i]};});
+ var blocks=[[0,6,'2014–2019'],[6,12,'2020–2025']];host.innerHTML='';blocks.forEach(function(bk){var d=el('div',{style:'margin-top:8px'});host.appendChild(d);var rr=rows.slice(bk[0],bk[1]);var so=sum(rr.map(function(x){return x.o;})),sn=sum(rr.map(function(x){return x.n;}));
+  table(d,[{h:'שנה',key:'y'},{h:'יוצאת ($ מיליון)',key:'o',num:true,fmt:f0},{h:'נכנסת ($ מיליון)',key:'n',num:true,fmt:f0},{h:'גירעון התיירות',key:'g',num:true,fmt:function(v){return '<span style="color:var(--bad)">'+f0(-v)+'</span>';}},{h:'יחס יוצאת/נכנסת',key:'r',num:true,fmt:function(v){return f1(v);}}],rr,{y:'סך '+bk[2],o:so,n:sn,g:so-sn,r:so/sn});});}
+drawMoney();onResize(drawMoney);
+var TSA=[{n:'לינה',v:15213,c:C.green},{n:'טיסות, נמלי ים ותעופה',v:9729,c:C.sky},{n:'סוכנויות ומארגני טיולים',v:5536,c:C.sand},{n:'מזון ומשקאות',v:4882,c:C.coral},{n:'רכב פרטי ושכור',v:4067,c:C.violet},{n:'תחבורה יבשתית ציבורית',v:2043,c:C.teal},{n:'פנאי, תרבות ובידור',v:1570,c:C.rose},{n:'בריאות וביטוח',v:1284,c:C.lime},{n:'מוצרים ושירותים אחרים',v:10290,c:C.steel,calc:false}];
+treemap($('#tm-tsa'),TSA,{fmt:f0});
+table($('#tb-tsa'),[{h:'סוג',key:'n'},{h:'צריכה (₪ מיליון)',key:'v',num:true,fmt:function(v){return f0(v)+'<small>'+pc(v,54614)+'</small>';}}],[{n:'תיירות פנים (ישראלים בארץ)',v:28634},{n:'תיירות נכנסת (זרים בישראל)',v:25980}],{n:'סך צריכה תיירותית 2019',v:54614});
+
+var HID=[
+ {k:'b',t:'תפוסה שאינה ביקוש',p:'מאוקטובר 2023 עד יוני 2025 לינות המפונים נכללו בלינות הישראלים. במחצית הראשונה של 2024 הן היו כ-50% מלינות הישראלים, ובמחצית הראשונה של 2025 כ-9%. 2024 נראית כשנת שיא ללינות ישראלים, אבל חלק גדול ממנה מומן בידי המדינה.',s:'הלמ"ס, הערת לוח 1 (28.01.2026) · התאחדות המלונות דרך IAS'},
+ {k:'r',t:'הישראלי מחזיק את המלונות',p:'ב-2024 90% מפדיון המלונות הגיע מישראלים, ב-2025 83%. ב-2019 ברבעון הראשון קרוב למחצית הגיע מתיירים. מלון שבנה מודל על תייר זר עובד היום על קהל אחר.',s:'הלמ"ס 096/2026 (26.03.2026); IAS על Q1 2019'},
+ {k:'r',t:'יותר חדרים, פחות אורחים',p:'כ-54 אלף חדרים פעילים באוגוסט 2026 מול 52 אלף ב-2025, בזמן שהתפוסה ירדה מ-53% ל-50%. ב-2025 נרשמו 194 אלף מ"ר התחלות בנייה של מלונות, מהם 64 אלף בירושלים.',s:'הלמ"ס 339/2026 (28.10.2026) · מרכז הנדל"ן 🟡'},
+ {k:'b',t:'כוח מחיר של אל על',p:'רשות התחרות הודיעה בפברואר 2026 על כוונה לקנוס את אל על ב-121 מיליון ₪ על מחירים לא הוגנים בין אוקטובר 2023 למאי 2024, כשהחברות הזרות לא טסו. נתח אל על עלה מ-21.1% ל-30.1% בין ספטמבר 2023 לספטמבר 2026.',s:'כלכליסט (מבקר המדינה) · רת"א דרך כלכליסט'},
+ {k:'r',t:'צי חכור',p:'ב-2025 כ-27.8% מטיסות הנוסעים הבינלאומיות של החברות הישראליות בוצעו במטוסים וצוותים זרים (wet lease), שיא היסטורי. הצי הישראלי מנה 71 מטוסים בסוף 2025. הצמיחה נשענת על קיבולת שכורה ויקרה.',s:'רת"א, דוח 20 שנה לשמיים פתוחים, דרך ביזפורטל'},
+ {k:'',t:'כוח אדם',p:'כ-42 אלף משרות בממוצע במלונות ב-2025 (38 אלף ב-2024), ושכר ממוצע של 10,300 ₪. במחצית הראשונה של 2026 ירד הממוצע לכ-38 אלף. ענף שמגייס ומפטר עם כל סבב לחימה.',s:'הלמ"ס 096/2026 · מעריב על דוח הלמ"ס H1 2026'},
+ {k:'f',t:'אילת, היוצאת מן הכלל',p:'אילת היא 27% מפדיון המלונות ו-98.6% ממנו מישראלים. היא המחוז היחיד עם תפוסה מעל 65%. זה שוק נפרד: תיירות פנים בפטור ממע"מ, תלויה בטיסות סבסוד (ישראייר זכתה במכרז מאוגוסט 2026).',s:'הלמ"ס 096/2026, 339/2026 · ice.co.il'},
+ {k:'b',t:'גירעון התיירות',p:'ב-2025 ישראלים הוציאו בחו"ל 11.3 מיליארד דולר ותיירים הוציאו בישראל כ-2.1 מיליארד. הפער, כ-9.2 מיליארד דולר, הוא שיא. ב-2019 הפער היה 1.4 מיליארד. השקל החזק מוזיל את החו"ל ומייקר את ישראל לתייר.',s:'הלמ"ס לוח 23 · ביזפורטל (04.08.2026) · OECD דרך mako'},
+ {k:'r',t:'דלק סילוני ושער',p:'ב-2026 מחיר הדלק הסילוני הוכפל, והפך טיסות שאינן מלאות להפסדיות, בעיקר בקווים ארוכים חדשים. במקביל השקל החזק מקטין את ההכנסות בשקלים של המדווחות בדולר ושל פתאל (אירו וליש"ט).',s:'ynet (2026) · ice.co.il (30.11.2026)'},
+ {k:'r',t:'ריכוזיות בתעופה',p:'שלוש חברות ישראליות: אל על (כ-30% מהתנועה הבינלאומית בספטמבר 2026), ישראייר (כ-12%) וארקיע (כ-11%). ארקיע במכירה, ישראייר נבחנה כקונה. איחוד בין שתיים מהן היה מקטין את התחרות מול אל על.',s:'כלכליסט · JPost · ynet (11.2026)'},
+ {k:'b',t:'2026: חצי שנה אבודה',p:'מבצע "שאגת הארי" מ-28.02.2026 עצר את הטיסות. במרץ נכנסו 9.4 אלף תיירים ועברו בנתב"ג כ-7 אלף נוסעים ביום. ארקיע, שהרוויחה בשיא ב-2024–2025, הפסידה מעל 30 מיליון דולר מתחילת 2026.',s:'הלמ"ס · רת"א דרך כלכליסט · וואלה (01.12.2026)'}
+];
+(function(){var h=$('#cards-hidden');HID.forEach(function(c){h.appendChild(el('div',{cls:'card '+c.k},'<h5>'+esc(c.t)+'</h5><p>'+esc(c.p)+'</p><span class="s">מקור: '+esc(c.s)+' · '+(c.k==='r'||c.k==='b'?'פרשנות על נתון מדווח':'נתון מדווח')+'</span>'));});MV.rows(h);})();
+
+var LINKS=[
+ {a:'אל על',sg:'תעופה',b:'משפחת רוזנברג (כנפי נשרים)',r:'בעלת שליטה',n:'נכנסה בהסדר החילוץ של 2020; יו"ר אל על עמיקם בן צבי רכש 15% מהשותפות. כנפיים (משפחת בורוביץ\'), בעלת השליטה הקודמת, דוללה ל-0.65%',s:'ice.co.il (11.2026) · כלכליסט'},
+ {a:'אל על',sg:'תעופה',b:'קני רוזנברג ודריל הגלר',r:'עסקים מחוץ לענף',n:'בתי אבות וביטוח סיעודי בניו יורק; מכירות של יותר מ-730 מיליון דולר ב-2026',s:'ice.co.il (11.2026)'},
+ {a:'ישראייר גרופ',sg:'תעופה',b:'רמי לוי',r:'בעל שליטה',n:'אותו בעל שליטה של רשת המזון "רמי לוי שיווק השקמה": נאמנות ומבצעים משותפים אפשריים בין קמעונאות לתיירות',s:'כיפה, 01.12.2026'},
+ {a:'איסתא',sg:'סוכנויות',b:'ישראייר',r:'מימון ושריון מושבים',n:'כ-35 מיליון דולר למימון מטוסים רחבי גוף ושריון מלאי מושבים, הסכם עד 2036; מספטמבר 2026 קווים רחוקים משותפים',s:'ביזפורטל, 30.12.2025 · funder, 11.2026'},
+ {a:'ארקיע',sg:'תעופה',b:'משפחת נקש → קבוצת משקיעים',r:'מכירת שליטה',n:'הקונים: עינב אדיב-בר, קידן דהרי וירון אדיב (ישפרו, תנופורט), יריב לרנר (קבוצת נגב) ו-Viola Credit. לפני כן הוצעה ארקיע לישראייר',s:'ynet (11.2026) · Times of Israel'},
+ {a:'איסתא',sg:'סוכנויות',b:'אחישי גל',r:'בעל שליטה 31.3%',n:'התאחדות הסטודנטים 4.9%. לאיסתא גם נדל"ן, לוגיסטיקה ומלונות בפאפוס (קפריסין)',s:'ביזפורטל, בעלי עניין (07.2026) · funder'},
+ {a:'פתאל החזקות',sg:'מלונאות',b:'דוד פתאל',r:'בעל שליטה 50.77%',n:'ועוד 5.24% להדסה פתאל. גייסה מעל 500 מיליון יורו ממוסדיים לרכישת מלונות באירופה ובארה"ב',s:'ביזפורטל (06–07.2026)'},
+ {a:'מלונות דן',sg:'מלונאות',b:'מיקי פדרמן',r:'בעל שליטה',n:'אותו בעל שליטה של אלביט מערכות. המלון בבנגלור הצטרף למותג של הילטון',s:'כלכליסט · ice.co.il'},
+ {a:'ישרוטל',sg:'מלונאות',b:'משפחת לואיס',r:'בעלת שליטה, מוכרת',n:'באוקטובר 2025 הפיצה כ-5.3 מיליון מניות למוסדיים בכ-655 מיליון ₪. ישרוטל מנהלת את מלון פורט עד 2047 אחרי שמכרה את חלקה',s:'ביזפורטל, 09.10.2025 · funder'},
+ {a:'די.אן.איי',sg:'מלונאות',b:'ישראל קנדה',r:'מיזוג פעילות מלונאות',n:'36 מלונות בארץ ובעולם, נפתחה למסחר לפי שווי כ-1.08 מיליארד ₪. ישראל קנדה עצמה עברה להפסד ב-2026',s:'ביזפורטל, 11.11.2025 · מרכז הנדל"ן'},
+ {a:'מוסדיים',sg:'חוצה תחומים',b:'הפניקס, הראל, מגדל, מנורה, כלל',r:'מחזיקים במקביל',n:'אותם גופים מחזיקים בפתאל ובאיסתא בו-זמנית, ולכן יש להם עניין בשני צדי השרשרת: הסוכן והמלון',s:'ביזפורטל, בעלי עניין (2026)'}
+];
+table($('#tb-links'),[{h:'חברה',key:'a'},{h:'תחום',key:'sg'},{h:'גורם קשור',key:'b'},{h:'סוג הקשר',key:'r'},{h:'פירוט ומקור',key:'n',fmt:function(v,r){return r.s?esc(v)+'<br><span class="na" style="font-size:12px">'+esc(r.s)+'</span>':esc(v);}}],LINKS,{a:'סך הכול',sg:'',b:LINKS.length+' קשרים',r:'',n:''},{search:'#lk-search'});
+
+var TL=[['03.2020','קורונה: סגירת הגבולות. נתב"ג יורד ל-4.5 מיליון נוסעים בינלאומיים בשנה'],['2022','פתיחה מלאה של נתב"ג במרץ; 2.7 מיליון תיירים'],['07.10.2023','מלחמת "חרבות ברזל". החברות הזרות עוזבות, המלונות מאכלסים מפונים'],['2024','השפל: 961 אלף תיירים. החברות הישראליות ב-65.7% מהשוק'],['13.06.2025','מבצע "עם כלביא": סגירת המרחב האווירי, יוני עם 55 אלף תיירים'],['10.2025','התאוששות: כ-60 חברות זרות חזרו לנתב"ג'],['28.02.2026','מבצע "שאגת הארי": מרץ עם 9.4 אלף תיירים, 7 אלף נוסעים ביום בנתב"ג'],['09–10.2026','חזרה: 135–150 אלף תיירים בחודש, 55 חברות זרות בתשרי']];
+(function(){var h=$('#tl');TL.forEach(function(x){h.appendChild(el('li',null,'<b>'+esc(x[0])+'</b> · '+esc(x[1])));});MV.rows(h);})();
+
+var GAPS_DONE=['הפרדת החברות הציבוריות לתעופה, סוכנויות נסיעות ומלונאות, עם טבלת תחומים וגרף רבעוני לפי תחום.','מלונות דן נוספה (Q1 2025–Q3 2026, ביזפורטל).','הפרדה בין תיירות פנים, יוצאת ונכנסת, בכסף ובאנשים, כולל גירעון התיירות 2014–2025 וחשבון התיירות 2019.','קשרים עסקיים הורחבו: בעלי שליטה, עסקים מחוץ לענף, ארקיע, מוסדיים משותפים.'];
+var GAPS=['מספרי 2026 של הלמ"ס ארעיים ויתעדכנו.','תיירות פנים מחוץ למלונות: צימרים, לינה כפרית, קמפינג והשכרה לטווח קצר (Airbnb). אין נתון רשמי שנאסף.','פילוח לינות ישראלים לפי אזור ולפי עונה (חגים, קיץ) לא נאסף; התפוסה מוצגת לפי מחוז בלבד.','הכנסות מתיירות נכנסת 2025: אין עדיין לוח 23 של הלמ"ס; 2,100 מיליון דולר לפי OECD.','פדיון המלונות 2019–2021 לא נאסף ממקור אחיד.','נוסעי נתב"ג: 2020 בינלאומי בלבד. נתח שוק לכל חברת תעופה לשנה מלאה לא נאסף.','מחירי טיסות (סעיף המדד), מחירי מלונות (ADR, RevPAR) ומטען אווירי לא נכללו.','סוכנויות פרטיות (אופיר טורס, דיזנהויז), די.אן.איי ומלונות אפריקה: לא נכללו נתונים כספיים.','עלות התיירות הישראלית: פער מחיר מלון בארץ מול חו"ל, מע"מ, ותקציבי משרד התיירות (180 מיליון ₪ מענקי הון ב-2025) לא נותחו לעומק.','כוח אדם לפי מקצוע, עובדים זרים במלונות ותנאי העסקה לא נכללו.'];
+(function(){var h=$('#gaps');h.appendChild(el('li',{style:'list-style:none;color:var(--ok);font-weight:600'},'נסגר בגרסה 2'));GAPS_DONE.forEach(function(g){h.appendChild(el('li',null,'✓ '+esc(g)));});h.appendChild(el('li',{style:'list-style:none;color:var(--warn);font-weight:600;margin-top:6px'},'עדיין פתוח'));GAPS.forEach(function(g){h.appendChild(el('li',null,esc(g)));});})();
+var SRC=['הלמ"ס, תיירות 2024, לוחות 23 ו-75 (2026)','הלמ"ס דרך ביזפורטל: הוצאות ישראלים בחו"ל 2025 (04.08.2026)','OECD, מגמות ומדיניות בתיירות 2026, דרך mako','ynet, Times of Israel, JPost, CAPA: מכירת ארקיע (11.2026)','ice.co.il, ביזפורטל, כלכליסט: בעלי שליטה באל על, דן, ישרוטל (2025–2026)','הלמ"ס, כניסות מבקרים, לוח 1, הודעה 345/2026 (28.10.2026)','הלמ"ס, יציאות ישראלים לחו"ל, לוח 1, הודעה 007/2026 (06.01.2026)','הלמ"ס, לינות במלונות תיירות, לוח 1, הודעה 030/2026 (28.01.2026)','הלמ"ס, לינות ינואר–ספטמבר 2026, הודעה 339/2026 (28.10.2026)','הלמ"ס, פדיון ותעסוקה במלונות 2025, הודעה 096/2026 (26.03.2026)','משרד התיירות, כניסות תיירים, הודעת סיכום 2025 (05.01.2026)','רשות שדות התעופה, סיכומי שנה 2019–2025 דרך IAS ומעריב','רשות התעופה האזרחית, דוח 20 שנה לשמיים פתוחים, דרך ביזפורטל (2026)','רת"א, נתוני ספטמבר 2026, דרך כלכליסט (10.2026)','ביזפורטל, דוחות רבעוניים ובעלי עניין (נבדק 04.12.2026)','ice.co.il, funder, כיפה, וואלה, ynet: הודעות דוחות Q3 2026 (11–12.2026)'];
+(function(){var h=$('#srcs');SRC.forEach(function(g){h.appendChild(el('li',null,esc(g)));});})();
+
+/* ===================== PUBLIC TAB ===================== */
+var per=PER[0],selC=new Sel(CO.length,drawP);
+function val(c,key,qs){var a=qs.map(function(i){return c[key][i];});var known=a.filter(function(v){return v!=null;});return {v:known.length?sum(known):null,partial:known.length<a.length&&known.length>0,none:!known.length};}
+function rowsFor(list){return list.map(function(c){var r=val(c,'rev',per.q),nn=val(c,'net',per.q),pr=per.p?val(c,'rev',per.p):{v:null};
+  return {c:c,n:c.n,seg:c.segn,rev:r.v,net:nn.v,mg:r.v&&nn.v!=null?nn.v/r.v*100:null,g:r.v!=null&&pr.v?(r.v/pr.v-1)*100:null,prev:pr.v,part:r.partial||(per.p&&pr.partial),der:per.q.some(function(i){return c.flag[i];})};});}
+function aggr(R){var tr=sum(R.map(function(x){return x.rev;})),tn=sum(R.map(function(x){return x.net;}));var both=R.filter(function(x){return x.prev!=null&&x.rev!=null;});var tp=sum(both.map(function(x){return x.prev;})),trc=sum(both.map(function(x){return x.rev;}));return {rev:tr,net:tn,mg:tr?tn/tr*100:null,g:tp?(trc/tp-1)*100:null};}
+function segToggle(k){var idx=[];CO.forEach(function(c,i){if(c.seg===k)idx.push(i);});
+ var cur=selC.on===null?[]:selC.on.slice();var allIn=idx.every(function(i){return cur.indexOf(i)>=0;});
+ if(selC.on===null)cur=idx.slice();else if(allIn)cur=cur.filter(function(i){return idx.indexOf(i)<0;});else idx.forEach(function(i){if(cur.indexOf(i)<0)cur.push(i);});
+ selC.on=(!cur.length||cur.length===CO.length)?null:cur;drawP();}
+var coCols=function(tot){return [{h:'חברה',key:'n',fmt:function(v,r){return esc(v)+(r.part?' <span class="na">(חלקי)</span>':'')+(r.der?' <span class="na" title="נגזר או מהודעה לעיתונות">*</span>':'');}},{h:'תחום',key:'seg'},
+  {h:'הכנסות (₪ מיליון)',key:'rev',num:true,fmt:function(v,r){return v==null?'אין נתון':f0(v)+'<small>'+(r.isTot?'100%':pc(v,tot))+' מהסך</small>';}},
+  {h:'רווח נקי (₪ מיליון)',key:'net',num:true,fmt:function(v){return v==null?'אין נתון':'<span style="color:'+(v<0?'var(--bad)':'var(--ink)')+'">'+f0(v)+'</span>';}},
+  {h:'שולי רווח',key:'mg',num:true,fmt:function(v){return v==null?'—':f1(v)+'%';}},
+  {h:'צמיחה מול אשתקד',key:'g',num:true,fmt:function(v){return v==null?'—':(v>0?'+':'')+f1(v)+'%';}}];};
+function drawP(){
+ var sh=$('#segfilt');sh.innerHTML='';SEG.forEach(function(sg){var idx=[];CO.forEach(function(c,i){if(c.seg===sg.k)idx.push(i);});var on=selC.on!==null&&idx.every(function(i){return selC.on.indexOf(i)>=0;});
+  var b=el('button',{cls:'chip','aria-pressed':String(on)},'<i style="background:'+sg.c+'"></i>'+esc(sg.n));b.onclick=function(){segToggle(sg.k);};sh.appendChild(b);});
+ var fh=$('#cofilt');fh.innerHTML='';CO.forEach(function(c,i){var b=el('button',{cls:'chip'+(selC.on!==null&&!selC.has(i)?' off':''),'aria-pressed':String(selC.on!==null&&selC.has(i))},'<i style="background:'+c.c+'"></i>'+esc(c.n));b.onclick=function(){selC.click(i);};fh.appendChild(b);});
+ var all=el('button',{cls:'chip','aria-pressed':String(selC.on===null)},'כל '+CO.length+' החברות');all.onclick=function(){selC.reset();};fh.appendChild(all);
+ var ps=$('#perseg');ps.innerHTML='';PER.forEach(function(p){var b=el('button',{'aria-pressed':String(p===per)},p.l);b.onclick=function(){per=p;drawP();};ps.appendChild(b);});
+ var act=CO.filter(function(c,i){return selC.has(i);}),R=rowsFor(act),A=aggr(R);
+ var big=R.slice().sort(function(a,b){return (b.rev||0)-(a.rev||0);})[0];
+ kpis($('#kpiP'),[
+  {l:'הכנסות החברות הנבחרות · '+per.l,v:'₪'+f0(A.rev)+' מיליון',n:act.length+' חברות · כולל המרות דולר 🟡'},
+  {l:'רווח נקי (כולל מיעוט)',v:'₪'+f0(A.net)+' מיליון',n:'שולי רווח '+(A.mg!=null?f1(A.mg)+'%':'—'),cls:A.net>=0?'ok':'bad'},
+  {l:'צמיחה בהכנסות מול אשתקד',v:A.g!=null?(A.g>0?'+':'')+f1(A.g)+'%':'—',n:per.p?'רק חברות עם נתון בשתי התקופות':'אין תקופת השוואה בדשבורד',cls:'info'},
+  {l:'הגדולה בתקופה',v:big?big.n:'—',n:'לפי הכנסות',cls:'warn'}
+ ]);
+ /* segments */
+ var SR=SEG.map(function(sg){var rr=R.filter(function(x){return x.c.seg===sg.k;});var g=aggr(rr);return {k:sg.k,n:sg.n,c:sg.c,cnt:rr.length,rev:rr.length?g.rev:null,net:rr.length?g.net:null,mg:g.mg,g:g.g};}).filter(function(x){return x.cnt;});
+ var dh=$('#dn-seg');dh._sel={has:function(){return true;},click:function(i){segToggle(SR[i].k);}};donut(dh,SR.filter(function(x){return x.rev!=null;}).map(function(x){return {n:x.n,v:x.rev,c:x.c};}),{fmt:f0,label:'הכנסות לפי תחום'});
+ table($('#tb-seg'),[{h:'תחום',key:'n'},{h:'חברות',key:'cnt',num:true,fmt:f0},{h:'הכנסות (₪ מיליון)',key:'rev',num:true,fmt:function(v){return v==null?'—':f0(v)+'<small>'+pc(v,A.rev)+'</small>';}},{h:'רווח נקי',key:'net',num:true,fmt:function(v){return v==null?'—':'<span style="color:'+(v<0?'var(--bad)':'var(--ink)')+'">'+f0(v)+'</span>';}},{h:'שולי רווח',key:'mg',num:true,fmt:function(v){return v==null?'—':f1(v)+'%';}},{h:'צמיחה',key:'g',num:true,fmt:function(v){return v==null?'—':(v>0?'+':'')+f1(v)+'%';}}],
+  SR,{n:'סך הכול',cnt:act.length,rev:A.rev,net:A.net,mg:A.mg,g:A.g});
+ $('#tb-seg').querySelectorAll('tbody tr').forEach(function(tr){tr.style.cursor='pointer';tr.onclick=function(){segToggle(tr._r.k);};});
+ var segSer=SEG.map(function(sg){return {n:sg.n,c:sg.c,v:Q.map(function(_,qi){var v=null;act.forEach(function(c){if(c.seg===sg.k&&c.rev[qi]!=null)v=(v||0)+c.rev[qi];});return v;})};});
+ var selSQ=drawP._sq||(drawP._sq=new Sel(SEG.length,function(){drawP._redraw();}));
+ function drawSegQ(){legend($('#lg-segq'),segSer,selSQ);lineChart($('#ch-segq'),{labels:Q,series:segSer,sel:selSQ,stacked:true,trend:true,fmt:f0,events:[{i:4,t:'שאגת הארי'}]});yearTable($('#tb-segq'),Q,segSer.filter(function(x,i){return selSQ.has(i);}),{fmt:f0,first:'רבעון'});}
+ drawSegQ();drawP._redraw=drawSegQ;
+ var air=SR.filter(function(x){return x.k==='air';})[0],ho=SR.filter(function(x){return x.k==='hotel';})[0];
+ $('#read-seg').innerHTML='<b>קריאה (פרשנות):</b> '+(air&&ho?'ב-'+esc(per.l)+' התעופה הכניסה '+f0(air.rev)+' מיליון ₪ בשולי רווח של '+(air.mg!=null?f1(air.mg)+'%':'—')+', המלונאות '+f0(ho.rev)+' מיליון ₪ בשולי '+(ho.mg!=null?f1(ho.mg)+'%':'—')+'. ':'')+'התעופה מרוויחה מהיציאה של הישראלים לחו"ל, והמלונות מהחופשה שלהם בארץ. כשהשמיים נסגרים (Q1 2026) שני התחומים נפגעים יחד, ולכן אין כאן גידור טבעי.';
+ /* per segment */
+ SEG.forEach(function(sg){var list=CO.map(function(c,i){return {c:c,i:i};}).filter(function(o){return o.c.seg===sg.k;});
+  var sel=drawP['_s'+sg.k]||(drawP['_s'+sg.k]={has:function(j){return selC.has(list[j].i);},click:function(j){selC.click(list[j].i);},reset:function(){selC.reset();},on:null});
+  sel.on=selC.on===null?null:list.map(function(o,j){return selC.has(o.i)?j:-1;}).filter(function(j){return j>=0;});
+  var serR=list.map(function(o){return {n:o.c.n,c:o.c.c,v:o.c.rev};}),serN=list.map(function(o){return {n:o.c.n,c:o.c.c,v:o.c.net};});
+  legend($('#lg-'+sg.k+'-r'),serR,sel);legend($('#lg-'+sg.k+'-n'),serN,sel);
+  lineChart($('#ch-'+sg.k+'-r'),{labels:Q,series:serR,sel:sel,trend:true,fmt:f0,events:[{i:4,t:'שאגת הארי'}]});
+  lineChart($('#ch-'+sg.k+'-n'),{labels:Q,series:serN,sel:sel,trend:false,fmt:f0,events:[{i:4,t:'שאגת הארי'}]});
+  var rr=rowsFor(list.map(function(o){return o.c;}).filter(function(c){return selC.has(CO.indexOf(c));}));var g=aggr(rr);
+  var host=$('#tb-'+sg.k);if(!rr.length){host.innerHTML='<p class="sub">אין חברה נבחרת בתחום הזה.</p>';return;}
+  table(host,coCols(g.rev),rr,{n:'סך '+sg.n,seg:rr.length+' חברות',rev:g.rev,net:g.net,mg:g.mg,g:g.g,isTot:true},{search:'input[data-tb=tb-'+sg.k+']'});
+  host.appendChild(el('div',{cls:'colh',style:'margin-top:6px'},sg.k==='air'?'הצמיחה מחושבת בשקלים. אצל המדווחות בדולר השקל החזק מקטין אותה: ב-Q3 2026 אל על צמחה בדולר ב-18% וישראייר ב-14%, בשקלים ב-9.5% וב-5.7%. * ישראייר Q3 2026 הומרה מדולר בשער 3.06 (השער המשתמע מנתוני אל על בביזפורטל) 🟡. (חלקי) = ישראייר חסרה Q1 2025 בנתונים שנאספו.':sg.k==='hotel'?'* פתאל וישרוטל Q3 2026 מהודעות הדוחות (לפני עדכון ביזפורטל) 🟡. ירידת ההכנסות של פתאל בשקלים נובעת בעיקר מהתחזקות השקל מול האירו והליש"ט.':'איסתא: ההכנסות כוללות שכירות (22 מיליון ₪ ב-Q3 2026). הרווח כולל שערוכי נדל"ן.'));});
+}
+drawP();onResize(drawP);
+
+var OPS=[
+ {k:'',t:'תעופה · אל על · Q3 2026',p:'הכנסות 1.27 מיליארד דולר (‎+18%), רווח נקי 172.2 מיליון דולר (‎-14%). תפוסת מושבים כ-95%, היצע מושבים ‎+9%. צבר הזמנות 1.1 מיליארד דולר. מועדון הנוסע המתמיד 3.78 מיליון חברים.',s:'IAS, ynet (11.2026)'},
+ {k:'',t:'תעופה · ישראייר · Q3 2026',p:'928 אלף נוסעים (‎+15%), הכנסות 294.8 מיליון דולר (‎+14%), רווח נקי 36.6 מיליון דולר. קו לניו יורק מ-16.09.2026 בשני מטוסי A330. יעד 2027: 3 מיליון נוסעים. נתח שוק 2026 בנתב"ג כ-12%.',s:'ice.co.il, IAS (01.12.2026) · JPost'},
+ {k:'b',t:'תעופה · ארקיע (פרטית)',p:'כ-11% מנוסעי נתב"ג ב-2026. הפסד של כ-30 מיליון דולר בתשעה חודשים לפי דיווחים, וגירעון בהון. משפחת נקש מכרה את השליטה לקבוצת משקיעים בנובמבר 2026. הנתונים לא רשמיים.',s:'JPost, ynet, CAPA (11.2026) 🟡'},
+ {k:'r',t:'סוכנויות · איסתא · Q3 2026',p:'הכנסות 259 מיליון ₪ (‎+14.2%), מהן 22 מיליון משכירות. מועדון FlyAll מעל 200 אלף. דיבידנד 82 מיליון ₪. חלק מהרווח בא משערוך נדל"ן ולא מתיירות.',s:'funder, ice.co.il (11.2026)'},
+ {k:'f',t:'מלונאות · פתאל · Q3 2026',p:'כ-300 מלונות פעילים מתוך 340. 49 המלונות בישראל נפתחו מחדש ממאי; תפוסה בישראל 43% ב-Q1 ו-69% ב-Q3. שיעור האורחים התיירים בישראל עלה מ-7% ל-16%. תחזית 2026: הכנסות 7.8–8.1 מיליארד ₪.',s:'ice.co.il (30.11.2026)'},
+ {k:'f',t:'מלונאות · ישרוטל · Q3 2026',p:'הכנסות 705.7 מיליון ₪ (מול 709.9). הרווח כולל כ-35 מיליון ₪ ממכירת יתרת מלון פורט טאואר. 10 מלונות בייזום, בהם תל אביב, ירושלים, אילת, הכנרת ומכתש רמון.',s:'funder, ביזפורטל (11.2026)'},
+ {k:'f',t:'מלונאות · מלונות דן · Q3 2026',p:'הכנסות 545.6 מיליון ₪ (‎+17% מול 465.2), רווח נקי 53.4 מיליון ₪ אחרי הפסד של 79.3 מיליון ב-Q1. החברה סגרה שני מלונות מאז תחילת המלחמה.',s:'ביזפורטל (02.12.2026) · כלכליסט'}
+];
+(function(){var h=$('#cards-ops');OPS.forEach(function(c){h.appendChild(el('div',{cls:'card '+c.k},'<h5>'+esc(c.t)+'</h5><p>'+esc(c.p)+'</p><span class="s">מקור: '+esc(c.s)+' · נתון מדווח (מהודעת החברה)</span>'));});MV.rows(h);})();
+
+var AUD=[
+ {w:'אל על, Q1 2025–Q3 2026, הכנסות ורווח',t:'נתון מדווח (מומר ל-₪ בביזפורטל)',s:'ביזפורטל reports/1087824, נכון ל-04.12.2026',st:'🟢 הושווה ב-04.12.2026'},
+ {w:'איסתא, Q1 2025–Q3 2026',t:'נתון מדווח',s:'ביזפורטל reports/1081074, 04.12.2026',st:'🟢 הושווה ב-04.12.2026'},
+ {w:'פתאל, Q1 2025–Q2 2026',t:'נתון מדווח',s:'ביזפורטל reports/1143429, 20.11.2026',st:'🟢 הושווה'},
+ {w:'פתאל, Q3 2026',t:'נתון מדווח מהודעה, מעוגל',s:'ice.co.il, 30.11.2026',st:'🟡 לא בביזפורטל עדיין; רווח חשבונאי, לא בהכרח כולל מיעוט'},
+ {w:'ישרוטל, Q1 2025–Q2 2026',t:'נתון מדווח',s:'ביזפורטל reports/1080985, 30.10.2026',st:'🟢 הושווה'},
+ {w:'ישרוטל, Q3 2026',t:'נתון מדווח מהודעה, מעוגל',s:'funder, ביזפורטל חדשות (11.2026)',st:'🟡 רווח "כ-178"'},
+ {w:'ישראייר, Q2 2025–Q2 2026',t:'נתון מדווח (מומר ל-₪ בביזפורטל)',s:'ביזפורטל bonds reports/1204767, 25.08.2026',st:'🟢 הושווה'},
+ {w:'ישראייר, Q3 2026',t:'חישוב: דולר × 3.06',s:'ice.co.il (01.12.2026) + שער משתמע מאל על',st:'🟡 נגזר (DER)'},
+ {w:'ישראייר, Q1 2025',t:'—',s:'לא נאסף',st:'אין נתון; מוצג כחלקי'},
+ {w:'מלונות דן, Q1 2025–Q3 2026',t:'נתון מדווח',s:'ביזפורטל reports/822015, 02.12.2026',st:'🟢 הושווה ב-04.12.2026'},
+ {w:'כותרות ו"קריאה"',t:'פרשנות',s:'—',st:'פרשנות, מסומנת'}
+];
+table($('#tb-audit'),[{h:'מה נבדק',key:'w'},{h:'סוג המידע',key:'t'},{h:'מקור ותאריך',key:'s'},{h:'סטטוס',key:'st'}],AUD,{w:'סך הכול',t:AUD.length+' שורות',s:'8 מאומתים מול המקור · 3 🟡 · 1 חסר',st:''},{cardify:true,sort:false});
+
+/* ===================== TABS + NAV ===================== */
+function setTab(id){var m=id==='m';$('#t-m').setAttribute('aria-selected',String(m));$('#t-p').setAttribute('aria-selected',String(!m));$('#p-m').hidden=!m;$('#p-p').hidden=m;$('#nav-m').hidden=!m;$('#nav-p').hidden=m;
+ if(!m){drawP();}else{RS.forEach(function(f){f();});}topH();window.scrollTo(0,0);}
+$('#t-m').onclick=function(){setTab('m');};$('#t-p').onclick=function(){setTab('p');};
+function topH(){var h=$('#top').offsetHeight;document.documentElement.style.setProperty('--topH',(h+8)+'px');}
+topH();addEventListener('resize',topH);
+document.querySelectorAll('nav.lk a').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var y=t.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});});});
+</script>
+<script>if('serviceWorker' in navigator){let r0=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}</script>
+<script>/* bidi v1: numbers carrying ₪ ~ ≈ ≥ ± + − or a range keep their visual order inside Hebrew text, including content redrawn later */
+(()=>{const RX=/(?:[~≈≥≤±+−]\s?)?₪?\d[\d,.]*%?(?:\s?–\s?[~₪]?\d[\d,.]*%?)?/g,NEED=/[~≈≥≤±+−₪–]/,SKIP='script,style,svg,bdi[data-iso],bdi.n,textarea,input,[dir=ltr]';
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;RX.lastIndex=0;const m=n.data.match(RX);return m&&m.some(x=>NEED.test(x))?1:2}});const L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
+const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+</body>
+</html>
