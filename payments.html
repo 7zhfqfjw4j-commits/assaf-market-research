@@ -245,7 +245,7 @@ html{background:#2a333f}
   </div>
  </div>
  <nav class="lk" id="nav-m" aria-label="ניווט בלשונית השוק">
-  <a href="#s-hub">מרכז הנתונים</a><a href="#s-mix">מגמות</a><a href="#s-cards">כרטיסים וארנקים</a><a href="#s-cash">מזומן ושיקים</a><a href="#s-transfers">העברות בנקאיות</a><a href="#s-clubs">מועדונים ואפליקציות</a><a href="#s-gift">תווים</a><a href="#s-more">שווקים נוספים</a><a href="#s-reg">רגולציה וקשרים</a><a href="#s-src">מקורות</a>
+  <a href="#s-hub">מרכז הנתונים</a><a href="#s-mix">מגמות</a><a href="#s-transfers">העברות בנקאיות</a><a href="#s-checks">שיקים ומזומן</a><a href="#s-cards">כרטיסים</a><a href="#s-clubs">מועדונים</a><a href="#s-p2p">אפליקציות</a><a href="#s-gift">תווים</a><a href="#s-more">שווקים נוספים</a><a href="#s-reg">רגולציה ומקורות</a>
  </nav>
  <nav class="lk" id="nav-p" aria-label="ניווט בלשונית החברות" hidden>
   <a href="#c-seg">שני תחומים</a><a href="#c-cards">חברות הכרטיסים</a><a href="#c-tech">טכנולוגיית תשלומים</a><a href="#c-ops">תפעול</a><a href="#c-audit">ביקורת</a>
@@ -291,8 +291,13 @@ html{background:#2a333f}
 .hubk .kl{font-size:11px;color:var(--mut)}.hubk .kv{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
 .hubf{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}
 .hubgo{align-self:flex-start;margin-top:10px;font-size:13px;font-weight:600;color:var(--onbr);background:var(--br);border:0;border-radius:8px;padding:6px 14px;min-height:32px;cursor:pointer}
+details.more{margin-top:12px;border:1px solid var(--bd);border-radius:8px;background:var(--card3);padding:8px 12px}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--br2);min-height:28px;line-height:28px}
+details.more>summary::marker{color:var(--br)}
+.part .pamt{font-size:12px;color:var(--br2);font-weight:600;white-space:nowrap;order:2}
 .part .tohub{margin-inline-start:auto;order:3;font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:1px 8px}
 .part .tohub:hover{color:var(--br2);border-color:var(--br)}
+@media(max-width:640px){.part{flex-wrap:wrap;row-gap:4px}.part .pamt{white-space:normal}.part::after{display:none}}
 @media(max-width:640px){.hubh,.hubr{grid-template-columns:minmax(96px,120px) minmax(0,1fr) 62px;gap:6px}.hubh .hp,.hubr .hp,.hubh .hcf,.hubr .hcf{display:none}.hubr .hnm{font-size:12px}.hubr.hsub .hnm{padding-inline-start:6px}}
 .clmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .clcol{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:10px;border-top:3px solid var(--c)}
@@ -322,7 +327,7 @@ html{background:#2a333f}
   <div class="hubtip" id="hub-tip" role="tooltip"></div>
  </section>
 
- <div class="part"><b>1</b><span>התמונה הגדולה</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
+ <div class="part"><b>1</b><span>התמונה הגדולה</span><span class="pamt">₪12.8 טריליון ב-2025</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-mix">
   <h3>כמה כסף עובר בכל אמצעי תשלום</h3>
   <p class="sub">מיליארדי ₪ לשנה, 2018–2025. זה"ב = העברות בין לקוחות במערכת התשלומים בזמן אמת של בנק ישראל (בלי פעולות בנק ישראל עצמו). מס"ב = זיכויים (משכורות, ספקים, העברות מהאפליקציה) וחיובים (הוראות קבע). שיקים = מה שנסלק במסלקה. מזומן = משיכות מכספומטים בנקאיים במערכת שב"א.</p>
@@ -370,7 +375,45 @@ html{background:#2a333f}
   </div>
  </section>
 
- <div class="part"><b>2</b><span>כרטיסי חיוב וארנקים</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
+ <div class="part"><b>2</b><span>העברות בנקאיות: מס"ב וזה"ב</span><span class="pamt">₪11.6 טריליון</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
+ <section id="s-transfers">
+  <h3>מס"ב וזה"ב: איפה באמת עובר הכסף</h3>
+  <p class="sub">מס"ב: זיכויים לפי ממשק (ארגון שמעביר משכורות ותשלומים לספקים, או בנק שמעביר בשם לקוח פרטי) וחיובים (הוראות קבע). זה"ב: העברות בין לקוחות, בזמן אמת.</p>
+  <div class="grid2">
+   <div class="box"><h4>מס"ב: ערך הזיכויים והחיובים</h4><div class="u">₪ מיליארד לשנה · שטח מוערם · מספר העסקאות לפי ממשק בטבלה השנייה</div><div class="ctl" id="lg-masav"></div><div class="ch" id="ch-masav"></div><div id="tb-masav"></div><div class="u" style="margin-top:10px">מספר עסקאות לפי ממשק, מיליונים</div><div id="tb-masavn"></div><div class="cap">מקור: בנק ישראל, MASAV שנתי. 🟢 ב-2025 ירד מספר הזיכויים בממשק הבנקים ב-22% בזמן שהערך עלה ב-15%; לא נמצא בפרסום הסבר לשבר.</div></div>
+   <div class="box"><h4>זה"ב: ערך ההעברות בין לקוחות</h4><div class="u">₪ מיליארד לשנה · בטבלה: מספר וסכום ממוצע (חישוב)</div><div class="ch" id="ch-zahav"></div><div id="tb-zahav"></div><div class="cap">מקור: בנק ישראל, ZAHAV שנתי (הודעות 103/202COV). 🟢</div></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h4>תשלומים מיידיים במס"ב</h4><div class="u">התשתית שמאחורי העברה מיידית בין חשבונות, ובקרוב גם בין ביט לפייבוקס</div><div id="tb-fast"></div><div class="cap">מקור: בנק ישראל, סקירת מערך התשלומים (08.2024). 2024–2026 לא פורסם בנתונים שנאספו. 🟢</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> מספר ההעברות בזה"ב גדל פי 6 מ-2015 והסכום הממוצע ירד, כלומר זה"ב כבר אינו רק מערכת של מוסדות. במקביל הוראות הקבע עלו פי 3.1 בערך מאז 2017. מי ששולט במסילות האלה הם הבנקים, דרך מס"ב, שב"א והחשבונות.</p>
+ </section>
+
+ <div class="part"><b>3</b><span>שיקים ומזומן</span><span class="pamt">₪571 מיליארד שיקים · ₪53 מיליארד משיכות</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
+ <section id="s-checks">
+  <h3>שיקים: ירידה של 64% במספר</h3>
+  <p class="sub">שיקים שהוצגו במסלקת השיקים, 2013–2025, ושיקים שחזרו. השיק לא נעלם, הוא עבר לעסקים: הסכום הממוצע עלה.</p>
+  <div class="grid2">
+   <div class="box"><h4>ערך השיקים, ומספרם בטבלה</h4><div class="u">₪ מיליארד לשנה · בטבלה: מספר וסכום ממוצע</div><div class="ch" id="ch-chq"></div><div id="tb-chq"></div><div class="cap">מקור: בנק ישראל, CHEQUES שנתי. 2012 חלקית ולא מוצגת. 🟢 הסכום הממוצע: חישוב.</div></div>
+   <div class="box"><h4>שיקים שחזרו</h4><div class="u">% מהמספר ומהערך</div><div class="ctl" id="lg-ret"></div><div class="ch" id="ch-ret"></div><div id="tb-ret"></div><div class="cap">מקור: בנק ישראל, CHEQUES שנתי. השיעור: חישוב. חלק גדול מההחזרות טכני ולא בגלל חוסר כיסוי. 🟢</div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> שיק ממוצע ב-2025: כ-₪13,700, פי 1.9 מ-2013. הוא מחזיק את שכר הדירה, הקבלנים והאשראי לספקים. מספטמבר 2026 אפשר להפקיד שיק דחוי באפליקציה עד ₪100 אלף, ובנק ישראל מעריך שהשיקים הם עדיין כ-5% מהיקף התשלומים.</p>
+ </section>
+
+ <section id="s-cash">
+  <h3>מזומן במחזור: שיא של כל הזמנים</h3>
+  <p class="sub">מיליוני ₪ בסוף כל שנה לפי ערך השטר, 2010 עד נובמבר 2026. השטר של 200 ₪ הוא כשלושה רבעים מהמזומן: מזומן שנשמר, לא מזומן שמשלמים בו.</p>
+  <div class="box"><div class="ctl" id="lg-cic"></div><div class="ch" id="ch-cic"></div><div id="tb-cic"></div><div class="cap">מקור: בנק ישראל, BKN (שטרות ומטבעות במחזור), סוף דצמבר בכל שנה, 2026: סוף נובמבר. נמשך 04.12.2026. 🟢 2026 חלקית ואינה נכנסת לקו המגמה.</div></div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box"><h4>משיכות מכספומטים בנקאיים</h4><div class="u">מיליוני ₪ ומיליוני משיכות לשנה</div><div class="ctl" id="lg-atm"></div><div class="ch" id="ch-atm"></div><div id="tb-atm"></div><div class="cap">מקור: בנק ישראל, ATM שנתי (שב"א). כ-9,150 מכשירים בישראל, מהם כ-2,600 של הבנקים (בנק ישראל, 10.2026). 🟢</div></div>
+   <div class="box"><h4>מזומן במחזור כאחוז מהתוצר</h4><div class="u">ישראל מול העולם, 2025</div><div id="tb-cicgdp"></div><div class="cap">מקור: בנק ישראל, סקירת ההתפתחויות בשימוש במזומן (10.2026). 🟢</div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box"><h4>חלק המזומן בהוצאות היומיות לפי קבוצת אוכלוסייה</h4><div class="u">% מערך ההוצאות היומיות</div><div id="tb-cashgrp"></div><div class="cap">מקור: בנק ישראל דרך ביזפורטל (10.2026), סקר יומן תשלומים. 🟡</div></div>
+   <div class="box"><h4>חלק המזומן לפי גודל קנייה</h4><div class="u">% מהעסקאות</div><div id="tb-cashsize"></div><div class="cap">מקור: בנק ישראל דרך ביזפורטל (10.2026). קבוצות ₪50–200 ומעל ₪500 לא פורסמו בכלי. 🟡</div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> שימוש במזומן ומלאי מזומן הם שני דברים שונים. השימוש השבועי ירד מ-80% ל-48%, ובאותן שנים המזומן במחזור עלה מ-₪87 מיליארד ל-₪140 מיליארד. בכל זעזוע (קורונה, אוקטובר 2023, יוני 2025) הציבור משך מזומן ושמר אותו. 70% אומרים שהם רוצים מזומן כגיבוי לתקלה.</p>
+ </section>
+
+ <div class="part"><b>4</b><span>כרטיסים, ארנקים ומועדונים</span><span class="pamt">₪556 מיליארד</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-cards">
   <h3>כרטיסי חיוב: בחנות מול אונליין</h3>
   <p class="sub">מיליארדי ₪ לשנה, 2018–2025. מאז 2019 רוב הכסף בכרטיסים עובר בלי נוכחות כרטיס.</p>
@@ -430,51 +473,6 @@ html{background:#2a333f}
   </div>
  </section>
 
- <div class="part"><b>3</b><span>מזומן ושיקים</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
- <section id="s-cash">
-  <h3>מזומן במחזור: שיא של כל הזמנים</h3>
-  <p class="sub">מיליוני ₪ בסוף כל שנה לפי ערך השטר, 2010 עד נובמבר 2026. השטר של 200 ₪ הוא כשלושה רבעים מהמזומן: מזומן שנשמר, לא מזומן שמשלמים בו.</p>
-  <div class="box"><div class="ctl" id="lg-cic"></div><div class="ch" id="ch-cic"></div><div id="tb-cic"></div><div class="cap">מקור: בנק ישראל, BKN (שטרות ומטבעות במחזור), סוף דצמבר בכל שנה, 2026: סוף נובמבר. נמשך 04.12.2026. 🟢 2026 חלקית ואינה נכנסת לקו המגמה.</div></div>
-  <div class="grid2" style="margin-top:14px">
-   <div class="box"><h4>משיכות מכספומטים בנקאיים</h4><div class="u">מיליוני ₪ ומיליוני משיכות לשנה</div><div class="ctl" id="lg-atm"></div><div class="ch" id="ch-atm"></div><div id="tb-atm"></div><div class="cap">מקור: בנק ישראל, ATM שנתי (שב"א). כ-9,150 מכשירים בישראל, מהם כ-2,600 של הבנקים (בנק ישראל, 10.2026). 🟢</div></div>
-   <div class="box"><h4>מזומן במחזור כאחוז מהתוצר</h4><div class="u">ישראל מול העולם, 2025</div><div id="tb-cicgdp"></div><div class="cap">מקור: בנק ישראל, סקירת ההתפתחויות בשימוש במזומן (10.2026). 🟢</div></div>
-  </div>
-  <div class="grid2" style="margin-top:14px">
-   <div class="box"><h4>חלק המזומן בהוצאות היומיות לפי קבוצת אוכלוסייה</h4><div class="u">% מערך ההוצאות היומיות</div><div id="tb-cashgrp"></div><div class="cap">מקור: בנק ישראל דרך ביזפורטל (10.2026), סקר יומן תשלומים. 🟡</div></div>
-   <div class="box"><h4>חלק המזומן לפי גודל קנייה</h4><div class="u">% מהעסקאות</div><div id="tb-cashsize"></div><div class="cap">מקור: בנק ישראל דרך ביזפורטל (10.2026). קבוצות ₪50–200 ומעל ₪500 לא פורסמו בכלי. 🟡</div></div>
-  </div>
-  <p class="read"><b>קריאה (פרשנות):</b> שימוש במזומן ומלאי מזומן הם שני דברים שונים. השימוש השבועי ירד מ-80% ל-48%, ובאותן שנים המזומן במחזור עלה מ-₪87 מיליארד ל-₪140 מיליארד. בכל זעזוע (קורונה, אוקטובר 2023, יוני 2025) הציבור משך מזומן ושמר אותו. 70% אומרים שהם רוצים מזומן כגיבוי לתקלה.</p>
- </section>
-
- <section id="s-checks">
-  <h3>שיקים: ירידה של 64% במספר</h3>
-  <p class="sub">שיקים שהוצגו במסלקת השיקים, 2013–2025, ושיקים שחזרו. השיק לא נעלם, הוא עבר לעסקים: הסכום הממוצע עלה.</p>
-  <div class="grid2">
-   <div class="box"><h4>מספר שיקים וסכום ממוצע</h4><div class="u">מיליוני שיקים לשנה</div><div class="ctl" id="lg-chq"></div><div class="ch" id="ch-chq"></div><div id="tb-chq"></div><div class="cap">מקור: בנק ישראל, CHEQUES שנתי. 2012 חלקית ולא מוצגת. 🟢 הסכום הממוצע: חישוב.</div></div>
-   <div class="box"><h4>שיקים שחזרו</h4><div class="u">% מהמספר ומהערך</div><div class="ctl" id="lg-ret"></div><div class="ch" id="ch-ret"></div><div id="tb-ret"></div><div class="cap">מקור: בנק ישראל, CHEQUES שנתי. השיעור: חישוב. חלק גדול מההחזרות טכני ולא בגלל חוסר כיסוי. 🟢</div></div>
-  </div>
-  <p class="read"><b>קריאה (פרשנות):</b> שיק ממוצע ב-2025: כ-₪13,700, פי 1.9 מ-2013. הוא מחזיק את שכר הדירה, הקבלנים והאשראי לספקים. מספטמבר 2026 אפשר להפקיד שיק דחוי באפליקציה עד ₪100 אלף, ובנק ישראל מעריך שהשיקים הם עדיין כ-5% מהיקף התשלומים.</p>
- </section>
-
- <div class="part"><b>4</b><span>העברות בנקאיות</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
- <section id="s-transfers">
-  <h3>מס"ב וזה"ב: איפה באמת עובר הכסף</h3>
-  <p class="sub">מס"ב: זיכויים לפי ממשק (ארגון שמעביר משכורות ותשלומים לספקים, או בנק שמעביר בשם לקוח פרטי) וחיובים (הוראות קבע). זה"ב: העברות בין לקוחות, בזמן אמת.</p>
-  <div class="grid2">
-   <div class="box"><h4>מס"ב: זיכויים וחיובים</h4><div class="u">מיליוני עסקאות לשנה</div><div class="ctl" id="lg-masav"></div><div class="ch" id="ch-masav"></div><div id="tb-masav"></div><div class="cap">מקור: בנק ישראל, MASAV שנתי. 🟢 ב-2025 ירד מספר הזיכויים בממשק הבנקים ב-22% בזמן שהערך עלה ב-15%; לא נמצא בפרסום הסבר לשבר.</div></div>
-   <div class="box"><h4>זה"ב: העברות בין לקוחות</h4><div class="u">אלפי העברות לשנה · מיליון ₪ להעברה (חישוב)</div><div class="ctl" id="lg-zahav"></div><div class="ch" id="ch-zahav"></div><div id="tb-zahav"></div><div class="cap">מקור: בנק ישראל, ZAHAV שנתי (הודעות 103/202COV). 🟢</div></div>
-  </div>
-  <div class="box" style="margin-top:14px"><h4>תשלומים מיידיים במס"ב</h4><div class="u">התשתית שמאחורי העברה מיידית בין חשבונות, ובקרוב גם בין ביט לפייבוקס</div><div id="tb-fast"></div><div class="cap">מקור: בנק ישראל, סקירת מערך התשלומים (08.2024). 2024–2026 לא פורסם בנתונים שנאספו. 🟢</div></div>
-  <p class="read"><b>קריאה (פרשנות):</b> מספר ההעברות בזה"ב גדל פי 6 מ-2015 והסכום הממוצע ירד, כלומר זה"ב כבר אינו רק מערכת של מוסדות. במקביל הוראות הקבע עלו פי 3.1 בערך מאז 2017. מי ששולט במסילות האלה הם הבנקים, דרך מס"ב, שב"א והחשבונות.</p>
- </section>
-
- <section id="s-reg">
-  <h3>הרגולציה שקובעת את המחיר</h3>
-  <p class="sub">הכללים שמשפיעים על מי מרוויח בכל עסקה. כל שורה עם מקור.</p>
-  <div id="tb-reg"></div>
- </section>
-
- <div class="part"><b>5</b><span>מועדונים, אפליקציות ותווים</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-clubs">
   <h3>מועדוני לקוחות: מי מנהל, מי מנפיק, מי משלם</h3>
   <p class="sub">כל מועדון גדול בישראל הוא שני גופים: <b>הגורם המנהל</b> (ארגון עובדים, ארגון של כוחות הביטחון, רשת קמעונאית או חברת תעופה) שמביא את החברים ומנהל את ההטבות, ו<b>חברת הכרטיסים</b> שמנפיקה, נותנת אשראי ומשלמת למועדון על הזכות. המפה מסודרת לפי המנפיקה. לחיצה על משפחת קהל מסננת.</p>
@@ -483,13 +481,19 @@ html{background:#2a333f}
   <div class="clmap" id="clmap"></div>
   <div class="cap" style="font-size:12px;color:var(--mut);margin:6px 0 14px">כל כרטיס: שם המועדון, הגורם המנהל ומנהלו כשפורסם, הקהל, והגודל עם סוג המספר (כרטיסים או חברים). מספר בלי תאריך עדכני מסומן 🟠.</div>
   <div class="grid2">
-   <div class="box bl"><div class="hd"><h4>גודל המועדונים שפרסמו מספר כרטיסים</h4></div><div class="u">אלפי כרטיסי אשראי · כל מספר ממקור ומתאריך אחר</div><div id="bl-clubs"></div><div class="cap">רק מספרי כרטיסים, לא חברים: אל על מונה 3.5 מיליון חברים במועדון אבל מעל 500 אלף כרטיסים. לייף סטייל: נתון מ-2018 (🟠). חבר והוט לא פרסמו מספר נפרד.</div></div>
+   <div class="box"><h4>10 המועדונים הגדולים</h4><div class="u">לפי הגודל שפורסם · היחידה משתנה בין מועדונים (חברים, כרטיסים או בתי אב) ומצוינת בכל שורה</div><div id="tb-top10"></div><div class="cap">חבר והוט לא פרסמו מספר עדכני משלהם. אשמורת והוט יחד: מעל חצי מיליון חברים פעילים (וואלה). מספר ישן מסומן 🟠. ההיקף הכספי של מועדון (הוצאה בכרטיסים) לא מפורסם לאף מועדון; שופרסל מסרה תיק אשראי של כ-₪2 מיליארד.</div></div>
    <div class="box"><h4>ישראכרט: כמה מהכרטיסים במועדונים</h4><div class="u">מיליוני כרטיסים פעילים · סוף 2025</div><div class="dn mvd" id="dn-clubs"></div><div class="cap">המועדונים העיקריים: חבר, HOT, אשמורת, לייף סטייל, FLY CARD ורמי לוי, כ-31% מכ-4.75 מיליון כרטיסים (ישראכרט דרך מעריב, 28.08.2026). 🟡</div></div>
   </div>
-  <div class="ctl" style="margin-top:14px"><input class="srch" id="cl-search" type="search" placeholder="חיפוש מועדון או גורם מנהל" aria-label="חיפוש במועדונים"></div>
-  <div id="tb-clubs"></div>
+  <details class="more" id="dt-clubs"><summary>פרטים מלאים: 15 המועדונים במפה, עם גורם מנהל ומקור</summary>
+  <div class="ctl" style="margin-top:10px"><input class="srch" id="cl-search" type="search" placeholder="חיפוש מועדון או גורם מנהל" aria-label="חיפוש במועדונים"></div>
+  <div id="tb-clubs"></div></details>
+  <details class="more" id="dt-allclubs"><summary>כל מועדוני כרטיסי האשראי: <span id="allclubs-n"></span> מועדונים בשלוש החברות</summary>
+  <div class="ctl" style="margin-top:10px"><input class="srch" id="ac-search" type="search" placeholder="חיפוש מועדון, מנפיקה או קהל" aria-label="חיפוש בכל המועדונים"></div>
+  <div id="tb-allclubs"></div><div class="cap" style="font-size:12px;color:var(--mut)">מקור: השוואת המועדונים של TheMarker מול דפי ישראכרט, מקס וכאל (נבדק 04.11.2026), ועוד מועדונים מכתבות. כרטיסי בנק (לאומי, הפועלים וכו') לא נכללו. 🟡</div></details>
   <p class="read"><b>קריאה (פרשנות):</b> ישראכרט מחזיקה את רוב המועדונים של ארגוני העובדים ואנשי הביטחון (חבר, אשמורת, HOT) וגם את לייף סטייל ואל על. מקס מחזיקה את ההסתדרות ואת המילואים, וכאל את שופרסל. המועדון מביא נאמנות, וחברת הכרטיסים מממנת את ההנחה מדמי כרטיס, ריבית ועמלות המרה. כשחוזה מועדון מסתיים, מאות אלפי כרטיסים עוברים בבת אחת, ולכן החידושים (אשמורת והוט ל-10 שנים, אל על ל-10 שנים) הם האירועים הגדולים בענף.</p>
  </section>
+
+ <div class="part"><b>5</b><span>אפליקציות העברה</span><span class="pamt">ביט: כ-₪29 מיליארד</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-p2p">
   <h3>ביט ופייבוקס: הארנק של הבנקים</h3>
   <p class="sub">שתי אפליקציות להעברת כסף בין אנשים, ועכשיו גם לבתי עסק קטנים. ביט של בנק הפועלים, פייבוקס של בנק דיסקונט. הכסף עובר בפועל במסילות של הבנקים ומס"ב, ולכן הוא לא נספר כאמצעי תשלום נפרד בנתוני בנק ישראל.</p>
@@ -500,6 +504,8 @@ html{background:#2a333f}
   </div>
   <p class="read"><b>קריאה (פרשנות):</b> כ-40% מההעברות הן תשלום לעסק, והעמלה של ביט (0.8% מעל ₪25 אלף בשנה, מ-01.05.2026) מכוונת בדיוק לשם: היא פוגעת בכ-7% מהמשתמשים, העסקים הקטנים שהשתמשו באפליקציה במקום במסוף. שתי האפליקציות לא רווחיות תפעולית. הן ערוץ גיוס לקוחות לבנק, ולכן ביט מציעה פיקדונות ופייבוקס ריבית על היתרה.</p>
  </section>
+
+ <div class="part"><b>6</b><span>תווי קנייה ומתנה</span><span class="pamt">כ-₪3 מיליארד</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-gift">
   <h3>תווי קנייה וכרטיסי מתנה: אשראי ללא ריבית</h3>
   <p class="sub">מי שמנפיק תו מקבל את הכסף היום ומשלם לבית העסק כשהתו ממומש, לפעמים שנים אחר כך. ההכנסה היא העמלה מבתי העסק, הריבית על הכסף שבינתיים, והתווים שלא ממומשים לעולם.</p>
@@ -507,9 +513,15 @@ html{background:#2a333f}
    <div class="box"><h4>שוק התווים בישראל</h4><div class="u">₪ מיליארד בשנה · אומדן</div><div class="dn mvd" id="dn-gift"></div><div class="cap">כ-₪3 מיליארד בשנה, מתוכם BuyMe לפחות ₪1 מיליארד (גלובס, 24.07.2024). 🟡 סוויש מעריכה את שוק המתנות ב-₪4.5 מיליארד ב-2025 (הערכה של החברה עצמה 🟠).</div></div>
    <div class="box"><h4>מה נקבע בתקנות</h4><div class="u">ועדת הכלכלה, 08.07.2025</div><div id="tb-giftreg"></div></div>
   </div>
+  <div class="box" style="margin-top:14px"><h4>10 מנפיקי התווים המובילים</h4><div class="u">סדר: קודם מי שפרסם היקף כספי, אחר כך לפי פריסה ובעלות על רשת גדולה (שיפוט שלי 🟠)</div><div id="tb-gtop"></div></div>
+  <details class="more" id="dt-allgift"><summary>כל מנפיקי התווים והגיפט קארד: <span id="allgift-n"></span> מותגים</summary>
+  <div class="ctl" style="margin-top:10px"><input class="srch" id="ag-search" type="search" placeholder="חיפוש מותג או מפעיל" aria-label="חיפוש במנפיקי התווים"></div>
+  <div id="tb-allgift"></div><div class="cap" style="font-size:12px;color:var(--mut)">מקור: מדריך easy לכרטיסי תשלום ותווי קנייה, לשכת המסחר (תווי שי לחגים), אתרי המנפיקים וכתבות 2026. 🟡</div></details>
   <div id="tb-gift" style="margin-top:14px"></div>
   <p class="read"><b>קריאה (פרשנות):</b> כ-5% מהתווים לא ממומשים (אומדן של הענף). על שוק של ₪3 מיליארד זה כ-₪150 מיליון בשנה שנשארים אצל המנפיק (חישוב 🟠). זו הסיבה שהפניקס שילמה כ-₪545 מיליון על 64.85% מ-BuyMe, ושישראכרט הרוויחה מהאחזקה העקיפה. התווים הם המוצר היחיד בשוק התשלומים שבו הצרכן מלווה למנפיק, לא להפך.</p>
  </section>
+
+ <div class="part"><b>7</b><span>שווקים נוספים ורשתות סגורות</span><span class="pamt">הסעדה ₪4.5–6 מיליארד · BNPL ₪1 מיליארד+</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-more">
   <h3>שווקי תשלומים שלא נכנסים לסטטיסטיקה של הבנקים</h3>
   <p class="sub">שווקים שעוברים דרך כרטיסים או מס"ב ולכן "נבלעים" בנתונים, או שרצים מחוץ להם. לכל שורה: מה נמצא, מה הגודל ומה לא פורסם.</p>
@@ -521,22 +533,31 @@ html{background:#2a333f}
   <div id="tb-more"></div>
  </section>
 
- <div class="part"><b>6</b><span>מה לא רואים בממוצע</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
+ <div class="part"><b>8</b><span>רגולציה, קשרים ומקורות</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
+ <section id="s-reg">
+  <h3>הרגולציה שקובעת את המחיר</h3>
+  <p class="sub">הכללים שמשפיעים על מי מרוויח בכל עסקה. כל שורה עם מקור.</p>
+  <div id="tb-reg"></div>
+ </section>
+
  <section id="s-hidden">
   <h3>הזוויות הנסתרות</h3>
   <p class="sub">כל כרטיס: נתון, מקור ותאריך. אלה הדברים שמשנים את הקריאה של כל מספר אחר בדשבורד.</p>
   <div class="cards" id="cards-hidden"></div>
  </section>
+
  <section id="s-links">
   <h3>קשרים עסקיים בענף</h3>
   <p class="sub">בעלי שליטה, תשתיות משותפות והסכמים. רק מה שנמצא במקור פומבי, עם תאריך.</p>
   <div class="ctl"><input class="srch" id="lk-search" type="search" placeholder="חיפוש חברה או גורם" aria-label="חיפוש בקשרים"></div>
   <div id="tb-links"></div>
  </section>
+
  <section id="s-time">
   <h3>ציר הזמן</h3>
   <ul class="tl" id="tl"></ul>
  </section>
+
  <section id="s-src">
   <h3>מקורות, פערים וביקורת</h3>
   <div class="grid2">
@@ -544,6 +565,7 @@ html{background:#2a333f}
    <div><h4>מקורות</h4><ol class="src" id="srcs"></ol></div>
   </div>
  </section>
+
 </div>
 
 <!-- ========== PUBLIC COMPANIES TAB ========== -->
@@ -995,8 +1017,8 @@ table($('#tb-cashsize'),[{h:'סכום הקנייה',key:'n'},{h:'חלק המזו
 
 /* checks */
 var selChq=new Sel(2,drawChq),selRet=new Sel(2,drawChq);
-function drawChq(){var s1=[{n:'שיקים (מיליון)',c:C.coral,v:CHQ.n.map(function(v){return Math.round(v/1e5)/10;})},{n:'סכום ממוצע (₪ אלפים)',c:C.blue,v:CHQ.v.map(function(v,i){return Math.round(v/CHQ.n[i]*1e4)/10;})}];
- legend($('#lg-chq'),s1,selChq);lineChart($('#ch-chq'),{labels:CHQY,series:s1,sel:selChq,trend:true,fmt:f1,events:[{i:7,t:'קורונה'}],noTot:true});
+function drawChq(){var s1=[{n:'ערך השיקים (₪ מיליארד)',c:C.coral,v:CHQ.v.map(function(v){return Math.round(v/100)/10;})}];
+lineChart($('#ch-chq'),{labels:CHQY,series:s1,trend:true,fmt:f0,events:[{i:7,t:'קורונה'}]});
  table($('#tb-chq'),[{h:'שנה',key:'y'},{h:'שיקים (מיליון)',key:'n',num:true,fmt:f1},{h:'ערך (₪ מיליארד)',key:'v',num:true,fmt:f0},{h:'₪ לשיק',key:'a',num:true,fmt:f0}],CHQY.map(function(y,i){return {y:y,n:CHQ.n[i]/1e6,v:CHQ.v[i]/1000,a:CHQ.v[i]/CHQ.n[i]*1e6};}),{y:'סך / ממוצע משוקלל',n:sum(CHQ.n)/1e6,v:sum(CHQ.v)/1000,a:sum(CHQ.v)/sum(CHQ.n)*1e6},{cardify:true});
  var s2=[{n:'% מהמספר',c:C.coral,v:CHQ.rn.map(function(v,i){return Math.round(v/CHQ.n[i]*1000)/10;})},{n:'% מהערך',c:C.sand,v:CHQ.rv.map(function(v,i){return Math.round(v/CHQ.v[i]*1000)/10;})}];
  legend($('#lg-ret'),s2,selRet);lineChart($('#ch-ret'),{labels:CHQY,series:s2,sel:selRet,trend:true,fmt:f1,noTot:true});
@@ -1005,12 +1027,13 @@ function drawChq(){var s1=[{n:'שיקים (מיליון)',c:C.coral,v:CHQ.n.map(
 drawChq();onResize(drawChq);
 
 /* transfers */
-var selMas=new Sel(3,drawTr),selZah=new Sel(2,drawTr);
-function drawTr(){var s1=[{n:'זיכויים: ממשק ארגונים',c:C.teal,v:MAS.org.map(function(v){return Math.round(v/1e6);})},{n:'זיכויים: ממשק בנקים',c:C.blue,v:MAS.bank.map(function(v){return Math.round(v/1e6);})},{n:'חיובים (הוראות קבע)',c:C.green,v:MAS.dd.map(function(v){return Math.round(v/1e6);})}];
- legend($('#lg-masav'),s1,selMas);lineChart($('#ch-masav'),{labels:MASY,series:s1,sel:selMas,stacked:true,trend:true,fmt:f0,events:[{i:3,t:'קורונה'}]});
- yearTable($('#tb-masav'),MASY,s1.filter(function(x,i){return selMas.has(i);}),{fmt:f0});
- var s2=[{n:'העברות (אלפים)',c:C.blue,v:ZAH.n.map(function(v){return Math.round(v/1000);})},{n:'₪ מיליון להעברה (×100)',c:C.sand,v:ZAH.v.map(function(v,i){return Math.round(v/ZAH.n[i]*100);})}];
- legend($('#lg-zahav'),s2,selZah);lineChart($('#ch-zahav'),{labels:ZAHY,series:s2,sel:selZah,trend:true,fmt:f0,noTot:true});
+var selMas=new Sel(2,drawTr),selZah=new Sel(2,drawTr);
+function drawTr(){var s1=[{n:'זיכויים (משכורות, ספקים, קצבאות)',c:C.teal,v:bn(B.mcrV)},{n:'חיובים (הוראות קבע)',c:C.green,v:bn(B.mddV)}];
+ legend($('#lg-masav'),s1,selMas);lineChart($('#ch-masav'),{labels:YR,series:s1,sel:selMas,stacked:true,trend:true,fmt:f0,events:[{i:2,t:'קורונה'}]});
+ yearTable($('#tb-masav'),YR,s1.filter(function(x,i){return selMas.has(i);}),{fmt:f0});
+ var sc=[{n:'זיכויים: ממשק ארגונים',v:MAS.org.map(function(v){return Math.round(v/1e6);})},{n:'זיכויים: ממשק בנקים',v:MAS.bank.map(function(v){return Math.round(v/1e6);})},{n:'חיובים',v:MAS.dd.map(function(v){return Math.round(v/1e6);})}];yearTable($('#tb-masavn'),MASY,sc,{fmt:f0});
+ var s2=[{n:'ערך ההעברות (₪ מיליארד)',c:C.blue,v:ZAH.v.map(function(v){return Math.round(v/1000);})}];
+lineChart($('#ch-zahav'),{labels:ZAHY,series:s2,trend:true,fmt:f0});
  table($('#tb-zahav'),[{h:'שנה',key:'y'},{h:'העברות (אלפים)',key:'n',num:true,fmt:f0},{h:'ערך (₪ מיליארד)',key:'v',num:true,fmt:f0},{h:'₪ מיליון להעברה',key:'a',num:true,fmt:f2}],ZAHY.map(function(y,i){return {y:y,n:ZAH.n[i]/1000,v:ZAH.v[i]/1000,a:ZAH.v[i]/ZAH.n[i]};}),{y:'סך / ממוצע משוקלל',n:sum(ZAH.n)/1000,v:sum(ZAH.v)/1000,a:sum(ZAH.v)/sum(ZAH.n)},{cardify:true});}
 drawTr();onResize(drawTr);
 table($('#tb-fast'),[{h:'שנה',key:'y'},{h:'ערך (₪ מיליארד)',key:'v',num:true,fmt:f1},{h:'עסקאות (מיליון)',key:'n',num:true,fmt:f1},{h:'₪ לעסקה',key:'a',num:true,fmt:f0}],[{y:'2020',v:0.149,n:1.0,a:149},{y:'2022',v:13.2,n:5.1,a:13200/5.1},{y:'2023',v:25.5,n:6.7,a:25500/6.7}],{y:'סך 3 השנים / ממוצע משוקלל',v:38.849,n:12.8,a:38849/12.8},{sort:false});
@@ -1157,7 +1180,23 @@ function drawClubs(){legend($('#cl-aud'),AUD,selAud);var h='';
  $('#clmap').innerHTML=h;MV.rows($('#clmap'));}
 drawClubs();
 donut($('#dn-clubs'),[{n:'מועדונים עיקריים',v:1.5,c:C.blue},{n:'כרטיסים אחרים',v:3.25,c:C.steel}],{fmt:f2,label:'כרטיסי ישראכרט פעילים'});
-barList($('#bl-clubs'),CLUBS.filter(function(c){return c.sz;}).map(function(c){return {n:c.a+' ('+ISS.filter(function(i){return i.k===c.i;})[0].n+')',v:c.sz,c:ISS.filter(function(i){return i.k===c.i;})[0].c};}),{fmt:f0,lh:'מועדון',vh:'אלפי כרטיסים'});
+var TOP10=[
+ {r:1,a:'FLY CARD',o:'אל על',i:'isr',v:3500,u:'אלף חברים במועדון; מעל 500 אלף כרטיסים',cf:'🟡',s:'ביזפורטל, ice 2026'},
+ {r:2,a:'קלאב 365 (Cal365 VIP)',o:'המשביר לצרכן',i:'cal',v:600,u:'אלף בתי אב',cf:'🟠',s:'ישראל היום, נתון ישן'},
+ {r:3,a:'לייף סטייל',o:'סופר-פארם',i:'isr',v:550,u:'אלף כרטיסים',cf:'🟠',s:'כלכליסט 2018'},
+ {r:4,a:'שופרסל',o:'שופרסל פיננסים',i:'cal',v:500,u:'אלף כרטיסים פעילים',cf:'🟡',s:'ביזפורטל'},
+ {r:5,a:'הייטקזון',o:'הייטקזון (כ-1,700 חברות)',i:'cal',v:370,u:'אלף חברים',cf:'🟡',s:'מעריב'},
+ {r:6,a:'ביחד בשבילך',o:'ההסתדרות',i:'max',v:300,u:'אלף כרטיסים; יותר מ-350 אלף חברים',cf:'🟡',s:'ice 2026 · וואלה'},
+ {r:7,a:'אשמורת',o:'הסתדרות המורים',i:'isr',v:230,u:'אלף כרטיסים ומעלה',cf:'🟡',s:'funder'},
+ {r:8,a:'בהצדעה',o:'מועדון בהצדעה',i:'max',v:200,u:'אלף זכאים',cf:'🟡',s:'גלובס דרך mako, 06.2026'},
+ {r:9,a:'FlyAll',o:'איסתא',i:'cal',v:130,u:'אלף כרטיסים',cf:'🟡',s:'ice 08.2026'},
+ {r:10,a:'SKYMAX',o:'מקס',i:'max',v:100,u:'אלף כרטיסים ומעלה',cf:'🟡',s:'ביזפורטל 08.2026'}];
+function issN(k){var x=ISS.filter(function(y){return y.k===k;})[0];return x?x.n:k;}
+function issDot(k){var x=ISS.filter(function(y){return y.k===k;})[0];return x?'<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+x.c+';margin-inline-end:5px"></i>':'';}
+table($('#tb-top10'),[{h:'#',key:'r',num:true},{h:'מועדון וגורם מנהל',key:'a',fmt:function(v,r){return r.r?'<b>'+esc(v)+'</b><br><span class="na" style="font-size:12px">'+esc(r.o)+'</span>':esc(v);}},{h:'מנפיקה',key:'i',fmt:function(v,r){return r.r?issDot(v)+esc(issN(v)):esc(v);}},{h:'גודל',key:'v',num:true,fmt:function(v,r){return r.r?f0(v)+'<small>'+esc(r.u)+' '+r.cf+'</small>':esc(String(v));}}],TOP10,{r:'',a:'10 הגדולים',i:'ישראכרט 3 · כאל 4 · מקס 3',v:'יחידות שונות: אין סכום'},{sort:false});
+var ALLC=[['חבר','isr','משרתי קבע, גמלאי צה"ל, כוחות הביטחון · מועדון חבר צרכנות בע"מ'],['אשמורת','isr','הסתדרות המורים'],['HOT','isr','הנדסאים, טכנאים, מהנדסים, אקדמאים, עובדים סוציאליים'],['לייף סטייל','isr','סופר-פארם'],['FLY CARD','isr','אל על (גם גרסאות כאל ואמקס עד סוף 2026)'],['SuperFly','isr','המועדון של רמי לוי, עם ישראייר'],['יותר','isr','חיילי חובה'],['יחד','isr','פתוח'],['P100','isr','שוטרים, סוהרים, משמר אזרחי'],['טוב','isr','עובדי מדינה'],['Extra Members','isr','לשכת עורכי הדין'],['Hi-Benefit','isr','רואי חשבון וחשבי שכר'],['Double You (W)','isr','פתוח'],['TOP לאזרח הוותיק','isr','בני 65 ומעלה'],['ביחד בשבילך','max','ההסתדרות'],['בהצדעה','max','משרתי מילואים, גמלאי צה"ל'],['קרנות','max','עמיתי קרנות השוטרים'],['תמורה','max','ארגון המורים'],['1824','max','חברי מועדון 1824'],['Clal Pay','max','כלל ביטוח, פתוח'],['VICTORY','max','רשת ויקטורי'],['SKYMAX','max','מקס, פתוח'],['DREAM CARD VIP','max','פתוח'],['+WINCARD','max','פתוח'],['MAX Back Total','max','פתוח, החזר כספי'],['Max Executive','max','עובדי ארגונים בהסכם'],['MAX Business','max','עסקים'],['TAU','max','סטודנטים, בוגרים וסגל אוניברסיטת תל אביב'],['MyMAX','max','לקוחות מקס מחוץ לבנק'],['שופרסל','cal','שופרסל פיננסים'],['Cal365 VIP','cal','קלאב 365 של המשביר לצרכן'],['hitech zone','cal','הייטקזון: עובדי חברות בהסכם'],['H&O','cal','רשת H&O'],['PowerCard','cal','מועדון PowerCard, רשתות שותפות'],['FlyAll','cal','איסתא'],['Miles & More','cal','לופטהנזה'],['טיסות סודיות','cal','פתוח'],['CashCal','cal','פתוח, החזר כספי'],['CashCal Pro','cal','פתוח, החזר כספי'],['CashCal Pro Students','cal','סטודנטים'],['My Cal','cal','לקוחות כאל מחוץ לבנק'],['פאג"י פלוס','cal','לקוחות בנק פאג"י'],['Bitcard','cal','מועדון דיגיטלי'],['פייטר','cal','מענק המדינה ללוחמים, עד סוף 2026'],['Diners Extra','cal','דיינרס (זיכיון בלעדי של כאל)']].map(function(x){return {a:x[0],i:x[1],q:x[2]};});
+$('#allclubs-n').textContent=ALLC.length;
+table($('#tb-allclubs'),[{h:'מועדון',key:'a'},{h:'מנפיקה',key:'i',fmt:function(v){return issN(v)?issDot(v)+esc(issN(v)):esc(v);}},{h:'קהל או גורם מנהל',key:'q'}],ALLC,{a:'סך הכול',i:'ישראכרט '+ALLC.filter(function(x){return x.i==='isr';}).length+' · מקס '+ALLC.filter(function(x){return x.i==='max';}).length+' · כאל '+ALLC.filter(function(x){return x.i==='cal';}).length,q:ALLC.length+' מועדונים'},{search:'#ac-search',cardify:true});
 table($('#tb-clubs'),[{h:'מועדון',key:'a'},{h:'גורם מנהל',key:'o',fmt:function(v,r){return esc(v)+(r.m?'<br><span class="na" style="font-size:12px">'+esc(r.m)+'</span>':'');}},{h:'מנפיקה וקהל',key:'i',fmt:function(v,r){var x=ISS.filter(function(y){return y.k===v;})[0];return x?esc(x.n)+'<br><span class="na" style="font-size:12px">'+esc(r.q)+'</span>':esc(v);}},{h:'גודל, פירוט ומקור',key:'n',fmt:function(v,r){return (r.sz?'<b>'+f0(r.sz)+(r.szp||'')+'</b> '+esc(r.szt)+'<br>':'<span class="na">'+esc(r.szt)+'</span><br>')+esc(v)+'<br><span class="na" style="font-size:12px">'+esc(r.s)+'</span>';}}],CLUBS,{a:'סך הכול',o:CLUBS.length+' מועדונים וקבוצות',i:'ישראכרט 7 · מקס 5 · כאל 3',n:'',sz:null,szt:'7 פרסמו מספר כרטיסים',s:'',q:''},{search:'#cl-search',cardify:true});
 
 var P2P=[
@@ -1182,6 +1221,21 @@ var GIFT=[
  {a:'Wolt, סוויש (נופשונית)',w:'כרטיסי מתנה דיגיטליים; סוויש מבית נופשונית מספקת שוברים למבצעי בנקים',n:'סוויש: שוק מתנות של ₪4.5 מיליארד ב-2025, הערכה של החברה',s:'סוויש (2025) 🟠'},
  {a:'חבר',w:'מערך כרטיסים נטענים דרך ישראכרט',n:'סגל רשות ניירות ערך: הסליקה של חבר דורשת רישיון (10.09.2026)',s:'שיבולת (09.2026) 🟢'}
 ];
+var GTOP=[
+ {r:1,a:'BUYME',o:'הפניקס 65% (בשווי כ-₪1 מיליארד)',t:'רב-רשתי, דיגיטלי',z:'לפחות ₪1 מיליארד בשנה (2024); כ-2 מיליון מתנות לעובדים ב-2024',cf:'🟡'},
+ {r:2,a:'תו הזהב',o:'שופרסל',t:'רב-רשתי, מוביל מזון',z:'לא פורסם',cf:'—'},
+ {r:3,a:'תו פלוס',o:'קרפור ישראל',t:'רב-רשתי, מזון ואופנה',z:'לא פורסם',cf:'—'},
+ {r:4,a:'התו המלא / תו רמי לוי',o:'רמי לוי',t:'רב-רשתי, מזון',z:'לא פורסם',cf:'—'},
+ {r:5,a:'Swish',o:'נופשונית',t:'רב-רשתי (Plus, Unique, Dine&Wine)',z:'החברה מעריכה את שוק המתנות ב-₪4.5 מיליארד (2025)',cf:'🟠'},
+ {r:6,a:'MAX Gift Card / סופר גיפט קארד',o:'מקס',t:'רב-רשתי, יותר מ-100 מותגים',z:'לא פורסם',cf:'—'},
+ {r:7,a:'Gift Card ישראכרט',o:'ישראכרט',t:'רב-רשתי',z:'לא פורסם',cf:'—'},
+ {r:8,a:'חבר (חבר של קבע, חבר טעמים, חבר שלי)',o:'מועדון חבר, נטענים דרך ישראכרט',t:'מועדון סגור',z:'לא פורסם; בכתבה ישנה (ynet, בלי תאריך עדכני) המועדון הציג "כוח צרכני של ₪2 מיליארד בשנה"',cf:'🔴'},
+ {r:9,a:'ארנק ביחד בשבילך',o:'ההסתדרות ומקס',t:'מועדון סגור, טעינה בהנחה של 25%',z:'לא פורסם',cf:'—'},
+ {r:10,a:'בהצדעה',o:'מועדון בהצדעה',t:'מועדון סגור',z:'6% מנתח השוק ב-Q1 2026, מ-10% ב-2025 (שופ אנליטיקס)',cf:'🟡'}];
+table($('#tb-gtop'),[{h:'#',key:'r',num:true},{h:'מותג ומפעיל',key:'a',fmt:function(v,r){return r.r?'<b>'+esc(v)+'</b><br><span class="na" style="font-size:12px">'+esc(r.o)+'</span>':esc(v);}},{h:'סוג',key:'t'},{h:'היקף כספי',key:'z',fmt:function(v,r){return esc(v)+(r.cf&&r.cf!=='—'?' '+r.cf:'');}}],GTOP,{r:'',a:'10 המובילים',t:'',z:'רק BUYME פרסמה היקף כספי'},{sort:false,cardify:true});
+var ALLG=[['BUYME','הפניקס'],['תו הזהב','שופרסל'],['תו הזהב NOW','שופרסל'],['תו פלוס','קרפור ישראל'],['התו המלא / תו רמי לוי','רמי לוי'],['ויקטורי 100','ויקטורי'],['Swish, Swish Plus, Swish Unique, Dine&Wine','נופשונית'],['MAX Gift Card','מקס'],['MAX סופר גיפט קארד','מקס'],['Dream Card Gift Card','מקס'],['Gift Card ישראכרט','ישראכרט'],['חבר של קבע','מועדון חבר'],['חבר טעמים','מועדון חבר'],['חבר שלי','מועדון חבר'],['ארנק ביחד בשבילך','ההסתדרות'],['בהצדעה','מועדון בהצדעה'],['שובר הייטקזון','הייטקזון'],['תמורה פלוס','ארגון המורים, מקס'],['קרנות הטבות (נטען)','קרנות השוטרים'],['ארנק אקסטרה ממברס','לשכת עורכי הדין, ישראכרט'],['Xtra Giftcard','לא נבדק'],['Power Gift','PowerCard'],['Win Card','לא נבדק'],['Love Card','לא נבדק'],['Happy Gift','לא נבדק'],['Azrieli Time','קבוצת עזריאלי'],['רעיונית','לא נבדק'],['תו פיס מקומי','מפעל הפיס'],['freefit','לא נבדק'],['מפתח 14-18','לא נבדק'],['Wolt Gift Card','Wolt'],['גיפט של פייבוקס','דיסקונט'],['KashCash','קשקאש'],['Splando','סיבוס פלאקסי'],['אפליקציית yellow','פז'],['Just for You','לא נבדק']].map(function(x){return {a:x[0],o:x[1]};});
+$('#allgift-n').textContent=ALLG.length;
+table($('#tb-allgift'),[{h:'מותג',key:'a'},{h:'מפעיל או בעלים',key:'o'}],ALLG,{a:'סך הכול',o:ALLG.length+' מותגים'},{search:'#ag-search',cardify:true});
 table($('#tb-gift'),[{h:'מנפיק',key:'a'},{h:'בעלות ותפקיד',key:'w'},{h:'נתונים ומקור',key:'n',fmt:function(v,r){return esc(v)+(r.s?'<br><span class="na" style="font-size:12px">'+esc(r.s)+'</span>':'');}}],GIFT,{a:'סך הכול',w:GIFT.length+' גורמים',n:'שוק של כ-₪3 מיליארד בשנה 🟡'},{cardify:true});
 
 donut($('#dn-meal'),[{n:'סיבוס (Pluxee)',v:60,c:C.teal},{n:'תן ביס (Just Eat Takeaway)',v:40,c:C.coral}],{fmt:f0,label:'% מתקציבי ההסעדה'});
