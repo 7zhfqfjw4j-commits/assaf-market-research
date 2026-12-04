@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaf Market Research · שוק התשלומים</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tv{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:7px max(3vw,10px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:16px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--br2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font-size:13px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:5px 12px;min-height:32px;cursor:pointer}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+nav.lk{display:flex;flex-wrap:wrap;gap:3px;max-width:1500px;margin:5px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;min-height:26px;display:inline-flex;align-items:center}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+main{max-width:1500px;margin:0 auto;padding:16px max(3vw,10px) 48px}
+.panel[hidden]{display:none}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2)}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:92ch;margin:0;font-size:14.5px}
+.conf{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.info{border-top-color:var(--info)}.kpi.warn{border-top-color:var(--warn)}
+.kl{font-size:12px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:12px;color:var(--mut)}
+.part{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;scroll-margin-top:var(--topH,90px)}
+section h3{font-size:18px;font-weight:600;color:var(--br2);margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:104ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:12px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:12px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.read{background:var(--br-wash);border:1px solid var(--br);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);margin:10px 0 0}
+.read b{color:var(--br2)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.ctl .lab{font-size:12px;color:var(--mut)}
+.chip{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:3px 10px;min-height:28px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chip[aria-pressed=true]{border-color:var(--br);color:var(--ink);background:var(--br-tint)}
+.chip.off{opacity:.45}
+.seg{display:inline-flex;border:1px solid var(--bd-control);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--ink2);font-size:12px;padding:3px 10px;min-height:28px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--onbr);font-weight:600}
+/* line chart */
+.ch{position:relative;direction:ltr;height:270px;margin:4px 0 0}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch .yl,.ch .xl,.ch .ev{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap;pointer-events:none}
+.ch .yl{transform:translateY(-50%);text-align:right}
+.ch .xl{transform:translateX(-50%);top:calc(100% - 18px)}
+.ch .ev{font-size:11px;color:var(--warn);transform:translateX(-50%);background:var(--card3);padding:0 3px;border-radius:3px}
+.ch .hit{position:absolute;inset:0;cursor:crosshair}
+.tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tip b{color:var(--br2)}
+.tip .tr{display:flex;justify-content:space-between;gap:12px}
+.tip .tr i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
+.tip .tt{border-top:1px solid var(--bd);margin-top:4px;padding-top:4px;font-weight:600}
+/* bar list */
+.bl .hd{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em 3.9em;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.row .pc{font-size:12px;color:var(--mut);text-align:left}
+.trk{height:13px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;transform-origin:right center}
+.bv{text-align:left;font-weight:600}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.colh{font-size:12px;color:var(--mut);margin:0}
+/* dumbbell */
+.db{position:relative;height:13px;background:var(--track);border-radius:4px}
+.db .dt{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(50%,-50%);border:2px solid var(--card3)}
+.db .ln{position:absolute;top:50%;height:2px;background:var(--bd-control);transform:translateY(-50%)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:12px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:6px 7px;border-bottom:1px solid var(--bd)}
+th.sort{cursor:pointer;user-select:none}
+th.sort::after{content:" ⇅";color:var(--mut);font-weight:400}
+th.sort[data-dir=asc]::after{content:" ↑";color:var(--br2)}
+th.sort[data-dir=desc]::after{content:" ↓";color:var(--br2)}
+td{padding:6px 7px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+td.num small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+tr[hidden]{display:none}
+.srch{background:var(--card3);border:1px solid var(--bd-control);border-radius:6px;color:var(--ink);padding:4px 8px;font-size:12.5px;min-height:28px;width:min(100%,220px)}
+.gap td{color:var(--mut)}
+/* donut, stack, treemap */
+.dn{display:grid;grid-template-columns:minmax(0,190px) minmax(0,440px);gap:14px;align-items:center}
+.dn svg{width:100%;height:auto;max-width:190px}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 10px;font-size:12.5px;align-items:center}
+.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lg .v,.lg .p{text-align:left}
+.lg .p{color:var(--mut);font-size:12px}
+.lg .t{border-top:2px solid var(--br);padding-top:4px;font-weight:700}
+.lg button{all:unset;cursor:pointer}
+.stk{display:flex;gap:12px;align-items:flex-end;height:210px;direction:ltr;padding-top:6px}
+.stk .col{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%;min-width:30px}
+.stk .bar{flex:1;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
+.stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d242d;transform-origin:bottom}
+.stk .yr{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.tm{position:relative;height:300px;direction:ltr}
+.tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#1d242d;font-size:12px;line-height:1.25;cursor:default}
+.tm .c b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm .c>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .c span{font-size:11px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px}
+.card.f{background:rgba(143,200,151,.08);border-color:rgba(143,200,151,.45)}.card.r{background:rgba(224,176,96,.08);border-color:rgba(224,176,96,.45)}.card.b{background:rgba(234,158,142,.08);border-color:rgba(234,158,142,.45)}
+.card h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.card p{margin:0;font-size:12.5px;color:var(--ink2)}
+.card .s{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 11px;position:relative;font-size:13px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.gapsbox{background:var(--card3);border:1px dashed var(--warn);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.gapsbox li{margin:0 0 5px}
+.perbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+@media (max-width:640px){
+ .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em 3.4em;font-size:12px}
+ .dn{grid-template-columns:1fr}.dn svg{margin:0 auto}
+ .ch{height:230px}
+ .tm{height:340px}
+ nav.lk a{font-size:12px;padding:1px 6px;min-height:24px}
+ .tab{padding:4px 9px;font-size:12.5px}
+ table.cardify thead{display:none}
+ table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}
+ table.cardify td{border:0;padding:3px 6px}
+ table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}
+ table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+ table.cardify td.num{text-align:right}
+}
+.mapwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:14px}
+.mapcol{display:flex;flex-direction:column;align-items:center}
+.mapfig{position:relative;height:min(600px,74vh);aspect-ratio:170.5/400;max-width:100%}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mlbls{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.2;text-align:center;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.ml b{display:block;font-size:13px;font-weight:600;font-feature-settings:"tnum" 1,"lnum" 1}
+.ml b.na{color:var(--mut);font-weight:500;font-size:12px}
+.dist{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:fill .25s}
+.dist:hover,.dist:focus-visible{stroke:var(--br2);stroke-width:1.3}
+.dist.sel{stroke:var(--br2);stroke-width:1.8}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:10px}
+.mlegend .ramp{display:inline-flex;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.mlegend .ramp span{width:22px;height:10px}
+.rcard{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px;margin-bottom:12px}
+.rcard h4{margin:0 0 6px;font-size:16px;color:var(--br2);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rcard .bk{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:2px 10px;min-height:28px;cursor:pointer}
+.mvm .dist{fill-opacity:0}.mvm .ml{opacity:0}
+.mvm.in .dist{fill-opacity:1;transition:fill-opacity .8s cubic-bezier(.22,.61,.36,1)}.mvm.in .ml{opacity:1;transition:opacity .5s .4s}
+html.mvoff .mvm .dist{fill-opacity:1}html.mvoff .mvm .ml{opacity:1}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(520px,68vh)}}
+/* motion */
+.mvw .plot{clip-path:inset(0 100% 0 0)}
+.mvw.in .plot{clip-path:inset(0 0 0 0);transition:clip-path 1700ms cubic-bezier(.33,0,.15,1)}
+.mvb .fl{transform:scaleX(0)}
+.mvb.in .fl{transform:scaleX(1);transition:transform 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvb .bv,.mvb .pc{opacity:0}.mvb.in .bv,.mvb.in .pc{opacity:1;transition:opacity 300ms;transition-delay:calc(var(--i,0)*90ms + 850ms)}
+.mvs .sg{transform:scaleY(0)}
+.mvs.in .sg{transform:scaleY(1);transition:transform 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*110ms)}
+.mvs .sg span{opacity:0}.mvs.in .sg span{opacity:1;transition:opacity 250ms;transition-delay:calc(var(--i,0)*110ms + 830ms)}
+.mvd .arc{stroke-dashoffset:100}
+.mvd.in .arc{stroke-dashoffset:0;transition:stroke-dashoffset 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*120ms)}
+.mvt .c{opacity:0;transform:scale(.9)}
+.mvt.in .c{opacity:1;transform:none;transition:opacity 520ms,transform 520ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*70ms)}
+.mvp .dt{right:0 !important;opacity:0}.mvp .ln{width:0 !important}
+.mvp.in .dt{transition:right 1000ms cubic-bezier(.22,.61,.36,1),opacity 300ms;opacity:1;transition-delay:calc(var(--i,0)*90ms)}
+.mvp.in .dt{right:var(--x) !important}.mvp.in .ln{width:var(--w) !important;transition:width 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvr{opacity:0;transform:translateY(14px)}
+.mvr.in{opacity:1;transform:none;transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)}
+html.mvoff .mvw .plot{clip-path:none}html.mvoff .mvb .fl{transform:none}html.mvoff .mvb .bv,html.mvoff .mvb .pc,html.mvoff .mvs .sg span{opacity:1}
+html.mvoff .mvs .sg{transform:none}html.mvoff .mvd .arc{stroke-dashoffset:0}html.mvoff .mvt .c{opacity:1;transform:none}
+html.mvoff .mvp .dt{right:var(--x) !important;opacity:1}html.mvoff .mvp .ln{width:var(--w) !important}html.mvoff .mvr{opacity:1;transform:none}
+html.mvoff *{transition:none !important}
+@media print{.top{position:static}}
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-brand{font-weight:700}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+</style><style>
+.sector .sx-bk i{background:#9dbde4}.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{color:var(--ink);border-bottom-color:#f07167;background:rgba(240,113,103,.12)}
+.box.wide{grid-column:1/-1}
+.tm{position:absolute}
+#t-prof small.p2,#t-crate small.p2,#t-csm small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+html{background:#2a333f}
+@media(max-width:600px){.ytab table.sortable{font-size:10.5px}.ytab table.sortable td,.ytab table.sortable th{padding:3px 2px}.ytab td.num{letter-spacing:-.03em}}
+</style>
+<style>
+.sector .sx-tc i{background:#b4e07a}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#b4e07a;background:rgba(180,224,122,.12)}
+.sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+</style>
+<style>.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}</style>
+<style>.sector .sx-pm-x i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}
+#tm-cat{position:relative;height:420px}
+@media(min-width:521px) and (max-width:900px){#tb-mix table.cardify thead,#tb-geo table.cardify thead{display:none}#tb-mix table.cardify tr,#tb-geo table.cardify tr{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}#tb-mix table.cardify td,#tb-geo table.cardify td{border:0;padding:3px 6px}#tb-mix table.cardify td:first-child,#tb-geo table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}#tb-mix table.cardify td[data-l]::before,#tb-geo table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}#tb-mix table.cardify td.num,#tb-geo table.cardify td.num{text-align:right}}
+</style>
+</head>
+<body>
+
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>שוק האופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>שוק המזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>שוק המסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>שוק הנדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>שוק הרכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>שוק הבנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html" aria-current="page"><i aria-hidden="true"></i>שוק התשלומים</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<header class="top" id="top">
+ <div class="tr1">
+  <div class="brand"><h1>שוק התשלומים בישראל</h1><span class="made">Assaf Market Research</span></div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-m" aria-selected="true" aria-controls="p-m">שוק</button>
+   <button class="tab" role="tab" id="t-p" aria-selected="false" aria-controls="p-p">חברות ציבוריות</button>
+  </div>
+ </div>
+ <nav class="lk" id="nav-m" aria-label="ניווט בלשונית השוק">
+  <a href="#s-mix">כל האמצעים</a><a href="#s-ytd">2026</a><a href="#s-month">חודשי</a><a href="#s-cards">כרטיסים</a><a href="#s-cat">ענפים</a><a href="#s-geo">מחוזות</a><a href="#s-wallet">ארנקים</a><a href="#s-cash">מזומן</a><a href="#s-checks">שיקים</a><a href="#s-transfers">העברות</a><a href="#s-reg">רגולציה</a><a href="#s-hidden">זוויות נסתרות</a><a href="#s-links">קשרים</a><a href="#s-src">מקורות</a>
+ </nav>
+ <nav class="lk" id="nav-p" aria-label="ניווט בלשונית החברות" hidden>
+  <a href="#c-seg">שני תחומים</a><a href="#c-cards">חברות הכרטיסים</a><a href="#c-tech">טכנולוגיית תשלומים</a><a href="#c-ops">תפעול</a><a href="#c-audit">ביקורת</a>
+ </nav>
+</header>
+<main>
+<!-- ========== MARKET TAB ========== -->
+<div class="panel" id="p-m" role="tabpanel" aria-labelledby="t-m">
+ <div class="lead">
+  <h2>הישראלים משלמים בטלפון, מעבירים כסף בלחיצה, ובכל זאת מחזיקים יותר מזומן מאי פעם</h2>
+  <p>כל אמצעי התשלום במשק בתמונה אחת: העברות בזה"ב ובמס"ב, הוראות קבע, כרטיסי חיוב, ארנקים דיגיטליים, שיקים ומזומן. הנתונים נמשכו ישירות מה-API הפתוח של בנק ישראל (סדרות מערכות התשלומים, השטרות והמטבעות ועסקאות הכרטיסים לפי ענף ונפה), ומדוחות החברות. ב-2025 עברו במשק כ-₪12.8 טריליון באמצעי התשלום המרכזיים. הכרטיסים הם 79% מהעסקאות אבל רק 4% מהכסף.</p>
+  <div class="eyebrow" style="margin-top:8px">שוק · נתונים עד נובמבר 2026</div>
+  <div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div>
+ </div>
+ <div class="band" id="kpiM"></div>
+
+ <div class="part"><b>1</b><span>התמונה הגדולה</span></div>
+ <section id="s-mix">
+  <h3>כמה כסף עובר בכל אמצעי תשלום</h3>
+  <p class="sub">מיליארדי ₪ לשנה, 2018–2025. זה"ב = העברות בין לקוחות במערכת התשלומים בזמן אמת של בנק ישראל (בלי פעולות בנק ישראל עצמו). מס"ב = זיכויים (משכורות, ספקים, העברות מהאפליקציה) וחיובים (הוראות קבע). שיקים = מה שנסלק במסלקה. מזומן = משיכות מכספומטים בנקאיים במערכת שב"א.</p>
+  <div class="box">
+   <div class="ctl" id="lg-mix"></div>
+   <div class="ch" id="ch-mix"></div>
+   <div id="tb-mix"></div>
+   <div class="cap">מקור: בנק ישראל, API של סדרות סטטיסטיות (edge.boi.gov.il): ZAHAV, MASAV, CHEQUES, CARDS, ATM, נמשך 04.12.2026. 🟢 הסכום בכל שנה הוא חישוב. כרטיסים ו-ATM מתחילים ב-2018 בסדרה.</div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box"><h4>חלוקת הכסף, 2025</h4><div class="u">% מסך הערך · מיליארדי ₪</div><div class="dn mvd" id="dn-mixv"></div><div class="cap">חישוב על נתוני בנק ישראל. 🟢</div></div>
+   <div class="box bl"><div class="hd"><h4>חלוקת העסקאות, 2025</h4></div><div class="u">מיליוני עסקאות</div><div id="bl-mixc"></div><div class="cap">זה"ב: 3.0 מיליון העברות בלבד, 0.1% מהעסקאות ו-38% מהכסף. 🟢</div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> שני שווקים שונים חיים תחת אותה מילה. העסקים והממשלה מעבירים טריליונים בזה"ב ובמס"ב, והציבור קונה בכרטיסים. ממוצע העברה בזה"ב ב-2025: כ-₪1.6 מיליון. ממוצע עסקה בכרטיס: כ-₪216. השיקים ירדו ב-2025 לכ-4.5% מהערך, והמגמה שלהם שלילית מאז 2015.</p>
+ </section>
+
+ <section id="s-ytd">
+  <h3>2026 עד נובמבר מול אותה תקופה ב-2025</h3>
+  <p class="sub">ינואר–נובמבר, מיליוני ₪ ומספר עסקאות. כל השורות מאותו מקור, באותה הגדרה כמו בגרף הקודם.</p>
+  <div id="tb-ytd"></div>
+  <div class="cap" style="font-size:12px;color:var(--mut);margin-top:6px">מקור: בנק ישראל, סדרות חודשיות, נמשך 04.12.2026. השינוי הוא חישוב. 🟢</div>
+  <p class="read"><b>קריאה (פרשנות):</b> ההעברות בזה"ב צמחו ב-16% והוראות הקבע ב-16%, הרבה מעבר לאינפלציה. השיקים ירדו ב-10% במספר, משיכות המזומן ב-12%. שנה עם מבצע "שאגת הארי" במרץ–אפריל, ועדיין כל אמצעי התשלום הדיגיטליים צמחו.</p>
+ </section>
+
+ <section id="s-month">
+  <h3>חודש אחרי חודש, ינואר 2024 עד נובמבר 2026</h3>
+  <p class="sub">כרטיסי חיוב לפי סוג העסקה: בנוכחות כרטיס (בחנות, כולל ארנק דיגיטלי) ובלי נוכחות כרטיס (אונליין, טלפון, הוראות קבע בכרטיס). מתג חודשי, רבעוני או חצי שנתי.</p>
+  <div class="grid2">
+   <div class="box">
+    <h4>הוצאות בכרטיסי חיוב</h4><div class="u">מיליוני ₪ · שטח מוערם</div>
+    <div class="ctl"><span class="lab">תצוגה</span><span class="seg" id="seg-month"><button aria-pressed="true" data-v="m">חודשי</button><button aria-pressed="false" data-v="q">רבעוני</button><button aria-pressed="false" data-v="h">חצי שנתי</button></span></div>
+    <div class="ctl" id="lg-month"></div>
+    <div class="ch" id="ch-month"></div>
+    <div id="tb-month"></div>
+    <div class="cap">מקור: בנק ישראל, CARDS חודשי (שב"א), נמשך 04.12.2026. רבעון רביעי 2026 חלקי (אוקטובר–נובמבר). 🟢</div>
+   </div>
+   <div class="box">
+    <h4>מזומן ושיקים</h4><div class="u">מיליוני ₪ לחודש · משיכות מכספומטים בנקאיים מול שיקים שנסלקו</div>
+    <div class="ctl"><span class="lab">תצוגה</span><span class="seg" id="seg-month2"><button aria-pressed="true" data-v="m">חודשי</button><button aria-pressed="false" data-v="q">רבעוני</button><button aria-pressed="false" data-v="h">חצי שנתי</button></span></div>
+    <div class="ctl" id="lg-month2"></div>
+    <div class="ch" id="ch-month2"></div>
+    <div id="tb-month2"></div>
+    <div class="cap">מקור: בנק ישראל, ATM ו-CHEQUES חודשי, נמשך 04.12.2026. 🟢</div>
+   </div>
+  </div>
+ </section>
+
+ <div class="part"><b>2</b><span>כרטיסי חיוב וארנקים</span></div>
+ <section id="s-cards">
+  <h3>כרטיסי חיוב: בחנות מול אונליין</h3>
+  <p class="sub">מיליארדי ₪ לשנה, 2018–2025. מאז 2019 רוב הכסף בכרטיסים עובר בלי נוכחות כרטיס.</p>
+  <div class="grid2">
+   <div class="box"><h4>ערך העסקאות</h4><div class="u">מיליארדי ₪ · שטח מוערם</div><div class="ctl" id="lg-cards"></div><div class="ch" id="ch-cards"></div><div id="tb-cards"></div><div class="cap">מקור: בנק ישראל, CARDS שנתי (שב"א). 🟢 שב"א מפרסמת לעיתונות ₪566.7 מיליארד ל-2025, בהגדרה רחבה יותר. כאן נשמרת הסדרה של בנק ישראל.</div></div>
+   <div class="box"><h4>מספר העסקאות וסכום ממוצע</h4><div class="u">מיליוני עסקאות · ₪ לעסקה (חישוב)</div><div class="ctl" id="lg-cardsn"></div><div class="ch" id="ch-cardsn"></div><div id="tb-cardsn"></div><div class="cap">מקור: בנק ישראל, CARDS שנתי. הסכום הממוצע הוא חישוב (ערך חלקי מספר). 🟢</div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> עסקה ממוצעת בחנות ירדה מ-₪154 ב-2018 ל-₪137 ב-2025, כי משלמים בכרטיס גם על קפה ולחמנייה. עסקה ממוצעת בלי נוכחות כרטיס עלתה ל-₪377. האונליין גדל פי 2.1 מאז 2018, החנות פי 1.4.</p>
+ </section>
+
+ <section id="s-cat">
+  <h3>על מה משלמים בכרטיס: 16 ענפים</h3>
+  <p class="sub">מיליוני ₪, סכום שנתי של הסדרות היומיות של בנק ישראל לפי ענף. בחירת תקופה. הענף נקבע לפי סיווג בית העסק אצל הסולק.</p>
+  <div class="ctl"><span class="lab">תקופה</span><span class="seg" id="seg-cat"></span></div>
+  <div class="grid2">
+   <div class="box bl"><div class="hd"><h4>הוצאה לפי ענף</h4></div><div class="u">מיליוני ₪</div><div id="bl-cat"></div></div>
+   <div class="box"><h4>מפת הענפים</h4><div class="u">שטח = הוצאה</div><div class="tm mvt" id="tm-cat"></div></div>
+  </div>
+  <div class="box" style="margin-top:14px">
+   <h4>צמיחה לפי ענף</h4><div class="u">מיליוני ₪ · 2019 מול 2025 · ינואר–נובמבר 2026 מול 2025</div>
+   <div class="ctl"><input class="srch" id="cat-search" type="search" placeholder="חיפוש ענף" aria-label="חיפוש ענף"></div>
+   <div id="tb-cat"></div>
+   <div class="cap">מקור: בנק ישראל, CARDS יומי לפי ענף (ממוצע נע של 14 ימים), סכום הימים בשנה (חישוב), נמשך 04.12.2026. 🟡 סכום ממוצע נע קרוב לסכום בפועל אבל אינו זהה לו. "שירותים אחרים": שבר בסדרה מ-2024, לא להשוות.</div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> שלושה ענפים צמחו מהר מכולם מאז 2019: שירותי ממשלה ועירייה (פי 1.9, ארנונה, אגרות ודוחות בכרטיס), מזון (פי 1.7) ומוצרי תעשייה אחרים. התעופה והתיירות קרסו ב-2020 וחזרו רק ב-2025 מעל רמת 2019.</p>
+ </section>
+
+ <section id="s-geo">
+  <h3>הוצאות בכרטיסים לפי מחוז</h3>
+  <p class="sub">מפת מחוזות הלמ"ס, מ-16 נפות בסדרת בנק ישראל. לחיצה על מחוז, במפה או ברשימה, פותחת כרטיס מחוז עם הנפות והענפים. <b>חשוב:</b> המחוז הוא המיקום של בית העסק, לא של הקונה. רכישה באתר של חברה מתל אביב נרשמת בתל אביב גם אם הקונה גר בבאר שבע.</p>
+  <div class="ctl" id="map-met"></div>
+  <div class="mapwrap"><div class="mapcol"><div class="mapfig mvm" id="tm-fig"><svg id="tm-svg" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="מפת מחוזות"></svg><div class="mlbls" id="tm-lbl"></div></div></div><div><div class="mlegend" id="tm-legend"></div><div id="tm-side"></div></div></div>
+  <div class="box">
+   <h4>מחוזות: הוצאה, צמיחה ומבנה</h4><div class="u">מיליוני ₪ · ממוין מהגדול לקטן</div>
+   <div id="tb-geo"></div>
+   <div class="cap">מקור: בנק ישראל, CARDS יומי לפי נפה וענף-על (מזון, תעשייה, אחר, שירותים), סכום הימים בשנה (חישוב). 🟡 הנפות מצטברות ל-99% מהסך הארצי; היתר ללא שיוך. אוכלוסייה לפי מחוז: אומדן סוף 2024, מהזיכרון, לא אומת 🟠, ולכן גם ההוצאה לנפש 🟠.</div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> מחוז תל אביב רושם כ-34% מההוצאה בכרטיסים עם כ-15% מהאוכלוסייה, כי שם רשומים מטות הקמעונאים, חברות הביטוח ואתרי הסחר. בצפון ההוצאה לנפש נמוכה פי 5 מבתל אביב. הפער הזה הוא מפה של מיקום בתי העסק, ובחלקו גם מפה של שימוש במזומן: בחברה הערבית 75% מההוצאות היומיות במזומן לפי בנק ישראל.</p>
+ </section>
+
+ <section id="s-wallet">
+  <h3>ארנקים דיגיטליים: מ-5% ל-47% בשש שנים</h3>
+  <p class="sub">ארנק דיגיטלי = תשלום בטלפון או בשעון במסוף (Apple Pay, Google Pay, ארנקי החברות). ההוצאה עוברת בכרטיס, ולכן היא חלק מהכרטיסים ולא תוספת להם. ביט ופייבוקס הן אפליקציות העברה, וכסף שעובר בהן נרשם במס"ב.</p>
+  <div class="grid2">
+   <div class="box"><h4>חלק הארנקים מההוצאה בחנויות</h4><div class="u">% מההוצאה בעסקאות פיזיות · עמודות 100%</div><div class="stk mvs" id="stk-wallet"></div><div id="tb-wallet"></div><div class="cap">מקור: שב"א דרך ice.co.il, funder וביזפורטל (02.2026, 07.2025). 2024: חישוב 67.8 מתוך 220.6 מיליארד. 🟡</div></div>
+   <div class="box"><h4>מי משלם במה לפחות פעם בשבוע</h4><div class="u">% מהציבור · 2019 מול 2025</div><div id="tb-weekly"></div><div class="cap">מקור: בנק ישראל, סקירת ההתפתחויות בשימוש במזומן (10.2026). 🟢 שני הנתונים אינם משלימים ל-100%: אדם יכול להשתמש בשניהם.</div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> ב-2025 עברו בארנקים ₪98.2 מיליארד, 44.9% יותר מ-2024, ו-50.5% מהם במזון. בנק ישראל מציין שהכרטיס הפיזי בקופה יורד באותו קצב כמו המזומן. אפל גובה מהמנפיקים בישראל כ-0.05% מכל עסקה, וזה הכסף הראשון שעוזב את מערכת התשלומים המקומית לחברת טכנולוגיה זרה.</p>
+ </section>
+
+ <section id="s-issuers">
+  <h3>שלוש חברות, יותר כרטיסים מתושבים</h3>
+  <p class="sub">כרטיסים פעילים באמצע 2026, ונתונים שהחברות מסרו. נתח מכרטיסים פעילים אינו נתח מהמחזור: כאל ומקס מוסרות מחזור, ישראכרט לא בנתונים שנאספו.</p>
+  <div class="grid2">
+   <div class="box"><h4>כרטיסים פעילים, אמצע 2026</h4><div class="u">מיליוני כרטיסים</div><div class="dn mvd" id="dn-cards"></div><div class="cap">מקור: דוחות החברות לרבעון השני 2026 דרך ביזפורטל (14.08.2026). 🟢</div></div>
+   <div class="box"><h4>מה החברות מסרו</h4><div class="u">כרטיסים, מחזור ותיק אשראי</div><div id="tb-iss"></div><div class="cap">מקורות בשורה. מחזור מקס 2025 אינו מלא בנתונים שנאספו: 9 חודשים ₪114 מיליארד. 🟢</div></div>
+  </div>
+ </section>
+
+ <div class="part"><b>3</b><span>מזומן ושיקים</span></div>
+ <section id="s-cash">
+  <h3>מזומן במחזור: שיא של כל הזמנים</h3>
+  <p class="sub">מיליוני ₪ בסוף כל שנה לפי ערך השטר, 2010 עד נובמבר 2026. השטר של 200 ₪ הוא כשלושה רבעים מהמזומן: מזומן שנשמר, לא מזומן שמשלמים בו.</p>
+  <div class="box"><div class="ctl" id="lg-cic"></div><div class="ch" id="ch-cic"></div><div id="tb-cic"></div><div class="cap">מקור: בנק ישראל, BKN (שטרות ומטבעות במחזור), סוף דצמבר בכל שנה, 2026: סוף נובמבר. נמשך 04.12.2026. 🟢 2026 חלקית ואינה נכנסת לקו המגמה.</div></div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box"><h4>משיכות מכספומטים בנקאיים</h4><div class="u">מיליוני ₪ ומיליוני משיכות לשנה</div><div class="ctl" id="lg-atm"></div><div class="ch" id="ch-atm"></div><div id="tb-atm"></div><div class="cap">מקור: בנק ישראל, ATM שנתי (שב"א). כ-9,150 מכשירים בישראל, מהם כ-2,600 של הבנקים (בנק ישראל, 10.2026). 🟢</div></div>
+   <div class="box"><h4>מזומן במחזור כאחוז מהתוצר</h4><div class="u">ישראל מול העולם, 2025</div><div id="tb-cicgdp"></div><div class="cap">מקור: בנק ישראל, סקירת ההתפתחויות בשימוש במזומן (10.2026). 🟢</div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box"><h4>חלק המזומן בהוצאות היומיות לפי קבוצת אוכלוסייה</h4><div class="u">% מערך ההוצאות היומיות</div><div id="tb-cashgrp"></div><div class="cap">מקור: בנק ישראל דרך ביזפורטל (10.2026), סקר יומן תשלומים. 🟡</div></div>
+   <div class="box"><h4>חלק המזומן לפי גודל קנייה</h4><div class="u">% מהעסקאות</div><div id="tb-cashsize"></div><div class="cap">מקור: בנק ישראל דרך ביזפורטל (10.2026). קבוצות ₪50–200 ומעל ₪500 לא פורסמו בכלי. 🟡</div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> שימוש במזומן ומלאי מזומן הם שני דברים שונים. השימוש השבועי ירד מ-80% ל-48%, ובאותן שנים המזומן במחזור עלה מ-₪87 מיליארד ל-₪140 מיליארד. בכל זעזוע (קורונה, אוקטובר 2023, יוני 2025) הציבור משך מזומן ושמר אותו. 70% אומרים שהם רוצים מזומן כגיבוי לתקלה.</p>
+ </section>
+
+ <section id="s-checks">
+  <h3>שיקים: ירידה של 64% במספר</h3>
+  <p class="sub">שיקים שהוצגו במסלקת השיקים, 2013–2025, ושיקים שחזרו. השיק לא נעלם, הוא עבר לעסקים: הסכום הממוצע עלה.</p>
+  <div class="grid2">
+   <div class="box"><h4>מספר שיקים וסכום ממוצע</h4><div class="u">מיליוני שיקים לשנה</div><div class="ctl" id="lg-chq"></div><div class="ch" id="ch-chq"></div><div id="tb-chq"></div><div class="cap">מקור: בנק ישראל, CHEQUES שנתי. 2012 חלקית ולא מוצגת. 🟢 הסכום הממוצע: חישוב.</div></div>
+   <div class="box"><h4>שיקים שחזרו</h4><div class="u">% מהמספר ומהערך</div><div class="ctl" id="lg-ret"></div><div class="ch" id="ch-ret"></div><div id="tb-ret"></div><div class="cap">מקור: בנק ישראל, CHEQUES שנתי. השיעור: חישוב. חלק גדול מההחזרות טכני ולא בגלל חוסר כיסוי. 🟢</div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> שיק ממוצע ב-2025: כ-₪13,700, פי 1.9 מ-2013. הוא מחזיק את שכר הדירה, הקבלנים והאשראי לספקים. מספטמבר 2026 אפשר להפקיד שיק דחוי באפליקציה עד ₪100 אלף, ובנק ישראל מעריך שהשיקים הם עדיין כ-5% מהיקף התשלומים.</p>
+ </section>
+
+ <div class="part"><b>4</b><span>העברות בנקאיות</span></div>
+ <section id="s-transfers">
+  <h3>מס"ב וזה"ב: איפה באמת עובר הכסף</h3>
+  <p class="sub">מס"ב: זיכויים לפי ממשק (ארגון שמעביר משכורות ותשלומים לספקים, או בנק שמעביר בשם לקוח פרטי) וחיובים (הוראות קבע). זה"ב: העברות בין לקוחות, בזמן אמת.</p>
+  <div class="grid2">
+   <div class="box"><h4>מס"ב: זיכויים וחיובים</h4><div class="u">מיליוני עסקאות לשנה</div><div class="ctl" id="lg-masav"></div><div class="ch" id="ch-masav"></div><div id="tb-masav"></div><div class="cap">מקור: בנק ישראל, MASAV שנתי. 🟢 ב-2025 ירד מספר הזיכויים בממשק הבנקים ב-22% בזמן שהערך עלה ב-15%; לא נמצא בפרסום הסבר לשבר.</div></div>
+   <div class="box"><h4>זה"ב: העברות בין לקוחות</h4><div class="u">אלפי העברות לשנה · מיליון ₪ להעברה (חישוב)</div><div class="ctl" id="lg-zahav"></div><div class="ch" id="ch-zahav"></div><div id="tb-zahav"></div><div class="cap">מקור: בנק ישראל, ZAHAV שנתי (הודעות 103/202COV). 🟢</div></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h4>תשלומים מיידיים במס"ב</h4><div class="u">התשתית שמאחורי העברה מיידית בין חשבונות, ובקרוב גם בין ביט לפייבוקס</div><div id="tb-fast"></div><div class="cap">מקור: בנק ישראל, סקירת מערך התשלומים (08.2024). 2024–2026 לא פורסם בנתונים שנאספו. 🟢</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> מספר ההעברות בזה"ב גדל פי 6 מ-2015 והסכום הממוצע ירד, כלומר זה"ב כבר אינו רק מערכת של מוסדות. במקביל הוראות הקבע עלו פי 3.1 בערך מאז 2017. מי ששולט במסילות האלה הם הבנקים, דרך מס"ב, שב"א והחשבונות.</p>
+ </section>
+
+ <section id="s-reg">
+  <h3>הרגולציה שקובעת את המחיר</h3>
+  <p class="sub">הכללים שמשפיעים על מי מרוויח בכל עסקה. כל שורה עם מקור.</p>
+  <div id="tb-reg"></div>
+ </section>
+
+ <div class="part"><b>5</b><span>מה לא רואים בממוצע</span></div>
+ <section id="s-hidden">
+  <h3>הזוויות הנסתרות</h3>
+  <p class="sub">כל כרטיס: נתון, מקור ותאריך. אלה הדברים שמשנים את הקריאה של כל מספר אחר בדשבורד.</p>
+  <div class="cards" id="cards-hidden"></div>
+ </section>
+ <section id="s-links">
+  <h3>קשרים עסקיים בענף</h3>
+  <p class="sub">בעלי שליטה, תשתיות משותפות והסכמים. רק מה שנמצא במקור פומבי, עם תאריך.</p>
+  <div class="ctl"><input class="srch" id="lk-search" type="search" placeholder="חיפוש חברה או גורם" aria-label="חיפוש בקשרים"></div>
+  <div id="tb-links"></div>
+ </section>
+ <section id="s-time">
+  <h3>ציר הזמן</h3>
+  <ul class="tl" id="tl"></ul>
+ </section>
+ <section id="s-src">
+  <h3>מקורות, פערים וביקורת</h3>
+  <div class="grid2">
+   <div><h4>פערים ידועים</h4><ul class="gapsbox" id="gaps"></ul></div>
+   <div><h4>מקורות</h4><ol class="src" id="srcs"></ol></div>
+  </div>
+ </section>
+</div>
+
+<!-- ========== PUBLIC COMPANIES TAB ========== -->
+<div class="panel" id="p-p" role="tabpanel" aria-labelledby="t-p" hidden>
+ <div class="lead">
+  <h2>חברות הכרטיסים מרוויחות מאשראי, לא מתשלומים. חברות הטכנולוגיה צומחות בחו"ל</h2>
+  <p>חברות כרטיסי החיוב: ישראכרט (מניה בת"א), כאל ומקס (חברות מדווחות בזכות האג"ח). טכנולוגיית תשלומים: נאייקס (ת"א ונאסד"ק) ופיוניר (נאסד"ק). הכנסות ורווח נקי לפי רבעון, במיליוני ₪. נאייקס ופיוניר מדווחות בדולר; ההמרה לפי ביזפורטל או לפי השער היציג הממוצע של הרבעון מבנק ישראל. רווח נקי = סך הרווח הנקי כולל זכויות מיעוט.</p>
+  <div class="eyebrow" style="margin-top:8px">חברות ציבוריות · דוחות עד Q3 2026</div>
+ </div>
+ <div class="perbar" id="perbar">
+  <span class="lab" style="font-size:12px;color:var(--mut)">תחום</span><span id="segfilt" class="ctl" style="margin:0"></span>
+  <span style="width:1px;height:22px;background:var(--bd);margin:0 4px"></span>
+  <span class="lab" style="font-size:12px;color:var(--mut)">חברות</span><span id="cofilt" class="ctl" style="margin:0"></span>
+  <span style="width:1px;height:22px;background:var(--bd);margin:0 4px"></span>
+  <span class="lab" style="font-size:12px;color:var(--mut)">תקופה</span><span class="seg" id="perseg"></span>
+ </div>
+ <div class="band" id="kpiP" style="margin-top:14px"></div>
+ <section id="c-seg">
+  <h3>שני התחומים זה מול זה</h3>
+  <p class="sub">סך ההכנסות והרווח של כל תחום בתקופה הנבחרת, מהחברות הנבחרות. לחיצה על תחום בטבלה או בעוגה מסננת אליו.</p>
+  <div class="grid2">
+   <div class="dn mvd" id="dn-seg"></div>
+   <div id="tb-seg"></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h4>הכנסות לפי תחום, רבעון אחרי רבעון</h4><div class="u">מיליוני ₪ · שטח מוערם</div><div class="ctl" id="lg-segq"></div><div class="ch" id="ch-segq"></div><div id="tb-segq"></div></div>
+  <p class="read" id="read-seg"></p>
+ </section>
+ <section id="c-cards">
+  <h3>חברות כרטיסי החיוב</h3>
+  <p class="sub">ההכנסות הן עמלות מעסקאות (כולל עמלה צולבת וסליקה) ועוד ריבית מתיק האשראי. ברבעון השלישי 2026 הריבית נטו הייתה כ-30% מהכנסות כאל. הרווח רגיש להפרשות להפסדי אשראי ולאירועים חד פעמיים, ולכן הקו המקווקו מראה מגמה ולא תחזית.</p>
+  <div class="grid2"><div class="box"><h4>הכנסות</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-cards-r"></div><div class="ch" id="ch-cards-r"></div></div><div class="box"><h4>רווח נקי</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-cards-n"></div><div class="ch" id="ch-cards-n"></div></div></div>
+  <div class="ctl" style="margin-top:10px"><input class="srch" data-tb="tb-cards" type="search" placeholder="חיפוש חברה" aria-label="חיפוש בטבלת חברות הכרטיסים"></div>
+  <div id="tb-cardsco"></div>
+ </section>
+ <section id="c-tech">
+  <h3>טכנולוגיית תשלומים</h3>
+  <p class="sub">נאייקס: מסופים ותשלומים במכונות שירות עצמי ובבתי עסק, ברובה מחוץ לישראל. פיוניר: תשלומים חוצי גבולות לעסקים, קיבלה רישיון בישראל ב-2026 ונמצאת בתהליך מיזוג לתוך Nuvei. שתיהן אינן מדד לשוק המקומי, אלא לכוח של תעשיית התשלומים הישראלית בעולם.</p>
+  <div class="grid2"><div class="box"><h4>הכנסות</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-tech-r"></div><div class="ch" id="ch-tech-r"></div></div><div class="box"><h4>רווח נקי</h4><div class="u">מיליוני ₪ לרבעון</div><div class="ctl" id="lg-tech-n"></div><div class="ch" id="ch-tech-n"></div></div></div>
+  <div class="ctl" style="margin-top:10px"><input class="srch" data-tb="tb-tech" type="search" placeholder="חיפוש חברה" aria-label="חיפוש בטבלת טכנולוגיית התשלומים"></div>
+  <div id="tb-techco"></div>
+ </section>
+ <section id="c-ops">
+  <h3>נתונים תפעוליים מהדוחות</h3>
+  <p class="sub">מה שהחברות עצמן מסרו ברבעון האחרון. לא כל חברה מוסרת את אותם מדדים, ולכן אין כאן השוואה ישירה.</p>
+  <div class="cards" id="cards-ops"></div>
+ </section>
+ <section id="c-audit">
+  <h3>טבלת ביקורת</h3>
+  <p class="sub">כל נתון רבעוני, מאיפה הגיע ומה מצבו. נבדק ב-04.12.2026.</p>
+  <div id="tb-audit"></div>
+ </section>
+</div>
+<footer class="foot"><span lang="en" dir="ltr" style="font-weight:700;color:var(--br2)">Made for Assaf Shachar<sup>™</sup></span><span>Assaf Market Research · שוק התשלומים · גרסה 1 · 04.12.2026</span><span>הדשבורד מציג נתונים ופרשנות. הוא אינו ייעוץ השקעות.</span></footer>
+</main>
+
+<script>
+/* ===================== UTIL ===================== */
+function $(s,r){return (r||document).querySelector(s);}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a){if(k==='cls')e.className=a[k];else if(k==='style')e.style.cssText=a[k];else e.setAttribute(k,a[k]);}if(h!=null)e.innerHTML=h;return e;}
+function f0(v){return v==null?'—':Math.round(v).toLocaleString('en-US').replace(/^-/,'−');}
+function f1(v){return v==null?'—':(Math.round(v*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}).replace(/^-/,'−');}
+function f2(v){return v==null?'—':(Math.round(v*100)/100).toFixed(2);}
+function pc(a,b){return b?f1(a/b*100)+'%':'—';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function sum(a){var s=0,n=0;a.forEach(function(v){if(v!=null&&isFinite(v)){s+=v;n++;}});return n?s:null;}
+function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+function trendFit(vals){var xs=[],ys=[];vals.forEach(function(v,i){if(v!=null){xs.push(i);ys.push(v);}});var n=xs.length;if(n<3)return null;var mx=sum(xs)/n,my=sum(ys)/n,sxy=0,sxx=0;for(var i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}var b=sxy/sxx;return {a:my-b*mx,b:b};}
+
+/* multi-select legend: first click = only that, click another = add, click selected = remove, empty = all */
+function Sel(n,onChange){this.n=n;this.on=null;this.cb=onChange;}
+Sel.prototype.click=function(i){if(this.on===null){this.on=[i];}else{var k=this.on.indexOf(i);if(k>=0)this.on.splice(k,1);else this.on.push(i);if(!this.on.length||this.on.length===this.n)this.on=null;}this.cb();};
+Sel.prototype.has=function(i){return this.on===null||this.on.indexOf(i)>=0;};
+Sel.prototype.reset=function(){this.on=null;this.cb();};
+function legend(host,items,sel){host.innerHTML='';items.forEach(function(it,i){var b=el('button',{cls:'chip','aria-pressed':String(sel.on!==null&&sel.has(i))},'<i style="background:'+it.c+'"></i>'+esc(it.n));if(sel.on!==null&&!sel.has(i))b.classList.add('off');b.onclick=function(){sel.click(i);};host.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(sel.on===null)},'הכול');a.onclick=function(){sel.reset();};host.appendChild(a);}
+
+/* ===================== MOTION ===================== */
+var MV=(function(){
+ var OFF=/[?&]motion=off\b/.test(location.search)||!('IntersectionObserver' in window);
+ var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ function calm(){return OFF||(mq&&mq.matches);}
+ var io=null,pend=[];
+ function go(e){if(e.classList.contains('in'))return;e.classList.add('in');}
+ function finishAll(){document.documentElement.classList.add('mvoff');document.querySelectorAll('.mvw,.mvb,.mvs,.mvd,.mvt,.mvp,.mvr').forEach(function(e){e.classList.add('in');});}
+ function seen(es){es.forEach(function(en){var e=en.target;if(e.classList.contains('in')||e._b)return;var r=e.getBoundingClientRect(),vh=innerHeight||1,vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+   var ok=en.isIntersecting&&r.height>0&&(vis/r.height>=0.6||vis/vh>=0.55);
+   if(e.classList.contains('mvr'))ok=en.isIntersecting&&r.top<vh*0.9;
+   if(ok){e._b=setTimeout(function(){e._b=0;go(e);io.unobserve(e);},150+(e._d||0));}});}
+ function arm(e,delay){if(!e)return;if(calm()){e.classList.add('in');return;}if(e.classList.contains('in'))return;e._d=delay||0;
+   if(!io)io=new IntersectionObserver(seen,{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});io.observe(e);pend.push(e);}
+ function sweep(){var vh=innerHeight;pend=pend.filter(function(e){if(e.classList.contains('in'))return false;var r=e.getBoundingClientRect();if(!r.width&&!r.height)return true;if(r.bottom<0){e.classList.add('mvskip');go(e);return false;}
+   if(e.classList.contains('mvr')&&r.top<vh*0.9&&!e._b){e._b=setTimeout(function(){e._b=0;go(e);},150+(e._d||0));}return true;});}
+ function rows(host){if(calm())return;var groups=new Map();host.querySelectorAll('tbody tr, .kpi, .card, .tl li, .lg > *').forEach(function(r){var p=r.parentElement,g=groups.get(p)||0;groups.set(p,g+1);r.classList.add('mvr');arm(r,Math.min(g,16)*55);});}
+ if(calm())document.documentElement.classList.add('mvoff');
+ if(mq){var on=function(){if(mq.matches)finishAll();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}
+ addEventListener('beforeprint',finishAll);addEventListener('scroll',function(){requestAnimationFrame(sweep);},{passive:true});setInterval(sweep,700);
+ return {arm:arm,rows:rows,finishAll:finishAll,calm:calm};
+})();
+window.CHART_GROW=MV;
+
+/* ===================== LINE / AREA CHART ===================== */
+/* cfg: {labels:[], series:[{n,c,v:[]}], stacked:bool, fmt:fn, trend:bool, events:[{i,t}], zero:bool, sel:Sel, unit:'' } */
+function lineChart(host,cfg){
+ var done=host.classList.contains('in')||MV.calm();
+ host.innerHTML='';host.classList.add('mvw');if(done)host.classList.add('in');
+ var W=host.clientWidth||600,H=host.clientHeight||260,pl=52,pr=16,pt=14,pb=26;
+ var iw=W-pl-pr,ih=H-pt-pb,n=cfg.labels.length;
+ var vis=cfg.series.map(function(s,i){return !cfg.sel||cfg.sel.has(i);});
+ var mx=0,mn=0;
+ for(var j=0;j<n;j++){var st=0;cfg.series.forEach(function(s,i){if(!vis[i]||s.v[j]==null)return;if(cfg.stacked){st+=s.v[j];mx=Math.max(mx,st);}else{mx=Math.max(mx,s.v[j]);mn=Math.min(mn,s.v[j]);}});}
+ var span=(mx-(mn<0?mn:0))*1.05||1,stp=niceMax(span/5),top=Math.ceil(mx*1.02/stp)*stp||stp,bot=mn<0?Math.floor(mn*1.02/stp)*stp:0;
+ function X(i){return pl+(n<=1?iw/2:iw*i/(n-1));}
+ function Y(v){return pt+ih*(1-(v-bot)/(top-bot));}
+ var ns='http://www.w3.org/2000/svg';
+ var bg=document.createElementNS(ns,'svg'),fg=document.createElementNS(ns,'svg');
+ bg.setAttribute('viewBox','0 0 '+W+' '+H);fg.setAttribute('viewBox','0 0 '+W+' '+H);bg.setAttribute('aria-hidden','true');fg.setAttribute('aria-hidden','true');
+ var gp=document.createElementNS(ns,'g');gp.setAttribute('class','plot');fg.appendChild(gp);
+ var ticks=Math.round((top-bot)/stp);for(var t=0;t<=ticks;t++){var v=bot+stp*t,y=Y(v);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',pl);ln.setAttribute('x2',W-pr);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke',Math.abs(v)<1e-9&&bot<0?'#919daf':'rgba(255,255,255,.08)');ln.setAttribute('stroke-width',Math.abs(v)<1e-9&&bot<0?1.4:1);bg.appendChild(ln);
+  var yl=el('div',{cls:'yl',style:'left:0;width:'+(pl-6)+'px;top:'+y+'px'},(cfg.fmt||f0)(v));host.appendChild(yl);}
+ var step=Math.max(1,Math.ceil(n/(W<500?6:12)));
+ cfg.labels.forEach(function(l,i){if(i%step&&i!==n-1)return;if(i===n-1&&i%step&&(n-1)%step<step*0.6)return;host.appendChild(el('div',{cls:'xl',style:'left:'+X(i)+'px'},esc(l)));});
+ (cfg.events||[]).forEach(function(ev){var x=X(ev.i);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',pt);ln.setAttribute('y2',pt+ih);ln.setAttribute('stroke','#e0b060');ln.setAttribute('stroke-dasharray','3 3');ln.setAttribute('stroke-width','1');bg.appendChild(ln);host.appendChild(el('div',{cls:'ev',style:'left:'+x+'px;top:'+(pt-2)+'px'},esc(ev.t)));});
+ var base=new Array(n).fill(0);
+ cfg.series.forEach(function(s,si){if(!vis[si])return;
+  var pts=[],lo=[];for(var i=0;i<n;i++){if(s.v[i]==null){pts.push(null);lo.push(null);continue;}var b=cfg.stacked?base[i]:0,v=s.v[i]+b;pts.push([X(i),Y(v)]);lo.push([X(i),Y(b)]);if(cfg.stacked)base[i]=v;}
+  var segs=[],cur=[];pts.forEach(function(p,i){if(p){cur.push(i);}else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
+  segs.forEach(function(sg){var d=sg.map(function(i,k){return (k?'L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1);}).join(' ');
+   if(cfg.stacked){var a=d+' '+sg.slice().reverse().map(function(i){return 'L'+lo[i][0].toFixed(1)+' '+lo[i][1].toFixed(1);}).join(' ')+' Z';var ar=document.createElementNS(ns,'path');ar.setAttribute('d',a);ar.setAttribute('fill',s.c);ar.setAttribute('fill-opacity','.55');gp.appendChild(ar);}
+   var p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',s.c);p.setAttribute('stroke-width','2.4');p.setAttribute('stroke-linejoin','round');gp.appendChild(p);
+   if(sg.length===1||n<=14)sg.forEach(function(i){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1]);c.setAttribute('r','3');c.setAttribute('fill',s.c);gp.appendChild(c);});});
+  if(cfg.trend&&!cfg.stacked){var tv=s.v.slice();if(cfg.trendSkipLast)tv[tv.length-1]=null;var fit=trendFit(tv);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',s.c);tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');tl.setAttribute('stroke-opacity','.8');gp.appendChild(tl);}}
+ });
+ if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#f1ede4');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
+ host.insertBefore(bg,host.firstChild);host.appendChild(fg);
+ var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#d2af7c');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
+ var hit=el('div',{cls:'hit',tabindex:'0','aria-label':'גרף: העבירו עכבר או חיצים לקריאת ערכים'}),tip=el('div',{cls:'tip'});tip.style.display='none';host.appendChild(hit);host.appendChild(tip);
+ function show(i){cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.display='';var tot=0,h='<b>'+esc(cfg.labels[i])+'</b>',any=false;
+  cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null){tot+=s.v[i];any=true;}});
+  cfg.series.forEach(function(s,si){if(!vis[si])return;var v=s.v[i];h+='<div class="tr"><span><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span><span class="tv">'+(v==null?'אין נתון':(cfg.fmt||f0)(v)+(tot>0&&v>=0?' · '+pc(v,tot):''))+'</span></div>';});
+  h+=cfg.noTot?'<div class="tr tt"><span>אין סכום: יחידות שונות</span><span class="tv">—</span></div>':'<div class="tr tt"><span>'+(cfg.totLabel||'סך הכול')+'</span><span class="tv">'+(any?(cfg.fmt||f0)(tot):'—')+'</span></div>';
+  tip.innerHTML=h;tip.style.display='';var x=X(i),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x+(x>W/2?-tw-12:12)))+'px';tip.style.top='8px';hit._i=i;}
+ function idx(cx){var r=host.getBoundingClientRect(),x=cx-r.left;return Math.max(0,Math.min(n-1,Math.round((x-pl)/(iw/(Math.max(1,n-1))))));}
+ hit.addEventListener('mousemove',function(e){show(idx(e.clientX));});
+ hit.addEventListener('touchstart',function(e){show(idx(e.touches[0].clientX));},{passive:true});
+ hit.addEventListener('mouseleave',function(){tip.style.display='none';cur.style.display='none';});
+ hit.addEventListener('keydown',function(e){var i=hit._i==null?n-1:hit._i;if(e.key==='ArrowLeft')show(Math.max(0,i-1));else if(e.key==='ArrowRight')show(Math.min(n-1,i+1));});
+ hit.addEventListener('blur',function(){tip.style.display='none';cur.style.display='none';});
+ if(!done)MV.arm(host);
+}
+var RS=[];function onResize(fn){RS.push(fn);}var rsT=0;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){RS.forEach(function(f){f();});},150);});
+
+/* ===================== TABLE ===================== */
+/* cols:[{h,num,fmt,key,pct:true}] rows:[{...}] tot:{...} opts:{search:true,sort:true,cardify} */
+function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
+ var t=el('table',{cls:'cardify'}),th=el('thead'),tr=el('tr');
+ cols.forEach(function(c,ci){var h=el('th',{cls:(c.num?'num ':'')+(opts.sort!==false?'sort':''),scope:'col'},esc(c.h));if(opts.sort!==false){h.onclick=function(){var d=h.getAttribute('data-dir')==='desc'?'asc':'desc';t.querySelectorAll('th').forEach(function(x){x.removeAttribute('data-dir');});h.setAttribute('data-dir',d);
+   var bodyRows=[].slice.call(tb.querySelectorAll('tr'));bodyRows.sort(function(a,b){var x=a._r[c.key],y=b._r[c.key];if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return d==='asc'?x.localeCompare(y,'he'):y.localeCompare(x,'he');return d==='asc'?x-y:y-x;});bodyRows.forEach(function(r){tb.appendChild(r);});};}
+  tr.appendChild(h);});th.appendChild(tr);t.appendChild(th);
+ var tb=el('tbody');
+ function cell(c,r,isTot){var v=r[c.key],td=el('td',{cls:c.num?'num':''});if(c.num)td.setAttribute('data-l',c.h);
+  var txt=c.fmt?c.fmt(v,r):(v==null?'—':esc(v));if(c.pct&&v!=null&&r!==tot&&c.base!=null){txt+='<small>'+pc(v,c.base)+'</small>';}if(c.pct&&r===tot&&v!=null)txt+='<small>100%</small>';td.innerHTML=txt;return td;}
+ rows.forEach(function(r){var row=el('tr');row._r=r;cols.forEach(function(c){row.appendChild(cell(c,r));});tb.appendChild(row);});t.appendChild(tb);
+ if(tot){var tf=el('tfoot'),rr=el('tr',{cls:'tot'});cols.forEach(function(c){rr.appendChild(cell(c,tot,true));});tf.appendChild(rr);t.appendChild(tf);}
+ host.appendChild(t);if(opts.search){var inp=$(opts.search);inp.oninput=function(){var q=inp.value.trim();[].forEach.call(tb.rows,function(r){var s=(r.cells[0].textContent+' '+(r.cells[1]?r.cells[1].textContent:''));r.hidden=q&&s.indexOf(q)<0;});};}
+ MV.rows(host);return t;}
+
+/* year table under a time chart: rows = periods, cols = series + total, with % small line */
+function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
+ series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
+ totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
+ if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ var cardify=labels.length>6;
+ if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+   var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
+ table(host,cols,rows,totals,{cardify:cardify});}
+
+/* ===================== BAR LIST ===================== */
+function barList(host,items,opts){opts=opts||{};var mode=host._mode||'desc';
+ function draw(){host.innerHTML='';host.classList.add('mvb');var done=host.classList.contains('in');
+  var ctl=el('div',{cls:'ctl'});ctl.appendChild(el('span',{cls:'lab'},'מיון'));var sg=el('span',{cls:'seg'});[['desc','גדול לקטן'],['asc','קטן לגדול'],['az','א–ת']].forEach(function(m){var b=el('button',{'aria-pressed':String(mode===m[0])},m[1]);b.onclick=function(){mode=host._mode=m[0];draw();};sg.appendChild(b);});ctl.appendChild(sg);host.appendChild(ctl);
+  var hdr=el('div',{cls:'row colh'},'<span>'+esc(opts.lh||'')+'</span><span></span><span class="bv" style="font-weight:400">'+esc(opts.vh||'ערך')+'</span><span class="pc">% מהסך</span>');host.appendChild(hdr);
+  var tot=sum(items.map(function(x){return x.v;})),mx=Math.max.apply(null,items.map(function(x){return x.v;}));
+  var arr=items.slice();if(mode==='desc')arr.sort(function(a,b){return b.v-a.v;});else if(mode==='asc')arr.sort(function(a,b){return a.v-b.v;});else arr.sort(function(a,b){return a.n.localeCompare(b.n,'he');});
+  arr.forEach(function(x,i){var r=el('div',{cls:'row',style:'--i:'+i,title:x.tip||''});r.innerHTML='<span>'+esc(x.n)+(x.calc?' <span class="na">*</span>':'')+'</span><span class="trk"><span class="fl" style="display:block;width:'+(x.v/mx*100).toFixed(1)+'%;background:'+(x.c||C.blue)+'"></span>'+(x.part!=null?'<span class="fl" style="display:block;position:absolute;top:0;right:0;height:100%;width:'+(x.part/mx*100).toFixed(1)+'%;background:'+C.sand+'"></span>':'')+'</span><span class="bv">'+(opts.fmt||f0)(x.v)+'</span><span class="pc">'+pc(x.v,tot)+'</span>';host.appendChild(r);});
+  var t=el('div',{cls:'row tot'});t.innerHTML='<span>סך הכול</span><span></span><span class="bv">'+(opts.fmt||f0)(tot)+'</span><span class="pc">100%</span>';host.appendChild(t);
+  if(opts.note)host.appendChild(el('div',{cls:'cap',style:'border:0;padding-top:4px;font-size:12px;color:var(--mut)'},opts.note));
+  if(done)host.classList.add('in');else MV.arm(host);}
+ draw();}
+
+/* ===================== DONUT ===================== */
+function donut(host,items,opts){opts=opts||{};host.innerHTML='';host.classList.add('mvd');var tot=sum(items.map(function(x){return x.v;}));
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.setAttribute('aria-label',opts.label||'תרשים עוגה');
+ var a0=-Math.PI/2,R=46,r=28;
+ var sel=host._sel;
+ items.forEach(function(x,i){var f=x.v/tot,a1=a0+f*2*Math.PI,large=f>0.5?1:0;
+  var p=document.createElementNS(ns,'path');var cx=60,cy=60,rm=(R+r)/2;
+  var d='M'+(cx+rm*Math.cos(a0))+' '+(cy+rm*Math.sin(a0))+' A'+rm+' '+rm+' 0 '+large+' 1 '+(cx+rm*Math.cos(a1-0.0001))+' '+(cy+rm*Math.sin(a1-0.0001));
+  p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',x.c);p.setAttribute('stroke-width',R-r);p.setAttribute('pathLength','100');p.setAttribute('stroke-dasharray','100 100');p.setAttribute('class','arc');p.style.setProperty('--i',i);
+  if(sel&&!sel.has(i))p.setAttribute('stroke-opacity','.18');
+  var ttl=document.createElementNS(ns,'title');ttl.textContent=x.n+': '+(opts.fmt||f1)(x.v)+' · '+pc(x.v,tot)+' מסך '+(opts.fmt||f1)(tot);p.appendChild(ttl);
+  p.style.cursor='pointer';p.addEventListener('click',function(){if(sel)sel.click(i);});svg.appendChild(p);a0=a1;});
+ host.appendChild(svg);
+ var lg=el('div',{cls:'lg'});items.forEach(function(x,i){var b=el('button',{'aria-label':x.n},'<i style="background:'+x.c+'"></i>');b.onclick=function(){if(sel)sel.click(i);};lg.appendChild(b);lg.appendChild(el('span',null,esc(x.n)+(x.calc?' <span class="na">*</span>':'')));lg.appendChild(el('span',{cls:'v tv'},(opts.fmt||f1)(x.v)));lg.appendChild(el('span',{cls:'p tv'},pc(x.v,tot)));});
+ lg.appendChild(el('span',{cls:'t'},''));lg.appendChild(el('span',{cls:'t'},'סך הכול'));lg.appendChild(el('span',{cls:'t v tv'},(opts.fmt||f1)(tot)));lg.appendChild(el('span',{cls:'t p tv'},'100%'));
+ host.appendChild(lg);MV.arm(host);}
+
+/* ===================== 100% STACK ===================== */
+function stack100(host,cols,segs){host.innerHTML='';cols.forEach(function(c,i){var col=el('div',{cls:'col'}),bar=el('div',{cls:'bar'});segs.forEach(function(s){var v=c[s.k];var g=el('div',{cls:'sg',style:'flex:'+v+' 0 0;background:'+s.c+';--i:'+i,title:s.n+' '+c.y+': '+f1(v)+'%'},v>=8?'<span>'+f1(v)+'%</span>':'');bar.appendChild(g);});col.appendChild(bar);col.appendChild(el('div',{cls:'yr'},esc(c.y)));host.appendChild(col);});MV.arm(host);}
+
+/* ===================== TREEMAP (squarified) ===================== */
+function treemap(host,items,opts){host.innerHTML='';var W=100,H=100,tot=sum(items.map(function(x){return x.v;}));var arr=items.slice().sort(function(a,b){return b.v-a.v;}),out=[];
+ function worst(row,w){var s=sum(row.map(function(r){return r.a;})),mx=Math.max.apply(null,row.map(function(r){return r.a;})),mn=Math.min.apply(null,row.map(function(r){return r.a;}));return Math.max(w*w*mx/(s*s),(s*s)/(w*w*mn));}
+ function lay(row,x,y,w,h){var s=sum(row.map(function(r){return r.a;}));if(w>=h){var cw=s/h,yy=y;row.forEach(function(r){var rh=r.a/cw;out.push({it:r.it,x:x,y:yy,w:cw,h:rh});yy+=rh;});return [x+cw,y,w-cw,h];}else{var ch=s/w,xx=x;row.forEach(function(r){var rw=r.a/ch;out.push({it:r.it,x:xx,y:y,w:rw,h:ch});xx+=rw;});return [x,y+ch,w,h-ch];}}
+ var rects=arr.map(function(it){return {it:it,a:it.v/tot*W*H};}),x=0,y=0,w=W,h=H,row=[];
+ while(rects.length){var c=rects[0],side=Math.min(w,h);if(!row.length||worst(row.concat([c]),side)<=worst(row,side)){row.push(c);rects.shift();}else{var r=lay(row,x,y,w,h);x=r[0];y=r[1];w=r[2];h=r[3];row=[];}}
+ if(row.length)lay(row,x,y,w,h);
+ out.forEach(function(o,i){var d=el('div',{cls:'c',style:'left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;background:'+o.it.c+';--i:'+i,title:o.it.n+': '+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+(o.it.tip?' · '+o.it.tip:'')});
+  var ar=o.w*o.h;d.innerHTML=(ar>150&&o.w>14?'<b>'+esc(o.it.n)+'</b><span>'+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+'</span>':ar>45&&o.w>9?'<span>'+esc(o.it.n)+'</span>':'');host.appendChild(d);});
+ MV.arm(host);}
+
+/* ===================== MARKET TAB ===================== */
+function kpis(host,list){host.innerHTML='';list.forEach(function(k){host.appendChild(el('div',{cls:'kpi '+(k.cls||'')},'<div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="kn">'+k.n+'</div>'));});MV.rows(host);}
+
+var GEO={"JS":[[[35.232,32.543],[35.225,32.552],[35.218,32.549],[35.215,32.544],[35.199,32.539],[35.195,32.532],[35.188,32.524],[35.181,32.524],[35.177,32.519],[35.164,32.509],[35.161,32.504],[35.155,32.503],[35.145,32.496],[35.139,32.496],[35.138,32.495],[35.14,32.493],[35.126,32.484],[35.114,32.48],[35.109,32.476],[35.107,32.475],[35.102,32.478],[35.092,32.476],[35.086,32.469],[35.082,32.468],[35.073,32.459],[35.072,32.454],[35.066,32.449],[35.066,32.443],[35.061,32.437],[35.06,32.43],[35.057,32.423],[35.057,32.42],[35.053,32.416],[35.055,32.412],[35.054,32.403],[35.04,32.381],[35.042,32.378],[35.049,32.376],[35.052,32.367],[35.051,32.364],[35.048,32.36],[35.044,32.359],[35.041,32.356],[35.042,32.351],[35.041,32.349],[35.036,32.346],[35.029,32.347],[35.027,32.34],[35.02,32.341],[35.016,32.338],[35.015,32.306],[35.014,32.303],[35.013,32.307],[35.011,32.294],[35.013,32.292],[35.009,32.281],[35.013,32.28],[35.016,32.28],[35.02,32.279],[35.024,32.275],[35.026,32.274],[35.031,32.266],[35.029,32.26],[35.026,32.259],[35.024,32.255],[35.024,32.249],[35.019,32.242],[35.02,32.234],[35.018,32.234],[35.014,32.236],[35.005,32.224],[34.991,32.213],[34.989,32.208],[34.985,32.207],[34.983,32.204],[34.978,32.203],[34.975,32.201],[34.963,32.2],[34.957,32.191],[34.96,32.176],[34.965,32.173],[34.964,32.169],[34.967,32.169],[34.971,32.167],[34.977,32.159],[34.974,32.152],[34.979,32.149],[34.987,32.148],[34.99,32.142],[34.989,32.139],[34.988,32.138],[34.989,32.134],[34.986,32.13],[34.985,32.126],[34.989,32.119],[34.989,32.115],[34.992,32.113],[34.994,32.107],[34.99,32.105],[34.991,32.102],[34.986,32.101],[34.985,32.095],[34.983,32.09],[34.984,32.089],[34.986,32.09],[34.998,32.056],[34.996,32.052],[34.999,32.053],[35.004,32.035],[35.005,32.021],[34.999,32.017],[34.999,31.995],[34.997,31.982],[34.995,31.982],[34.996,31.979],[34.996,31.975],[34.993,31.972],[34.986,31.971],[34.986,31.968],[34.981,31.968],[34.981,31.966],[34.991,31.95],[34.997,31.929],[35.007,31.921],[35.021,31.918],[35.023,31.917],[35.027,31.892],[35.024,31.886],[35.027,31.88],[35.027,31.869],[35.006,31.87],[35.004,31.865],[34.997,31.867],[34.996,31.864],[34.993,31.862],[34.991,31.858],[34.986,31.859],[34.982,31.863],[34.98,31.863],[34.979,31.86],[34.979,31.855],[34.966,31.863],[34.963,31.862],[34.961,31.861],[34.963,31.857],[34.967,31.855],[34.97,31.849],[34.978,31.841],[34.983,31.84],[34.984,31.837],[34.986,31.838],[34.991,31.835],[34.991,31.832],[34.994,31.83],[34.996,31.831],[34.998,31.828],[35.0,31.829],[35.002,31.833],[35.014,31.834],[35.021,31.831],[35.027,31.831],[35.03,31.829],[35.032,31.832],[35.031,31.829],[35.035,31.83],[35.033,31.827],[35.036,31.827],[35.035,31.823],[35.037,31.821],[35.044,31.826],[35.055,31.851],[35.08,31.84],[35.101,31.829],[35.098,31.829],[35.107,31.823],[35.116,31.822],[35.117,31.825],[35.12,31.825],[35.139,31.814],[35.143,31.813],[35.143,31.815],[35.146,31.812],[35.163,31.808],[35.178,31.808],[35.197,31.81],[35.205,31.808],[35.21,31.805],[35.217,31.805],[35.224,31.801],[35.227,31.784],[35.225,31.777],[35.23,31.772],[35.228,31.769],[35.226,31.771],[35.226,31.767],[35.229,31.767],[35.228,31.76],[35.228,31.756],[35.225,31.757],[35.225,31.747],[35.223,31.746],[35.224,31.745],[35.228,31.745],[35.223,31.735],[35.221,31.734],[35.218,31.735],[35.214,31.739],[35.213,31.741],[35.216,31.745],[35.207,31.749],[35.201,31.747],[35.196,31.75],[35.193,31.747],[35.19,31.746],[35.187,31.748],[35.182,31.743],[35.175,31.742],[35.165,31.742],[35.161,31.745],[35.158,31.745],[35.153,31.737],[35.144,31.732],[35.142,31.733],[35.14,31.729],[35.138,31.729],[35.136,31.734],[35.133,31.734],[35.126,31.728],[35.122,31.721],[35.121,31.716],[35.116,31.714],[35.106,31.715],[35.093,31.701],[35.086,31.696],[35.085,31.691],[35.069,31.684],[35.03,31.66],[35.016,31.656],[35.013,31.656],[35.0,31.648],[34.98,31.626],[34.975,31.618],[34.952,31.595],[34.947,31.581],[34.945,31.565],[34.943,31.561],[34.941,31.55],[34.942,31.529],[34.94,31.524],[34.944,31.51],[34.94,31.494],[34.926,31.466],[34.918,31.457],[34.911,31.454],[34.913,31.451],[34.908,31.445],[34.904,31.444],[34.888,31.413],[34.881,31.396],[34.882,31.39],[34.887,31.381],[34.891,31.37],[34.91,31.356],[34.912,31.349],[34.923,31.342],[34.948,31.348],[34.96,31.349],[34.965,31.351],[34.967,31.349],[34.982,31.352],[34.986,31.352],[34.989,31.354],[35.008,31.358],[35.067,31.358],[35.075,31.358],[35.076,31.356],[35.115,31.356],[35.132,31.355],[35.15,31.36],[35.156,31.357],[35.164,31.359],[35.17,31.357],[35.174,31.36],[35.174,31.364],[35.176,31.364],[35.178,31.362],[35.18,31.365],[35.182,31.366],[35.185,31.365],[35.188,31.368],[35.199,31.37],[35.203,31.367],[35.206,31.368],[35.21,31.368],[35.213,31.372],[35.216,31.371],[35.231,31.374],[35.252,31.392],[35.254,31.391],[35.256,31.394],[35.272,31.407],[35.287,31.415],[35.294,31.422],[35.38,31.478],[35.395,31.49],[35.394,31.496],[35.399,31.511],[35.395,31.515],[35.397,31.517],[35.396,31.529],[35.4,31.532],[35.398,31.539],[35.401,31.544],[35.4,31.549],[35.413,31.559],[35.413,31.561],[35.417,31.564],[35.418,31.568],[35.415,31.576],[35.409,31.584],[35.41,31.603],[35.412,31.605],[35.416,31.606],[35.413,31.611],[35.418,31.617],[35.419,31.62],[35.422,31.622],[35.427,31.622],[35.431,31.626],[35.428,31.632],[35.429,31.638],[35.437,31.644],[35.436,31.647],[35.439,31.652],[35.444,31.656],[35.443,31.661],[35.448,31.667],[35.449,31.674],[35.445,31.683],[35.452,31.698],[35.452,31.702],[35.461,31.71],[35.47,31.712],[35.482,31.724],[35.486,31.734],[35.502,31.754],[35.504,31.763],[35.507,31.767],[35.522,31.763],[35.528,31.765],[35.545,31.761],[35.556,31.761],[35.559,31.763],[35.558,31.766],[35.554,31.768],[35.555,31.772],[35.548,31.781],[35.548,31.784],[35.552,31.793],[35.546,31.802],[35.542,31.806],[35.543,31.81],[35.542,31.811],[35.544,31.813],[35.541,31.814],[35.542,31.816],[35.539,31.817],[35.543,31.817],[35.541,31.822],[35.546,31.822],[35.546,31.823],[35.549,31.824],[35.547,31.829],[35.545,31.831],[35.547,31.831],[35.546,31.833],[35.549,31.836],[35.546,31.836],[35.547,31.84],[35.545,31.843],[35.549,31.843],[35.544,31.846],[35.546,31.847],[35.546,31.848],[35.542,31.848],[35.543,31.852],[35.542,31.852],[35.542,31.85],[35.54,31.851],[35.541,31.854],[35.537,31.856],[35.539,31.857],[35.538,31.859],[35.539,31.859],[35.54,31.861],[35.542,31.86],[35.542,31.863],[35.543,31.862],[35.544,31.865],[35.547,31.864],[35.545,31.867],[35.548,31.866],[35.546,31.867],[35.547,31.868],[35.545,31.871],[35.549,31.873],[35.543,31.875],[35.539,31.874],[35.539,31.88],[35.532,31.883],[35.535,31.886],[35.531,31.887],[35.53,31.891],[35.533,31.892],[35.534,31.894],[35.53,31.893],[35.532,31.896],[35.528,31.899],[35.524,31.908],[35.528,31.916],[35.527,31.923],[35.53,31.924],[35.532,31.921],[35.533,31.925],[35.535,31.925],[35.534,31.923],[35.535,31.922],[35.539,31.924],[35.537,31.925],[35.536,31.93],[35.542,31.929],[35.539,31.932],[35.54,31.934],[35.544,31.932],[35.543,31.934],[35.545,31.935],[35.545,31.937],[35.541,31.938],[35.545,31.942],[35.541,31.943],[35.544,31.944],[35.541,31.946],[35.544,31.946],[35.542,31.948],[35.544,31.95],[35.542,31.949],[35.539,31.953],[35.541,31.952],[35.541,31.954],[35.544,31.954],[35.543,31.955],[35.543,31.957],[35.541,31.957],[35.54,31.958],[35.541,31.961],[35.545,31.962],[35.542,31.965],[35.544,31.966],[35.544,31.968],[35.547,31.969],[35.547,31.971],[35.546,31.973],[35.544,31.972],[35.541,31.975],[35.541,31.982],[35.54,31.983],[35.537,31.981],[35.535,31.986],[35.537,31.99],[35.536,31.993],[35.541,31.996],[35.542,31.998],[35.539,31.997],[35.539,31.999],[35.536,31.998],[35.537,32.001],[35.535,31.998],[35.533,32.002],[35.532,31.999],[35.529,32.0],[35.527,31.999],[35.529,32.003],[35.528,32.004],[35.527,32.003],[35.524,32.005],[35.527,32.005],[35.525,32.008],[35.529,32.008],[35.528,32.009],[35.529,32.011],[35.527,32.011],[35.526,32.014],[35.523,32.015],[35.529,32.017],[35.529,32.02],[35.522,32.02],[35.523,32.021],[35.525,32.021],[35.525,32.022],[35.521,32.022],[35.523,32.025],[35.521,32.026],[35.524,32.03],[35.522,32.03],[35.52,32.031],[35.522,32.032],[35.523,32.035],[35.521,32.034],[35.519,32.036],[35.522,32.042],[35.519,32.046],[35.522,32.048],[35.52,32.051],[35.523,32.05],[35.524,32.048],[35.526,32.051],[35.53,32.05],[35.529,32.059],[35.532,32.06],[35.531,32.06],[35.529,32.062],[35.535,32.064],[35.53,32.064],[35.53,32.065],[35.533,32.065],[35.53,32.067],[35.533,32.068],[35.53,32.069],[35.53,32.071],[35.533,32.071],[35.534,32.069],[35.535,32.069],[35.535,32.077],[35.539,32.075],[35.537,32.079],[35.541,32.08],[35.539,32.081],[35.539,32.083],[35.544,32.08],[35.546,32.081],[35.543,32.082],[35.546,32.084],[35.543,32.085],[35.546,32.088],[35.544,32.088],[35.543,32.09],[35.538,32.09],[35.541,32.092],[35.539,32.095],[35.54,32.097],[35.537,32.1],[35.532,32.101],[35.535,32.102],[35.532,32.108],[35.538,32.11],[35.543,32.11],[35.544,32.113],[35.543,32.115],[35.548,32.122],[35.546,32.125],[35.549,32.124],[35.551,32.126],[35.547,32.128],[35.55,32.129],[35.551,32.132],[35.549,32.13],[35.547,32.131],[35.545,32.129],[35.544,32.129],[35.545,32.13],[35.543,32.131],[35.543,32.135],[35.547,32.133],[35.55,32.136],[35.549,32.137],[35.547,32.136],[35.544,32.137],[35.543,32.141],[35.547,32.141],[35.544,32.142],[35.547,32.143],[35.549,32.142],[35.551,32.145],[35.555,32.143],[35.555,32.146],[35.558,32.144],[35.558,32.148],[35.562,32.153],[35.559,32.152],[35.556,32.155],[35.553,32.153],[35.552,32.156],[35.554,32.157],[35.556,32.156],[35.556,32.159],[35.554,32.16],[35.551,32.159],[35.549,32.163],[35.552,32.164],[35.553,32.161],[35.558,32.166],[35.556,32.167],[35.553,32.165],[35.552,32.167],[35.555,32.17],[35.551,32.172],[35.554,32.173],[35.556,32.17],[35.559,32.17],[35.558,32.174],[35.553,32.175],[35.558,32.176],[35.56,32.175],[35.562,32.178],[35.56,32.179],[35.558,32.184],[35.561,32.184],[35.561,32.187],[35.564,32.189],[35.569,32.189],[35.569,32.191],[35.573,32.193],[35.57,32.196],[35.569,32.2],[35.565,32.197],[35.562,32.198],[35.566,32.204],[35.563,32.206],[35.564,32.209],[35.567,32.207],[35.57,32.21],[35.573,32.209],[35.571,32.215],[35.568,32.214],[35.565,32.217],[35.568,32.219],[35.572,32.218],[35.573,32.219],[35.572,32.221],[35.568,32.221],[35.57,32.23],[35.567,32.231],[35.567,32.229],[35.564,32.228],[35.562,32.234],[35.559,32.235],[35.558,32.238],[35.564,32.237],[35.563,32.242],[35.568,32.238],[35.569,32.239],[35.567,32.241],[35.569,32.242],[35.57,32.242],[35.571,32.244],[35.569,32.245],[35.567,32.25],[35.563,32.251],[35.565,32.262],[35.56,32.264],[35.558,32.272],[35.566,32.276],[35.567,32.286],[35.562,32.295],[35.555,32.299],[35.56,32.303],[35.559,32.303],[35.56,32.305],[35.564,32.31],[35.56,32.318],[35.553,32.322],[35.555,32.326],[35.555,32.329],[35.557,32.332],[35.554,32.344],[35.559,32.348],[35.555,32.355],[35.557,32.357],[35.554,32.359],[35.554,32.364],[35.553,32.367],[35.558,32.365],[35.558,32.361],[35.56,32.36],[35.564,32.369],[35.564,32.374],[35.56,32.38],[35.563,32.385],[35.554,32.389],[35.541,32.388],[35.53,32.393],[35.495,32.401],[35.48,32.41],[35.453,32.413],[35.448,32.411],[35.445,32.411],[35.444,32.408],[35.441,32.406],[35.432,32.408],[35.419,32.417],[35.418,32.421],[35.419,32.422],[35.416,32.425],[35.417,32.426],[35.415,32.427],[35.412,32.436],[35.417,32.457],[35.421,32.459],[35.416,32.47],[35.409,32.477],[35.407,32.483],[35.408,32.489],[35.406,32.491],[35.406,32.493],[35.403,32.502],[35.385,32.505],[35.38,32.51],[35.366,32.517],[35.344,32.519],[35.333,32.515],[35.306,32.51],[35.285,32.51],[35.276,32.505],[35.276,32.514],[35.252,32.523],[35.237,32.536],[35.232,32.543]]],"S":[[[34.681,31.883],[34.665,31.855],[34.643,31.809],[34.617,31.766],[34.58,31.709],[34.54,31.654],[34.503,31.611],[34.492,31.595],[34.569,31.54],[34.567,31.532],[34.556,31.52],[34.536,31.505],[34.506,31.492],[34.496,31.485],[34.443,31.442],[34.427,31.427],[34.385,31.392],[34.38,31.383],[34.37,31.372],[34.364,31.362],[34.367,31.335],[34.371,31.316],[34.371,31.299],[34.369,31.294],[34.368,31.292],[34.351,31.283],[34.335,31.264],[34.33,31.26],[34.313,31.249],[34.295,31.243],[34.281,31.23],[34.266,31.22],[34.349,30.988],[34.398,30.859],[34.487,30.697],[34.498,30.667],[34.512,30.618],[34.515,30.597],[34.513,30.554],[34.513,30.534],[34.519,30.524],[34.53,30.512],[34.538,30.505],[34.542,30.504],[34.551,30.488],[34.551,30.467],[34.549,30.459],[34.541,30.444],[34.537,30.425],[34.541,30.414],[34.556,30.399],[34.605,30.371],[34.612,30.361],[34.708,30.104],[34.727,30.063],[34.756,29.99],[34.767,29.957],[34.82,29.814],[34.824,29.807],[34.838,29.776],[34.845,29.754],[34.849,29.744],[34.849,29.717],[34.853,29.703],[34.854,29.686],[34.87,29.656],[34.874,29.643],[34.875,29.619],[34.865,29.6],[34.868,29.58],[34.874,29.569],[34.874,29.544],[34.897,29.505],[34.901,29.5],[34.904,29.493],[34.911,29.496],[34.916,29.502],[34.928,29.52],[34.936,29.527],[34.953,29.548],[34.961,29.549],[34.977,29.543],[34.975,29.557],[34.977,29.579],[34.985,29.598],[34.996,29.612],[35.001,29.625],[35.01,29.636],[35.021,29.656],[35.023,29.667],[35.014,29.69],[35.014,29.699],[35.019,29.723],[35.022,29.733],[35.03,29.745],[35.047,29.792],[35.061,29.821],[35.074,29.842],[35.083,29.872],[35.079,29.88],[35.075,29.892],[35.075,29.902],[35.079,29.915],[35.077,29.932],[35.073,29.941],[35.073,29.947],[35.081,29.957],[35.09,29.967],[35.101,30.002],[35.104,30.029],[35.106,30.035],[35.117,30.05],[35.14,30.069],[35.159,30.091],[35.169,30.118],[35.175,30.128],[35.172,30.145],[35.163,30.174],[35.158,30.202],[35.15,30.222],[35.143,30.23],[35.142,30.236],[35.152,30.254],[35.163,30.285],[35.165,30.293],[35.161,30.301],[35.162,30.304],[35.192,30.346],[35.189,30.355],[35.184,30.364],[35.182,30.382],[35.164,30.403],[35.16,30.411],[35.157,30.425],[35.159,30.434],[35.162,30.441],[35.175,30.457],[35.187,30.485],[35.189,30.511],[35.197,30.536],[35.202,30.541],[35.204,30.548],[35.208,30.579],[35.21,30.586],[35.212,30.591],[35.224,30.605],[35.228,30.617],[35.251,30.646],[35.267,30.676],[35.277,30.684],[35.277,30.69],[35.281,30.699],[35.292,30.715],[35.296,30.725],[35.299,30.738],[35.3,30.772],[35.303,30.781],[35.315,30.798],[35.335,30.814],[35.342,30.823],[35.336,30.84],[35.335,30.847],[35.342,30.873],[35.358,30.902],[35.372,30.921],[35.386,30.926],[35.398,30.928],[35.409,30.934],[35.415,30.945],[35.418,30.955],[35.419,31.004],[35.423,31.026],[35.427,31.043],[35.447,31.072],[35.459,31.118],[35.459,31.139],[35.455,31.153],[35.449,31.167],[35.404,31.224],[35.4,31.238],[35.4,31.258],[35.402,31.269],[35.417,31.301],[35.426,31.315],[35.44,31.332],[35.449,31.345],[35.466,31.381],[35.473,31.409],[35.476,31.457],[35.475,31.494],[35.469,31.496],[35.455,31.497],[35.405,31.496],[35.399,31.493],[35.374,31.472],[35.284,31.408],[35.235,31.371],[35.232,31.37],[35.201,31.368],[35.192,31.363],[35.147,31.357],[35.13,31.351],[35.04,31.352],[35.012,31.356],[34.986,31.349],[34.952,31.346],[34.931,31.34],[34.922,31.341],[34.915,31.345],[34.907,31.356],[34.896,31.366],[34.881,31.393],[34.904,31.435],[34.918,31.45],[34.928,31.464],[34.942,31.49],[34.945,31.505],[34.941,31.525],[34.95,31.582],[34.962,31.601],[34.958,31.603],[34.95,31.611],[34.934,31.613],[34.929,31.615],[34.912,31.629],[34.903,31.639],[34.873,31.654],[34.873,31.663],[34.868,31.684],[34.871,31.686],[34.87,31.694],[34.873,31.713],[34.867,31.73],[34.868,31.733],[34.873,31.738],[34.874,31.742],[34.87,31.747],[34.862,31.75],[34.845,31.754],[34.843,31.765],[34.838,31.772],[34.836,31.78],[34.829,31.788],[34.805,31.768],[34.8,31.756],[34.797,31.755],[34.789,31.761],[34.785,31.766],[34.779,31.778],[34.776,31.788],[34.772,31.793],[34.768,31.79],[34.764,31.782],[34.762,31.783],[34.762,31.79],[34.766,31.801],[34.765,31.804],[34.757,31.808],[34.744,31.811],[34.739,31.815],[34.733,31.806],[34.729,31.804],[34.726,31.804],[34.716,31.808],[34.711,31.807],[34.71,31.804],[34.721,31.792],[34.728,31.789],[34.732,31.785],[34.729,31.779],[34.725,31.777],[34.719,31.777],[34.71,31.77],[34.705,31.768],[34.688,31.781],[34.68,31.778],[34.675,31.779],[34.677,31.783],[34.692,31.798],[34.695,31.808],[34.68,31.818],[34.674,31.823],[34.674,31.826],[34.697,31.827],[34.706,31.823],[34.712,31.823],[34.72,31.834],[34.72,31.838],[34.716,31.841],[34.715,31.846],[34.721,31.851],[34.72,31.853],[34.72,31.856],[34.727,31.863],[34.727,31.868],[34.723,31.871],[34.706,31.877],[34.681,31.883]]],"M":[[[34.829,31.788],[34.838,31.795],[34.866,31.802],[34.876,31.807],[34.913,31.808],[34.919,31.814],[34.915,31.815],[34.914,31.82],[34.915,31.828],[34.926,31.837],[34.935,31.838],[34.95,31.846],[34.992,31.847],[35.007,31.851],[35.031,31.852],[35.039,31.856],[35.043,31.862],[35.044,31.888],[35.04,31.91],[35.038,31.915],[35.031,31.92],[35.014,31.924],[35.008,31.928],[35.006,31.937],[35.009,31.941],[35.009,31.944],[35.004,31.95],[34.998,31.953],[34.989,31.961],[34.989,31.965],[34.995,31.968],[35.0,31.976],[35.002,31.987],[35.001,31.999],[35.006,32.015],[35.007,32.031],[34.994,32.073],[34.987,32.089],[34.989,32.096],[34.995,32.103],[34.996,32.109],[34.994,32.114],[34.99,32.116],[34.988,32.12],[34.988,32.126],[34.991,32.134],[34.991,32.138],[34.989,32.144],[34.982,32.147],[34.978,32.159],[34.966,32.17],[34.96,32.183],[34.969,32.197],[34.979,32.198],[34.984,32.2],[35.007,32.219],[35.022,32.236],[35.034,32.259],[35.034,32.267],[35.029,32.272],[35.02,32.278],[35.013,32.28],[35.012,32.281],[35.015,32.302],[35.02,32.312],[35.023,32.333],[35.027,32.338],[35.044,32.344],[35.047,32.348],[35.049,32.354],[35.055,32.361],[35.056,32.367],[35.052,32.372],[35.041,32.374],[35.035,32.37],[35.025,32.371],[35.012,32.377],[34.99,32.395],[34.979,32.401],[34.964,32.405],[34.925,32.411],[34.92,32.401],[34.876,32.409],[34.871,32.411],[34.866,32.373],[34.853,32.327],[34.826,32.238],[34.812,32.199],[34.824,32.193],[34.835,32.191],[34.841,32.185],[34.853,32.18],[34.867,32.168],[34.867,32.159],[34.864,32.155],[34.858,32.15],[34.856,32.143],[34.867,32.136],[34.869,32.123],[34.867,32.114],[34.861,32.111],[34.857,32.111],[34.849,32.095],[34.847,32.089],[34.849,32.072],[34.853,32.066],[34.868,32.066],[34.871,32.063],[34.873,32.056],[34.872,32.036],[34.877,32.021],[34.877,32.019],[34.871,32.015],[34.863,32.013],[34.856,32.013],[34.84,32.022],[34.831,32.023],[34.81,31.997],[34.803,31.992],[34.791,31.988],[34.755,31.995],[34.737,32.003],[34.73,31.991],[34.713,31.945],[34.681,31.883],[34.706,31.877],[34.723,31.871],[34.727,31.868],[34.727,31.863],[34.72,31.856],[34.72,31.853],[34.721,31.851],[34.715,31.846],[34.716,31.841],[34.72,31.838],[34.72,31.834],[34.712,31.823],[34.706,31.823],[34.697,31.827],[34.674,31.826],[34.674,31.823],[34.68,31.818],[34.695,31.808],[34.692,31.798],[34.677,31.783],[34.675,31.779],[34.68,31.778],[34.688,31.781],[34.705,31.768],[34.71,31.77],[34.719,31.777],[34.725,31.777],[34.729,31.779],[34.732,31.785],[34.728,31.789],[34.721,31.792],[34.71,31.804],[34.711,31.807],[34.716,31.808],[34.726,31.804],[34.729,31.804],[34.733,31.806],[34.739,31.815],[34.744,31.811],[34.757,31.808],[34.765,31.804],[34.766,31.801],[34.762,31.79],[34.762,31.783],[34.764,31.782],[34.768,31.79],[34.772,31.793],[34.776,31.788],[34.779,31.778],[34.785,31.766],[34.789,31.761],[34.797,31.755],[34.8,31.756],[34.805,31.768],[34.829,31.788]]],"J":[[[34.962,31.601],[34.98,31.615],[34.993,31.634],[35.004,31.644],[35.013,31.649],[35.026,31.652],[35.067,31.675],[35.095,31.698],[35.109,31.714],[35.112,31.715],[35.12,31.715],[35.127,31.721],[35.153,31.732],[35.16,31.737],[35.164,31.739],[35.177,31.74],[35.192,31.748],[35.198,31.749],[35.213,31.746],[35.22,31.731],[35.225,31.731],[35.228,31.735],[35.23,31.767],[35.23,31.771],[35.227,31.776],[35.23,31.786],[35.227,31.796],[35.221,31.802],[35.216,31.805],[35.203,31.806],[35.174,31.802],[35.148,31.809],[35.108,31.829],[35.099,31.832],[35.085,31.851],[35.07,31.854],[35.057,31.853],[35.05,31.848],[35.034,31.828],[35.027,31.825],[35.016,31.824],[34.99,31.825],[34.983,31.829],[34.981,31.834],[34.994,31.847],[34.992,31.847],[34.95,31.846],[34.935,31.838],[34.926,31.837],[34.915,31.828],[34.914,31.82],[34.915,31.815],[34.919,31.814],[34.913,31.808],[34.876,31.807],[34.866,31.802],[34.838,31.795],[34.829,31.788],[34.836,31.78],[34.838,31.772],[34.843,31.765],[34.845,31.754],[34.862,31.75],[34.87,31.747],[34.874,31.742],[34.873,31.738],[34.868,31.733],[34.867,31.73],[34.873,31.713],[34.87,31.694],[34.871,31.686],[34.868,31.684],[34.873,31.663],[34.873,31.654],[34.903,31.639],[34.912,31.629],[34.929,31.615],[34.934,31.613],[34.95,31.611],[34.958,31.603],[34.962,31.601]]],"T":[[[34.812,32.199],[34.774,32.094],[34.741,32.016],[34.737,32.003],[34.755,31.995],[34.791,31.988],[34.803,31.992],[34.81,31.997],[34.831,32.023],[34.84,32.022],[34.856,32.013],[34.863,32.013],[34.871,32.015],[34.877,32.019],[34.877,32.021],[34.872,32.036],[34.873,32.056],[34.871,32.063],[34.868,32.066],[34.853,32.066],[34.849,32.072],[34.847,32.089],[34.849,32.095],[34.857,32.111],[34.861,32.111],[34.867,32.114],[34.869,32.123],[34.867,32.136],[34.856,32.143],[34.858,32.15],[34.864,32.155],[34.867,32.159],[34.867,32.168],[34.853,32.18],[34.841,32.185],[34.835,32.191],[34.824,32.193],[34.812,32.199]]],"H":[[[35.041,32.374],[35.047,32.374],[35.05,32.385],[35.058,32.394],[35.063,32.424],[35.072,32.443],[35.083,32.458],[35.093,32.466],[35.116,32.473],[35.133,32.481],[35.168,32.506],[35.18,32.517],[35.2,32.53],[35.212,32.542],[35.198,32.55],[35.188,32.552],[35.181,32.56],[35.179,32.565],[35.175,32.564],[35.164,32.552],[35.143,32.534],[35.138,32.532],[35.117,32.53],[35.092,32.53],[35.087,32.532],[35.086,32.539],[35.082,32.542],[35.076,32.543],[35.062,32.553],[35.057,32.555],[35.044,32.556],[35.034,32.559],[35.033,32.561],[35.034,32.565],[35.049,32.568],[35.054,32.572],[35.054,32.574],[35.046,32.577],[35.044,32.584],[35.034,32.59],[35.03,32.597],[35.039,32.603],[35.054,32.607],[35.058,32.61],[35.061,32.62],[35.061,32.632],[35.063,32.637],[35.068,32.639],[35.087,32.637],[35.092,32.64],[35.094,32.644],[35.09,32.65],[35.091,32.655],[35.106,32.658],[35.112,32.664],[35.124,32.672],[35.125,32.679],[35.114,32.686],[35.113,32.699],[35.116,32.701],[35.128,32.7],[35.131,32.701],[35.135,32.704],[35.141,32.717],[35.155,32.728],[35.155,32.733],[35.15,32.739],[35.159,32.752],[35.16,32.756],[35.157,32.765],[35.163,32.77],[35.165,32.774],[35.164,32.776],[35.157,32.78],[35.154,32.784],[35.153,32.791],[35.142,32.8],[35.142,32.803],[35.147,32.809],[35.151,32.822],[35.132,32.827],[35.12,32.828],[35.111,32.832],[35.102,32.838],[35.104,32.853],[35.108,32.861],[35.108,32.868],[35.091,32.885],[35.08,32.888],[35.08,32.876],[35.076,32.866],[35.057,32.834],[35.046,32.82],[35.031,32.814],[35.025,32.813],[35.014,32.818],[35.0,32.828],[34.984,32.834],[34.967,32.828],[34.96,32.82],[34.959,32.795],[34.954,32.748],[34.94,32.682],[34.926,32.625],[34.921,32.583],[34.909,32.545],[34.901,32.506],[34.894,32.489],[34.871,32.411],[34.876,32.409],[34.92,32.401],[34.925,32.411],[34.964,32.405],[34.979,32.401],[34.99,32.395],[35.012,32.377],[35.025,32.371],[35.035,32.37],[35.041,32.374]]],"N":[[[35.212,32.542],[35.225,32.553],[35.235,32.537],[35.253,32.523],[35.293,32.509],[35.319,32.509],[35.341,32.519],[35.348,32.519],[35.372,32.515],[35.383,32.506],[35.396,32.502],[35.403,32.499],[35.407,32.494],[35.41,32.481],[35.421,32.465],[35.423,32.461],[35.423,32.454],[35.414,32.438],[35.415,32.433],[35.424,32.423],[35.427,32.416],[35.438,32.405],[35.449,32.408],[35.456,32.412],[35.47,32.412],[35.535,32.387],[35.542,32.387],[35.555,32.389],[35.553,32.395],[35.558,32.4],[35.56,32.406],[35.557,32.417],[35.557,32.422],[35.571,32.448],[35.573,32.457],[35.573,32.459],[35.568,32.462],[35.566,32.466],[35.566,32.471],[35.571,32.479],[35.58,32.486],[35.579,32.492],[35.566,32.501],[35.564,32.51],[35.559,32.516],[35.56,32.519],[35.567,32.524],[35.567,32.528],[35.563,32.535],[35.565,32.538],[35.574,32.545],[35.577,32.55],[35.577,32.558],[35.573,32.563],[35.58,32.575],[35.577,32.586],[35.579,32.596],[35.578,32.598],[35.569,32.6],[35.567,32.602],[35.573,32.61],[35.572,32.614],[35.564,32.625],[35.564,32.627],[35.57,32.635],[35.591,32.645],[35.595,32.652],[35.598,32.653],[35.605,32.653],[35.607,32.657],[35.6,32.667],[35.601,32.669],[35.607,32.672],[35.611,32.677],[35.627,32.679],[35.636,32.685],[35.638,32.701],[35.651,32.716],[35.66,32.76],[35.664,32.77],[35.664,32.776],[35.656,32.789],[35.653,32.806],[35.646,32.816],[35.646,32.823],[35.643,32.834],[35.649,32.839],[35.649,32.852],[35.643,32.861],[35.642,32.868],[35.634,32.879],[35.627,32.886],[35.612,32.896],[35.617,32.904],[35.627,32.91],[35.626,32.927],[35.635,32.985],[35.632,33.013],[35.635,33.026],[35.648,33.061],[35.653,33.098],[35.654,33.125],[35.664,33.138],[35.67,33.152],[35.666,33.19],[35.668,33.21],[35.666,33.224],[35.682,33.24],[35.684,33.245],[35.683,33.247],[35.668,33.25],[35.648,33.251],[35.636,33.244],[35.628,33.242],[35.621,33.244],[35.603,33.252],[35.595,33.257],[35.585,33.27],[35.584,33.279],[35.582,33.283],[35.569,33.29],[35.564,33.288],[35.562,33.272],[35.548,33.249],[35.544,33.236],[35.539,33.234],[35.538,33.229],[35.537,33.21],[35.542,33.2],[35.542,33.193],[35.529,33.149],[35.529,33.142],[35.534,33.135],[35.533,33.131],[35.53,33.127],[35.52,33.119],[35.504,33.115],[35.502,33.111],[35.503,33.092],[35.453,33.091],[35.439,33.078],[35.434,33.068],[35.424,33.063],[35.392,33.062],[35.376,33.054],[35.371,33.053],[35.357,33.058],[35.343,33.067],[35.334,33.076],[35.328,33.08],[35.324,33.085],[35.323,33.09],[35.325,33.095],[35.325,33.1],[35.319,33.104],[35.315,33.103],[35.31,33.1],[35.307,33.1],[35.295,33.106],[35.284,33.102],[35.272,33.1],[35.263,33.096],[35.248,33.094],[35.241,33.091],[35.223,33.099],[35.215,33.099],[35.201,33.088],[35.194,33.088],[35.179,33.093],[35.172,33.092],[35.166,33.088],[35.163,33.088],[35.152,33.092],[35.112,33.094],[35.105,33.093],[35.107,33.08],[35.107,33.055],[35.091,33.007],[35.081,32.963],[35.069,32.923],[35.075,32.922],[35.079,32.92],[35.084,32.912],[35.08,32.888],[35.091,32.885],[35.108,32.868],[35.108,32.861],[35.104,32.853],[35.102,32.838],[35.111,32.832],[35.12,32.828],[35.132,32.827],[35.151,32.822],[35.147,32.809],[35.142,32.803],[35.142,32.8],[35.153,32.791],[35.154,32.784],[35.157,32.78],[35.164,32.776],[35.165,32.774],[35.163,32.77],[35.157,32.765],[35.16,32.756],[35.159,32.752],[35.15,32.739],[35.155,32.733],[35.155,32.728],[35.141,32.717],[35.135,32.704],[35.131,32.701],[35.128,32.7],[35.116,32.701],[35.113,32.699],[35.114,32.686],[35.125,32.679],[35.124,32.672],[35.112,32.664],[35.106,32.658],[35.091,32.655],[35.09,32.65],[35.094,32.644],[35.092,32.64],[35.087,32.637],[35.068,32.639],[35.063,32.637],[35.061,32.632],[35.061,32.62],[35.058,32.61],[35.054,32.607],[35.039,32.603],[35.03,32.597],[35.034,32.59],[35.044,32.584],[35.046,32.577],[35.054,32.574],[35.054,32.572],[35.049,32.568],[35.034,32.565],[35.033,32.561],[35.034,32.559],[35.044,32.556],[35.057,32.555],[35.062,32.553],[35.076,32.543],[35.082,32.542],[35.086,32.539],[35.087,32.532],[35.092,32.53],[35.117,32.53],[35.138,32.532],[35.143,32.534],[35.164,32.552],[35.175,32.564],[35.179,32.565],[35.181,32.56],[35.188,32.552],[35.198,32.55],[35.212,32.542]]]};
+var DN={N:'הצפון',H:'חיפה',T:'תל אביב',M:'המרכז',J:'ירושלים',S:'הדרום',JS:'יהודה ושומרון'};
+var LAB={N:[35.42,32.98],H:[34.55,32.8],T:[34.22,32.22],M:[34.25,31.62],J:[34.72,31.3],S:[34.92,30.75],JS:[35.28,32.12]};
+var COS=Math.cos(31.5*Math.PI/180),LON0=33.9,LAT1=33.4;function PJ(p){return [(p[0]-LON0)*COS*100,(LAT1-p[1])*100];}
+
+/* ===================== DATA (payments) ===================== */
+var YR=['2018','2019','2020','2021','2022','2023','2024','2025'];
+/* BOI SDMX annual, million NIS / counts */
+var B={
+ zahV:[2102058,2218266,2352054,2630856,3332721,3688597,4215606,4834908],
+ zahN:[992320,1196072,1201606,1440849,1735484,2153631,2529501,2976675],
+ mcrV:[2712320,2969312,3179002,3696709,4153967,4253174,4611474,5021896],
+ mcrN:[174124821,194576377,239036944,255628422,272149216,291081258,311209457,286356805],
+ mddV:[658476,689670,703516,894378,1131072,1349602,1544943,1764689],
+ mddN:[218503729,230168838,232573167,247494622,262341442,278885152,292742714,316158149],
+ chqV:[826886,807558,691586,744019,762867,641368,579489,570773],
+ chqN:[95216311,87669267,68622880,64018658,61099201,53292981,46858938,41626991],
+ crdV:[314495,343446,339684,392885,435280,458171,509626,556108],
+ crdN:[1483049998,1631127030,1553591665,1822564046,2037537852,2172614637,2387776632,2575849642],
+ atmV:[45044,46599,44230,50495,52754,51733,52675,53290],
+ atmN:[57009649,56713512,46991398,51592313,52120385,49584885,48902587,48215473],
+ cpV:[164351,170959,151890,171463,187040,197205,219067,235592],cnpV:[150143,172486,187794,221422,248241,260966,290559,320516],
+ cpN:[1064458142,1142624825,989318692,1146009057,1308063079,1435090453,1597775860,1725619809],cnpN:[418591856,488502205,564272973,676554989,729474773,737524184,790000772,850485734]
+};
+var CHQY=['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+var CHQ={n:[116699591,114129021,111609556,106828343,101605230,95216311,87669267,68622880,64018658,61099201,53292981,46858938,41626991],
+ v:[850519,854322,874646,858573,853785,826886,807558,691586,744019,762867,641368,579489,570773],
+ rn:[2646501,2498681,2441106,2561795,2582624,2563976,2589588,2425804,2017408,2182495,2062350,1749604,1552433],
+ rv:[26026,25642,26771,30210,31095,32676,31604,29674,27053,31132,28281,23721,23731]};
+var MASY=['2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+var MAS={org:[126667907,132175845,137268695,157875544,151077611,154109838,166803171,176323999,181061246],bank:[32859290,41948976,57307682,81161400,104550811,118039378,124278087,134885458,105295559],dd:[207247296,218503729,230168838,232573167,247494622,262341442,278885152,292742714,316158149]};
+var ZAHY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+var ZAH={n:[488366,728789,864260,992320,1196072,1201606,1440849,1735484,2153631,2529501,2976675],v:[1830337,1802658,1950704,2102058,2218266,2352054,2630856,3332721,3688597,4215606,4834908]};
+var CICY=['2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','11.2026'];
+var CIC={b200:[25800,30356,35291,37798,42663,51188,53120,58185,63177,64562,80444,87073,92411,100507,99717,100686,104353],b100:[14536,14090,14571,14652,15174,16489,16859,17337,16176,15944,18106,18274,18701,20001,22694,24570,26112],b50:[2464,2288,2556,2567,2723,2986,3031,3363,3127,3077,3527,3731,4085,4248,4496,4701,4910],b20:[745,683,693,716,712,746,791,971,953,1035,1050,1126,1202,1255,1280,1286,1330],coins:[1471,1557,1653,1795,1914,2070,2187,2339,2428,2553,2670,2867,3019,3175,3288,3402,3501],tot:[45053,48981,54773,57536,63194,73487,75996,82202,85869,87178,105805,113078,119426,129194,131484,134653,140214]};
+var MS_=['2024-01','2024-02','2024-03','2024-04','2024-05','2024-06','2024-07','2024-08','2024-09','2024-10','2024-11','2024-12','2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'];
+var MM={cp:[16885,16364,17869,19054,18368,18130,19119,19727,18374,17879,18329,18969,18437,16609,19512,20375,20140,16935,21036,21109,20508,20271,20000,20659,20175,18587,19140,20113,22234,21305,22630,23477,22162,22330,21302],
+ cnp:[24210,21481,24090,21397,25278,23049,26572,23987,26102,22284,26027,26083,27620,23794,27177,24755,27595,23119,29758,25799,28635,25398,28602,28264,29792,25819,26687,24459,29488,29333,31608,29548,30559,29247,31480],
+ atm:[4037,4045,4420,4494,4378,4398,4812,4690,4645,4013,4197,4547,4343,3931,4743,3908,4502,4164,4908,4824,4709,4347,4348,4562,4266,3550,3681,3189,4040,4211,4024,4329,3843,3676,3911],
+ chq:[53402,49423,45810,44610,52043,43385,52528,45893,48171,46899,45818,51508,62338,45796,50856,45018,47944,42223,52229,44112,46835,45409,38631,49381,50329,45161,45539,43022,44328,43767,49478,42746,41867,42361,43246]};
+var YTD=[
+ {n:'זה"ב: העברות בין לקוחות',v:[4333935,5026423],c:[2688329,2876863]},
+ {n:'מס"ב: זיכויים',v:[4548779,5061931],c:[260760743,275325809]},
+ {n:'מס"ב: חיובים (הוראות קבע)',v:[1593803,1843447],c:[287960084,316643362]},
+ {n:'כרטיסי חיוב',v:[507188,551477],c:[null,null]},
+ {n:'שיקים שנסלקו',v:[521392,491844],c:[38027983,34306239]},
+ {n:'משיכות מכספומטים בנקאיים',v:[48728,42718],c:[44139863,36322168]}
+];
+/* card spending by activity: periods 2019..2025, 25ytd, 26ytd (million NIS, sum of daily 14d MA) */
+var CP=['2019','2020','2021','2022','2023','2024','2025','I–XI 2025','I–XI 2026'];
+var ACT=[
+ {k:'FOOD',n:'מזון ומשקאות (כולל הסעדה)',g:'FOOD',v:[78374,83045,91526,100488,110316,123065,135425,123479,135463]},
+ {k:'OTH7',n:'מוצרי תעשייה אחרים',g:'OTH',v:[38109,44008,56044,60688,59309,67637,73263,66703,72296]},
+ {k:'SERV09',n:'שירותי ממשלה ועירייה',g:'SERV',v:[33546,36704,42216,46313,51638,57042,64858,59402,66755]},
+ {k:'SERV01',n:'ביטוח',g:'SERV',v:[27621,26406,28828,32235,34502,38073,40824,37172,38291]},
+ {k:'OTH1',n:'דלק, חשמל וגז',g:'OTH',v:[27264,25016,28801,32852,33648,37080,37800,34530,36550]},
+ {k:'OTH6',n:'תרופות ושירותי רפואה',g:'OTH',v:[22539,22809,26015,27786,29766,33279,35910,32591,35837]},
+ {k:'MNF2',n:'חשמל ואלקטרוניקה (כולל כלבו)',g:'MNF',v:[22926,25757,27536,28223,28503,30766,32337,29350,32146]},
+ {k:'MNF1',n:'הלבשה והנעלה',g:'MNF',v:[18541,15437,19584,20900,21142,24539,25851,23184,25479]},
+ {k:'SERV08',n:'תעופה, תיירות ואירוח',g:'SERV',v:[17767,5836,10021,18563,18974,19729,25588,23602,24379]},
+ {k:'OTH4',n:'רכב ושירותי תחבורה',g:'OTH',v:[15731,15121,17286,18850,19556,21535,23934,21718,23518]},
+ {k:'OTH5',n:'תקשורת: ציוד ושירותים',g:'OTH',v:[13543,13754,14173,14976,15298,15936,17053,15508,16311]},
+ {k:'SERV07',n:'חינוך ופנאי',g:'SERV',v:[10130,5952,9187,11786,12605,14594,16250,14826,16013]},
+ {k:'OTH2',n:'מחשבים ותוכנה',g:'OTH',v:[5544,6762,7461,7573,9126,9883,11120,9999,11064]},
+ {k:'MNF3',n:'ריהוט',g:'MNF',v:[6808,7707,8472,8151,7831,8496,9083,8228,8857]},
+ {k:'OTH3',n:'ספרים, ציוד משרדי ופרסום',g:'OTH',v:[4790,4439,4765,5233,5518,5501,5781,5274,5389]},
+ {k:'SERV14',n:'שירותים אחרים *',g:'SERV',v:[3544,3937,4244,4563,4252,233,490,420,903],brk:true}
+];
+var GRP={FOOD:{n:'מזון',c:'#8fc897'},MNF:{n:'מוצרי תעשייה',c:'#6fa8dc'},OTH:{n:'מוצרים ושירותים אחרים',c:'#b48ee0'},SERV:{n:'שירותים',c:'#4fc1b0'}};
+/* sub-district totals by group (FOOD, MNF_T, OTH_T, SERV_T), periods as CP */
+var SUBN={'11':'ירושלים','21':'צפת','22':'כנרת','23':'יזרעאל','24':'עכו','29':'גולן','31':'חיפה','32':'חדרה','41':'השרון','42':'פתח תקווה','43':'רמלה','44':'רחובות','51':'תל אביב','61':'אשקלון','62':'באר שבע','71':'יהודה ושומרון'};
+var SUBD={'11':'J','21':'N','22':'N','23':'N','24':'N','29':'N','31':'H','32':'H','41':'M','42':'M','43':'M','44':'M','51':'T','61':'S','62':'S','71':'JS'};
+var SUB={"11":{"FOOD":[7819,7990,8553,9557,10433,11496,12702,11575,12321],"MNF":[3679,3453,3980,4362,4494,4954,5107,4642,5053],"OTH":[8597,7844,9040,9911,10506,11899,13047,11864,12769],"SERV":[25337,25418,28829,31958,35020,37745,44047,40373,46208]},"21":{"FOOD":[946,1064,1204,1297,1333,950,1549,1410,1645],"MNF":[410,457,525,541,507,391,541,492,519],"OTH":[859,860,975,1058,1047,875,1170,1066,1147],"SERV":[461,394,584,604,551,234,660,604,614]},"22":{"FOOD":[1005,1062,1223,1318,1453,1604,1767,1626,1711],"MNF":[377,366,488,430,436,491,499,452,500],"OTH":[769,690,825,933,977,1075,1079,986,1016],"SERV":[797,502,845,1121,1066,722,1180,1097,1036]},"23":{"FOOD":[2854,3063,3235,3484,3939,4187,4722,4302,4931],"MNF":[1315,1344,1447,1497,1544,1818,1886,1693,1912],"OTH":[2521,2443,2872,3182,3362,3727,3869,3530,3717],"SERV":[1149,747,974,1330,1341,1414,1633,1493,1619]},"24":{"FOOD":[3544,3937,4244,4563,5119,5795,6618,6031,6599],"MNF":[1513,1565,1787,1840,1928,2124,2304,2085,2175],"OTH":[2715,2717,3291,3709,3818,4119,4493,4090,4485],"SERV":[913,706,992,1184,1234,1141,1524,1408,1481]},"29":{"FOOD":[238,286,361,393,458,471,595,545,599],"MNF":[44,52,57,60,74,87,98,89,96],"OTH":[198,205,250,261,259,266,314,288,302],"SERV":[157,142,212,219,203,121,291,270,283]},"31":{"FOOD":[5126,5302,5556,5975,6554,7212,8047,7328,7960],"MNF":[3535,3125,3518,3643,3674,4066,4339,3921,4215],"OTH":[5931,5858,6789,7477,7940,8735,9155,8308,8864],"SERV":[2969,1780,2527,3206,3152,3327,3883,3526,3743]},"32":{"FOOD":[2889,3293,3652,4001,4517,5115,5707,5213,5763],"MNF":[1375,1462,1613,1579,1693,1995,2158,1936,2236],"OTH":[2664,2611,3067,3339,3578,4057,4440,4032,4601],"SERV":[924,749,980,1147,1243,1345,1596,1467,1588]},"41":{"FOOD":[3917,4236,5110,5904,6327,7023,7336,6717,7163],"MNF":[2996,2893,3254,3336,3236,3498,3464,3134,3416],"OTH":[9717,9671,10906,12073,12766,14061,14651,13352,14426],"SERV":[2513,1730,2200,2671,2183,2227,2582,2361,2509]},"42":{"FOOD":[8423,9203,9639,10279,11445,12351,12966,11830,12716],"MNF":[4466,4701,5301,5467,5582,6294,6607,5950,6540],"OTH":[17499,16956,19459,22362,24738,27225,29567,26819,29686],"SERV":[9081,8132,9815,13682,16723,19028,20529,18769,19710]},"43":{"FOOD":[2012,2150,2368,2727,3029,3198,3478,3164,3561],"MNF":[2268,1775,2126,2669,2856,3065,3357,3022,3229],"OTH":[3745,3306,3679,4519,4935,5215,5591,5065,5733],"SERV":[1652,759,1165,2274,2886,4612,4707,4316,4747]},"44":{"FOOD":[7425,8193,8126,8592,9349,10259,11270,10302,11048],"MNF":[6722,7933,9918,10453,8721,8971,9376,8459,9064],"OTH":[7224,7164,8292,9272,9599,10816,11323,10272,11011],"SERV":[2887,2349,2909,3623,3824,4130,4645,4251,4560]},"51":{"FOOD":[19227,19086,22593,25341,27786,31959,35183,32012,35447],"MNF":[13326,13714,14447,13743,13211,14739,15502,13971,15412],"OTH":[53130,60537,71962,74959,73105,80628,86614,78875,83924],"SERV":[35090,27537,32295,38796,41464,46074,51930,47376,49524]},"61":{"FOOD":[4436,4857,5346,5774,6154,7078,7964,7277,8114],"MNF":[2123,2116,2311,2525,2512,2928,3188,2884,3391],"OTH":[3729,3511,3953,4384,4417,5118,5546,5046,5517],"SERV":[1064,867,1079,1296,1285,1507,1779,1629,1772]},"62":{"FOOD":[4924,5256,5859,6189,6813,7790,8709,7957,8758],"MNF":[2829,2524,3008,3150,3188,3844,4157,3756,4250],"OTH":[4711,4298,5278,5800,5943,7134,7658,6977,7417],"SERV":[2964,2116,3504,3839,3651,4140,4854,4499,4758]},"71":{"FOOD":[2912,3314,3705,4046,4342,4754,5219,4750,5325],"MNF":[1108,1246,1617,1680,1685,1896,1988,1806,1971],"OTH":[2669,2576,3154,3867,4179,4657,4988,4538,4890],"SERV":[768,737,1112,1611,1558,1593,1791,1638,1820]}};
+var NAT=[343234,338754,391916,434618,457750,507388,555568,505986,549251];
+var POP={N:1557,H:1124,M:2423,T:1510,J:1281,S:1497,JS:530}; /* thousands, end-2024 estimate, not verified */
+
+/* companies: quarterly, million NIS. q index 0=Q1 2025 ... 6=Q3 2026 */
+var Q=['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026'];
+var FX=[3.6128,3.5828,3.364,3.2491,3.1217,2.9465,3.0189]; /* BOI representative rate, quarterly average (calc) */
+var C={blue:'#6fa8dc',green:'#8fc897',coral:'#ef7f78',violet:'#b48ee0',teal:'#4fc1b0',sand:'#e6d27a',steel:'#8796ab',rose:'#d98cb3',lime:'#b5d86a',sky:'#9fd6f0'};
+var SEG=[{k:'cards',n:'כרטיסי חיוב',c:C.sky},{k:'tech',n:'טכנולוגיית תשלומים',c:C.lime}];
+function usd(a){return a.map(function(v,i){return v==null?null:Math.round(v*FX[i]*10)/10;});}
+var CO=[
+ {id:'isr',n:'ישראכרט',seg:'cards',segn:'כרטיסי חיוב',c:C.blue,cur:'ILS',rev:[846,859,933,888,850,954,1023],net:[7,-150,37,66,45,80,20],flag:[1,1,0,0,0,0,0]},
+ {id:'cal',n:'כאל',seg:'cards',segn:'כרטיסי חיוב',c:C.coral,cur:'ILS',rev:[758,791,873,832,809,843,889],net:[97,73,-88,47,78,104,99],flag:[0,2,0,2,0,0,0]},
+ {id:'max',n:'מקס',seg:'cards',segn:'כרטיסי חיוב',c:C.violet,cur:'ILS',rev:[586,605,645,629,591,621,682],net:[79,-60,86,82,80,80,90],flag:[1,0,0,0,0,0,0]},
+ {id:'nyx',n:'נאייקס',seg:'tech',segn:'מסופים ותשלומים',c:C.teal,cur:'USD',rev:[Math.round(81.1*FX[0]*10)/10,322.3,344.7,381.1,338.2,365.1,Math.round(128.0*FX[6]*10)/10],net:[Math.round(7.2*FX[0]*10)/10,39.3,11.7,42.0,4.1,-30.1,Math.round(-1.1*FX[6]*10)/10],flag:[2,0,0,0,0,0,2]},
+ {id:'pay',n:'פיוניר',seg:'tech',segn:'תשלומים חוצי גבולות',c:C.sand,cur:'USD',rev:usd([246.6,260.6,270.9,274.7,261.6,274.3,276.9]),net:usd([20.6,19.5,14.1,19.0,19.6,-2.4,14.9]),flag:[2,2,2,2,2,2,2]}
+];
+var PER=[{k:'q6',l:'Q3 2026',q:[6],p:[2]},{k:'q5',l:'Q2 2026',q:[5],p:[1]},{k:'q4',l:'Q1 2026',q:[4],p:[0]},{k:'ytd',l:'9M 2026',q:[4,5,6],p:[0,1,2]},{k:'y25',l:'2025',q:[0,1,2,3],p:null}];
+/* ===================== MARKET TAB ===================== */
+var INS=[{k:'zah',n:'זה"ב: העברות בין לקוחות',c:C.blue},{k:'mcr',n:'מס"ב: זיכויים',c:C.teal},{k:'mdd',n:'מס"ב: הוראות קבע',c:C.green},{k:'chq',n:'שיקים',c:C.coral},{k:'crd',n:'כרטיסי חיוב',c:C.violet},{k:'atm',n:'משיכות מזומן',c:C.sand}];
+function bn(a){return a.map(function(v){return v==null?null:Math.round(v/100)/10;});}
+var TOT25=sum(INS.map(function(x){return B[x.k+'V'][7];}));
+var CNT25=sum(INS.map(function(x){return B[x.k+'N'][7];}));
+kpis($('#kpiM'),[
+ {l:'זרם התשלומים 2025',v:'₪'+f1(TOT25/1e6)+' טריליון',n:'6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢'},
+ {l:'הכנסות 3 חברות הכרטיסים 2025',v:'₪'+f1((sum(CO[0].rev.slice(0,4))+sum(CO[1].rev.slice(0,4))+sum(CO[2].rev.slice(0,4)))/1000)+' מיליארד',n:'גודל השוק בכסף: ישראכרט, כאל, מקס 🟢',cls:'info'},
+ {l:'כרטיסי חיוב 2025',v:'₪'+f0(B.crdV[7]/1000)+' מיליארד',n:'2.58 מיליארד עסקאות · I–XI 2026: '+'+'+f1((551477/507188-1)*100)+'% 🟢',cls:'ok'},
+ {l:'ארנקים דיגיטליים 2025',v:'₪98.2 מיליארד',n:'41.3% מההוצאה בחנויות · +44.9% 🟡'},
+ {l:'מזומן במחזור, 11.2026',v:'₪'+f1(CIC.tot[16]/1000)+' מיליארד',n:'שיא · '+f0(CIC.b200[16]/CIC.tot[16]*100)+'% בשטרות 200 🟢',cls:'warn'},
+ {l:'שיקים 2025',v:f1(CHQ.n[12]/1e6)+' מיליון',n:'‎'+f0((CHQ.n[12]/CHQ.n[0]-1)*100)+'% מ-2013 · I–XI 2026: ‎-9.8% 🟢',cls:'bad'}
+]);
+
+var selMix=new Sel(INS.length,drawMix);
+function drawMix(){var ser=INS.map(function(x){return {n:x.n,c:x.c,v:bn(B[x.k+'V'])};});
+ legend($('#lg-mix'),ser,selMix);lineChart($('#ch-mix'),{labels:YR,series:ser,sel:selMix,stacked:true,trend:true,fmt:f0,events:[{i:2,t:'קורונה'},{i:5,t:'7.10'}]});
+ yearTable($('#tb-mix'),YR,ser.filter(function(x,i){return selMix.has(i);}),{fmt:f0});}
+drawMix();onResize(drawMix);
+(function(){var h=$('#dn-mixv');donut(h,INS.map(function(x){return {n:x.n,v:Math.round(B[x.k+'V'][7]/1000),c:x.c};}),{fmt:f0,label:'חלוקת ערך התשלומים 2025'});
+ barList($('#bl-mixc'),INS.map(function(x){return {n:x.n,v:Math.round(B[x.k+'N'][7]/1e5)/10,c:x.c};}),{fmt:f1,lh:'אמצעי',vh:'מיליוני עסקאות'});})();
+
+(function(){var rows=YTD.map(function(r){return {n:r.n,a:r.v[0],b:r.v[1],g:(r.v[1]/r.v[0]-1)*100,ca:r.c[0],cb:r.c[1],cg:r.c[0]?(r.c[1]/r.c[0]-1)*100:null};});
+ var ta=sum(rows.map(function(r){return r.a;})),tb=sum(rows.map(function(r){return r.b;}));
+ var gf=function(v){return v==null?'—':'<span style="color:'+(v<0?'var(--bad)':'var(--ok)')+'">'+(v>0?'+':'')+f1(v)+'%</span>';};
+ table($('#tb-ytd'),[{h:'אמצעי תשלום',key:'n'},{h:'I–XI 2025 (₪ מיליון)',key:'a',num:true,fmt:function(v,r){return f0(v)+(r.isTot?'':'<small>'+pc(v,ta)+'</small>');}},{h:'I–XI 2026 (₪ מיליון)',key:'b',num:true,fmt:function(v,r){return f0(v)+(r.isTot?'':'<small>'+pc(v,tb)+'</small>');}},{h:'שינוי בערך',key:'g',num:true,fmt:gf},{h:'עסקאות 2026 (מיליון)',key:'cb',num:true,fmt:function(v){return v==null?'<span class="na">בסדרה השנתית</span>':f1(v/1e6);}},{h:'שינוי במספר',key:'cg',num:true,fmt:gf}],
+  rows,{n:'סך הכול',a:ta,b:tb,g:(tb/ta-1)*100,cb:null,cg:null,isTot:true});})();
+
+/* monthly with view toggle */
+function agg(labels,vals,mode){if(mode==='m')return {l:labels.map(function(s){var m=+s.slice(5),mn=['ינו','פבר','מרץ','אפר','מאי','יוני','יולי','אוג','ספט','אוק','נוב','דצמ'];return mn[m-1]+' '+s.slice(2,4);}),v:vals};
+ var o={},ord=[];labels.forEach(function(s,i){var y=s.slice(0,4),m=+s.slice(5),k=mode==='q'?'Q'+Math.ceil(m/3)+' '+y:'H'+(m<=6?1:2)+' '+y;if(!(k in o)){o[k]=0;ord.push(k);}o[k]+=vals[i];});
+ return {l:ord.map(function(k){return k+(k==='Q4 2026'?' (חלקי)':k==='H2 2026'?' (חלקי)':'');}),v:ord.map(function(k){return o[k];})};}
+var mView='m',mView2='m',selM=new Sel(2,drawMonth),selM2=new Sel(2,drawMonth2);
+function evIdx(lbls,mode){var e=[];if(mode==='m'){e.push({i:17,t:'עם כלביא'});e.push({i:26,t:'שאגת הארי'});}else if(mode==='q'){e.push({i:5,t:'עם כלביא'});e.push({i:8,t:'שאגת הארי'});}return e;}
+function drawMonth(){var a=agg(MS_,MM.cp,mView),b=agg(MS_,MM.cnp,mView);var ser=[{n:'בנוכחות כרטיס',c:C.violet,v:a.v},{n:'בלי נוכחות כרטיס',c:C.sky,v:b.v}];
+ legend($('#lg-month'),ser,selM);lineChart($('#ch-month'),{labels:a.l,series:ser,sel:selM,stacked:true,trend:true,trendSkipLast:mView!=='m',fmt:f0,events:evIdx(a.l,mView)});
+ yearTable($('#tb-month'),a.l,ser.filter(function(x,i){return selM.has(i);}),{fmt:f0,first:'תקופה',split:function(L){var bl=[],yrs=['24','25','26'];if(mView!=='m')return [{t:'כל התקופה',a:0,b:L.length}];yrs.forEach(function(y,j){bl.push({t:'20'+y,a:j*12,b:Math.min(L.length,(j+1)*12)});});return bl;}});}
+function drawMonth2(){var a=agg(MS_,MM.atm,mView2),b=agg(MS_,MM.chq,mView2);var ser=[{n:'משיכות מזומן',c:C.sand,v:a.v},{n:'שיקים שנסלקו',c:C.coral,v:b.v}];
+ legend($('#lg-month2'),ser,selM2);lineChart($('#ch-month2'),{labels:a.l,series:ser,sel:selM2,trend:true,trendSkipLast:mView2!=='m',fmt:f0,events:evIdx(a.l,mView2)});
+ yearTable($('#tb-month2'),a.l,ser.filter(function(x,i){return selM2.has(i);}),{fmt:f0,first:'תקופה',split:function(L){var bl=[],yrs=['24','25','26'];if(mView2!=='m')return [{t:'כל התקופה',a:0,b:L.length}];yrs.forEach(function(y,j){bl.push({t:'20'+y,a:j*12,b:Math.min(L.length,(j+1)*12)});});return bl;}});}
+function segWire(id,set,redraw){$(id).querySelectorAll('button').forEach(function(b){b.onclick=function(){$(id).querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});set(b.getAttribute('data-v'));redraw();};});}
+segWire('#seg-month',function(v){mView=v;},drawMonth);segWire('#seg-month2',function(v){mView2=v;},drawMonth2);
+drawMonth();drawMonth2();onResize(drawMonth);onResize(drawMonth2);
+
+/* cards annual */
+var selCd=new Sel(2,drawCards),selCn=new Sel(2,drawCards);
+function drawCards(){var s1=[{n:'בנוכחות כרטיס',c:C.violet,v:bn(B.cpV)},{n:'בלי נוכחות כרטיס',c:C.sky,v:bn(B.cnpV)}];
+ legend($('#lg-cards'),s1,selCd);lineChart($('#ch-cards'),{labels:YR,series:s1,sel:selCd,stacked:true,trend:true,fmt:f0,events:[{i:2,t:'קורונה'}]});yearTable($('#tb-cards'),YR,s1.filter(function(x,i){return selCd.has(i);}),{fmt:f0});
+ var s2=[{n:'בנוכחות כרטיס',c:C.violet,v:B.cpN.map(function(v){return Math.round(v/1e6);})},{n:'בלי נוכחות כרטיס',c:C.sky,v:B.cnpN.map(function(v){return Math.round(v/1e6);})}];
+ legend($('#lg-cardsn'),s2,selCn);lineChart($('#ch-cardsn'),{labels:YR,series:s2,sel:selCn,stacked:true,trend:true,fmt:f0});
+ var rows=YR.map(function(y,i){return {y:y,a:B.cpN[i]/1e6,b:B.cnpN[i]/1e6,ta:B.cpV[i]/B.cpN[i]*1e6,tb:B.cnpV[i]/B.cnpN[i]*1e6,t:B.crdV[i]/B.crdN[i]*1e6};});
+ table($('#tb-cardsn'),[{h:'שנה',key:'y'},{h:'בחנות (מיליון)',key:'a',num:true,fmt:f0},{h:'אונליין (מיליון)',key:'b',num:true,fmt:f0},{h:'₪ בחנות',key:'ta',num:true,fmt:f0},{h:'₪ אונליין',key:'tb',num:true,fmt:f0},{h:'₪ כולל',key:'t',num:true,fmt:f0}],rows,
+  {y:'סך / ממוצע',a:sum(B.cpN)/1e6,b:sum(B.cnpN)/1e6,ta:sum(B.cpV)/sum(B.cpN)*1e6,tb:sum(B.cnpV)/sum(B.cnpN)*1e6,t:sum(B.crdV)/sum(B.crdN)*1e6},{cardify:true});}
+drawCards();onResize(drawCards);
+
+/* categories */
+var catP=6;
+function drawCat(){var sg=$('#seg-cat');sg.innerHTML='';[6,8,0].forEach(function(p){var b=el('button',{'aria-pressed':String(p===catP)},esc(CP[p]));b.onclick=function(){catP=p;drawCat();};sg.appendChild(b);});
+ var items=ACT.map(function(a){return {n:a.n,v:a.v[catP],c:GRP[a.g].c,calc:a.brk};});
+ barList($('#bl-cat'),items,{fmt:f0,lh:'ענף',vh:'₪ מיליון',note:'צבע לפי ענף-על: '+Object.keys(GRP).map(function(k){return '<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+GRP[k].c+'"></i> '+GRP[k].n;}).join(' · ')+'. * שבר בסדרה מ-2024.'});
+ treemap($('#tm-cat'),items.filter(function(x){return !x.calc;}),{fmt:f0});}
+drawCat();
+(function(){var rows=ACT.map(function(a){return {n:a.n,g:GRP[a.g].n,v19:a.v[0],v25:a.v[6],m:a.v[6]/a.v[0],y25:a.v[7],y26:a.v[8],yg:(a.v[8]/a.v[7]-1)*100};});
+ var t19=sum(rows.map(function(r){return r.v19;})),t25=sum(rows.map(function(r){return r.v25;})),a=sum(rows.map(function(r){return r.y25;})),b=sum(rows.map(function(r){return r.y26;}));
+ table($('#tb-cat'),[{h:'ענף',key:'n'},{h:'ענף-על',key:'g'},{h:'2019',key:'v19',num:true,fmt:function(v,r){return f0(v)+(r.isTot?'':'<small>'+pc(v,t19)+'</small>');}},{h:'2025',key:'v25',num:true,fmt:function(v,r){return f0(v)+(r.isTot?'':'<small>'+pc(v,t25)+'</small>');}},{h:'פי, 2025/2019',key:'m',num:true,fmt:function(v){return f2(v);}},{h:'I–XI 2026',key:'y26',num:true,fmt:f0},{h:'שינוי מול I–XI 2025',key:'yg',num:true,fmt:function(v){return (v>0?'+':'')+f1(v)+'%';}}],
+  rows,{n:'סך הכול',g:'16 ענפים',v19:t19,v25:t25,m:t25/t19,y26:b,yg:(b/a-1)*100,isTot:true},{search:'#cat-search'});})();
+
+/* map */
+var DIST=['N','H','M','T','J','S','JS'];
+function dsum(k,pi,grp){var s=0;Object.keys(SUB).forEach(function(sd){if(SUBD[sd]!==k)return;(grp?[grp]:['FOOD','MNF','OTH','SERV']).forEach(function(g){s+=SUB[sd][g][pi];});});return s;}
+var MAPM=[{k:'v',n:'הוצאה 2025 (₪ מיליון)',f:function(k){return dsum(k,6);},u:'₪M'},{k:'pc',n:'לנפש 2025 (₪ אלפים) 🟠',f:function(k){return dsum(k,6)/POP[k];},u:'K'},{k:'g',n:'צמיחה 2019–2025',f:function(k){return (dsum(k,6)/dsum(k,0)-1)*100;},u:'%'},{k:'y',n:'I–XI 2026 מול 2025',f:function(k){return (dsum(k,8)/dsum(k,7)-1)*100;},u:'%'},{k:'fd',n:'חלק המזון',f:function(k){return dsum(k,6,'FOOD')/dsum(k,6)*100;},u:'%s'}];
+var MS={m:'v',sel:null};
+function mfmt(v,u){return v==null?'אין נתון':u==='₪M'?f0(v):u==='K'?f1(v):u==='%s'?f1(v)+'%':(v>0?'+':'')+f1(v)+'%';}
+function drawMap(){var met=MAPM.filter(function(m){return m.k===MS.m;})[0];
+ var mc=$('#map-met');mc.innerHTML='';mc.appendChild(el('span',{cls:'lab'},'מדד'));var sg=el('span',{cls:'seg'});MAPM.forEach(function(m){var b=el('button',{'aria-pressed':String(m.k===MS.m)},esc(m.n));b.onclick=function(){MS.m=m.k;drawMap();};sg.appendChild(b);});mc.appendChild(sg);
+ var vals=DIST.map(met.f),mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);
+ function t(v){return (v-mn)/((mx-mn)||1);}
+ function col(v){return 'color-mix(in srgb, #4fc1b0 '+Math.round(12+Math.pow(t(v),.85)*80)+'%, var(--card3))';}
+ $('#tm-svg').innerHTML=DIST.map(function(k){return GEO[k].map(function(r){return '<path class="dist'+(MS.sel===k?' sel':'')+'" data-k="'+k+'" tabindex="0" role="button" aria-label="'+DN[k]+'" d="M'+r.map(function(p){return PJ(p).map(function(v){return v.toFixed(2);}).join(' ');}).join('L')+'Z" style="fill:'+col(met.f(k))+'"><title>'+DN[k]+': '+mfmt(met.f(k),met.u)+'</title></path>';}).join('');}).join('');
+ $('#tm-lbl').innerHTML=DIST.map(function(k){var xy=PJ(LAB[k]);return '<div class="ml" style="left:'+(xy[0]/170.5*100).toFixed(2)+'%;top:'+(xy[1]/400*100).toFixed(2)+'%">'+DN[k]+'<b>'+mfmt(met.f(k),met.u)+'</b></div>';}).join('');
+ $('#tm-legend').innerHTML='<span class="ramp">'+[0,.25,.5,.75,1].map(function(x){return '<span style="background:color-mix(in srgb, #4fc1b0 '+Math.round(12+Math.pow(x,.85)*80)+'%, var(--card3))"></span>';}).join('')+'</span> נמוך → גבוה · '+esc(met.n);
+ var side=$('#tm-side');side.innerHTML='';
+ if(MS.sel){var k=MS.sel,tot=dsum(k,6);var c=el('div',{cls:'rcard'});var nat=NAT[6];
+  var h='<h4><span>'+DN[k]+'</span><button class="bk" id="tm-back">✕ חזרה לכל הארץ</button></h4>';
+  ['FOOD','MNF','OTH','SERV'].forEach(function(g){var v=dsum(k,6,g),nv=0;Object.keys(SUB).forEach(function(sd){nv+=SUB[sd][g][6];});h+='<div class="row"><span>'+GRP[g].n+'</span><span class="trk"><span class="fl" style="display:block;width:'+(v/tot*100).toFixed(1)+'%;background:'+GRP[g].c+'"></span></span><span class="bv">'+f0(v)+'</span><span class="pc">'+pc(v,tot)+'</span></div>';});
+  h+='<div class="row tot"><span>סך המחוז, 2025</span><span class="colh">'+pc(tot,nat)+' מהארצי · לנפש ₪'+f1(tot/POP[k])+' אלף 🟠</span><span class="bv">'+f0(tot)+'</span><span class="pc">100%</span></div>';
+  c.innerHTML=h;side.appendChild(c);
+  var tb=el('div');side.appendChild(tb);var subs=Object.keys(SUB).filter(function(sd){return SUBD[sd]===k;});
+  var rows=subs.map(function(sd){var s=function(pi){return SUB[sd].FOOD[pi]+SUB[sd].MNF[pi]+SUB[sd].OTH[pi]+SUB[sd].SERV[pi];};return {n:SUBN[sd],v:s(6),g:(s(6)/s(0)-1)*100,y:(s(8)/s(7)-1)*100};});
+  var rt=sum(rows.map(function(r){return r.v;}));
+  table(tb,[{h:'נפה',key:'n'},{h:'2025 (₪ מיליון)',key:'v',num:true,fmt:function(v,r){return f0(v)+(r.isTot?'':'<small>'+pc(v,rt)+'</small>');}},{h:'צמיחה מ-2019',key:'g',num:true,fmt:function(v){return (v>0?'+':'')+f0(v)+'%';}},{h:'I–XI 2026',key:'y',num:true,fmt:function(v){return (v>0?'+':'')+f1(v)+'%';}}],rows,{n:'סך המחוז',v:rt,g:(dsum(k,6)/dsum(k,0)-1)*100,y:(dsum(k,8)/dsum(k,7)-1)*100,isTot:true});
+  $('#tm-back').onclick=function(){MS.sel=null;drawMap();};}
+ else{var rows=DIST.map(function(k){return {k:k,v:met.f(k)};}).sort(function(a,b){return b.v-a.v;});var mxv=Math.max.apply(null,rows.map(function(r){return Math.abs(r.v);}));var isSum=met.u==='₪M';var tot=isSum?sum(rows.map(function(r){return r.v;})):null;
+  side.appendChild(el('div',{cls:'row colh'},'<span>מחוז</span><span></span><span class="bv" style="font-weight:400">'+esc(met.n)+'</span><span class="pc">'+(isSum?'% מהסך':'')+'</span>'));
+  rows.forEach(function(r){var d=el('div',{cls:'row',style:'cursor:pointer',tabindex:'0',role:'button'});d.innerHTML='<span>'+DN[r.k]+'</span><span class="trk"><span class="fl" style="display:block;width:'+(Math.abs(r.v)/mxv*100).toFixed(1)+'%;background:#4fc1b0"></span></span><span class="bv">'+mfmt(r.v,met.u)+'</span><span class="pc">'+(isSum?pc(r.v,tot):'')+'</span>';d.onclick=function(){MS.sel=r.k;drawMap();};d.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();MS.sel=r.k;drawMap();}};side.appendChild(d);});
+  var nat=NAT[6],pop=sum(DIST.map(function(k){return POP[k];}));var natv=met.k==='v'?tot:met.k==='pc'?NAT[6]/pop:met.k==='g'?(NAT[6]/NAT[0]-1)*100:met.k==='y'?(NAT[8]/NAT[7]-1)*100:sum(Object.keys(SUB).map(function(sd){return SUB[sd].FOOD[6];}))/sum(DIST.map(function(k){return dsum(k,6);}))*100;
+  var tr=el('div',{cls:'row tot'});tr.innerHTML=isSum?'<span>סך המחוזות</span><span class="colh">ללא שיוך לנפה: '+f0(nat-tot)+'</span><span class="bv">'+f0(tot)+'</span><span class="pc">100%</span>':'<span>ארצי</span><span class="colh">שיעור ארצי, לא סכום</span><span class="bv">'+mfmt(natv,met.u)+'</span><span class="pc"></span>';side.appendChild(tr);}
+ $('#tm-svg').querySelectorAll('.dist').forEach(function(p){var go=function(){MS.sel=MS.sel===p.getAttribute('data-k')?null:p.getAttribute('data-k');drawMap();};p.onclick=go;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
+ MV.arm($('#tm-fig'));}
+drawMap();
+(function(){var rows=DIST.map(function(k){var v=dsum(k,6);return {n:DN[k],v:v,pop:POP[k],pc:v/POP[k],g:(v/dsum(k,0)-1)*100,y:(dsum(k,8)/dsum(k,7)-1)*100,fd:dsum(k,6,'FOOD')/v*100};}).sort(function(a,b){return b.v-a.v;});var t=sum(rows.map(function(r){return r.v;})),tp=sum(rows.map(function(r){return r.pop;}));
+ table($('#tb-geo'),[{h:'מחוז',key:'n'},{h:'הוצאה 2025 (₪ מיליון)',key:'v',num:true,fmt:function(v,r){return f0(v)+(r.isTot?'':'<small>'+pc(v,t)+'</small>');}},{h:'אוכלוסייה (אלפים) 🟠',key:'pop',num:true,fmt:function(v,r){return f0(v)+(r.isTot?'':'<small>'+pc(v,tp)+'</small>');}},{h:'לנפש (₪ אלפים) 🟠',key:'pc',num:true,fmt:f1},{h:'צמיחה 2019–2025',key:'g',num:true,fmt:function(v){return '+'+f0(v)+'%';}},{h:'I–XI 2026',key:'y',num:true,fmt:function(v){return (v>0?'+':'')+f1(v)+'%';}},{h:'חלק המזון',key:'fd',num:true,fmt:function(v){return f1(v)+'%';}}],rows,
+  {n:'סך המחוזות',v:t,pop:tp,pc:t/tp,g:(t/sum(DIST.map(function(k){return dsum(k,0);}))-1)*100,y:(sum(DIST.map(function(k){return dsum(k,8);}))/sum(DIST.map(function(k){return dsum(k,7);}))-1)*100,fd:sum(DIST.map(function(k){return dsum(k,6,'FOOD');}))/t*100,isTot:true},{cardify:true});})();
+
+/* wallets */
+stack100($('#stk-wallet'),[{y:'2024',w:30.7,o:69.3},{y:'H1 2025',w:38.2,o:61.8},{y:'2025',w:41.3,o:58.7}],[{k:'w',n:'ארנק דיגיטלי',c:C.violet},{k:'o',n:'כרטיס פיזי ואחר',c:C.steel}]);
+table($('#tb-wallet'),[{h:'תקופה',key:'y'},{h:'בארנקים (₪ מיליארד)',key:'w',num:true,fmt:function(v,r){return f1(v)+(r.isTot?'':'<small>'+pc(v,r.p)+' מהחנויות</small>');}},{h:'כל ההוצאה בחנויות',key:'p',num:true,fmt:f1},{h:'כל ההוצאה בכרטיסים',key:'t',num:true,fmt:f1}],
+ [{y:'2024',w:67.8,p:220.6,t:523.5},{y:'H1 2025',w:43.0,p:112.7,t:270.3},{y:'2025',w:98.2,p:237.7,t:566.7}],{y:'תוספת 2025 מול 2024',w:98.2-67.8,p:237.7-220.6,t:566.7-523.5,isTot:true},{sort:false});
+table($('#tb-weekly'),[{h:'אמצעי',key:'n'},{h:'2019',key:'a',num:true,fmt:function(v){return f0(v)+'%';}},{h:'2025',key:'b',num:true,fmt:function(v){return f0(v)+'%';}},{h:'שינוי (נק׳)',key:'d',num:true,fmt:function(v){return (v>0?'+':'')+f0(v);}}],
+ [{n:'מזומן',a:80,b:48,d:-32},{n:'ארנק דיגיטלי',a:5,b:47,d:42}],{n:'ממוצע שני האמצעים (להשוואה, לא סכום)',a:42.5,b:47.5,d:5},{sort:false});
+
+/* issuers */
+(function(){var h=$('#dn-cards');donut(h,[{n:'ישראכרט',v:4.84,c:C.blue},{n:'כאל',v:4.16,c:C.coral},{n:'מקס',v:3.47,c:C.violet}],{fmt:f2,label:'כרטיסים פעילים'});
+ table($('#tb-iss'),[{h:'חברה',key:'n'},{h:'כרטיסים פעילים (מיליון)',key:'c',num:true,fmt:f2},{h:'מהם חוץ-בנקאיים',key:'nb',num:true,fmt:function(v){return v==null?'—':f2(v);}},{h:'מחזור 2025 (₪ מיליארד)',key:'v',num:true,fmt:function(v,r){return v==null?'<span class="na">'+esc(r.vn||'לא נאסף')+'</span>':f0(v);}},{h:'מקור',key:'s'}],
+  [{n:'ישראכרט',c:4.84,nb:1.46,v:null,s:'ביזפורטל 14.08.2026'},{n:'כאל',c:4.16,nb:1.75,v:209,s:'ביזפורטל 01.12.2026'},{n:'מקס',c:3.47,nb:null,v:null,vn:'9 חודשים: 114',s:'funder 11.2025; ביזפורטל 08.2026'}],
+  {n:'סך הכול',c:12.47,nb:null,v:null,vn:'',s:'יותר כרטיסים מתושבים'},{sort:false});})();
+
+/* cash */
+var CICS=[{k:'b200',n:'שטר 200',c:C.blue},{k:'b100',n:'שטר 100',c:C.teal},{k:'b50',n:'שטר 50',c:C.green},{k:'b20',n:'שטר 20',c:C.coral},{k:'coins',n:'מטבעות',c:C.sand}];
+var selCic=new Sel(CICS.length,drawCic);
+function drawCic(){var ser=CICS.map(function(x){return {n:x.n,c:x.c,v:CIC[x.k]};});legend($('#lg-cic'),ser,selCic);
+ lineChart($('#ch-cic'),{labels:CICY,series:ser,sel:selCic,stacked:true,trend:true,fmt:f0,events:[{i:10,t:'קורונה'},{i:13,t:'7.10'}]});
+ yearTable($('#tb-cic'),CICY,ser.filter(function(x,i){return selCic.has(i);}),{fmt:f0,first:'סוף שנה',avg:false,split:function(L){return [{t:'2010–2018',a:0,b:9},{t:'2019–11.2026',a:9,b:L.length}];},totLabel:'סך'});}
+drawCic();onResize(drawCic);
+var selAtm=new Sel(2,drawAtm);
+function drawAtm(){var ser=[{n:'ערך המשיכות (₪ מיליון)',c:C.sand,v:B.atmV},{n:'מספר משיכות (אלפים)',c:C.steel,v:B.atmN.map(function(v){return Math.round(v/1000);})}];legend($('#lg-atm'),ser,selAtm);
+ lineChart($('#ch-atm'),{labels:YR,series:ser,sel:selAtm,trend:true,fmt:f0,events:[{i:2,t:'קורונה'}],noTot:true});
+ var rows=YR.map(function(y,i){return {y:y,v:B.atmV[i],n:B.atmN[i]/1e6,a:B.atmV[i]/B.atmN[i]*1e6};});
+ table($('#tb-atm'),[{h:'שנה',key:'y'},{h:'₪ מיליון',key:'v',num:true,fmt:f0},{h:'משיכות (מיליון)',key:'n',num:true,fmt:f1},{h:'₪ למשיכה',key:'a',num:true,fmt:f0}],rows,{y:'סך / ממוצע משוקלל',v:sum(B.atmV),n:sum(B.atmN)/1e6,a:sum(B.atmV)/sum(B.atmN)*1e6},{cardify:true});}
+drawAtm();onResize(drawAtm);
+table($('#tb-cicgdp'),[{h:'אזור',key:'n'},{h:'מזומן במחזור / תוצר',key:'v',num:true,fmt:function(v){return f1(v)+'%';}}],[{n:'גוש האירו',v:10},{n:'שווייץ',v:9},{n:'ישראל (סוף 2025)',v:6.4},{n:'אוסטרליה',v:4},{n:'בריטניה',v:3}],{n:'ממוצע פשוט (יחס, לא סכום)',v:6.48});
+table($('#tb-cashgrp'),[{h:'קבוצה',key:'n'},{h:'חלק המזומן',key:'v',num:true,fmt:function(v){return f0(v)+'%';}}],[{n:'החברה הערבית',v:75},{n:'יישובים באשכול חברתי-כלכלי נמוך',v:57},{n:'החברה החרדית',v:29},{n:'יישובים באשכול בינוני',v:27},{n:'יישובים באשכול גבוה',v:14}],{n:'ממוצע ארצי (מהמקור, לא סכום)',v:32});
+table($('#tb-cashsize'),[{h:'סכום הקנייה',key:'n'},{h:'חלק המזומן',key:'v',num:true,fmt:function(v){return f0(v)+'%';}}],[{n:'עד ₪10',v:63},{n:'₪10–50',v:50},{n:'₪200–500',v:31}],{n:'ממוצע בעסקאות יומיות (מהמקור)',v:43},{sort:false});
+
+/* checks */
+var selChq=new Sel(2,drawChq),selRet=new Sel(2,drawChq);
+function drawChq(){var s1=[{n:'שיקים (מיליון)',c:C.coral,v:CHQ.n.map(function(v){return Math.round(v/1e5)/10;})},{n:'סכום ממוצע (₪ אלפים)',c:C.blue,v:CHQ.v.map(function(v,i){return Math.round(v/CHQ.n[i]*1e4)/10;})}];
+ legend($('#lg-chq'),s1,selChq);lineChart($('#ch-chq'),{labels:CHQY,series:s1,sel:selChq,trend:true,fmt:f1,events:[{i:7,t:'קורונה'}],noTot:true});
+ table($('#tb-chq'),[{h:'שנה',key:'y'},{h:'שיקים (מיליון)',key:'n',num:true,fmt:f1},{h:'ערך (₪ מיליארד)',key:'v',num:true,fmt:f0},{h:'₪ לשיק',key:'a',num:true,fmt:f0}],CHQY.map(function(y,i){return {y:y,n:CHQ.n[i]/1e6,v:CHQ.v[i]/1000,a:CHQ.v[i]/CHQ.n[i]*1e6};}),{y:'סך / ממוצע משוקלל',n:sum(CHQ.n)/1e6,v:sum(CHQ.v)/1000,a:sum(CHQ.v)/sum(CHQ.n)*1e6},{cardify:true});
+ var s2=[{n:'% מהמספר',c:C.coral,v:CHQ.rn.map(function(v,i){return Math.round(v/CHQ.n[i]*1000)/10;})},{n:'% מהערך',c:C.sand,v:CHQ.rv.map(function(v,i){return Math.round(v/CHQ.v[i]*1000)/10;})}];
+ legend($('#lg-ret'),s2,selRet);lineChart($('#ch-ret'),{labels:CHQY,series:s2,sel:selRet,trend:true,fmt:f1,noTot:true});
+ table($('#tb-ret'),[{h:'שנה',key:'y'},{h:'שיקים שחזרו (אלפים)',key:'n',num:true,fmt:f0},{h:'% מהמספר',key:'p',num:true,fmt:function(v){return f1(v)+'%';}},{h:'ערך (₪ מיליארד)',key:'v',num:true,fmt:f1},{h:'% מהערך',key:'q',num:true,fmt:function(v){return f1(v)+'%';}}],CHQY.map(function(y,i){return {y:y,n:CHQ.rn[i]/1000,p:CHQ.rn[i]/CHQ.n[i]*100,v:CHQ.rv[i]/1000,q:CHQ.rv[i]/CHQ.v[i]*100};}),
+  {y:'סך / שיעור משוקלל',n:sum(CHQ.rn)/1000,p:sum(CHQ.rn)/sum(CHQ.n)*100,v:sum(CHQ.rv)/1000,q:sum(CHQ.rv)/sum(CHQ.v)*100},{cardify:true});}
+drawChq();onResize(drawChq);
+
+/* transfers */
+var selMas=new Sel(3,drawTr),selZah=new Sel(2,drawTr);
+function drawTr(){var s1=[{n:'זיכויים: ממשק ארגונים',c:C.teal,v:MAS.org.map(function(v){return Math.round(v/1e6);})},{n:'זיכויים: ממשק בנקים',c:C.blue,v:MAS.bank.map(function(v){return Math.round(v/1e6);})},{n:'חיובים (הוראות קבע)',c:C.green,v:MAS.dd.map(function(v){return Math.round(v/1e6);})}];
+ legend($('#lg-masav'),s1,selMas);lineChart($('#ch-masav'),{labels:MASY,series:s1,sel:selMas,stacked:true,trend:true,fmt:f0,events:[{i:3,t:'קורונה'}]});
+ yearTable($('#tb-masav'),MASY,s1.filter(function(x,i){return selMas.has(i);}),{fmt:f0});
+ var s2=[{n:'העברות (אלפים)',c:C.blue,v:ZAH.n.map(function(v){return Math.round(v/1000);})},{n:'₪ מיליון להעברה (×100)',c:C.sand,v:ZAH.v.map(function(v,i){return Math.round(v/ZAH.n[i]*100);})}];
+ legend($('#lg-zahav'),s2,selZah);lineChart($('#ch-zahav'),{labels:ZAHY,series:s2,sel:selZah,trend:true,fmt:f0,noTot:true});
+ table($('#tb-zahav'),[{h:'שנה',key:'y'},{h:'העברות (אלפים)',key:'n',num:true,fmt:f0},{h:'ערך (₪ מיליארד)',key:'v',num:true,fmt:f0},{h:'₪ מיליון להעברה',key:'a',num:true,fmt:f2}],ZAHY.map(function(y,i){return {y:y,n:ZAH.n[i]/1000,v:ZAH.v[i]/1000,a:ZAH.v[i]/ZAH.n[i]};}),{y:'סך / ממוצע משוקלל',n:sum(ZAH.n)/1000,v:sum(ZAH.v)/1000,a:sum(ZAH.v)/sum(ZAH.n)},{cardify:true});}
+drawTr();onResize(drawTr);
+table($('#tb-fast'),[{h:'שנה',key:'y'},{h:'ערך (₪ מיליארד)',key:'v',num:true,fmt:f1},{h:'עסקאות (מיליון)',key:'n',num:true,fmt:f1},{h:'₪ לעסקה',key:'a',num:true,fmt:f0}],[{y:'2020',v:0.149,n:1.0,a:149},{y:'2022',v:13.2,n:5.1,a:13200/5.1},{y:'2023',v:25.5,n:6.7,a:25500/6.7}],{y:'סך 3 השנים / ממוצע משוקלל',v:38.849,n:12.8,a:38849/12.8},{sort:false});
+
+/* regulation */
+var REG=[
+ {t:'עמלה צולבת בעסקת חיוב נדחה',w:'הופחתה מ-0.7% ל-0.5% במתווה מדורג, והמתווה הוקדם. העמלה היא רצפה לעמלה שבית העסק משלם, ולכן היא מחיר הבסיס של כל עסקה בכרטיס.',s:'בנק ישראל, הודעות לעיתונות 01.2018 ו-2018 🟢'},
+ {t:'הגבלת השימוש במזומן',w:'מאוגוסט 2022: עד ₪6,000 בעסקה מול עוסק (לפני כן ₪11,000), ועד ₪15,000 בין אנשים פרטיים (לפני כן ₪50,000). רכב: ₪50,000.',s:'בנק ישראל, סקירת מערך התשלומים (08.2024) 🟢'},
+ {t:'חוק שטרום (2017)',w:'חייב את לאומי ואת הפועלים למכור את חברות הכרטיסים, ואת דיסקונט להפריד את כאל בהמשך. דיסקונט חייב למכור עד אביב 2027.',s:'ביזפורטל (08.2026) 🟢'},
+ {t:'רפורמת עמלות עו"ש ודביט',w:'מאוקטובר 2026 ומיולי 2027: חבילות שירותים לחשבון תשלום והגנה על דמי כרטיס חיוב מיידי, במקום הפטור לשלוש שנים.',s:'בנק ישראל, הודעה לעיתונות 21.06.2026 🟢'},
+ {t:'שיק דחוי דיגיטלי',w:'מספטמבר 2026: הפקדת שיק דחוי באפליקציה עד ₪100 אלף ועד 13 חודשים קדימה, ב-9 בנקים.',s:'בנק ישראל, הודעה לעיתונות 07.09.2026 🟢'},
+ {t:'העברה בין ביט לפייבוקס',w:'פיתוח במס"ב שיאפשר העברה ישירה בין האפליקציות עד סוף 2026; במקביל הבנקים התחילו לגבות עמלות שבעבר סבסדו.',s:'ביזפורטל (06.2026) 🟡'},
+ {t:'שקל דיגיטלי',w:'בנק ישראל השלים ב-2025 ניתוח עלות-תועלת והחל להיערך לחקיקה. אין תאריך השקה.',s:'בנק ישראל, פורום משתמשי קצה (12.2025) 🟢'}
+];
+table($('#tb-reg'),[{h:'כלל',key:'t'},{h:'מה קובע',key:'w'},{h:'מקור',key:'s'}],REG,{t:'סך הכול',w:REG.length+' כללים',s:''},{sort:false,cardify:true});
+
+var HID=[
+ {k:'b',t:'79% מהעסקאות, 4% מהכסף',p:'כרטיסי החיוב הם 2.58 מיליארד עסקאות ב-2025, ורק כ-₪556 מיליארד מתוך כ-₪12.8 טריליון. כל דיון על "שוק התשלומים" שמתחיל ומסתיים בכרטיסים מפספס 96% מהכסף, שעובר במסילות של הבנקים.',s:'חישוב על נתוני בנק ישראל'},
+ {k:'r',t:'המזומן עולה כשהשימוש יורד',p:'מזומן במחזור: ₪87 מיליארד ב-2019, ₪140 מיליארד בנובמבר 2026. שימוש שבועי: מ-80% ל-48%. שלושה רבעים מהמזומן בשטרות 200: זה חיסכון וגיבוי, ובחלקו כלכלה לא מדווחת.',s:'בנק ישראל, BKN וסקירת המזומן (10.2026)'},
+ {k:'r',t:'החברות מרוויחות מאשראי',p:'ברבעון השלישי 2026 כ-30% מהכנסות כאל היו ריבית נטו, ותיקי האשראי של שלוש החברות עברו ₪10 מיליארד כל אחד. העמלה הצולבת ירדה, והאשראי הצרכני הוא מנוע הרווח.',s:'דוח כאל Q3 2026 (09.11.2026) · דוחות החברות'},
+ {k:'b',t:'הבנקים מחזיקים את המסילות',p:'מס"ב, שב"א ומסלקת השיקים שייכים לבנקים או מופעלים בשבילם; ביט של הפועלים ופייבוקס של דיסקונט. גם אחרי חוק שטרום, מי שמחזיק את החשבון מחזיק את הכסף.',s:'בנק ישראל, מערכות תשלומים מבוקרות'},
+ {k:'',t:'מפת הכרטיסים היא מפת בתי העסק',p:'מחוז תל אביב רושם 34% מההוצאה בכרטיסים, כי שם רשומים מטות הקמעונאים, המבטחות והסחר המקוון. הנתון לפי נפה אינו הוצאה של תושבי הנפה.',s:'בנק ישראל, CARDS לפי נפה (חישוב)'},
+ {k:'r',t:'המזומן הוא שאלה חברתית',p:'בחברה הערבית 75% מההוצאות היומיות במזומן, ביישובים מאשכול נמוך 57%, באשכול גבוה 14%. כל צעד נגד המזומן פוגע קודם בקבוצות האלה.',s:'בנק ישראל דרך ביזפורטל (10.2026)'},
+ {k:'b',t:'כסף שיוצא לחברות טכנולוגיה',p:'41.3% מההוצאה בחנויות עוברת בארנקים, ואפל גובה מהמנפיקים כ-0.05% מכל עסקה. אילו כל ₪98 מיליארד היו עוברים באפל, זה היה כ-₪49 מיליון בשנה (חישוב, תקרה עליונה 🟠). כסף שלא היה קיים לפני 2021.',s:'שב"א · ביזפורטל (07.2026)'},
+ {k:'r',t:'מועדון אל על עבר צד',p:'מועדון הנוסע המתמיד של אל על (כ-3.5 מיליון חברים) עבר מכאל לישראכרט מאפריל 2026 לעשר שנים. ישראכרט מעריכה עלויות שיווק של 110–150 מיליון ₪ ב-2026 ורווח של 1.2–1.6 מיליארד לאורך ההסכם.',s:'ביזפורטל (08.2026)'},
+ {k:'b',t:'כאל עדיין למכירה',p:'העסקה למכירת כאל ליוניון והראל לפי שווי ₪3.75 מיליארד לא קיבלה אישור הממונה על התחרות. בדצמבר 2026 בנק ירושלים בוחן כניסה, ולפני כן גיל אגמון ואסף רפפורט.',s:'ביזפורטל (10–12.2026)'},
+ {k:'',t:'השיק עבר לעסקים',p:'מספר השיקים ירד ב-64% מ-2013, הסכום הממוצע עלה פי 1.9 לכ-₪13,700. מה שנשאר הוא שכר דירה, קבלנים ואשראי ספקים, והחזרות "אין כיסוי" הן מדד מוקדם למצוקת עסקים קטנים.',s:'בנק ישראל, CHEQUES (חישוב)'}
+];
+(function(){var h=$('#cards-hidden');HID.forEach(function(c){h.appendChild(el('div',{cls:'card '+c.k},'<h5>'+esc(c.t)+'</h5><p>'+esc(c.p)+'</p><span class="s">מקור: '+esc(c.s)+' · '+(c.k==='r'||c.k==='b'?'פרשנות על נתון מדווח':'נתון מדווח')+'</span>'));});MV.rows(h);})();
+
+var LINKS=[
+ {a:'ישראכרט',sg:'כרטיסים',b:'קבוצת דלק (יצחק תשובה)',r:'בעלת שליטה, כ-40%',n:'השקעה של כ-₪2.1 מיליארד לפי שווי ₪3.56 מיליארד; היתר שליטה מבנק ישראל ביולי 2025. העסקה עם מנורה בוטלה בפיצוי ₪62 מיליון',s:'ביזפורטל (08.2026) · ice'},
+ {a:'ישראכרט',sg:'כרטיסים',b:'אל על',r:'מועדון FLY CARD',n:'עשר שנים מאפריל 2026; תשלום לאל על כ-₪1–1.3 מיליארד',s:'ביזפורטל (08.2026)'},
+ {a:'ישראכרט',sg:'כרטיסים',b:'אמריקן אקספרס',r:'הנפקה בלעדית',n:'דרך פרימיום אקספרס',s:'ביזפורטל (08.2026)'},
+ {a:'כאל',sg:'כרטיסים',b:'דיסקונט 72%, הבינלאומי 28%',r:'בעלי מניות, חייבים למכור',n:'מכירה ליוניון (80%) והראל (20%) לפי ₪3.75 מיליארד לא אושרה; בנק ירושלים, גיל אגמון ואסף רפפורט בוחנים',s:'ביזפורטל (10–12.2026)'},
+ {a:'כאל',sg:'כרטיסים',b:'איסתא',r:'מועדון FlyAll',n:'20% לכאל עם אופציה עד 60%; מעל 100 אלף כרטיסים',s:'ice (08.2026)'},
+ {a:'כאל',sg:'כרטיסים',b:'דיינרס, שופרסל',r:'מותג בלעדי ומועדון',n:'הקשר לשופרסל היה אחד החששות של הממונה על התחרות',s:'ביזפורטל (08.2026)'},
+ {a:'מקס',sg:'כרטיסים',b:'כלל ביטוח',r:'בעלת שליטה',n:'נרכשה ב-2023 בכ-₪2.47 מיליארד מ-Warburg Pincus, שקנתה מלאומי ב-2019',s:'ביזפורטל (08.2026)'},
+ {a:'מקס',sg:'כרטיסים',b:'ההסתדרות, SKYMAX',r:'מועדונים',n:'SKYMAX עבר 100 אלף כרטיסים ברבעון השני 2026',s:'ביזפורטל (08.2026)'},
+ {a:'ביט',sg:'אפליקציות',b:'בנק הפועלים',r:'בעלות',n:'העברה ישירה לפייבוקס במס"ב עד סוף 2026',s:'ביזפורטל (06.2026)'},
+ {a:'פייבוקס',sg:'אפליקציות',b:'בנק דיסקונט',r:'בעלות',n:'',s:'ביזפורטל (06.2026)'},
+ {a:'שב"א, מס"ב',sg:'תשתיות',b:'הבנקים',r:'בעלות משותפת',n:'מערכות מבוקרות; בנק ישראל מלווה את ההפרדה של המערכות',s:'בנק ישראל'},
+ {a:'פיוניר',sg:'טכנולוגיה',b:'Nuvei',r:'מיזוג',n:'$7.40 למניה במזומן, כ-$2.75 מיליארד; אושר בבעלי המניות 14.09.2026, סגירה צפויה באמצע 2027',s:'Payoneer, PYMNTS (11.2026)'},
+ {a:'נאייקס',sg:'טכנולוגיה',b:'IPS',r:'רכישה',n:'נכללת בתחזית 2026 עם כ-$20 מיליון ברבעון הרביעי',s:'ביזפורטל (11.2026)'},
+ {a:'אפל, גוגל',sg:'ארנקים',b:'המנפיקות',r:'עמלה על עסקה',n:'אפל כ-0.05% בממוצע; גוגל לא גובה',s:'ביזפורטל (07.2026)'}
+];
+table($('#tb-links'),[{h:'גורם',key:'a'},{h:'תחום',key:'sg'},{h:'קשור ל',key:'b'},{h:'סוג הקשר',key:'r'},{h:'פירוט ומקור',key:'n',fmt:function(v,r){return (v?esc(v)+'<br>':'')+(r.s?'<span class="na" style="font-size:12px">'+esc(r.s)+'</span>':'');}}],LINKS,{a:'סך הכול',sg:'',b:LINKS.length+' קשרים',r:'',n:''},{search:'#lk-search'});
+
+var TL=[['2017','חוק שטרום: הפרדת חברות הכרטיסים מהבנקים'],['2018','בנק ישראל מפחית את העמלה הצולבת מ-0.7% ל-0.5% במתווה מדורג'],['2019','ישראכרט נרשמת למסחר; לאומי קארד נמכרת ל-Warburg Pincus והופכת למקס'],['2020','קורונה: המזומן במחזור קופץ ב-21%, האונליין עוקף את החנות'],['08.2022','הקשחת חוק המזומן: ₪6,000 מול עוסק'],['2023','כלל ביטוח רוכשת את מקס'],['07.2025','דלק מקבלת היתר שליטה בישראכרט'],['2025','₪98 מיליארד בארנקים דיגיטליים; כרטיסים ב-₪556 מיליארד'],['04.2026','מועדון אל על עובר לישראכרט'],['09.2026','שיק דחוי באפליקציה; פיוניר מאשרת מיזוג עם Nuvei'],['10.2026','סקירת המזומן של בנק ישראל; רפורמת עמלות העו"ש נכנסת'],['12.2026','בנק ירושלים בוחן את כאל; העברה בין ביט לפייבוקס מתוכננת עד סוף השנה']];
+(function(){var h=$('#tl');TL.forEach(function(x){h.appendChild(el('li',null,'<b>'+esc(x[0])+'</b> · '+esc(x[1])));});MV.rows(h);})();
+
+var GAPS=['הוצאות בכרטיסים לפי נפה הן לפי מיקום בית העסק, לא לפי מגורי הקונה.','סדרות הענפים והנפות של בנק ישראל הן ממוצע נע של 14 ימים; הסכום השנתי הוא קירוב. "שירותים אחרים" וחלק מסדרות הביטוח בנפות נראות שבורות מ-2024 ולא שימשו לסיכומים.','הסדרות היומיות של עכו (מזון, 2019–2024) זהות לסדרה שבורה אחרת; ייתכן שגיאה במקור. 2025 נראית תקינה.','אוכלוסייה לפי מחוז (לחישוב לנפש) היא אומדן מהזיכרון, לא אומת מול הלמ"ס.','נתוני ביט ופייבוקס (משתמשים, היקף) לא פורסמו בנתונים שנאספו; הם בתוך מס"ב.','נתח שוק של כל מנפיקה במחזור: רק כאל (₪209 מיליארד, 2025) ומקס (9 חודשים) נאספו.','עמלות הסליקה בפועל לבתי עסק, BNPL, כרטיסי נטען ומתנה, ותשלומים במטבע חוץ לא נכללו.','תשלומים מיידיים במס"ב: 2024–2026 לא פורסמו בנתונים שנאספו.','חברות סליקה פרטיות (טרנזילה, CreditGuard, Grow, Cardcom) ושירותי תשלום ברישיון רשות שוק ההון לא נכללו.'];
+(function(){var h=$('#gaps');GAPS.forEach(function(g){h.appendChild(el('li',null,esc(g)));});})();
+var SRC=['בנק ישראל, API סדרות סטטיסטיות (edge.boi.gov.il): ZAHAV, MASAV, CHEQUES, CARDS, ATM, BKN, EXR, נמשך 04.12.2026','בנק ישראל, סקירת ההתפתחויות בשימוש במזומן (10.2026)','בנק ישראל, סקירת מערך התשלומים בישראל (08.2024, נתוני 2021–2023)','בנק ישראל, הודעה לעיתונות על שיק דחוי דיגיטלי (07.09.2026) ורפורמת העמלות (21.06.2026)','בנק ישראל, הודעות על העמלה הצולבת (2018)','שב"א דרך ice, funder, ביזפורטל, גלובס: הוצאות בכרטיסים וארנקים (2025–11.2026)','ביזפורטל, דוחות רבעוניים: ישראכרט 1157403, מקס אג"ח 1225143, נאייקס 1175116 (נבדק 04.12.2026)','כאל: דוח Q3 2026 במאיה (09.11.2026), דוח Q1 2025 באתר בנק ישראל','Payoneer, הודעות תוצאות Q2 2025 ו-Q3 2026','ביזפורטל, ice, funder, כלכליסט: בעלויות, מכירת כאל, מועדון אל על (2025–2026)'];
+(function(){var h=$('#srcs');SRC.forEach(function(g){h.appendChild(el('li',null,esc(g)));});})();
+
+/* ===================== PUBLIC TAB ===================== */
+var per=PER[0],selC=new Sel(CO.length,drawP);
+function val(c,key,qs){var a=qs.map(function(i){return c[key][i];});var known=a.filter(function(v){return v!=null;});return {v:known.length?sum(known):null,partial:known.length<a.length&&known.length>0,none:!known.length};}
+function rowsFor(list){return list.map(function(c){var r=val(c,'rev',per.q),nn=val(c,'net',per.q),pr=per.p?val(c,'rev',per.p):{v:null};
+  return {c:c,n:c.n,seg:c.segn,rev:r.v,net:nn.v,mg:r.v&&nn.v!=null?nn.v/r.v*100:null,g:r.v!=null&&pr.v?(r.v/pr.v-1)*100:null,prev:pr.v,part:r.partial||(per.p&&pr.partial),der:per.q.some(function(i){return c.flag[i];})};});}
+function aggr(R){var tr=sum(R.map(function(x){return x.rev;})),tn=sum(R.map(function(x){return x.net;}));var both=R.filter(function(x){return x.prev!=null&&x.rev!=null;});var tp=sum(both.map(function(x){return x.prev;})),trc=sum(both.map(function(x){return x.rev;}));return {rev:tr,net:tn,mg:tr?tn/tr*100:null,g:tp?(trc/tp-1)*100:null};}
+function segToggle(k){var idx=[];CO.forEach(function(c,i){if(c.seg===k)idx.push(i);});
+ var cur=selC.on===null?[]:selC.on.slice();var allIn=idx.every(function(i){return cur.indexOf(i)>=0;});
+ if(selC.on===null)cur=idx.slice();else if(allIn)cur=cur.filter(function(i){return idx.indexOf(i)<0;});else idx.forEach(function(i){if(cur.indexOf(i)<0)cur.push(i);});
+ selC.on=(!cur.length||cur.length===CO.length)?null:cur;drawP();}
+var coCols=function(tot){return [{h:'חברה',key:'n',fmt:function(v,r){return esc(v)+(r.part?' <span class="na">(חלקי)</span>':'')+(r.der?' <span class="na" title="נגזר, מומר או מהודעה לעיתונות">*</span>':'');}},{h:'תחום',key:'seg'},
+  {h:'הכנסות (₪ מיליון)',key:'rev',num:true,fmt:function(v,r){return v==null?'אין נתון':f0(v)+'<small>'+(r.isTot?'100%':pc(v,tot))+' מהסך</small>';}},
+  {h:'רווח נקי (₪ מיליון)',key:'net',num:true,fmt:function(v){return v==null?'אין נתון':'<span style="color:'+(v<0?'var(--bad)':'var(--ink)')+'">'+f0(v)+'</span>';}},
+  {h:'שולי רווח',key:'mg',num:true,fmt:function(v){return v==null?'—':f1(v)+'%';}},
+  {h:'צמיחה מול אשתקד',key:'g',num:true,fmt:function(v){return v==null?'—':(v>0?'+':'')+f1(v)+'%';}}];};
+function drawP(){
+ var sh=$('#segfilt');sh.innerHTML='';SEG.forEach(function(sg){var idx=[];CO.forEach(function(c,i){if(c.seg===sg.k)idx.push(i);});var on=selC.on!==null&&idx.every(function(i){return selC.on.indexOf(i)>=0;});
+  var b=el('button',{cls:'chip','aria-pressed':String(on)},'<i style="background:'+sg.c+'"></i>'+esc(sg.n));b.onclick=function(){segToggle(sg.k);};sh.appendChild(b);});
+ var fh=$('#cofilt');fh.innerHTML='';CO.forEach(function(c,i){var b=el('button',{cls:'chip'+(selC.on!==null&&!selC.has(i)?' off':''),'aria-pressed':String(selC.on!==null&&selC.has(i))},'<i style="background:'+c.c+'"></i>'+esc(c.n));b.onclick=function(){selC.click(i);};fh.appendChild(b);});
+ var all=el('button',{cls:'chip','aria-pressed':String(selC.on===null)},'כל '+CO.length+' החברות');all.onclick=function(){selC.reset();};fh.appendChild(all);
+ var ps=$('#perseg');ps.innerHTML='';PER.forEach(function(p){var b=el('button',{'aria-pressed':String(p===per)},p.l);b.onclick=function(){per=p;drawP();};ps.appendChild(b);});
+ var act=CO.filter(function(c,i){return selC.has(i);}),R=rowsFor(act),A=aggr(R);
+ var big=R.slice().sort(function(a,b){return (b.rev||0)-(a.rev||0);})[0];
+ kpis($('#kpiP'),[
+  {l:'הכנסות החברות הנבחרות · '+per.l,v:'₪'+f0(A.rev)+' מיליון',n:act.length+' חברות · כולל המרות דולר 🟡'},
+  {l:'רווח נקי (כולל מיעוט)',v:'₪'+f0(A.net)+' מיליון',n:'שולי רווח '+(A.mg!=null?f1(A.mg)+'%':'—'),cls:A.net>=0?'ok':'bad'},
+  {l:'צמיחה בהכנסות מול אשתקד',v:A.g!=null?(A.g>0?'+':'')+f1(A.g)+'%':'—',n:per.p?'רק חברות עם נתון בשתי התקופות':'אין תקופת השוואה בדשבורד',cls:'info'},
+  {l:'הגדולה בתקופה',v:big?big.n:'—',n:'לפי הכנסות',cls:'warn'}
+ ]);
+ var SR=SEG.map(function(sg){var rr=R.filter(function(x){return x.c.seg===sg.k;});var g=aggr(rr);return {k:sg.k,n:sg.n,c:sg.c,cnt:rr.length,rev:rr.length?g.rev:null,net:rr.length?g.net:null,mg:g.mg,g:g.g};}).filter(function(x){return x.cnt;});
+ var dh=$('#dn-seg');dh._sel={has:function(){return true;},click:function(i){segToggle(SR[i].k);}};donut(dh,SR.filter(function(x){return x.rev!=null;}).map(function(x){return {n:x.n,v:x.rev,c:x.c};}),{fmt:f0,label:'הכנסות לפי תחום'});
+ table($('#tb-seg'),[{h:'תחום',key:'n'},{h:'חברות',key:'cnt',num:true,fmt:f0},{h:'הכנסות (₪ מיליון)',key:'rev',num:true,fmt:function(v){return v==null?'—':f0(v)+'<small>'+pc(v,A.rev)+'</small>';}},{h:'רווח נקי',key:'net',num:true,fmt:function(v){return v==null?'—':'<span style="color:'+(v<0?'var(--bad)':'var(--ink)')+'">'+f0(v)+'</span>';}},{h:'שולי רווח',key:'mg',num:true,fmt:function(v){return v==null?'—':f1(v)+'%';}},{h:'צמיחה',key:'g',num:true,fmt:function(v){return v==null?'—':(v>0?'+':'')+f1(v)+'%';}}],
+  SR,{n:'סך הכול',cnt:act.length,rev:A.rev,net:A.net,mg:A.mg,g:A.g});
+ $('#tb-seg').querySelectorAll('tbody tr').forEach(function(tr){tr.style.cursor='pointer';tr.onclick=function(){segToggle(tr._r.k);};});
+ var segSer=SEG.map(function(sg){return {n:sg.n,c:sg.c,v:Q.map(function(_,qi){var v=null;act.forEach(function(c){if(c.seg===sg.k&&c.rev[qi]!=null)v=(v||0)+c.rev[qi];});return v;})};});
+ var selSQ=drawP._sq||(drawP._sq=new Sel(SEG.length,function(){drawP._redraw();}));
+ function drawSegQ(){legend($('#lg-segq'),segSer,selSQ);lineChart($('#ch-segq'),{labels:Q,series:segSer,sel:selSQ,stacked:true,trend:true,fmt:f0,events:[{i:4,t:'שאגת הארי'}]});yearTable($('#tb-segq'),Q,segSer.filter(function(x,i){return selSQ.has(i);}),{fmt:f0,first:'רבעון'});}
+ drawSegQ();drawP._redraw=drawSegQ;
+ var cd=SR.filter(function(x){return x.k==='cards';})[0],tc=SR.filter(function(x){return x.k==='tech';})[0];
+ $('#read-seg').innerHTML='<b>קריאה (פרשנות):</b> '+(cd&&tc?'ב-'+esc(per.l)+' חברות הכרטיסים הכניסו '+f0(cd.rev)+' מיליון ₪ בשולי רווח של '+(cd.mg!=null?f1(cd.mg)+'%':'—')+', חברות הטכנולוגיה '+f0(tc.rev)+' מיליון ₪ בשולי '+(tc.mg!=null?f1(tc.mg)+'%':'—')+'. ':'')+'חברות הכרטיסים צומחות לאט ויציב עם השוק המקומי, והרווח שלהן זז בעיקר עם אירועים חד פעמיים והפרשות. חברות הטכנולוגיה צומחות מהר בחו"ל, והשקל החזק מקטין את ההכנסות שלהן בשקלים.';
+ SEG.forEach(function(sg){var list=CO.map(function(c,i){return {c:c,i:i};}).filter(function(o){return o.c.seg===sg.k;});
+  var sel=drawP['_s'+sg.k]||(drawP['_s'+sg.k]={has:function(j){return selC.has(list[j].i);},click:function(j){selC.click(list[j].i);},reset:function(){selC.reset();},on:null});
+  sel.on=selC.on===null?null:list.map(function(o,j){return selC.has(o.i)?j:-1;}).filter(function(j){return j>=0;});
+  var serR=list.map(function(o){return {n:o.c.n,c:o.c.c,v:o.c.rev};}),serN=list.map(function(o){return {n:o.c.n,c:o.c.c,v:o.c.net};});
+  legend($('#lg-'+sg.k+'-r'),serR,sel);legend($('#lg-'+sg.k+'-n'),serN,sel);
+  lineChart($('#ch-'+sg.k+'-r'),{labels:Q,series:serR,sel:sel,trend:true,fmt:f0,events:[{i:4,t:'שאגת הארי'}]});
+  lineChart($('#ch-'+sg.k+'-n'),{labels:Q,series:serN,sel:sel,trend:false,fmt:f0,events:[{i:4,t:'שאגת הארי'}]});
+  var rr=rowsFor(list.map(function(o){return o.c;}).filter(function(c){return selC.has(CO.indexOf(c));}));var g=aggr(rr);
+  var host=$('#tb-'+sg.k+'co');if(!rr.length){host.innerHTML='<p class="sub">אין חברה נבחרת בתחום הזה.</p>';return;}
+  table(host,coCols(g.rev),rr,{n:'סך '+sg.n,seg:rr.length+' חברות',rev:g.rev,net:g.net,mg:g.mg,g:g.g,isTot:true},{search:'input[data-tb=tb-'+sg.k+']'});
+  host.appendChild(el('div',{cls:'colh',style:'margin-top:6px'},sg.k==='cards'?'* ישראכרט Q1–Q2 2025: מצילום קודם של ביזפורטל (07.2026) 🟡. כאל Q2 2025 = 9 חודשים פחות Q1 ו-Q3; כאל Q4 2025 = שנתי פחות 9 חודשים (נגזר). מקס Q1 2025: מהודעת החברה. ב-Q2 2025 מקס הפרישה כ-₪131 מיליון מס חד פעמי (פס"ד מע"מ), וב-Q3 2025 כאל רשמה הפסד של 88 מיליון בגלל הוצאה חד פעמית (פירוט ההוצאה לא נבדק); ב-Q3 2026 ישראכרט: 20 מיליון מדווח, 55 בנטרול חד פעמיים.':'* פיוניר: כל הרבעונים הומרו מדולר בשער היציג הממוצע של הרבעון (בנק ישראל, חישוב) 🟡. נאייקס Q2 2025–Q2 2026 כפי שביזפורטל מציג בשקלים; Q1 2025 ו-Q3 2026 הומרו בשער הממוצע 🟡. השקל התחזק מ-3.61 ל-3.02 לדולר, ולכן הצמיחה בשקלים נמוכה מהצמיחה בדולר: נאייקס +22.7% בדולר ב-Q3 2026.'));});
+}
+drawP();onResize(drawP);
+
+var OPS=[
+ {k:'',t:'ישראכרט · Q3 2026',p:'הכנסות 1,023 מיליון ₪, רווח 20 מיליון (55 בנטרול חד פעמיים). 4.84 מיליון כרטיסים פעילים באמצע 2026, תיק אשראי 13.1 מיליארד ב-Q2. תוכנית לצמצום 320–370 משרות ב-2027.',s:'ice, funder, JPost (11.2026) · ביזפורטל'},
+ {k:'',t:'כאל · Q3 2026',p:'סך הכנסות 889 מיליון ₪, מהן 610 מעסקאות בכרטיסים ו-266 ריבית נטו. רווח 99 מיליון, תשואה להון 13.2%. מחזור 2025: כ-209 מיליארד ₪; כ-5.1 מיליון כרטיסים תקפים.',s:'דוח Q3 2026 במאיה (09.11.2026) · ביזפורטל (12.2026)'},
+ {k:'',t:'מקס · Q3 2026',p:'הכנסות 682 מיליון ₪, רווח 90 מיליון. 9 חודשים: 250 מיליון, תשואה להון 14.3%. 3.47 מיליון כרטיסים פעילים, כמחצית חוץ-בנקאיים.',s:'ביזפורטל 1225143 · funder (23.11.2026)'},
+ {k:'f',t:'נאייקס · Q3 2026',p:'הכנסות 128 מיליון $ (+22.7%), הפסד נקי 1.1 מיליון $. מחזור סליקה 2.21 מיליארד $ (+25.5%), 839 מיליון עסקאות, כ-1.6 מיליון מכשירים מחוברים, כ-130.8 אלף לקוחות. 73% הכנסות חוזרות.',s:'ביזפורטל (11.11.2026)'},
+ {k:'f',t:'פיוניר · Q3 2026',p:'הכנסות 276.9 מיליון $ (+2%), רווח 14.9 מיליון $. מחזור 25.3 מיליארד $ (+13%), B2B +59%. רישיון תשלומים בישראל ובקנדה; מיזוג עם Nuvei צפוי באמצע 2027.',s:'Payoneer (05.11.2026)'}
+];
+(function(){var h=$('#cards-ops');OPS.forEach(function(c){h.appendChild(el('div',{cls:'card '+c.k},'<h5>'+esc(c.t)+'</h5><p>'+esc(c.p)+'</p><span class="s">מקור: '+esc(c.s)+' · נתון מדווח (מהודעת החברה או הדוח)</span>'));});MV.rows(h);})();
+
+var AUD=[
+ {w:'ישראכרט, Q3 2025–Q3 2026',t:'נתון מדווח',s:'ביזפורטל reports/1157403, נכון ל-04.12.2026',st:'🟢 הושווה ב-04.12.2026'},
+ {w:'ישראכרט, Q1–Q2 2025',t:'נתון מדווח',s:'ביזפורטל reports/1157403, צילום 13.07.2026',st:'🟡 Q2 2025: 856 באג"ח מול 859 במניה'},
+ {w:'כאל, Q1 2025',t:'נתון מדווח',s:'דוח רבעוני באתר בנק ישראל',st:'🟢'},
+ {w:'כאל, Q3 2025–Q3 2026 וסיכומי 9 חודשים ושנה',t:'נתון מדווח',s:'דוח Q3 2026 במאיה (09.11.2026); funder (05.2026, 08.2026)',st:'🟢'},
+ {w:'כאל, Q2 2025 ו-Q4 2025',t:'חישוב מסיכומים מצטברים',s:'9M 2025 ושנת 2025 מהדוח',st:'🟡 נגזר (DER)'},
+ {w:'מקס, Q2 2025–Q3 2026',t:'נתון מדווח',s:'ביזפורטל bonds/reports/1225143, 04.12.2026',st:'🟢 הושווה ב-04.12.2026'},
+ {w:'מקס, Q1 2025',t:'נתון מדווח מהודעה',s:'funder (05.2025)',st:'🟡'},
+ {w:'נאייקס, Q2 2025–Q2 2026',t:'נתון מדווח, מומר בביזפורטל',s:'ביזפורטל reports/1175116',st:'🟢'},
+ {w:'נאייקס, Q1 2025 ו-Q3 2026',t:'חישוב: דולר × שער ממוצע',s:'funder, ביזפורטל + בנק ישראל EXR',st:'🟡 נגזר (DER)'},
+ {w:'פיוניר, Q1 2025–Q3 2026',t:'חישוב: דולר × שער ממוצע',s:'Payoneer, SEC 8-K + בנק ישראל EXR',st:'🟡 הסכום בדולר 🟢'},
+ {w:'סדרות השוק (זה"ב, מס"ב, שיקים, כרטיסים, ATM, מזומן)',t:'נתון מדווח',s:'בנק ישראל API, 04.12.2026',st:'🟢 נמשך ישירות מהמקור'},
+ {w:'ענפים ונפות',t:'חישוב: סכום ממוצע נע יומי',s:'בנק ישראל API, CARDS יומי',st:'🟡 קירוב'},
+ {w:'כותרות ו"קריאה"',t:'פרשנות',s:'—',st:'פרשנות, מסומנת'}
+];
+table($('#tb-audit'),[{h:'מה נבדק',key:'w'},{h:'סוג המידע',key:'t'},{h:'מקור ותאריך',key:'s'},{h:'סטטוס',key:'st'}],AUD,{w:'סך הכול',t:AUD.length+' שורות',s:'7 🟢 · 5 🟡 · 1 פרשנות',st:''},{cardify:true,sort:false});
+
+/* ===================== TABS + NAV ===================== */
+function setTab(id){var m=id==='m';$('#t-m').setAttribute('aria-selected',String(m));$('#t-p').setAttribute('aria-selected',String(!m));$('#p-m').hidden=!m;$('#p-p').hidden=m;$('#nav-m').hidden=!m;$('#nav-p').hidden=m;
+ if(!m){drawP();}else{RS.forEach(function(f){f();});}topH();window.scrollTo(0,0);}
+$('#t-m').onclick=function(){setTab('m');};$('#t-p').onclick=function(){setTab('p');};
+function topH(){var h=$('#top').offsetHeight;document.documentElement.style.setProperty('--topH',(h+8)+'px');}
+topH();addEventListener('resize',topH);
+document.querySelectorAll('nav.lk a').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var y=t.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});});});
+if(/[?&]tab=p\b/.test(location.search))setTab('p');
+
+</script>
+<script>/* bidi v1: numbers carrying ₪ ~ ≈ ≥ ± + − or a range keep their visual order inside Hebrew text, including content redrawn later */
+(()=>{const RX=/(?:[~≈≥≤±+−]\s?)?₪?\d[\d,.]*%?(?:\s?–\s?[~₪]?\d[\d,.]*%?)?/g,NEED=/[~≈≥≤±+−₪–]/,SKIP='script,style,svg,bdi[data-iso],bdi.n,textarea,input,[dir=ltr]';
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;RX.lastIndex=0;const m=n.data.match(RX);return m&&m.some(x=>NEED.test(x))?1:2}});const L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
+const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+<script>if('serviceWorker' in navigator){let r0=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}</script>
+</body>
+</html>

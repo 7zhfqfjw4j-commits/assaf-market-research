@@ -1,5 +1,5 @@
-const VERSION = 'amr-2026.12.04d';
-const CORE = ['./', './index.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html', './banks.html', './insurance.html', './telecom.html', './tourism.html',
+const VERSION = 'amr-2026.12.04e';
+const CORE = ['./', './index.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html', './banks.html', './insurance.html', './telecom.html', './tourism.html', './payments.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png'];
 
