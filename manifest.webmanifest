@@ -1,7 +1,7 @@
 {
   "name": "Assaf Market Research",
   "short_name": "Market Research",
-  "description": "דשבורדים של שווקים בישראל: אופנה, מזון, מסעדנות, נדל״ן ורכב",
+  "description": "דשבורדים של שווקים בישראל: אופנה, מזון, מסעדנות, נדל״ן, רכב, בנקאות, ביטוח ותקשורת",
   "lang": "he",
   "dir": "rtl",
   "id": "./",
@@ -62,6 +62,10 @@
     {
       "name": "ביטוח ופיננסים",
       "url": "./insurance.html"
+    },
+    {
+      "name": "תקשורת וסלולר",
+      "url": "./telecom.html"
     }
   ]
 }
