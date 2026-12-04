@@ -245,7 +245,7 @@ html{background:#2a333f}
   </div>
  </div>
  <nav class="lk" id="nav-m" aria-label="ניווט בלשונית השוק">
-  <a href="#s-mix">כל האמצעים</a><a href="#s-ytd">2026</a><a href="#s-month">חודשי</a><a href="#s-cards">כרטיסים</a><a href="#s-cat">ענפים</a><a href="#s-geo">מחוזות</a><a href="#s-wallet">ארנקים</a><a href="#s-cash">מזומן</a><a href="#s-checks">שיקים</a><a href="#s-transfers">העברות</a><a href="#s-reg">רגולציה</a><a href="#s-clubs">מועדונים</a><a href="#s-p2p">ביט ופייבוקס</a><a href="#s-gift">תווי קנייה</a><a href="#s-more">שווקים נוספים</a><a href="#s-hidden">זוויות נסתרות</a><a href="#s-links">קשרים</a><a href="#s-src">מקורות</a>
+  <a href="#s-hub">מרכז הנתונים</a><a href="#s-mix">מגמות</a><a href="#s-cards">כרטיסים וארנקים</a><a href="#s-cash">מזומן ושיקים</a><a href="#s-transfers">העברות בנקאיות</a><a href="#s-clubs">מועדונים ואפליקציות</a><a href="#s-gift">תווים</a><a href="#s-more">שווקים נוספים</a><a href="#s-reg">רגולציה וקשרים</a><a href="#s-src">מקורות</a>
  </nav>
  <nav class="lk" id="nav-p" aria-label="ניווט בלשונית החברות" hidden>
   <a href="#c-seg">שני תחומים</a><a href="#c-cards">חברות הכרטיסים</a><a href="#c-tech">טכנולוגיית תשלומים</a><a href="#c-ops">תפעול</a><a href="#c-audit">ביקורת</a>
@@ -262,7 +262,57 @@ html{background:#2a333f}
  </div>
  <div class="band" id="kpiM"></div>
 
- <div class="part"><b>1</b><span>התמונה הגדולה</span></div>
+ <style>
+.hubh,.hubr{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 92px 64px 26px;gap:10px;align-items:center}
+.hubh{font-size:11px;color:var(--mut);padding:0 8px 4px;border-bottom:1px solid var(--bd)}
+.hubh .hsc{position:relative;height:16px}.hubh .hsc span{position:absolute;transform:translateX(50%);white-space:nowrap}
+.hubh .hnm,.hubh .hv,.hubh .hp{font-weight:600}.hubh .hv,.hubh .hp,.hubr .hv,.hubr .hp{text-align:left;font-variant-numeric:tabular-nums lining-nums}
+.hubr{padding:5px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent;min-height:34px}
+.hubr:hover,.hubr:focus-visible{background:var(--card);outline:none;border-color:var(--bd2)}
+.hubr[aria-pressed=true]{background:var(--card);border-color:var(--br)}
+.hubr .hnm{font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:center;line-height:1.25}
+.hubr .hnm i{flex:0 0 9px;height:9px;border-radius:50%}
+.hubr.hsub .hnm{color:var(--ink2);padding-inline-start:14px;font-size:12px}
+.hubr.off{opacity:.38}
+.hubr .htk{position:relative;height:22px}
+.hubr .htk .hg{position:absolute;top:0;bottom:0;width:1px;background:var(--bd)}
+.hubr .ln{position:absolute;right:0;top:10px;height:2px;border-radius:2px}
+.hubr .ln.est{background:none !important;border-top:2px dashed var(--c)}
+.hubr .rg{position:absolute;top:7px;height:8px;border-radius:4px;opacity:.35}
+.hubr .dt{position:absolute;top:4px;width:14px;height:14px;margin-right:-7px;border-radius:50%;border:2px solid var(--card3);box-sizing:border-box}
+.hubr .dt.ring{background:var(--card3) !important;border:2px solid var(--c)}
+.hubr .na{font-size:11.5px;color:var(--mut)}
+.hubr.tot{cursor:default;border-top:1px solid var(--br);border-radius:0;margin-top:4px;font-weight:700}
+.hubr.tot:hover{background:none;border-color:transparent;border-top-color:var(--br)}
+.hubtip{position:fixed;z-index:20;pointer-events:none;background:var(--band);border:1px solid var(--bd2);border-radius:8px;padding:8px 10px;font-size:12px;max-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none}
+.hubtip b{color:var(--br2)}
+.hubk{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:6px 0 10px}
+.hubk>div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 9px}
+.hubk .kl{font-size:11px;color:var(--mut)}.hubk .kv{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+.hubf{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}
+.hubgo{align-self:flex-start;margin-top:10px;font-size:13px;font-weight:600;color:var(--onbr);background:var(--br);border:0;border-radius:8px;padding:6px 14px;min-height:32px;cursor:pointer}
+.part .tohub{margin-inline-start:auto;order:3;font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:1px 8px}
+.part .tohub:hover{color:var(--br2);border-color:var(--br)}
+@media(max-width:640px){.hubh,.hubr{grid-template-columns:minmax(96px,120px) minmax(0,1fr) 62px;gap:6px}.hubh .hp,.hubr .hp,.hubh .hcf,.hubr .hcf{display:none}.hubr .hnm{font-size:12px}.hubr.hsub .hnm{padding-inline-start:6px}}
+</style>
+ <section id="s-hub">
+  <h3>מרכז הנתונים: כל אמצעי התשלום על ציר אחד</h3>
+  <p class="sub">שוק מבוזר, מדידות מפוזרות. כאן כל אמצעי תשלום שיש עליו מספר, באותו ציר. הסקאלה לוגריתמית: כל קו רשת הוא פי 10, אחרת זה"ב היה מוחק את כל השאר. לחיצה על שורה פותחת את הגרף והנתונים של אותו אמצעי.</p>
+  <div class="box">
+   <div class="ctl"><span class="lab">מדד</span><span class="seg" id="hub-met"><button aria-pressed="true" data-v="v">ערך בשנה</button><button aria-pressed="false" data-v="n">מספר עסקאות</button><button aria-pressed="false" data-v="a">עסקה ממוצעת</button></span>
+   <span class="lab">מיון</span><span class="seg" id="hub-sort"><button aria-pressed="true" data-v="desc">גדול לקטן</button><button aria-pressed="false" data-v="asc">קטן לגדול</button><button aria-pressed="false" data-v="az">א–ת</button><button aria-pressed="false" data-v="fam">לפי משפחה</button></span></div>
+   <div class="ctl" id="hub-fam"></div>
+   <div id="hub" class="mvp" role="list" aria-label="אמצעי התשלום על ציר לוגריתמי"></div>
+   <div class="cap">קו מלא ועיגול מלא: נתון רשמי של בנק ישראל (🟢), נכלל בסכום. קו מקווקו: נתון משני או אומדן (🟡/🟠). עיגול חלול: חלק מאמצע אחר או נמדד בנפרד, ולכן לא נכנס לסכום. פס שקוף: טווח האומדן. מזומן במחזור (₪140 מיליארד) הוא מלאי ולא זרם, ולכן לא על הציר. 2025 לכל השורות, חוץ מהעברות עובדים זרים (2023) ותווים (2024).</div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box" id="hub-det" aria-live="polite"></div>
+   <div class="box"><h4>חלוקה לפי משפחה</h4><div class="u" id="dn-fam-u">% מהנמדד · רק נתוני בנק ישראל, בלי חפיפות</div><div class="dn mvd" id="dn-fam"></div><h4 style="margin-top:14px">כמה מהשוק נמדד בכלל</h4><div class="u">מספר האמצעים לפי רמת הנתון</div><div id="tb-cov"></div><div class="cap" id="dn-fam-c">ארבע משפחות שנמדדות באותה שיטה. השאר נמדד אחרת ומופיע בציר בלבד. 🟢</div></div>
+  </div>
+  <div class="hubtip" id="hub-tip" role="tooltip"></div>
+ </section>
+
+ <div class="part"><b>1</b><span>התמונה הגדולה</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-mix">
   <h3>כמה כסף עובר בכל אמצעי תשלום</h3>
   <p class="sub">מיליארדי ₪ לשנה, 2018–2025. זה"ב = העברות בין לקוחות במערכת התשלומים בזמן אמת של בנק ישראל (בלי פעולות בנק ישראל עצמו). מס"ב = זיכויים (משכורות, ספקים, העברות מהאפליקציה) וחיובים (הוראות קבע). שיקים = מה שנסלק במסלקה. מזומן = משיכות מכספומטים בנקאיים במערכת שב"א.</p>
@@ -310,7 +360,7 @@ html{background:#2a333f}
   </div>
  </section>
 
- <div class="part"><b>2</b><span>כרטיסי חיוב וארנקים</span></div>
+ <div class="part"><b>2</b><span>כרטיסי חיוב וארנקים</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-cards">
   <h3>כרטיסי חיוב: בחנות מול אונליין</h3>
   <p class="sub">מיליארדי ₪ לשנה, 2018–2025. מאז 2019 רוב הכסף בכרטיסים עובר בלי נוכחות כרטיס.</p>
@@ -370,7 +420,7 @@ html{background:#2a333f}
   </div>
  </section>
 
- <div class="part"><b>3</b><span>מזומן ושיקים</span></div>
+ <div class="part"><b>3</b><span>מזומן ושיקים</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-cash">
   <h3>מזומן במחזור: שיא של כל הזמנים</h3>
   <p class="sub">מיליוני ₪ בסוף כל שנה לפי ערך השטר, 2010 עד נובמבר 2026. השטר של 200 ₪ הוא כשלושה רבעים מהמזומן: מזומן שנשמר, לא מזומן שמשלמים בו.</p>
@@ -396,7 +446,7 @@ html{background:#2a333f}
   <p class="read"><b>קריאה (פרשנות):</b> שיק ממוצע ב-2025: כ-₪13,700, פי 1.9 מ-2013. הוא מחזיק את שכר הדירה, הקבלנים והאשראי לספקים. מספטמבר 2026 אפשר להפקיד שיק דחוי באפליקציה עד ₪100 אלף, ובנק ישראל מעריך שהשיקים הם עדיין כ-5% מהיקף התשלומים.</p>
  </section>
 
- <div class="part"><b>4</b><span>העברות בנקאיות</span></div>
+ <div class="part"><b>4</b><span>העברות בנקאיות</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-transfers">
   <h3>מס"ב וזה"ב: איפה באמת עובר הכסף</h3>
   <p class="sub">מס"ב: זיכויים לפי ממשק (ארגון שמעביר משכורות ותשלומים לספקים, או בנק שמעביר בשם לקוח פרטי) וחיובים (הוראות קבע). זה"ב: העברות בין לקוחות, בזמן אמת.</p>
@@ -414,7 +464,7 @@ html{background:#2a333f}
   <div id="tb-reg"></div>
  </section>
 
- <div class="part"><b>5</b><span>מועדונים, אפליקציות ותווים</span></div>
+ <div class="part"><b>5</b><span>מועדונים, אפליקציות ותווים</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-clubs">
   <h3>מועדוני לקוחות: מי שמחזיק את המועדון מחזיק את הכרטיס</h3>
   <p class="sub">רוב המועדונים הגדולים בישראל הם כרטיס אשראי ממותג. הארגון (חברת תעופה, רשת, ועד) מביא את הלקוחות, חברת הכרטיסים מנפיקה ומממנת את ההטבות מהעמלות ומהאשראי, ומשלמת לארגון על הזכות. לכן מעבר של מועדון בין מנפיקות הוא העסקה הגדולה בענף.</p>
@@ -457,7 +507,7 @@ html{background:#2a333f}
   <div id="tb-more"></div>
  </section>
 
- <div class="part"><b>6</b><span>מה לא רואים בממוצע</span></div>
+ <div class="part"><b>6</b><span>מה לא רואים בממוצע</span><a class="tohub" href="#s-hub">↑ מרכז הנתונים</a></div>
  <section id="s-hidden">
   <h3>הזוויות הנסתרות</h3>
   <p class="sub">כל כרטיס: נתון, מקור ותאריך. אלה הדברים שמשנים את הקריאה של כל מספר אחר בדשבורד.</p>
@@ -952,6 +1002,97 @@ drawTr();onResize(drawTr);
 table($('#tb-fast'),[{h:'שנה',key:'y'},{h:'ערך (₪ מיליארד)',key:'v',num:true,fmt:f1},{h:'עסקאות (מיליון)',key:'n',num:true,fmt:f1},{h:'₪ לעסקה',key:'a',num:true,fmt:f0}],[{y:'2020',v:0.149,n:1.0,a:149},{y:'2022',v:13.2,n:5.1,a:13200/5.1},{y:'2023',v:25.5,n:6.7,a:25500/6.7}],{y:'סך 3 השנים / ממוצע משוקלל',v:38.849,n:12.8,a:38849/12.8},{sort:false});
 
 /* regulation */
+/* ===== DATA HUB: every payment instrument on one log axis ===== */
+var FAM=[{k:'bank',n:'מסילות הבנקים',c:C.blue},{k:'card',n:'כרטיסים וארנקים',c:C.violet},{k:'cash',n:'מזומן ושיקים',c:C.sand},{k:'app',n:'אפליקציות',c:C.teal},{k:'closed',n:'רשתות סגורות ותווים',c:C.coral},{k:'other',n:'חוצה גבולות ואחר',c:C.green}];
+function famOf(k){return FAM.filter(function(f){return f.k===k;})[0];}
+function last(a){return a[a.length-1];}
+var HUB=[
+ {k:'mcr',n:'מס"ב: זיכויים',d:'משכורות, ספקים, קצבאות',f:'bank',v:last(B.mcrV)/1000,nn:last(B.mcrN)/1e6,core:1,cf:'🟢',sec:'s-transfers',ser:'mcr',src:'בנק ישראל, MASAV, 2025',facts:['ממשק ארגונים: 181 מיליון זיכויים ב-2025; ממשק בנקים ירד ב-22% במספר','התשתית של התשלומים המיידיים, ובקרוב גם של ביט מול פייבוקס']},
+ {k:'zah',n:'זה"ב: העברות בזמן אמת',d:'העברות גדולות בין לקוחות',f:'bank',v:last(B.zahV)/1000,nn:last(B.zahN)/1e6,core:1,cf:'🟢',sec:'s-transfers',ser:'zah',src:'בנק ישראל, ZAHAV, 2025',facts:['3.0 מיליון העברות בלבד, 0.1% מהעסקאות ו-38% מהכסף','מספר ההעברות גדל פי 6 מ-2015 והסכום הממוצע ירד: זה"ב כבר לא רק מערכת של מוסדות']},
+ {k:'mdd',n:'מס"ב: הוראות קבע',d:'חיובי חשבון חוזרים',f:'bank',v:last(B.mddV)/1000,nn:last(B.mddN)/1e6,core:1,cf:'🟢',sec:'s-transfers',ser:'mdd',src:'בנק ישראל, MASAV, 2025',facts:['316 מיליון חיובים ב-2025, פי 1.4 מ-2018','מנורה ERN: עלייה של יותר מ-20% בסכומי ההו"ק בחציון השני של 2025']},
+ {k:'chq',n:'שיקים',d:'נסלקו במסלקת השיקים',f:'cash',v:last(B.chqV)/1000,nn:last(B.chqN)/1e6,core:1,cf:'🟢',sec:'s-checks',ser:'chq',src:'בנק ישראל, CHEQUES, 2025',facts:['המספר ירד ב-64% מ-2013, השיק הממוצע כ-₪13,700','שיק דחוי באפליקציה מספטמבר 2026, עד ₪100 אלף']},
+ {k:'crd',n:'כרטיסי חיוב',d:'כל העסקאות בכרטיס',f:'card',v:last(B.crdV)/1000,nn:last(B.crdN)/1e6,core:1,cf:'🟢',sec:'s-cards',ser:'crd',src:'בנק ישראל, CARDS (שב"א), 2025',facts:['79% מהעסקאות במשק ו-4% מהכסף','ישראכרט, כאל ומקס: יותר כרטיסים פעילים מתושבים']},
+ {k:'cnp',n:'מתוכם: בלי נוכחות כרטיס',d:'אונליין, טלפון, הו"ק בכרטיס',f:'card',v:last(B.cnpV)/1000,nn:last(B.cnpN)/1e6,sub:1,cf:'🟢',sec:'s-cards',ser:'cnp',src:'בנק ישראל, CARDS, 2025',facts:['58% מההוצאה בכרטיסים','בימים רגילים באוקטובר 2026 כשליש מהקניות המקוונות היו באתרים בחו"ל (ישראכרט)']},
+ {k:'cp',n:'מתוכם: בחנות',d:'בנוכחות כרטיס, כולל ארנק',f:'card',v:last(B.cpV)/1000,nn:last(B.cpN)/1e6,sub:1,cf:'🟢',sec:'s-cards',ser:'cp',src:'בנק ישראל, CARDS, 2025',facts:['1.73 מיליארד עסקאות, עסקה ממוצעת של כ-₪137']},
+ {k:'wal',n:'מתוכם: ארנקים דיגיטליים',d:'Apple Pay, Google Pay ועוד',f:'card',v:98.215,nn:null,sub:1,cf:'🟡',sec:'s-wallet',sy:['2024','2025'],sv:[67.8,98.2],src:'שב"א דרך ice וביזפורטל (02.2026)',facts:['41.3% מההוצאה בחנויות ב-2025, צמיחה של 44.9%','מחצית מההוצאה בארנקים היא על מזון']},
+ {k:'atm',n:'משיכות מזומן',d:'מכספומטים בנקאיים',f:'cash',v:last(B.atmV)/1000,nn:last(B.atmN)/1e6,core:1,cf:'🟢',sec:'s-cash',ser:'atm',src:'בנק ישראל, ATM, 2025',facts:['מדד עקיף לשימוש במזומן, לא כל המזומן','מזומן במחזור: ₪140 מיליארד בנובמבר 2026, שלושה רבעים בשטרות 200']},
+ {k:'bit',n:'ביט',d:'העברות בין אנשים ולעסקים קטנים',f:'app',v:29.4,nn:null,sub:1,cf:'🟡',sec:'s-p2p',src:'ice (05.03.2026): כ-₪2.45 מיליארד בחודש',facts:['כ-3.5 מיליון משתמשים פעילים','עובר במסילות הבנקים, ולכן לא נספר בנפרד','עמלה של 0.8% מעל ₪25 אלף בשנה מ-01.05.2026']},
+ {k:'remit',n:'העברות עובדים זרים לחו"ל',d:'שכר שנשלח הביתה',f:'other',v:6.4*3.69,nn:null,sub:1,cf:'🟠',sec:'s-more',src:'דבר: כ-$6.4 מיליארד ב-2023; המרה לפי כ-3.69 ₪ לדולר (אומדן שלי, לא אומת)',facts:['189,562 עובדים זרים חוקיים בסוף 2025','עובר דרך נותני שירותי מטבע, מזומן והעברות בנקאיות']},
+ {k:'meal',n:'תקציבי הסעדה לעובדים',d:'סיבוס, תן ביס, וולט בנפיטס',f:'closed',v:5.25,lo:4.5,hi:6,nn:null,sub:1,cf:'🟡',sec:'s-more',src:'ביזפורטל, כלכליסט (2026): ₪4.5–6 מיליארד',facts:['סיבוס כ-60%, תן ביס כ-40%','המסעדות משלמות 6%–10%','וולט נפרדת מסיבוס ב-31.12.2026']},
+ {k:'gift',n:'תווי קנייה ומתנה',d:'BuyMe, תו הזהב, תו פלוס',f:'closed',v:3,nn:null,sub:1,cf:'🟡',sec:'s-gift',src:'גלובס (24.07.2024)',facts:['BuyMe לפחות ₪1 מיליארד','כ-5% לא ממומשים (אומדן הענף)']},
+ {k:'bnpl',n:'BNPL: אשראי אגב עסקה',d:'מימון רכישה מחוץ למסגרת',f:'other',v:1,plus:1,nn:null,sub:1,cf:'🟡',sec:'s-more',src:'רשות שוק ההון דרך funder (15.07.2026): יותר מ-₪1 מיליארד',facts:['בלי מימון רכב','חוזר מסדיר ביולי 2026']},
+ {k:'bus',n:'תחבורה ציבורית',d:'רב-קו, אפליקציות, EMV',f:'other',v:null,nn:780,sub:1,cf:'🟡',sec:'s-more',src:'ביזפורטל: כ-780 מיליון תיקופים בשנה',facts:['ערך כספי לא פורסם','תשלום באפליקציה באוטובוס מ-22.07.2026']},
+ {k:'pbx',n:'פייבוקס',d:'אפליקציית העברות של דיסקונט',f:'app',v:null,nn:null,sub:1,cf:'—',sec:'s-p2p',src:'דיסקונט לא מפרסם היקף',facts:['הפסד של ₪77.5 מיליון ב-2023']}
+];
+HUB.forEach(function(h){h.a=(h.v!=null&&h.nn)?h.v*1e9/(h.nn*1e6):null;});
+var hubMet='v',hubSort='desc',hubSel=null;
+var selFam=new Sel(FAM.length,drawHub);
+var CORE=HUB.filter(function(h){return h.core;});
+function hubVal(h){return hubMet==='v'?h.v:hubMet==='n'?h.nn:h.a;}
+function hubFmt(v,h){if(v==null)return 'אין נתון';if(hubMet==='v')return (v>=100?f0(v):v>=10?f1(v):f1(v))+(h&&h.plus?'+':'')+' מיליארד';if(hubMet==='n')return (v>=100?f0(v):f1(v))+' מיליון';return '₪'+(v>=1e6?f2(v/1e6)+'M':f0(v));}
+function hubTot(){var sv=0,sn=0;CORE.forEach(function(h){sv+=h.v;sn+=h.nn;});return hubMet==='v'?sv:hubMet==='n'?sn:sv*1e9/(sn*1e6);}
+function drawHub(){
+ legend($('#hub-fam'),FAM,selFam);
+ var host=$('#hub'),vals=HUB.map(hubVal).filter(function(v){return v!=null&&v>0;});
+ var lo=Math.floor(Math.log10(Math.min.apply(null,vals))),hi=Math.ceil(Math.log10(Math.max.apply(null,vals)));if(hi===lo)hi++;
+ function pos(v){return (Math.log10(v)-lo)/(hi-lo)*100;}
+ var rows=HUB.slice();
+ if(hubSort==='az')rows.sort(function(a,b){return a.n.localeCompare(b.n,'he');});
+ else if(hubSort==='fam')rows.sort(function(a,b){return FAM.indexOf(famOf(a.f))-FAM.indexOf(famOf(b.f))||(hubVal(b)||-1)-(hubVal(a)||-1);});
+ else rows.sort(function(a,b){var x=hubVal(a),y=hubVal(b);if(x==null)return 1;if(y==null)return -1;return hubSort==='asc'?x-y:y-x;});
+ var tot=hubTot(),grid='';for(var e=lo;e<=hi;e++)grid+='<span class="hg" style="right:'+pos(Math.pow(10,e))+'%"></span>';
+ var unit=hubMet==='v'?'₪ מיליארד':hubMet==='n'?'מיליוני עסקאות':'₪ לעסקה';
+ var sc='';for(var e2=lo;e2<=hi;e2++){var t=Math.pow(10,e2);sc+='<span style="right:'+pos(t)+'%">'+(hubMet==='a'?(t>=1e6?f0(t/1e6)+'M':t>=1000?f0(t/1000)+'K':f0(t)):(t>=1000?f0(t/1000)+'K':t<1?String(t):f0(t)))+'</span>';}
+ var h='<div class="hubh" role="presentation"><span class="hnm">אמצעי תשלום</span><span class="hsc">'+sc+'</span><span class="hv">'+unit+'</span><span class="hp">% מהנמדד</span><span class="hcf"></span></div>';
+ rows=rows.filter(function(r){return selFam.has(FAM.indexOf(famOf(r.f)));});
+ rows.forEach(function(r,i){var fm=famOf(r.f),fi=FAM.indexOf(fm),on=true,v=hubVal(r),est=r.cf!=='🟢';
+  var tk='<span class="htk">'+grid;
+  if(v!=null&&v>0){var x=pos(v);
+   if(hubMet==='v'&&r.lo)tk+='<span class="rg" style="right:'+pos(r.lo)+'%;width:'+(pos(r.hi)-pos(r.lo))+'%;background:'+fm.c+'"></span>';
+   tk+='<span class="ln'+(est?' est':'')+'" style="--w:'+x+'%;--c:'+fm.c+';background:'+fm.c+'"></span><span class="dt'+(r.core?'':' ring')+'" style="--x:'+x+'%;--c:'+fm.c+';background:'+fm.c+'"></span>';}
+  else tk+='<span class="na" style="position:absolute;right:0;top:3px">'+(hubMet==='a'&&r.v!=null?'אין מספר עסקאות':'לא פורסם')+'</span>';
+  tk+='</span>';
+  var pc=(v!=null&&hubMet!=='a')?(v/tot*100<0.1?'<bdi dir="ltr">&lt;0.1%</bdi>':f1(v/tot*100)+'%'):'—';
+  h+='<div class="hubr'+(r.sub?' hsub':'')+(on?'':' off')+'" role="listitem" tabindex="0" data-k="'+r.k+'" aria-pressed="'+(hubSel===r.k)+'" style="--i:'+(Math.min(i,15)*0.45)+'" aria-label="'+esc(r.n+': '+hubFmt(v,r))+'"><span class="hnm"><i style="background:'+fm.c+'"></i><span>'+esc(r.n)+'</span></span>'+tk+'<span class="hv">'+(v==null?'<span class="na">—</span>':esc(hubFmt(v,r).replace(/ מיליארד| מיליון/,'')))+'</span><span class="hp">'+pc+'</span><span class="hcf">'+r.cf+'</span></div>';});
+ var tl=hubMet==='a'?'ממוצע משוקלל, 6 אמצעים רשמיים':'סך הנמדד, 6 אמצעים רשמיים';
+ h+='<div class="hubr tot" role="listitem"><span class="hnm">'+tl+'</span><span class="na">'+(hubMet==='a'?'ממוצע ולא סכום: אחרת זה"ב היה מכפיל את כולם':'השורות החלולות לא בסכום, כדי לא לספור פעמיים')+'</span><span class="hv">'+esc(hubFmt(tot).replace(/ מיליארד| מיליון/,''))+'</span><span class="hp">'+(hubMet==='a'?'—':'100%')+'</span><span class="hcf">🟢</span></div>';
+ host.innerHTML=h;MV.arm(host);
+ [].forEach.call(host.querySelectorAll('.hubr[data-k]'),function(row){var k=row.getAttribute('data-k'),r=HUB.filter(function(x){return x.k===k;})[0];
+  row.onclick=function(){hubPick(k,true);};row.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hubPick(k,true);}};
+  row.onmousemove=function(e){var t=$('#hub-tip');t.innerHTML='<b>'+esc(r.n)+'</b><br>'+esc(r.d)+'<br>ערך: '+(r.v!=null?'₪'+(r.v>=100?f0(r.v):f1(r.v))+(r.plus?'+':'')+' מיליארד':'לא פורסם')+'<br>עסקאות: '+(r.nn?f1(r.nn)+' מיליון':'לא פורסם')+'<br>עסקה ממוצעת: '+(r.a?'₪'+f0(r.a):'—')+(r.v!=null&&hubMet!=='a'&&hubVal(r)!=null?'<br>מתוך הנמדד: '+f1(hubVal(r)/tot*100)+'% · סך הנמדד: '+esc(hubFmt(tot)):'')+'<br><span style="color:var(--mut)">'+esc(r.src)+' '+r.cf+'</span>';t.style.display='block';var w=t.offsetWidth,hh=t.offsetHeight;t.style.left=Math.max(6,Math.min(innerWidth-w-6,e.clientX-w/2))+'px';t.style.top=(e.clientY-hh-14<6?e.clientY+18:e.clientY-hh-14)+'px';};
+  row.onmouseleave=function(){$('#hub-tip').style.display='none';};});
+ drawFamDonut();
+}
+function drawFamDonut(){var m=hubMet==='n'?'n':'v',items=FAM.map(function(f){var s=0;CORE.forEach(function(h){if(h.f===f.k)s+=(m==='v'?h.v:h.nn);});return {n:f.n,v:Math.round(s),c:f.c};}).filter(function(x){return x.v>0;});
+ var cov=[['🟢','נתון רשמי של בנק ישראל'],['🟡','משני, מעוגל או מכתבה'],['🟠','אומדן'],['—','לא פורסם']].map(function(c){var xs=HUB.filter(function(h){return h.cf===c[0];});return {c:c[0]+' '+c[1],n:xs.length,w:xs.map(function(h){return h.n.replace('מתוכם: ','');}).join(', ')};});
+ table($('#tb-cov'),[{h:'רמת הנתון',key:'c'},{h:'אמצעים',key:'n',num:true},{h:'אילו',key:'w'}],cov,{c:'סך הכול',n:HUB.length,w:'שוק מבוזר: רק 6 אמצעים נמדדים באותה שיטה'},{sort:false,cardify:true});
+ donut($('#dn-fam'),items,{fmt:f0,label:m==='v'?'₪ מיליארד, 2025':'מיליוני עסקאות, 2025'});
+ $('#dn-fam-u').textContent=(m==='v'?'% מהערך':'% ממספר העסקאות')+' · רק נתוני בנק ישראל, בלי חפיפות'+(hubMet==='a'?' · בעסקה ממוצעת מוצג הערך':'');}
+function cagr(a){var f=a[0],l=a[a.length-1];if(!f||!l)return null;return (Math.pow(l/f,1/(a.length-1))-1)*100;}
+function hubPick(k,user){hubSel=k;var r=HUB.filter(function(x){return x.k===k;})[0];if(!r)return;
+ [].forEach.call(document.querySelectorAll('#hub .hubr[data-k]'),function(e){e.setAttribute('aria-pressed',String(e.getAttribute('data-k')===k));});
+ try{var u=new URL(location.href);u.searchParams.set('pm',k);history.replaceState(null,'',u);}catch(_){}
+ var fm=famOf(r.f),d=$('#hub-det'),tot=0;CORE.forEach(function(h){tot+=h.v;});
+ var lab=r.ser?YR:r.sy,ser=r.ser?bn(B[r.ser+'V']):r.sv,g=ser?cagr(ser):null;
+ var h='<h4><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+fm.c+';margin-inline-end:6px"></i>'+esc(r.n)+'</h4><div class="u">'+esc(fm.n)+' · '+esc(r.d)+'</div><div class="hubk">'+
+  '<div><div class="kl">ערך בשנה</div><div class="kv">'+(r.v!=null?(r.v>=100?f0(r.v):f1(r.v))+(r.plus?'+':''):'—')+'</div><div class="kl">₪ מיליארד'+(r.lo?' (טווח '+f1(r.lo)+'–'+f1(r.hi)+')':'')+'</div></div>'+
+  '<div><div class="kl">עסקאות</div><div class="kv">'+(r.nn?f1(r.nn):'—')+'</div><div class="kl">מיליון בשנה</div></div>'+
+  '<div><div class="kl">עסקה ממוצעת</div><div class="kv">'+(r.a?(r.a>=1e6?f2(r.a/1e6)+'M':f0(r.a)):'—')+'</div><div class="kl">₪</div></div>'+
+  '<div><div class="kl">ביחס לנמדד</div><div class="kv">'+(r.v!=null?f1(r.v/tot*100)+'%':'—')+'</div><div class="kl">'+(r.core?'חלק מהסכום':'לא בסכום')+'</div></div>'+
+  (g!=null?'<div><div class="kl">צמיחה שנתית</div><div class="kv">'+f1(g)+'%</div><div class="kl">'+lab[0]+'–'+lab[lab.length-1]+' (חישוב)</div></div>':'')+'</div>';
+ if(ser)h+='<div class="u">₪ מיליארד לשנה · קו מקווקו = מגמה</div><div class="ch" id="ch-hubd" style="height:200px"></div><div id="tb-hubd"></div>';
+ h+='<ul class="hubf">'+r.facts.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><div class="cap">מקור: '+esc(r.src)+' '+r.cf+'</div><button class="hubgo" type="button" data-to="'+r.sec+'">לפרק המלא ←</button>';
+ d.innerHTML=h;
+ if(ser){var s1=[{n:r.n,c:fm.c,v:ser}];lineChart($('#ch-hubd'),{labels:lab,series:s1,trend:ser.length>2,fmt:f0});table($('#tb-hubd'),[{h:'שנה',key:'y'},{h:'₪ מיליארד',key:'v',num:true,fmt:function(v){return f1(v);}}],lab.map(function(l,j){return {y:l,v:ser[j]};}),{y:'ממוצע (סכום של שנים אינו משמעותי)',v:ser.reduce(function(a,b){return a+b;},0)/ser.length},{cardify:false});var tq=$('#tb-hubd table');if(tq)tq.classList.remove('cardify');}
+ d.querySelector('.hubgo').onclick=function(){goSec(this.getAttribute('data-to'));};
+ if(user&&innerWidth<900){var y=d.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});}}
+function goSec(id){var t=document.getElementById(id);if(!t)return;var y=t.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});}
+[].forEach.call(document.querySelectorAll('.part .tohub'),function(a){a.addEventListener('click',function(e){e.preventDefault();goSec('s-hub');});});
+[['#hub-met',function(v){hubMet=v;}],['#hub-sort',function(v){hubSort=v;}]].forEach(function(p){[].forEach.call($(p[0]).querySelectorAll('button'),function(b){b.onclick=function(){[].forEach.call($(p[0]).querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',String(x===b));});p[1](b.getAttribute('data-v'));drawHub();};});});
+drawHub();
+(function(){var k='crd';try{var q=new URL(location.href).searchParams.get('pm');if(q&&HUB.some(function(x){return x.k===q;}))k=q;}catch(_){}hubPick(k,false);})();
+onResize(function(){if(hubSel)hubPick(hubSel,false);});
+
 var REG=[
  {t:'עמלה צולבת בעסקת חיוב נדחה',w:'הופחתה מ-0.7% ל-0.5% במתווה מדורג, והמתווה הוקדם. העמלה היא רצפה לעמלה שבית העסק משלם, ולכן היא מחיר הבסיס של כל עסקה בכרטיס.',s:'בנק ישראל, הודעות לעיתונות 01.2018 ו-2018 🟢'},
  {t:'הגבלת השימוש במזומן',w:'מאוגוסט 2022: עד ₪6,000 בעסקה מול עוסק (לפני כן ₪11,000), ועד ₪15,000 בין אנשים פרטיים (לפני כן ₪50,000). רכב: ₪50,000.',s:'בנק ישראל, סקירת מערך התשלומים (08.2024) 🟢'},
