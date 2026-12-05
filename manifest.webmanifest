@@ -122,6 +122,14 @@
     {
       "name": "בידור, תרבות וספורט",
       "url": "./entertainment.html"
+    },
+    {
+      "name": "שוק החינוך",
+      "url": "./education.html"
+    },
+    {
+      "name": "הכנסות המדינה",
+      "url": "./state-revenue.html"
     }
   ]
 }
