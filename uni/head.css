@@ -1,0 +1,6 @@
+.top h1{font-size:16px!important;line-height:1.2!important}
+main section h3{line-height:1.3!important}
+.tab{font-size:13px!important;line-height:1.55!important}
+nav.lk a{font-size:12px!important;font-weight:400!important;line-height:1.55!important}
+nav.lk a:not(:hover):not(:focus-visible):not(.on):not([aria-current]){color:var(--ink2)!important}
+.kpi .kv,.kpi>b{font-size:22px!important;line-height:34.1px!important}

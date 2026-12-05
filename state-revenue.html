@@ -913,5 +913,20 @@ const run=()=>{if(busy)return;busy=true;const sx=scrollX,sy=scrollY;undo();if(MQ
 let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},250)};
 addEventListener('resize',sched);document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('table[data-split-clone] th[data-ci]');if(!th)return;const orig=th.closest('table').previousElementSibling;let t=th.closest('table');while(t&&!t.hasAttribute('data-split-orig'))t=t.previousElementSibling;const o=t&&t.tHead&&t.tHead.rows[t.tHead.rows.length-1].cells[+th.dataset.ci];if(o&&o.onclick)o.onclick();},true);document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('input[type=search]'))sched();},true);document.addEventListener('click',()=>setTimeout(sched,300),true);
 (document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();</script>
-</body>
+<!--uni-start--><style id="uni-css">table.stk-h thead th{position:sticky;top:var(--stk,0);z-index:4;background:linear-gradient(var(--wash-th,rgba(255,255,255,.05)),var(--wash-th,rgba(255,255,255,.05))),var(--card,#3a4553)}
+@media(max-width:1000px){.mapwrap{grid-template-columns:minmax(0,1fr)!important}}
+.top.xc-tight .pill{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top.xc-tight .tab{padding-inline:8px!important}
+</style><script id="uni-js">/* amr-uni v1: frozen headers on tables over 10 rows; sort never moves the page */
+(()=>{const bar=()=>{const t=document.querySelector('.top');if(!t)return 0;const s=getComputedStyle(t);if(!(s.position==='sticky'||s.position==='fixed'))return 0;return Math.max(0,Math.round(t.getBoundingClientRect().bottom))};let lastO=-1;const upd=()=>{const o=bar();if(o===lastO)return;lastO=o;document.querySelectorAll('table.stk-h').forEach(t=>t.style.setProperty('--stk',o+'px'))};let rq=0;let se=0;addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()});clearTimeout(se);se=setTimeout(upd,160)},{passive:true});try{const T=document.querySelector('.top');if(T&&window.ResizeObserver)new ResizeObserver(()=>upd()).observe(T);if(T)T.addEventListener('transitionend',upd)}catch(e){};
+const rows=t=>[...t.tBodies].reduce((a,b)=>a+b.rows.length,0);
+const free=t=>{let p=t.parentElement;while(p&&p!==document.body){const s=getComputedStyle(p);if(/(auto|scroll|hidden|clip)/.test(s.overflowX+' '+s.overflowY))p.style.overflow='visible';p=p.parentElement}};
+const run=()=>{const o=bar();lastO=o;document.querySelectorAll('table').forEach(t=>{if(!t.tHead||!t.offsetParent)return;if(rows(t)>10){t.classList.add('stk-h');t.style.setProperty('--stk',o+'px');free(t);let acc=0;[...t.tHead.rows].forEach(r=>{[...r.cells].forEach(c=>{if(c.rowSpan<2||acc===0)c.style.top=acc?`calc(var(--stk) + ${acc}px)`:''});acc+=r.getBoundingClientRect().height})}else t.classList.remove('stk-h')})};
+let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},200)};
+addEventListener('resize',sched);document.addEventListener('click',()=>setTimeout(sched,600),true);
+/* sort guard: a click on a sortable header or sort control keeps the page where it was */
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('th,[data-sort],.sort,.srt,[class*=sort] button,[class*=sort] a');if(!h||h.closest('a[href^="#"]'))return;const sy=scrollY;const anc=h.closest('table,section,.card')||h;const top0=anc.getBoundingClientRect().top;
+ const fix=()=>{const d=anc.isConnected?anc.getBoundingClientRect().top-top0:0;const want=anc.isConnected?scrollY+d:sy;if(Math.abs(scrollY-want)>1)scrollTo(0,want)};
+ requestAnimationFrame(fix);[60,320,700,1300].forEach(ms=>setTimeout(()=>{if(anc.isConnected){const d=anc.getBoundingClientRect().top-top0;if(Math.abs(d)>1)scrollTo(0,scrollY+d)}else if(Math.abs(scrollY-sy)>1)scrollTo(0,sy)},ms))},true);
+(document.readyState==='complete'?setTimeout(run,1400):addEventListener('load',()=>setTimeout(run,1400)))})();
+</script><!--uni-end--></body>
 </html>
