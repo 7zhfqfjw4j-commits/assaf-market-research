@@ -18,7 +18,7 @@ from playwright.async_api import async_playwright
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 SEL = 'ol.src, #tb-src, #srcl, #srcs, #src2'
-JS = r'''(sel)=>{const out=[];const seen=new Set();document.querySelectorAll(sel).forEach(c=>{
+JS = r'''(sel)=>{document.querySelectorAll('.sl-pub').forEach(a=>a.remove());const out=[];const seen=new Set();document.querySelectorAll(sel).forEach(c=>{
  let items=[...c.querySelectorAll('li, tbody tr, p')];
  if(!items.length) items=[...c.querySelectorAll('tr')];
  items.forEach(x=>{if(x.closest('thead')||x.closest('tfoot'))return;
@@ -30,7 +30,7 @@ CATS = [  # id, label, colour (distinct, non-bronze)
     ('gov', 'רשמי: בנק ישראל, ממשלה ורגולטורים', '#5b9cf5'),
     ('co',  'דוחות ותוצאות חברות', '#8fc897'),
     ('res', 'מחקר, דירוגים ונתוני ענף', '#c3b1f2'),
-    ('med', 'תקשורת, פורטלים ואתרים', '#f2a65a'),
+    ('med', 'משני: תקשורת, פורטלים וממסרים', '#f2a65a'),
 ]
 OFFICIAL = r'בנק ישראל|ה?למ["״]ס|data\.gov\.il|משרד |רשות |הכנסת|מרכז המחקר|ביטוח לאומי|החשב הכללי|הממונה|הרלב["״]ד|רשות שדות|נתב["״]ג|אתר הנדל|מנהל התכנון|רמ["״]י|רשם |אגף הכלכלן|^אוצר'
 OFFICIAL_ANY = r'פניות הציבור|רפורמה ברישוי|^רת["״]א'
@@ -57,10 +57,14 @@ def canon_pub(p):
             return name
     return p
 
+RELAY = r'(?:דרך|via)\s+(?:ה?(?:' + MEDIA.replace('\\b', '') + r'))'
 def classify(t):
     p = first_seg(t)
     if re.search(INTERNAL, p):
         return 'int'
+    # secondary first: a portal, or any source read through a media relay ("דרך כלכליסט"), is counted as media/portal
+    if re.search(PORTALS, p, re.I) or re.search(RELAY, t, re.I):
+        return 'med'
     if re.search(OFFICIAL, p) or re.search(OFFICIAL_ANY, t):
         return 'gov'
     if re.search(RESEARCH, p, re.I):
@@ -70,13 +74,41 @@ def classify(t):
         return 'co'
     tail = re.search(r'\(([^()]+)\)\s*(·|$)', t)
     tp = tail.group(1) if tail else ''
-    if (re.search(PORTALS, p, re.I) or re.search(PORTALS, tp, re.I)) and re.search(r' 20\d\d( \(| ·|$)', t):
-        return 'co'  # "Funder, קסטרו-הודיס 2025 · 03.2026" = company annual results via a portal
+    if re.search(PORTALS, tp, re.I):
+        return 'med'  # company results read through a portal are secondary
     if re.search(MEDIA, p, re.I) or (tp and re.search(MEDIA, tp, re.I)):
         return 'med'
     if re.search(r'^(לאומי|הפועלים|בנק |מזרחי|דיסקונט|הבינלאומי|בזק|פרטנר|סלקום|הוט|HOT|הבורסה|מיטב|מור|אלטשולר|אנליסט|ויקטורי|רמי לוי|שופרסל|וולוו)', p):
         return 'co'
     return 'oth'
+
+DATE_DAY = r'(?<!נמשך )(?<!נשלף )(?<!API, נמשך )\b\d{1,2}\.\d{1,2}\.20\d\d\b'
+def date_q(t):
+    t2 = re.sub(r'(נמשך|נשלף|עודכן)\s*\d{1,2}\.\d{1,2}\.20\d\d', '', t)
+    if re.search(r'\b\d{1,2}\.\d{1,2}\.20\d\d\b', t2):
+        return 'day'
+    if re.search(r'API|SDMX|api\.|apis\.|CKAN|resource [0-9a-f]{6}|נמשך|נשלף', t):
+        return 'api'  # live dataset or live table: the retrieval date and the data period are shown
+    if re.search(r'\b(0?[1-9]|1[0-2])\.20\d\d\b|\b(0?[1-9]|1[0-2])/20\d\d\b', t2):
+        return 'month'
+    return 'year'
+
+def units(t):
+    """The counting unit is one document or one dataset. A row from a source table ("s | w | p | d") is keyed on
+    its source and content columns; an API row is split into one unit per dataset code, so the same Bank of Israel
+    dataset used by five dashboards is one source, not five."""
+    pub = canon_pub(first_seg(t))
+    if re.search(r'API|SDMX', t):
+        head = t.split(' | ')[0]
+        codes = re.findall(r'\b[A-Z][A-Z_]{1,}[A-Z0-9_]*\b', re.sub(r'\b(API|SDMX|CKAN|PDF|BOI|CBS|URL)\b', '', head))
+        if codes:
+            return [pub + '::' + c for c in sorted(set(codes))]
+    cols = t.split(' | ')
+    body = ' | '.join(cols[:2]) if len(cols) >= 3 else t
+    body = re.sub(r'https?://\S+', '', body)
+    body = re.sub(r'(נמשך|נשלף|עודכן)\s*\d{1,2}\.\d{1,2}\.20\d\d', '', body)
+    body = re.sub(r'\(?\b\d{1,2}\.\d{1,2}\.20\d\d\b\)?|[🟢🟡🟠🔴]', '', body)
+    return [pub + '::' + norm(body)]
 
 def norm(t):
     t = re.sub(r'נמשך \d{1,2}\.\d{1,2}\.\d{4}', '', t)
@@ -121,41 +153,54 @@ def main():
     ix = open(ixp, encoding='utf8').read()
     cards = index_cards(ix)
     raw = asyncio.run(harvest([c['file'] for c in cards]))
-    errors, dash, allnorm, pubs = [], [], {}, set()
+    errors, dash, site, pubs, owners = [], [], {}, set(), {}
     for c in cards:
-        items, seen, excluded = [], set(), 0
+        items, seen, excluded, mine = [], set(), 0, {}
         for t in raw[c['file']]:
-            k = norm(t)
-            if k in seen:
-                continue
-            seen.add(k)
             cat = classify(t)
             if cat == 'int':
                 excluded += 1
                 continue
             if cat == 'oth':
                 errors.append(f'unclassified in {c["file"]}: {t[:90]}')
-            items.append([cat, t])
-            allnorm.setdefault(k, cat)
+            us = [u for u in units(t) if u not in mine]
+            if not us:
+                continue
+            dq = date_q(t)
+            for u in us:
+                mine[u] = cat
+                site.setdefault(u, {'cat': cat, 'dq': dq})
+                owners.setdefault(u, set()).add(c['file'])
+            items.append([cat, t, len(us), dq])
             pubs.add(canon_pub(first_seg(t)))
         if not items:
             errors.append(f'no sources found in {c["file"]}')
-        cnt = {k: sum(1 for x in items if x[0] == k) for k, _, _ in CATS}
+        cnt = {k: sum(1 for v in mine.values() if v == k) for k, _, _ in CATS}
         dash.append({'file': c['file'], 'name': SHORT.get(c['file'], c['title']), 'color': c['color'],
-                     'n': len(items), 'cnt': cnt, 'excl': excluded, 'items': items})
-    total = sum(d['n'] for d in dash)
-    bycat = {k: sum(d['cnt'][k] for d in dash) for k, _, _ in CATS}
+                     'n': len(mine), 'cnt': cnt, 'excl': excluded, 'units': sorted(mine), 'items': items})
+    for d in dash:
+        d['shared'] = sum(1 for u in d['units'] if len(owners[u]) > 1)
+        del d['units']
+    total = len(site)
+    bycat = {k: sum(1 for v in site.values() if v['cat'] == k) for k, _, _ in CATS}
     if sum(bycat.values()) != total:
         errors.append('category sum does not reconcile with total')
-    uniq = len(allnorm)
+    refs = sum(d['n'] for d in dash)
+    dated = {q: sum(1 for v in site.values() if v['dq'] == q) for q in ('day', 'month', 'api', 'year')}
     prim = bycat['gov'] + bycat['co']
-    data = {'asOf': date.today().strftime('%d.%m.%Y'), 'cats': CATS, 'total': total, 'unique': uniq,
-            'publishers': len(pubs), 'primary': prim, 'bycat': bycat,
+    data = {'asOf': date.today().strftime('%d.%m.%Y'), 'cats': CATS, 'total': total, 'unique': total, 'refs': refs,
+            'publishers': len(pubs), 'primary': prim, 'bycat': bycat, 'dated': dated, 'dashboards': len(dash) - 1,
             'excluded': sum(d['excl'] for d in dash), 'dash': dash}
-    json.dump(data, open(os.path.join(ROOT, 'gen', 'sources.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump(data, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sources.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     for d in dash:
         print(f'{d["n"]:4} {d["file"]:24} {d["cnt"]}')
-    print('TOTAL', total, 'UNIQUE', uniq, 'PUBLISHERS', len(pubs), 'PRIMARY', prim, bycat)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'undated_sources.txt'), 'w', encoding='utf8') as fh:
+        fh.write('# Sources with no publication day or month - work queue (generated by sources_census.py)\n')
+        for d in dash:
+            for cat, t, n, dq in d['items']:
+                if dq == 'year':
+                    fh.write(f'{d["file"]}\t{t}\n')
+    print('UNIQUE', total, 'REFS', refs, 'PUBLISHERS', len(pubs), 'PRIMARY', prim, bycat, 'DATED', dated)
     if errors:
         print('\n'.join('GATE: ' + e for e in errors))
         sys.exit(1)
@@ -168,7 +213,7 @@ def chip_inject(ix, data):
     return ix
 
 def inject(ix, data):
-    tpl = open(os.path.join(ROOT, 'gen', 'sources_census.tpl.html'), encoding='utf8').read()
+    tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sources_census.tpl.html'), encoding='utf8').read()
     block = tpl.replace('/*@@DATA@@*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     block = block.replace('@@TOTAL@@', str(data['total'])).replace('@@ASOF@@', data['asOf'])
     block = '<!--SRC-CENSUS:START-->' + block + '<!--SRC-CENSUS:END-->'

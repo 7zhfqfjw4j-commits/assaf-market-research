@@ -4,7 +4,7 @@ import re,sys,glob,os
 U=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','uni')
 if not os.path.isfile(os.path.join(U,'uni.js')): U='/home/claude/uni'
 rd=lambda n: open(os.path.join(U,n),encoding='utf8').read()
-J=rd('uni.js');C=rd('uni.css');H=rd('head.css')
+J=rd('uni.js')+'\n'+rd('srclink.js');C=rd('uni.css');H=rd('head.css')
 SW='<script>'+rd('split.js')+'</script>'
 OLD={'banks','cars','fashion','food','insurance','realestate','restaurants','telecom'}
 files=sys.argv[1:] or sorted(glob.glob('/home/claude/site/*.html'))

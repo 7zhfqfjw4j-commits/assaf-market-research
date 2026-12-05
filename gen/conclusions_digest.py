@@ -140,7 +140,7 @@ def main():
     assert '<!--CONCL-DIGEST:START-->' in c, 'digest marker missing in connected.html'
     c = re.sub(r'<!--CONCL-DIGEST:START-->.*?<!--CONCL-DIGEST:END-->', lambda m: '<!--CONCL-DIGEST:START-->' + block + '<!--CONCL-DIGEST:END-->', c, flags=re.S)
     open(cp, 'w', encoding='utf8').write(c)
-    json.dump({'groups': groups, 'data': data}, open(os.path.join(ROOT, 'gen', 'conclusions.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump({'groups': groups, 'data': data}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'conclusions.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print('OK', total, 'dashboards', ncon, 'conclusions')
 
 
