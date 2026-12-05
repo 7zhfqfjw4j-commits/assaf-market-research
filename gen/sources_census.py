@@ -38,7 +38,7 @@ RESEARCH = r'OECD|מרכז טאוב|Franchise Expo|Simply Wall|מרכז הנדל
 RESULTS = r'Q[1-4]\b|FY ?20\d\d|9M 20\d\d|financialreports|רבעון|דוחות|דו["״]?ח (רווח|שנתי|תקופתי|דירקטוריון|כספי)|טבל(ת|אות) (ה)?(רבעונים|דוחות|רווח)|טבלאות הדוחות|9 חודשים|מחצית|הודעת תוצאות|הודעות התוצאות|הודעות תוצאות|מידע כספי|אתר המשקיעים|^מאיה|הודעה לעיתונות|קשרי משקיעים'
 PORTALS = r'^(bizportal|ביזפורטל|funder|stockanalysis|sponser|news1|ice|אייס|פואנטה|prnewswire)'
 MEDIA = r'JPost|ויקיפדיה|Wikipedia|Gadgety|גלובס|כלכליסט|TheMarker|דה ?מרקר|\bice\b|אייס|ynet|וואלה|mako|מעריב|ישראל היום|N12|News1|כאן|TV10|Sponser|פואנטה|Moneyplan|אוטו|icar|מלכת הכביש|Times of Israel|Bizportal|ביזפורטל|FUNDER|Funder|PRNewswire|Stockanalysis|דפי זהב|savy|שירות פלוס|יד2|calcalist|globes|walla|bizportal|funder|PORT2PORT|הארץ|דבר|גיקטיים|Geektime|כיפה|בחדרי|JDN|i24|ערוץ|חדשות|Reuters|Bloomberg|CTech'
-INTERNAL = r'^(עשרת הדשבורדים|דשבורד |התמונה המחוברת)'
+INTERNAL = r'^(עשרת הדשבורדים|\d+ הדשבורדים|דשבורד |התמונה המחוברת)'
 PUB_ALIAS = [  # canonical publisher, regex on the first segment
     ('בנק ישראל', r'בנק ישראל'), ('הלמ"ס', r'ה?למ["״]ס'), ('data.gov.il', r'data\.gov\.il'),
     ('הכנסת · מרכז המחקר', r'הכנסת|מרכז המחקר'), ('רשות שוק ההון', r'רשות שוק ההון|הממונה'),
