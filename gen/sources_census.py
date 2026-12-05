@@ -102,7 +102,7 @@ SHORT = {'connected.html': 'התמונה המחוברת', 'fashion.html': 'או�
          'energy.html': 'אנרגיה', 'hitech.html': 'הייטק ויצוא', 'health.html': 'בריאות',
          'government.html': 'ממשלה ורשויות', 'home-electronics.html': 'אלקטרוניקה ובית',
          'logistics-imports.html': 'לוגיסטיקה ויבוא', 'food-producers.html': 'יצרני מזון',
-         'defense.html': 'תעשייה ביטחונית'}
+         'defense.html': 'תעשייה ביטחונית', 'entertainment.html': 'בידור ותרבות'}
 
 async def harvest(files):
     out = {}

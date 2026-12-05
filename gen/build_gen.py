@@ -13,6 +13,7 @@ fix = lambda t: t.replace("const run=()=>{if(busy)return;busy=true;", "const run
 small = [fix(t + s + '</script>') if 'split-wide' in s else t + s + '</script>' for t, s in scripts if len(s) < 5000 and 'amr-polish' not in t]
 assert any('const sy=scrollY' in x for x in small)
 nav = re.search(r'<nav class="sector"[^>]*>(.*?)</nav>', pay, re.S).group(1).replace(' aria-current="page"', '')
+nav = re.sub(r'<a class="sx" href="[^"]+"><i style="[^"]*" aria-hidden="true"></i>[^<]*</a>', '', nav)  # drop generated links already present in payments.html; NAVX re-adds them
 NAVX = json.load(open('/home/claude/gen/_nav.json', encoding='utf8'))  # [[file,label,color],...] new dashboards
 add = ''.join(f'<a class="sx" href="{f}"{" aria-current=\"page\"" if f == cfg["file"] else ""}><i style="background:{c}" aria-hidden="true"></i>{E(l)}</a>' for f, l, c in NAVX)
 nav = nav.replace('<a class="sx sx-home"', add + '<a class="sx sx-home"')

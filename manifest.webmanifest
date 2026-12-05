@@ -118,6 +118,10 @@
     {
       "name": "תעשייה ביטחונית",
       "url": "./defense.html"
+    },
+    {
+      "name": "בידור, תרבות וספורט",
+      "url": "./entertainment.html"
     }
   ]
 }
