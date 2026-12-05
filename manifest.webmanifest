@@ -1,7 +1,7 @@
 {
   "name": "Assaf Market Research",
   "short_name": "Market Research",
-  "description": "דשבורדים של שווקים בישראל: אופנה, מזון, מסעדנות, נדל״ן, רכב, בנקאות, ביטוח, תקשורת, תיירות ותשלומים",
+  "description": "דשבורדים של שווקים בישראל: אופנה, מזון, מסעדנות, נדל״ן, רכב, בנקאות, ביטוח, תקשורת, תיירות ותשלומים, ותמונה מחוברת של כולם",
   "lang": "he",
   "dir": "rtl",
   "id": "./",
@@ -35,6 +35,10 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "התמונה המחוברת",
+      "url": "./connected.html"
+    },
     {
       "name": "שוק האופנה",
       "url": "./fashion.html"
@@ -74,6 +78,46 @@
     {
       "name": "שוק התשלומים",
       "url": "./payments.html"
+    },
+    {
+      "name": "שוק ההון",
+      "url": "./capital-markets.html"
+    },
+    {
+      "name": "אשראי חוץ-בנקאי",
+      "url": "./nonbank-credit.html"
+    },
+    {
+      "name": "אנרגיה",
+      "url": "./energy.html"
+    },
+    {
+      "name": "הייטק ויצוא",
+      "url": "./hitech.html"
+    },
+    {
+      "name": "בריאות",
+      "url": "./health.html"
+    },
+    {
+      "name": "ממשלה ורשויות",
+      "url": "./government.html"
+    },
+    {
+      "name": "אלקטרוניקה ובית",
+      "url": "./home-electronics.html"
+    },
+    {
+      "name": "לוגיסטיקה ויבוא",
+      "url": "./logistics-imports.html"
+    },
+    {
+      "name": "יצרני מזון",
+      "url": "./food-producers.html"
+    },
+    {
+      "name": "תעשייה ביטחונית",
+      "url": "./defense.html"
     }
   ]
 }

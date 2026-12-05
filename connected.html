@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaf Market Research · התמונה המחוברת</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tv{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:7px max(3vw,10px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:16px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--br2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font-size:13px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:5px 12px;min-height:32px;cursor:pointer}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+nav.lk{display:flex;flex-wrap:wrap;gap:3px;max-width:1500px;margin:5px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;min-height:26px;display:inline-flex;align-items:center}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+main{max-width:1500px;margin:0 auto;padding:16px max(3vw,10px) 48px}
+.panel[hidden]{display:none}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2)}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:92ch;margin:0;font-size:14.5px}
+.conf{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.info{border-top-color:var(--info)}.kpi.warn{border-top-color:var(--warn)}
+.kl{font-size:12px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:12px;color:var(--mut)}
+.part{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;scroll-margin-top:var(--topH,90px)}
+section h3{font-size:22px;font-weight:600;color:var(--br2);margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:104ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:12px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:12px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.read{background:var(--br-wash);border:1px solid var(--br);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);margin:10px 0 0}
+.read b{color:var(--br2)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.ctl .lab{font-size:12px;color:var(--mut)}
+.chip{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:3px 10px;min-height:28px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chip[aria-pressed=true]{border-color:var(--br);color:var(--ink);background:var(--br-tint)}
+.chip.off{opacity:.45}
+.seg{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--bd-control);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;border-radius:6px;color:var(--ink2);font-size:12px;padding:3px 10px;min-height:28px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--onbr);font-weight:600}
+/* line chart */
+.ch{position:relative;direction:ltr;height:270px;margin:4px 0 0}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch .yl,.ch .xl,.ch .ev{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap;pointer-events:none}
+.ch .yl{transform:translateY(-50%);text-align:right}
+.ch .xl{transform:translateX(-50%);top:calc(100% - 18px)}
+.ch .ev{font-size:11px;color:var(--warn);transform:translateX(-50%);background:var(--card3);padding:0 3px;border-radius:3px}
+.ch .hit{position:absolute;inset:0;cursor:crosshair}
+.tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tip b{color:var(--br2)}
+.tip .tr{display:flex;justify-content:space-between;gap:12px}
+.tip .tr i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
+.tip .tt{border-top:1px solid var(--bd);margin-top:4px;padding-top:4px;font-weight:600}
+/* bar list */
+.bl .hd{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em 3.9em;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.row .pc{font-size:12px;color:var(--mut);text-align:left}
+.trk{height:13px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;transform-origin:right center}
+.bv{text-align:left;font-weight:600}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.colh{font-size:12px;color:var(--mut);margin:0}
+/* dumbbell */
+.db{position:relative;height:13px;background:var(--track);border-radius:4px}
+.db .dt{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(50%,-50%);border:2px solid var(--card3)}
+.db .ln{position:absolute;top:50%;height:2px;background:var(--bd-control);transform:translateY(-50%)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:12px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:6px 7px;border-bottom:1px solid var(--bd)}
+th.sort{cursor:pointer;user-select:none}
+th.sort::after{content:" ⇅";color:var(--mut);font-weight:400}
+th.sort[data-dir=asc]::after{content:" ↑";color:var(--br2)}
+th.sort[data-dir=desc]::after{content:" ↓";color:var(--br2)}
+td{padding:6px 7px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+td.num small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+tr[hidden]{display:none}
+.srch{background:var(--card3);border:1px solid var(--bd-control);border-radius:6px;color:var(--ink);padding:4px 8px;font-size:12.5px;min-height:28px;width:min(100%,220px)}
+.gap td{color:var(--mut)}
+/* donut, stack, treemap */
+.dn{display:grid;grid-template-columns:minmax(0,190px) minmax(0,440px);gap:14px;align-items:center}
+.dn svg{width:100%;height:auto;max-width:190px}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 10px;font-size:12.5px;align-items:center}
+.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lg .v,.lg .p{text-align:left}
+.lg .p{color:var(--mut);font-size:12px}
+.lg .t{border-top:2px solid var(--br);padding-top:4px;font-weight:700}
+.lg button{all:unset;cursor:pointer}
+.stk{display:flex;gap:12px;align-items:flex-end;height:210px;direction:ltr;padding-top:6px}
+.stk .col{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%;min-width:30px}
+.stk .bar{flex:1;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
+.stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d242d;transform-origin:bottom}
+.stk .yr{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.tm{position:relative;height:300px;direction:ltr}
+.tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#1d242d;font-size:12px;line-height:1.25;cursor:default}
+.tm .c b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm .c>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .c span{font-size:11px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px}
+.card.f{background:rgba(143,200,151,.08);border-color:rgba(143,200,151,.45)}.card.r{background:rgba(224,176,96,.08);border-color:rgba(224,176,96,.45)}.card.b{background:rgba(234,158,142,.08);border-color:rgba(234,158,142,.45)}
+.card h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.card p{margin:0;font-size:12.5px;color:var(--ink2)}
+.card .s{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 11px;position:relative;font-size:13px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.gapsbox{background:var(--card3);border:1px dashed var(--warn);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.gapsbox li{margin:0 0 5px}
+.perbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+@media (max-width:640px){
+ .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em 3.4em;font-size:12px}
+ .dn{grid-template-columns:1fr}.dn svg{margin:0 auto}
+ .ch{height:230px}
+ .tm{height:340px}
+ nav.lk a{font-size:12px;padding:1px 6px;min-height:24px}
+ .tab{padding:4px 9px;font-size:12.5px}
+ table.cardify thead{display:none}
+ table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}
+ table.cardify td{border:0;padding:3px 6px}
+ table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}
+ table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+ table.cardify td.num{text-align:right}
+}
+.mapwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:14px}
+.mapcol{display:flex;flex-direction:column;align-items:center}
+.mapfig{position:relative;height:min(600px,74vh);aspect-ratio:170.5/400;max-width:100%}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mlbls{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.2;text-align:center;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.ml b{display:block;font-size:13px;font-weight:600;font-feature-settings:"tnum" 1,"lnum" 1}
+.ml b.na{color:var(--mut);font-weight:500;font-size:12px}
+.dist{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:fill .25s}
+.dist:hover,.dist:focus-visible{stroke:var(--br2);stroke-width:1.3}
+.dist.sel{stroke:var(--br2);stroke-width:1.8}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:10px}
+.mlegend .ramp{display:inline-flex;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.mlegend .ramp span{width:22px;height:10px}
+.rcard{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px;margin-bottom:12px}
+.rcard h4{margin:0 0 6px;font-size:16px;color:var(--br2);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rcard .bk{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:2px 10px;min-height:28px;cursor:pointer}
+.mvm .dist{fill-opacity:0}.mvm .ml{opacity:0}
+.mvm.in .dist{fill-opacity:1;transition:fill-opacity .8s cubic-bezier(.22,.61,.36,1)}.mvm.in .ml{opacity:1;transition:opacity .5s .4s}
+html.mvoff .mvm .dist{fill-opacity:1}html.mvoff .mvm .ml{opacity:1}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(520px,68vh)}}
+/* motion */
+.mvw .plot{clip-path:inset(0 100% 0 0)}
+.mvw.in .plot{clip-path:inset(0 0 0 0);transition:clip-path 1700ms cubic-bezier(.33,0,.15,1)}
+.mvb .fl{transform:scaleX(0)}
+.mvb.in .fl{transform:scaleX(1);transition:transform 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvb .bv,.mvb .pc{opacity:0}.mvb.in .bv,.mvb.in .pc{opacity:1;transition:opacity 300ms;transition-delay:calc(var(--i,0)*90ms + 850ms)}
+.mvs .sg{transform:scaleY(0)}
+.mvs.in .sg{transform:scaleY(1);transition:transform 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*110ms)}
+.mvs .sg span{opacity:0}.mvs.in .sg span{opacity:1;transition:opacity 250ms;transition-delay:calc(var(--i,0)*110ms + 830ms)}
+.mvd .arc{stroke-dashoffset:100}
+.mvd.in .arc{stroke-dashoffset:0;transition:stroke-dashoffset 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*120ms)}
+.mvt .c{opacity:0;transform:scale(.9)}
+.mvt.in .c{opacity:1;transform:none;transition:opacity 520ms,transform 520ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*70ms)}
+.mvp .dt{right:0 !important;opacity:0}.mvp .ln{width:0 !important}
+.mvp.in .dt{transition:right 1000ms cubic-bezier(.22,.61,.36,1),opacity 300ms;opacity:1;transition-delay:calc(var(--i,0)*90ms)}
+.mvp.in .dt{right:var(--x) !important}.mvp.in .ln{width:var(--w) !important;transition:width 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvr{opacity:0;transform:translateY(14px)}
+.mvr.in{opacity:1;transform:none;transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)}
+html.mvoff .mvw .plot{clip-path:none}html.mvoff .mvb .fl{transform:none}html.mvoff .mvb .bv,html.mvoff .mvb .pc,html.mvoff .mvs .sg span{opacity:1}
+html.mvoff .mvs .sg{transform:none}html.mvoff .mvd .arc{stroke-dashoffset:0}html.mvoff .mvt .c{opacity:1;transform:none}
+html.mvoff .mvp .dt{right:var(--x) !important;opacity:1}html.mvoff .mvp .ln{width:var(--w) !important}html.mvoff .mvr{opacity:1;transform:none}
+html.mvoff *{transition:none !important}
+@media print{.top{position:static}}
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-brand{font-weight:700}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+</style>
+<style>
+.sector .sx-bk i{background:#9dbde4}.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{color:var(--ink);border-bottom-color:#f07167;background:rgba(240,113,103,.12)}
+.box.wide{grid-column:1/-1}
+.tm{position:absolute}
+#t-prof small.p2,#t-crate small.p2,#t-csm small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+html{background:#2a333f}
+@media(max-width:600px){.ytab table.sortable{font-size:10.5px}.ytab table.sortable td,.ytab table.sortable th{padding:3px 2px}.ytab td.num{letter-spacing:-.03em}}
+</style>
+<style>
+.sector .sx-tc i{background:#b4e07a}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#b4e07a;background:rgba(180,224,122,.12)}
+.sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+</style>
+<style>.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}</style>
+<style>.sector .sx-pm-x i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}
+#tm-cat{position:relative;height:420px}
+@media(min-width:521px) and (max-width:900px){#tb-mix table.cardify thead,#tb-geo table.cardify thead{display:none}#tb-mix table.cardify tr,#tb-geo table.cardify tr{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}#tb-mix table.cardify td,#tb-geo table.cardify td{border:0;padding:3px 6px}#tb-mix table.cardify td:first-child,#tb-geo table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}#tb-mix table.cardify td[data-l]::before,#tb-geo table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}#tb-mix table.cardify td.num,#tb-geo table.cardify td.num{text-align:right}}
+</style>
+<style id="amr-polish">
+.tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
+.tk b{color:var(--br2,#e2c692);font-weight:700}
+small.p2{font-size:max(11px,.82em)!important}
+@media(max-width:600px){.ytab table.sortable{font-size:11px!important}}
+.lg button[aria-label]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
+.sbt{min-height:28px}
+.mrow{min-height:28px}
+[id="p-m"] section>h3,[id="p-p"] section>h3{font-size:22px;line-height:1.3}
+.lgb .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
+tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
+</style>
+<style>.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}</style>
+<style>
+.hubh,.hubr{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 92px 64px 26px;gap:10px;align-items:center}
+.hubh{font-size:11px;color:var(--mut);padding:0 8px 4px;border-bottom:1px solid var(--bd)}
+.hubh .hsc{position:relative;height:16px}.hubh .hsc span{position:absolute;transform:translateX(50%);white-space:nowrap}
+.hubh .hnm,.hubh .hv,.hubh .hp{font-weight:600}.hubh .hv,.hubh .hp,.hubr .hv,.hubr .hp{text-align:left;font-variant-numeric:tabular-nums lining-nums}
+.hubr{padding:5px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent;min-height:34px}
+.hubr:hover,.hubr:focus-visible{background:var(--card);outline:none;border-color:var(--bd2)}
+.hubr[aria-pressed=true]{background:var(--card);border-color:var(--br)}
+.hubr .hnm{font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:center;line-height:1.25}
+.hubr .hnm i{flex:0 0 9px;height:9px;border-radius:50%}
+.hubr.hsub .hnm{color:var(--ink2);padding-inline-start:14px;font-size:12px}
+.hubr.off{opacity:.38}
+.hubr .htk{position:relative;height:22px}
+.hubr .htk .hg{position:absolute;top:0;bottom:0;width:1px;background:var(--bd)}
+.hubr .ln{position:absolute;right:0;top:10px;height:2px;border-radius:2px}
+.hubr .ln.est{background:none !important;border-top:2px dashed var(--c)}
+.hubr .rg{position:absolute;top:7px;height:8px;border-radius:4px;opacity:.35}
+.hubr .dt{position:absolute;top:4px;width:14px;height:14px;margin-right:-7px;border-radius:50%;border:2px solid var(--card3);box-sizing:border-box}
+.hubr .dt.ring{background:var(--card3) !important;border:2px solid var(--c)}
+.hubr .na{font-size:11.5px;color:var(--mut)}
+.hubr.tot{cursor:default;border-top:1px solid var(--br);border-radius:0;margin-top:4px;font-weight:700}
+.hubr.tot:hover{background:none;border-color:transparent;border-top-color:var(--br)}
+.hubtip{position:fixed;z-index:20;pointer-events:none;background:var(--band);border:1px solid var(--bd2);border-radius:8px;padding:8px 10px;font-size:12px;max-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none}
+.hubtip b{color:var(--br2)}
+.hubk{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:6px 0 10px}
+.hubk>div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 9px}
+.hubk .kl{font-size:11px;color:var(--mut)}.hubk .kv{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+.hubf{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}
+.hubgo{align-self:flex-start;margin-top:10px;font-size:13px;font-weight:600;color:var(--onbr);background:var(--br);border:0;border-radius:8px;padding:6px 14px;min-height:32px;cursor:pointer}
+details.more{margin-top:12px;border:1px solid var(--bd);border-radius:8px;background:var(--card3);padding:8px 12px}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--br2);min-height:28px;line-height:28px}
+details.more>summary::marker{color:var(--br)}
+.part .pamt{font-size:12px;color:var(--br2);font-weight:600;white-space:nowrap;order:2}
+.part .tohub{margin-inline-start:auto;order:3;font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:1px 8px}
+.part .tohub:hover{color:var(--br2);border-color:var(--br)}
+@media(max-width:640px){.part{flex-wrap:wrap;row-gap:4px}.part .pamt{white-space:normal}.part::after{display:none}}
+@media(max-width:640px){.hubh,.hubr{grid-template-columns:minmax(96px,120px) minmax(0,1fr) 62px;gap:6px}.hubh .hp,.hubr .hp,.hubh .hcf,.hubr .hcf{display:none}.hubr .hnm{font-size:12px}.hubr.hsub .hnm{padding-inline-start:6px}}
+.clmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.clcol{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:10px;border-top:3px solid var(--c)}
+.clcol h4{margin:0 0 2px;font-size:15px}.clcol .u{font-size:12px;color:var(--mut);margin-bottom:8px}
+.cltile{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.cltile .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cltile .t b{font-size:14px;color:var(--ink)}
+.cltile .ag{font-size:11px;color:var(--ink2);border:1px solid var(--bd2);border-radius:999px;padding:0 7px;white-space:nowrap}
+.cltile .op{font-size:12.5px;color:var(--ink2);margin-top:2px}.cltile .op b{color:var(--br2);font-weight:600}
+.cltile .sz{font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums lining-nums}.cltile .sz span{color:var(--mut)}
+@media(max-width:900px){.clmap{grid-template-columns:1fr}}
+</style><style>
+.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}
+.top .made a{color:var(--ink2);text-decoration:none}.top .made a:hover{color:var(--br2)}
+.tm.mvt{position:relative;height:340px;width:100%}
+#tm-wallet{height:380px}
+.stag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--bd-control);border-radius:999px;padding:1px 8px;margin:2px 0 2px 4px;white-space:nowrap}
+.stag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+a.stag:hover{border-color:var(--br);color:var(--br2)}
+.stag.slot{border-style:dashed;color:var(--ink2)}
+.ft{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 6px}
+small.hot{color:var(--warn) !important;font-weight:600}
+td small{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+/* flow chain */
+.flow{display:grid;grid-template-columns:repeat(11,auto);align-items:stretch;gap:6px}
+.fstep{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:10px;min-width:0}
+.fh{font-size:12px;font-weight:600;color:var(--br2)}
+.fv{font-size:16px;font-weight:600;margin:3px 0;font-variant-numeric:tabular-nums lining-nums}
+.fd{font-size:12px;color:var(--ink2)}
+.farr{display:flex;align-items:center;justify-content:center;color:var(--br);font-size:18px;font-weight:700}
+@media(max-width:1100px){.flow{grid-template-columns:1fr}.farr{transform:rotate(-90deg);height:18px}}
+/* conclusions */
+.concl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:0 0 12px}
+.cn{width:36px;height:36px;border-radius:50%;border:2px solid var(--br);color:var(--br2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.concl h4{font-size:17px;margin:2px 0 2px;color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:6px}
+.cg b{display:block;font-size:12px;color:var(--br2);margin-bottom:3px}
+.cg ul{margin:0;padding-inline-start:18px;font-size:13px}.cg li{margin:0 0 4px}
+.cg p{margin:0;font-size:13px;color:var(--ink2)}
+/* slots board */
+.slots{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.slotc{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);background:var(--card3);border:1px solid var(--bd);border-top:3px solid var(--acc)}
+.slotc.open{border-style:dashed;border-top-style:solid;background:transparent}
+.slotc .st{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+.slotc .st i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.slotc h5{font-size:15px;margin:2px 0 0}
+.slotc .sv{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+.slotc p{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+a.slotc:hover{border-color:var(--acc)}
+
+.nw{white-space:nowrap}
+@media(max-width:600px){.top h1{font-size:14px}.top .made{font-size:11px}nav.lk{gap:2px}nav.lk a{min-height:24px;padding:1px 6px;font-size:11.5px}.tab{min-height:30px;padding:4px 10px}}
+.gl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0 0}.gl .lab{font-size:12px;color:var(--mut);margin-inline-end:4px}
+.gband{margin:8px 0 4px}
+#gapsecs section h3{margin-top:2px}
+</style>
+</head>
+<body>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx sx-hub" href="connected.html" aria-current="page"><i aria-hidden="true"></i>התמונה המחוברת</a><a class="sx" href="capital-markets.html"><i style="background:#2e86ab" aria-hidden="true"></i>שוק ההון</a><a class="sx" href="nonbank-credit.html"><i style="background:#d4a017" aria-hidden="true"></i>אשראי חוץ-בנקאי</a><a class="sx" href="energy.html"><i style="background:#b5651d" aria-hidden="true"></i>אנרגיה</a><a class="sx" href="hitech.html"><i style="background:#00b4d8" aria-hidden="true"></i>הייטק ויצוא</a><a class="sx" href="health.html"><i style="background:#7b5ea7" aria-hidden="true"></i>בריאות</a><a class="sx" href="government.html"><i style="background:#8d99ae" aria-hidden="true"></i>ממשלה ורשויות</a><a class="sx" href="home-electronics.html"><i style="background:#5c7cfa" aria-hidden="true"></i>אלקטרוניקה ובית</a><a class="sx" href="logistics-imports.html"><i style="background:#c97c5d" aria-hidden="true"></i>לוגיסטיקה ויבוא</a><a class="sx" href="food-producers.html"><i style="background:#80b918" aria-hidden="true"></i>יצרני מזון</a><a class="sx" href="defense.html"><i style="background:#6b705c" aria-hidden="true"></i>תעשייה ביטחונית</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<header class="top" id="top">
+ <div class="tr1">
+  <div class="brand"><h1>התמונה המחוברת: הכלכלה המסחרית והפיננסית של ישראל</h1><span class="made">Assaf Market Research · <span lang="en" dir="ltr">Made for Assaf Shachar™</span> · <a class="nw" href="tel:+972547700732"><bdi dir="ltr">054-7700732</bdi></a> · <a class="nw" href="mailto:ashachar17@gmail.com"><bdi dir="ltr">ashachar17@gmail.com</bdi></a></span></div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-m" aria-selected="true" aria-controls="p-m">התמונה המחוברת</button>
+   <button class="tab" role="tab" id="t-g" aria-selected="false" aria-controls="p-g">שכבת הבסיס</button>
+   <button class="tab" role="tab" id="t-p" aria-selected="false" aria-controls="p-p">מסקנות ופערים</button>
+  </div>
+ </div>
+ <nav class="lk" id="nav-m" aria-label="ניווט בלשונית התמונה">
+  <a href="#s-map">עשרה שווקים</a><a href="#s-macro">המשק</a><a href="#s-wallet">הארנק</a><a href="#s-prices">מחירים ושכר</a><a href="#s-debt">החוב</a><a href="#s-ind">אשראי לפי ענף</a><a href="#s-matrix">מי מממן את מי</a><a href="#s-savings">החיסכון</a><a href="#s-flow">זרימת הכסף</a><a href="#s-groups">קבוצות</a><a href="#s-links">קשרים</a><a href="#s-labor">עבודה</a><a href="#s-src">מקורות</a>
+ </nav>
+ <nav class="lk" id="nav-g" aria-label="ניווט בלשונית שכבת הבסיס" hidden>
+  <a href="#g-cm">שוק ההון</a><a href="#g-nb">חוץ-בנקאי</a><a href="#g-en">אנרגיה</a><a href="#g-hi">הייטק ויצוא</a><a href="#g-he">בריאות</a><a href="#g-el">אלקטרוניקה ובית</a><a href="#g-gv">ממשלה</a><a href="#g-df">ביטחון</a><a href="#g-ag">חקלאות ויצרני מזון</a><a href="#g-lg">יבוא ולוגיסטיקה</a>
+ </nav>
+ <nav class="lk" id="nav-p" aria-label="ניווט בלשונית המסקנות" hidden>
+  <a href="#c-concl">מסקנות</a><a href="#c-gaps">מה חסר</a><a href="#c-data">פערי נתונים</a><a href="#c-slots">קטגוריות חדשות</a><a href="#c-audit">בדיקת נאותות</a>
+ </nav>
+</header>
+<main>
+<!-- ========== CONNECTED TAB ========== -->
+<div class="panel" id="p-m" role="tabpanel" aria-labelledby="t-m">
+ <div class="lead">
+  <h2>עשרה שווקים, שלושה צינורות: הכסף של ישראל עובר דרך הבנקים, החיסכון המוסדי והנדל״ן</h2>
+  <p>הדף מחבר את עשרים הדשבורדים של Assaf Market Research לתמונה אחת, ומוסיף מעליהם את שכבת המשק כולו: חשבונות לאומיים, חוב לפי ענף ולפי מלווה, מחירים, שכר, תעסוקה וחיסכון מוסדי, כולם נמשכו ישירות מה-API הפתוח של בנק ישראל. הכותרת היא פרשנות. כל מספר מסומן במקורו, וכל קשר בין שווקים מצביע על הדשבורד שבו הוא מתועד.</p>
+  <div class="eyebrow" style="margin-top:8px">תמונה מחוברת · נתונים עד נובמבר 2026</div>
+  <div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div>
+ </div>
+ <div class="band" id="kpiM"></div>
+
+ <div class="part"><b>1</b><span>עשרת השווקים על מפה אחת</span></div>
+ <section id="s-map">
+  <h3>כמה גדול כל שוק, ומה בדיוק נמדד</h3>
+  <p class="sub">גודל השוק כפי שהוא מוצג בכרטיס האינדקס של כל דשבורד. שימו לב: ההגדרות שונות (מחזור, הכנסות, פרמיות, עסקאות), ולכן הסכום הוא סדר גודל ולא חיבור מדויק. התשלומים לא נכנסים לסכום, כי הם הצינור שדרכו עובר הכסף של כל השאר.</p>
+  <div class="grid2">
+   <div class="box"><h4>גודל שנתי לפי שוק</h4><div class="u">מיליארדי ₪ · שטח = גודל · ריחוף מציג ערך ו-%</div><div class="tm mvt" id="tm-size"></div><div class="cap">מקור: כרטיסי האינדקס של עשרת הדשבורדים, 04.12.2026. כשהגודל טווח, מוצג אמצע הטווח (🟠).</div></div>
+   <div class="box"><h4>הטבלה המלאה</h4><div class="u">לחיצה על כותרת ממיינת · שורה = דשבורד</div><div id="tb-size"></div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> הנדל״ן לבדו כמעט שווה לשישה שווקים צרכניים יחד, והוא גם הענף שלוקח הכי הרבה אשראי (פרק 3). ארבעת השווקים הפיננסיים (בנקאות, ביטוח, תשלומים ומה שמתחתם) קטנים יחסית במחזור, אבל דרכם עובר כל השקל שמוצג כאן.</p>
+ </section>
+
+ <section id="s-macro">
+  <h3>המסגרת: המשק כולו, 2015–2025</h3>
+  <p class="sub">מיליארדי ₪ במחירים שוטפים, סכום ארבעת הרבעונים בכל שנה. 2026 לא מוצגת בגרף כי פורסמו רק שלושה רבעונים (בטבלה). הוצאות הביטחון הן חלק מהוצאות הממשלה, ולכן אין לחבר את השורות.</p>
+  <div class="box">
+   <div class="ctl" id="lg-macro"></div>
+   <div class="ch" id="ch-macro"></div>
+   <div id="tb-macro"></div>
+   <div class="cap">מקור: בנק ישראל, API סדרות סטטיסטיות (edge.boi.gov.il), זרימת NA: GDP_Q_N, C_Q_N, G_Q_N, G_DEF_Q_N, I_Q_N, X_NO_SUB_Q_N, נמשך 04.12.2026. 🟢 הסכום השנתי הוא חישוב. קו מקווקו = מגמה ליניארית.</div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> מ-2019 עד 2025 התוצר הנומינלי עלה ב-50%, אבל הצריכה הפרטית רק ב-39%, והוצאות הביטחון עלו פי 2.3 (מ-4.8% ל-7.4% מהתוצר). כל שוק צרכני בדשבורדים שלנו גדל בתוך עוגה שחלקה של משקי הבית בה הצטמק, מ-51.9% ל-47.9% מהתוצר (חישוב).</p>
+ </section>
+
+ <section id="s-wallet">
+  <h3>הארנק של הצרכן: לאן הולך כל שקל בכרטיס, ומה מכוסה בדשבורדים</h3>
+  <p class="sub">הוצאה בכרטיסי חיוב לפי 16 ענפים, 2025 מול 2019, מסדרת בנק ישראל (מהדשבורד שוק התשלומים). לכל ענף מצוין איזה דשבורד מכסה אותו. ענף בלי דשבורד הוא מועמד לקטגוריה חדשה (לשונית "מסקנות ופערים").</p>
+  <div class="grid2">
+   <div class="box"><h4>הוצאה בכרטיסים לפי ענף, 2025</h4><div class="u">מיליוני ₪ · צבע = הדשבורד שמכסה · אפור כהה = עוד לא מכוסה</div><div class="tm mvt" id="tm-wallet"></div><div class="cap">מקור: בנק ישראל, CARDS לפי ענף, סכום ממוצע נע (🟡), דרך payments.html.</div></div>
+   <div class="box"><h4>כיסוי הדשבורדים</h4><div class="u">% מההוצאה בכרטיסים, 2025</div><div class="dn mvd" id="dn-cover"></div><div class="cap">חישוב. מזון ומשקאות כולל הסעדה, ולכן מוצמד גם למזון וגם למסעדנות. 🟠 כי ענפי הכרטיסים אינם זהים להגדרות הדשבורדים.</div></div>
+  </div>
+  <div id="tb-wallet" style="margin-top:12px"></div>
+  <p class="read"><b>קריאה (פרשנות):</b> ההוצאה בכרטיסים עלתה פי 1.6 מ-2019, מהר יותר מהצריכה הפרטית (פי 1.39), כלומר הכרטיס לוקח נתח מהמזומן והשיק: 54% מהצריכה הפרטית ב-2025 מול 47% ב-2019 (חישוב). לפי סקר הוצאות משק הבית של הלמ"ס ל-2024, דיור (25.0%), תחבורה ותקשורת (18.4%) ומזון (17.9%) הם שלושת הסעיפים הגדולים, ושלושתם מכוסים בדשבורדים. מה שלא מכוסה: דלק וחשמל, בריאות ותרופות, אלקטרוניקה, שירותי ממשלה ועירייה, ו"מוצרי תעשייה אחרים".</p>
+ </section>
+
+ <div class="part"><b>2</b><span>המחירים: מי מייקר ומי מוזיל</span></div>
+ <section id="s-prices">
+  <h3>מחירים מול שכר, 2015–2026</h3>
+  <p class="sub">מדדי המחירים לצרכן לפי סעיף ושכר ממוצע למשרת שכיר (ישראלים), כולם מאופסים ל-100 ב-2015. ממוצע שנתי; 2026 עד אוקטובר (מחירים) וספטמבר (שכר). לחיצה על סדרה מבודדת אותה, לחיצה על עוד סדרה מוסיפה.</p>
+  <div class="box">
+   <div class="ctl" id="lg-prices"></div>
+   <div class="ch" id="ch-prices" style="height:320px"></div>
+   <div id="tb-prices"></div>
+   <div class="cap">מקור: בנק ישראל API, זרימות PRI (CP, CP010000, CP020000, CP050000, CP040000, CP080000, CPM1204, CPM1109, BIP) ו-LBM (AW_NO_FRN_M_SA), נמשך 04.12.2026. 🟢 האיפוס ל-2015 הוא חישוב. "דיור" במדד = שכר דירה ושירותי דיור, לא מחיר דירה.</div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> שני משקים תחת מדד אחד. מה שמיובא בחופשיות התייקר פחות או הוזל: הלבשה והנעלה ‎−38% בעשור, ריהוט וציוד לבית ‎−12%. מה שנשען על קרקע, רגולציה או ריכוזיות התייקר מעל המדד הכללי (+20%): דיור +37%, מלונות +59%, מזון +22%, וביטוח רכב +37% בשלוש שנים (2021–2024) לפני שירד. השכר הנומינלי עלה ב-52%, כלומר כ-26% ריאלית (חישוב), אבל לא באופן שווה: דירה ממוצעת עלתה 171 משכורות ברבעון Q2 2026 (דשבורד הנדל״ן).</p>
+ </section>
+
+ <div class="part"><b>3</b><span>הכסף שמחבר: חוב, אשראי וחיסכון</span></div>
+ <section id="s-debt">
+  <h3>החוב של המגזר הפרטי: ₪2.6 טריליון, ומי נתן אותו</h3>
+  <p class="sub">יתרת חוב בסוף שנה, מיליארדי ₪. 2026 = סוף הרבעון השני. מימין: המגזר העסקי לפי סוג המלווה. משמאל: משקי הבית לפי ייעוד. ציבור = אג"ח סחירות שמחזיקים משקי בית ואחרים.</p>
+  <div class="grid2">
+   <div class="box"><h4>חוב המגזר העסקי לפי מלווה</h4><div class="u">מיליארדי ₪ · שכבות מצטברות</div><div class="ctl" id="lg-biz"></div><div class="ch" id="ch-biz"></div><div class="cap">בנק ישראל API, זרימת DEBT_AGG: CRA_OUT_0169, 0172, 0185, 0178, 0176 (סך: 0186). 🟢</div></div>
+   <div class="box"><h4>חוב משקי הבית</h4><div class="u">מיליארדי ₪ · שכבות מצטברות</div><div class="ctl" id="lg-hh"></div><div class="ch" id="ch-hh"></div><div class="cap">בנק ישראל API, DEBT_AGG: CRA_OUT_0209 (דיור), 0208 (שלא לדיור). 🟢</div></div>
+  </div>
+  <div id="tb-debt" style="margin-top:12px"></div>
+  <p class="read"><b>קריאה (פרשנות):</b> הבנקים חזרו למרכז. ב-2019 הם החזיקו 48% מהחוב העסקי, וברבעון Q2 2026 כבר 61% (חישוב). החוב העסקי לבנקים גדל פי 2.2 מאז 2019, והחוב לגופים המוסדיים רק ב-28%. גם הצמיחה של האשראי החוץ-בנקאי נשענת על הבנקים: מחקר של בנק ישראל (10.06.2026) מצא שהבנקים מפנים חלק מהאשראי הצרכני שלהם למימון של גופים חוץ-בנקאיים, שמלווים הלאה לציבור. במשקי הבית, החוב לחברות כרטיסי האשראי הכפיל את עצמו (₪23.7 ל-₪47.6 מיליארד).</p>
+ </section>
+
+ <section id="s-ind">
+  <h3>לאן הולך האשראי העסקי: ענף אחד לוקח שליש</h3>
+  <p class="sub">יתרת החוב של חברות לפי ענף, מיליארדי ₪, סוף כל שנה; 2026 = רבעון ראשון (הנתון הענפי האחרון שפורסם). כל המלווים יחד: בנקים, מוסדיים, אג"ח, תושבי חוץ וחברות כרטיסים.</p>
+  <div class="box">
+   <div class="ctl" id="lg-ind"></div>
+   <div class="ch" id="ch-ind" style="height:300px"></div>
+   <div id="tb-ind"></div>
+   <div class="cap">בנק ישראל API, DEBT_AGG: CRA_OUT_0654–0667, נמשך 04.12.2026. 🟢 קו מקווקו = מגמה.</div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> החוב של בינוי ונדל״ן עלה מ-₪171.5 מיליארד ב-2015 ל-₪564.4 מיליארד (פי 3.3), מ-21% מהחוב העסקי ל-35% (חישוב). שום ענף אחר לא קרוב. המסחר, שמחזיק את דשבורדי המזון והאופנה, עלה רק פי 1.33, והתעשייה כמעט לא זזה. הענף השני בצמיחה הוא "שירותים פיננסיים" (פי 1.9 מאז 2019), כלומר כסף שעובר דרך גופים פיננסיים ונמשך הלאה. בסקר האשראי של בנק ישראל לרבעון Q3 2026 הבנקים דיווחו על ירידה בביקוש מבינוי ונדל״ן ועל הקשחת המרווחים בענף, וצופים המשך ירידה.</p>
+ </section>
+
+ <section id="s-matrix">
+  <h3>מי מממן את מי: ענף מול מלווה</h3>
+  <p class="sub">יתרת חוב ברבעון Q1 2026, מיליארדי ₪. בכל תא: הסכום וה-% מחוב הענף. ענף שבו הבנקים מעל 75% תלוי בבנקים; ענף עם אג"ח ותושבי חוץ יכול לבחור. לחיצה על כותרת ממיינת.</p>
+  <div id="tb-matrix"></div>
+  <div class="cap" style="font-size:12px;color:var(--mut);margin-top:6px">בנק ישראל API, DEBT_AGG, סדרות "Debt balance of X industries to Y by Z", סכום כל סוגי המכשיר לכל מלווה (חישוב). 🟢 הסכום לכל ענף זהה לסדרת הענף (נבדק). "לא מסווג" (₪102.4 מיליארד, בעיקר מוסדיים) לא בטבלה.</div>
+  <p class="read"><b>קריאה (פרשנות):</b> שלושה ענפים מהדשבורדים שלנו תלויים כמעט רק בבנקים: מלונות ואוכל (94% מהבנקים: המסעדות והמלונות), בינוי (90%) ומסחר (79%: רשתות המזון והאופנה). ענף פעילויות הנדל״ן לעומתם מגוון: 47% בנקים, 29% אג"ח לציבור ו-23% מוסדיים. התעשייה וההייטק נשענים על תושבי חוץ (36% ו-37%). המשמעות: החלטה של בנק ישראל על הון, תקרת ענף (הוראה 315) או ריבית מגיעה לקמעונאות ולהסעדה ישירות, בלי חלופה.</p>
+ </section>
+
+ <section id="s-savings">
+  <h3>החיסכון המוסדי: הבעלים השקט של כל החברות הציבוריות</h3>
+  <p class="sub">נכסים בניהול הגופים המוסדיים, בלי נוסטרו, מיליארדי ₪, סוף שנה; 2026 = אוקטובר. "אחר" = קרנות פנסיה ותיקות, פוליסות ביטוח מבטיחות תשואה ומשתתפות ברווחים (הפרש מהסך).</p>
+  <div class="box">
+   <div class="ctl" id="lg-sav"></div>
+   <div class="ch" id="ch-sav"></div>
+   <div id="tb-sav"></div>
+   <div class="cap">בנק ישראל API, זרימת INSINV: MSD_TOT_ASST_TOT_INST_M, _PENS_NEW_M, _FUND_M, _KRN_HISHT_M. 🟢 "אחר" הוא חישוב. ההגדרה שונה מ-₪3.0 טריליון בדשבורד הביטוח (גמל-נט, פנסיה-נט וביטוח-נט).</div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> החיסכון המוסדי גדל פי 2.6 מאז 2015 והוא היום כ-156% מהתוצר השנתי (116% ב-2015, חישוב). זה הכסף שקונה את האג"ח של חברות הנדל״ן, מחזיק נתחים בבנקים, במבטחות המתחרות, בפתאל ובאיסתא, ומממן את IBC בתקשורת. בבנקים ובשתי המבטחות הגדולות (הפניקס, כלל) אין בעל שליטה, ולכן קופות הגמל של המתחרות הן גוש ההצבעה (דשבורדי הביטוח והבנקאות).</p>
+ </section>
+
+ <section id="s-flow">
+  <h3>זרימת הכסף: מהמשכורת ועד הבטון</h3>
+  <p class="sub">שרשרת אחת שמחברת את כל הדשבורדים. כל מספר הוא נתון מדווח מהפרקים שלמעלה או מהדשבורד שמצוין. החצים מתארים כיוון, לא סכום שנשמר: אין כאן מאזן סגור.</p>
+  <div class="flow" id="flow"></div>
+  <p class="read"><b>קריאה (פרשנות):</b> אותו שקל עובר ארבע פעמים בין הדשבורדים: נכנס כמשכורת, יוצא בכרטיס (תשלומים) לרשת מזון או לקופת חולים, נחסך בפנסיה (ביטוח), חוזר כאג"ח או כהלוואה לחברת נדל״ן (בנקאות, נדל״ן), וחוזר שוב כמשכנתא למשק הבית. מי ששולט בנקודות המעבר (מס"ב, שב"א, הסוכן, קופת הגמל, תקרת האשראי) גובה עמלה על כל מעבר.</p>
+ </section>
+
+ <div class="part"><b>4</b><span>הקשרים: מי מחזיק מה, בכמה שווקים</span></div>
+ <section id="s-groups">
+  <h3>קבוצות שפרושות על כמה שווקים</h3>
+  <p class="sub">בעלי שליטה וקבוצות שמופיעים ביותר מדשבורד אחד. הצבע של כל תגית הוא הצבע של הדשבורד. לחיצה על שוק בשורת הסינון מציגה רק קבוצות שנוגעות בו.</p>
+  <div class="ctl" id="flt-groups"></div>
+  <div class="cards" id="groups"></div>
+  <div class="cap" style="font-size:12px;color:var(--mut);margin-top:8px">מקור: טבלאות הבעלות והקשרים בדשבורדים (כל כרטיס מציין מאיזה). רמת הביטחון בכל כרטיס היא של המקור שם.</div>
+ </section>
+
+ <section id="s-links">
+  <h3>כל הקשרים בין השווקים</h3>
+  <p class="sub">רשימה אחת של הקשרים בין דשבורדים: בעלות, מימון, הפצה, מסילת תשלום וביקוש. סינון לפי שוק (לחיצה = רק השוק, עוד לחיצה = מוסיף), חיפוש בשתי העמודות הראשונות, ומיון בלחיצה על כותרת.</p>
+  <div class="ctl" id="flt-links"></div>
+  <div class="ctl"><span class="lab">חיפוש</span><input class="srch" id="q-links" type="search" placeholder="שם קבוצה או שוק" aria-label="חיפוש בקשרים"></div>
+  <div id="tb-links"></div>
+  <div class="box" style="margin-top:12px"><h4>כמה קשרים יש לכל שוק</h4><div class="u">מספר הקשרים המתועדים שבהם השוק משתתף · ריחוף מציג פירוט</div><div class="tm mvt" id="tm-deg" style="height:260px"></div><div class="cap">חישוב מרשימת הקשרים. שוק שמסומן "חדש" עוד אין לו דשבורד.</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> שלושה צמתים מרכזים את רוב הקשרים: ביטוח (13), תשלומים (12) ובנקאות (12). אבל הם מחוברים אחרת. הבנקים מוגבלים בחוק בהחזקות ריאליות (עד 20% מאמצעי השליטה בתאגיד), ולכן רוב הקשרים שלהם הם אשראי, מסילות וזרועות השקעה. המבטחות וקבוצות ההון (דלק, כלל, הפניקס) קונות בעלות בנקודות המגע עם הלקוח: כרטיס, מועדון, תו קנייה, סוכנות. התשלומים הם השוק שכולם רוצים להחזיק. ארבעה תהליכים פתוחים יכריעו את 2027: מכירת כאל, ווישור-אלטשולר, וובי, והפניקס סוכנויות (דשבורד הביטוח).</p>
+ </section>
+
+ <section id="s-labor">
+  <h3>מי עובד איפה, ובכמה</h3>
+  <p class="sub">שכר ממוצע למשרת שכיר (ישראלים, מנוכה עונתיות) לפי ענף, ₪ לחודש, ממוצע שנתי; 2026 עד ספטמבר. מתחת: מועסקים לפי ענף, אלפים.</p>
+  <div class="grid2">
+   <div class="box"><h4>שכר לפי ענף</h4><div class="u">₪ לחודש</div><div class="ctl" id="lg-wage"></div><div class="ch" id="ch-wage"></div><div class="cap">בנק ישראל API, LBM: CLS11_LMS_AW_*_NO_FRN_M_SA. 🟢</div></div>
+   <div class="box"><h4>מועסקים לפי ענף</h4><div class="u">אלפים</div><div class="ctl" id="lg-emp"></div><div class="ch" id="ch-emp"></div><div class="cap">בנק ישראל API, LBM: CLS11_LMS_EM_*_M_SA. 🟢</div></div>
+  </div>
+  <div id="tb-labor" style="margin-top:12px"></div>
+  <p class="read"><b>קריאה (פרשנות):</b> עובד במסעדה או במלון מרוויח כ-₪6,700 בחודש, חמישית מעובד בתקשורת ובמידע (~₪33,800) וכ-27% מעובד בבנק או בביטוח (~₪24,900). ההסעדה והמלונאות הם הענף היחיד מבין שמונת הענפים בטבלה שלא חזר לרמת התעסוקה של 2019 (‎−9%), בזמן שהבינוי הוסיף 27% עובדים. הפער הזה מתיישב עם מה שרואים בדשבורדים: ההסעדה היא ענף של שכר נמוך, תלות בבנק (94% מהחוב) ומעט מאוד חברות ציבוריות, והבינוי גדל בעובדים ובאשראי יחד.</p>
+ </section>
+
+ <section id="s-src">
+  <h3>מקורות ושיטה</h3>
+  <p class="sub">מה נמשך לדף הזה, מאיפה, ומתי. כל שאר המספרים מגיעים מהדשבורדים עצמם ומצוינים שם עם המקור.</p>
+  <div id="tb-src"></div>
+ </section>
+</div>
+
+<!-- ========== MISSING MARKETS TAB ========== -->
+<div class="panel" id="p-g" role="tabpanel" aria-labelledby="t-g" hidden>
+ <div class="lead">
+  <h2>עשרת השווקים שנוספו, בשכבת המשק: מי מממן, מי מייצא, ומה מתייקר</h2>
+  <p>לכל שוק שלא היה לו דשבורד: מספרי מפתח, סדרה של עשור ומה היא אומרת על שאר השווקים. רוב הנתונים נמשכו ישירות מה-API של בנק ישראל (קרנות, הנפקות אג"ח, יצוא הייטק, חוב לפי מלווה, מחירים, שכר ותעסוקה), והשאר מפרסומים רשמיים עם תאריך. מ-05.12.2026 לכל אחד מהם יש גם דשבורד מלא (חברות, זוויות נסתרות, תחזית ותוכנית עבודה); הקישור בתגית של כל שוק.</p>
+  <div class="eyebrow" style="margin-top:8px">שכבת הבסיס · נתונים עד נובמבר 2026</div>
+  <div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div>
+ </div>
+ <div id="gapsecs"></div>
+</div>
+
+<!-- ========== CONCLUSIONS TAB ========== -->
+<div class="panel" id="p-p" role="tabpanel" aria-labelledby="t-p" hidden>
+ <div class="lead">
+  <h2>מה למדנו על התנהלות השוק הישראלי, ומה עוד חסר כדי לראות את כולו</h2>
+  <p>אחת-עשרה מסקנות מכל עשרת הדשבורדים, משכבת המשק ומעשרת השווקים שהושלמו. כל מסקנה מפרידה בין עובדה (עם מקור וביטחון), פרשנות וסיכון. אחריהן: אילו שווקים ונתונים חסרים לתמונה מלאה, ומקום לכל קטגוריה חדשה שנבנה.</p>
+  <div class="eyebrow" style="margin-top:8px">מסקנות ופערים · 04.12.2026</div>
+ </div>
+ <div class="part"><b>1</b><span>מסקנות</span></div>
+ <section id="c-concl">
+  <h3>אחת-עשרה מסקנות על השוק</h3>
+  <p class="sub">הסינון לפי שוק מציג רק מסקנות שנשענות על הדשבורד שנבחר.</p>
+  <div class="ctl" id="flt-concl"></div>
+  <div id="concl"></div>
+ </section>
+ <div class="part"><b>2</b><span>מה חסר לתמונה מלאה</span></div>
+ <section id="c-gaps">
+  <h3>עשרת השווקים החדשים, ומה עוד חסר בכל אחד</h3>
+  <p class="sub">לכל אחד מעשרת השווקים יש עכשיו דשבורד מלא ושכבת בסיס בלשונית "שכבת הבסיס". הטבלה מסודרת לפי חשיבות: כמה כסף עובר בשוק, כמה הוא מחובר לדשבורדים הקיימים, ומה עוד חסר בו. העוגן הכספי הוא הנתון הרשמי הקרוב ביותר, לא גודל השוק המלא.</p>
+  <div id="tb-gaps"></div>
+  <p class="read"><b>קריאה (פרשנות):</b> שלושת השווקים שהכי דחוף להפוך לדשבורד מלא הם אלה שמחזיקים את שאר השווקים מלמעלה ומלמטה: שוק ההון והאשראי החוץ-בנקאי (הכסף שמממן את הנדל״ן ואת הצרכן מחוץ לבנקים), אנרגיה (עלות קבועה של כל עסק ובית, ושוק שעובר עכשיו פתיחה לספקים פרטיים), ויצוא והייטק (המנוע שמביא את המט"ח ומחזק את השקל). שכבת הבסיס כבר מראה את הכיוון; בלי חברות, בעלויות וקשרים עסקיים לכל אחד מהם רואים את הזרם, אבל לא את מי ששולט בו.</p>
+ </section>
+ <section id="c-data">
+  <h3>פערי נתונים שחוצים את כל הדשבורדים</h3>
+  <p class="sub">נתונים שכל דשבורד נתקל בהם בנפרד. סגירה של כל אחד משפרת כמה דשבורדים בבת אחת.</p>
+  <div id="tb-data"></div>
+ </section>
+ <div class="part"><b>3</b><span>מקום לקטגוריות חדשות</span></div>
+ <section id="c-slots">
+  <h3>הלוח: עשרה דשבורדים, עשרה שווקים בשכבת בסיס</h3>
+  <p class="sub">כל שוק חדש שייבנה נכנס ללוח הזה, לטבלת הגודל, למפת הארנק ולרשימת הקשרים, בשורה אחת ברשימת השווקים (SECTORS) בקוד הדף. כרטיס מקווקו הוא שוק שיש לו שכבת בסיס בדף הזה ועוד אין לו דשבורד מלא: לחיצה עליו מובילה לפרק שלו.</p>
+  <div class="cards slots" id="slots"></div>
+ </section>
+ <section id="c-audit">
+  <h3>בדיקת נאותות</h3>
+  <p class="sub">כל מספר מרכזי בדף, איך הוא נבדק ומה הביטחון בו.</p>
+  <div id="tb-audit"></div>
+ </section>
+</div>
+</main>
+
+<script>
+
+/* ===================== UTIL ===================== */
+function $(s,r){return (r||document).querySelector(s);}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a){if(k==='cls')e.className=a[k];else if(k==='style')e.style.cssText=a[k];else e.setAttribute(k,a[k]);}if(h!=null)e.innerHTML=h;return e;}
+function f0(v){return v==null?'—':Math.round(v).toLocaleString('en-US').replace(/^-/,'−');}
+function f1(v){return v==null?'—':(Math.round(v*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}).replace(/^-/,'−');}
+function f2(v){return v==null?'—':(Math.round(v*100)/100).toFixed(2);}
+function pc(a,b){return b?f1(a/b*100)+'%':'—';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function sum(a){var s=0,n=0;a.forEach(function(v){if(v!=null&&isFinite(v)){s+=v;n++;}});return n?s:null;}
+function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+function trendFit(vals){var xs=[],ys=[];vals.forEach(function(v,i){if(v!=null){xs.push(i);ys.push(v);}});var n=xs.length;if(n<3)return null;var mx=sum(xs)/n,my=sum(ys)/n,sxy=0,sxx=0;for(var i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}var b=sxy/sxx;return {a:my-b*mx,b:b};}
+
+/* multi-select legend: first click = only that, click another = add, click selected = remove, empty = all */
+function Sel(n,onChange){this.n=n;this.on=null;this.cb=onChange;}
+Sel.prototype.click=function(i){if(this.on===null){this.on=[i];}else{var k=this.on.indexOf(i);if(k>=0)this.on.splice(k,1);else this.on.push(i);if(!this.on.length||this.on.length===this.n)this.on=null;}this.cb();};
+Sel.prototype.has=function(i){return this.on===null||this.on.indexOf(i)>=0;};
+Sel.prototype.reset=function(){this.on=null;this.cb();};
+function legend(host,items,sel){host.innerHTML='';items.forEach(function(it,i){var b=el('button',{cls:'chip','aria-pressed':String(sel.on!==null&&sel.has(i))},'<i style="background:'+it.c+'"></i>'+esc(it.n));if(sel.on!==null&&!sel.has(i))b.classList.add('off');b.onclick=function(){sel.click(i);};host.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(sel.on===null)},'הכול');a.onclick=function(){sel.reset();};host.appendChild(a);}
+
+/* ===================== MOTION ===================== */
+var MV=(function(){
+ var OFF=/[?&]motion=off\b/.test(location.search)||!('IntersectionObserver' in window);
+ var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ function calm(){return OFF||(mq&&mq.matches);}
+ var io=null,pend=[];
+ function go(e){if(e.classList.contains('in'))return;e.classList.add('in');}
+ function finishAll(){document.documentElement.classList.add('mvoff');document.querySelectorAll('.mvw,.mvb,.mvs,.mvd,.mvt,.mvp,.mvr').forEach(function(e){e.classList.add('in');});}
+ function seen(es){es.forEach(function(en){var e=en.target;if(e.classList.contains('in')||e._b)return;var r=e.getBoundingClientRect(),vh=innerHeight||1,vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+   var ok=en.isIntersecting&&r.height>0&&(vis/r.height>=0.6||vis/vh>=0.55);
+   if(e.classList.contains('mvr'))ok=en.isIntersecting&&r.top<vh*0.9;
+   if(ok){e._b=setTimeout(function(){e._b=0;go(e);io.unobserve(e);},150+(e._d||0));}});}
+ function arm(e,delay){if(!e)return;if(calm()){e.classList.add('in');return;}if(e.classList.contains('in'))return;e._d=delay||0;
+   if(!io)io=new IntersectionObserver(seen,{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});io.observe(e);pend.push(e);}
+ function sweep(){var vh=innerHeight;pend=pend.filter(function(e){if(e.classList.contains('in'))return false;var r=e.getBoundingClientRect();if(!r.width&&!r.height)return true;if(r.bottom<0){e.classList.add('mvskip');go(e);return false;}
+   if(e.classList.contains('mvr')&&r.top<vh*0.9&&!e._b){e._b=setTimeout(function(){e._b=0;go(e);},150+(e._d||0));}return true;});}
+ function rows(host){if(calm())return;var groups=new Map();host.querySelectorAll('tbody tr, .kpi, .card, .tl li, .lg > *').forEach(function(r){var p=r.parentElement,g=groups.get(p)||0;groups.set(p,g+1);r.classList.add('mvr');arm(r,Math.min(g,16)*55);});}
+ if(calm())document.documentElement.classList.add('mvoff');
+ if(mq){var on=function(){if(mq.matches)finishAll();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}
+ addEventListener('beforeprint',finishAll);addEventListener('scroll',function(){requestAnimationFrame(sweep);},{passive:true});setInterval(sweep,700);
+ return {arm:arm,rows:rows,finishAll:finishAll,calm:calm};
+})();
+window.CHART_GROW=MV;
+
+/* ===================== LINE / AREA CHART ===================== */
+/* cfg: {labels:[], series:[{n,c,v:[]}], stacked:bool, fmt:fn, trend:bool, events:[{i,t}], zero:bool, sel:Sel, unit:'' } */
+function lineChart(host,cfg){
+ var done=host.classList.contains('in')||MV.calm();
+ host.innerHTML='';host.classList.add('mvw');if(done)host.classList.add('in');
+ var W=host.clientWidth||600,H=host.clientHeight||260,pl=52,pr=16,pt=14,pb=26;
+ var iw=W-pl-pr,ih=H-pt-pb,n=cfg.labels.length;
+ var vis=cfg.series.map(function(s,i){return !cfg.sel||cfg.sel.has(i);});
+ var mx=0,mn=0;
+ for(var j=0;j<n;j++){var st=0;cfg.series.forEach(function(s,i){if(!vis[i]||s.v[j]==null)return;if(cfg.stacked){st+=s.v[j];mx=Math.max(mx,st);}else{mx=Math.max(mx,s.v[j]);mn=Math.min(mn,s.v[j]);}});}
+ var span=(mx-(mn<0?mn:0))*1.05||1,stp=niceMax(span/5),top=Math.ceil(mx*1.02/stp)*stp||stp,bot=mn<0?Math.floor(mn*1.02/stp)*stp:0;
+ function X(i){return pl+(n<=1?iw/2:iw*i/(n-1));}
+ function Y(v){return pt+ih*(1-(v-bot)/(top-bot));}
+ var ns='http://www.w3.org/2000/svg';
+ var bg=document.createElementNS(ns,'svg'),fg=document.createElementNS(ns,'svg');
+ bg.setAttribute('viewBox','0 0 '+W+' '+H);fg.setAttribute('viewBox','0 0 '+W+' '+H);bg.setAttribute('aria-hidden','true');fg.setAttribute('aria-hidden','true');
+ var gp=document.createElementNS(ns,'g');gp.setAttribute('class','plot');fg.appendChild(gp);
+ var ticks=Math.round((top-bot)/stp);for(var t=0;t<=ticks;t++){var v=bot+stp*t,y=Y(v);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',pl);ln.setAttribute('x2',W-pr);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke',Math.abs(v)<1e-9&&bot<0?'#919daf':'rgba(255,255,255,.08)');ln.setAttribute('stroke-width',Math.abs(v)<1e-9&&bot<0?1.4:1);bg.appendChild(ln);
+  var yl=el('div',{cls:'yl',style:'left:0;width:'+(pl-6)+'px;top:'+y+'px'},(cfg.fmt||f0)(v));host.appendChild(yl);}
+ var step=Math.max(1,Math.ceil(n/(W<500?6:12)));
+ cfg.labels.forEach(function(l,i){if(i%step&&i!==n-1)return;if(i===n-1&&i%step&&(n-1)%step<step*0.6)return;host.appendChild(el('div',{cls:'xl',style:'left:'+X(i)+'px'},esc(l)));});
+ (cfg.events||[]).forEach(function(ev){var x=X(ev.i);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',pt);ln.setAttribute('y2',pt+ih);ln.setAttribute('stroke','#e0b060');ln.setAttribute('stroke-dasharray','3 3');ln.setAttribute('stroke-width','1');bg.appendChild(ln);host.appendChild(el('div',{cls:'ev',style:'left:'+x+'px;top:'+(pt-2)+'px'},esc(ev.t)));});
+ var base=new Array(n).fill(0);
+ cfg.series.forEach(function(s,si){if(!vis[si])return;
+  var pts=[],lo=[];for(var i=0;i<n;i++){if(s.v[i]==null){pts.push(null);lo.push(null);continue;}var b=cfg.stacked?base[i]:0,v=s.v[i]+b;pts.push([X(i),Y(v)]);lo.push([X(i),Y(b)]);if(cfg.stacked)base[i]=v;}
+  var segs=[],cur=[];pts.forEach(function(p,i){if(p){cur.push(i);}else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
+  segs.forEach(function(sg){var d=sg.map(function(i,k){return (k?'L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1);}).join(' ');
+   if(cfg.stacked){var a=d+' '+sg.slice().reverse().map(function(i){return 'L'+lo[i][0].toFixed(1)+' '+lo[i][1].toFixed(1);}).join(' ')+' Z';var ar=document.createElementNS(ns,'path');ar.setAttribute('d',a);ar.setAttribute('fill',s.c);ar.setAttribute('fill-opacity','.55');gp.appendChild(ar);}
+   var p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',s.c);p.setAttribute('stroke-width','2.4');p.setAttribute('stroke-linejoin','round');gp.appendChild(p);
+   if(sg.length===1||n<=14)sg.forEach(function(i){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1]);c.setAttribute('r','3');c.setAttribute('fill',s.c);gp.appendChild(c);});});
+  if(cfg.trend&&!cfg.stacked){var tv=s.v.slice();if(cfg.trendSkipLast)tv[tv.length-1]=null;var fit=trendFit(tv);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',s.c);tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');tl.setAttribute('stroke-opacity','.8');gp.appendChild(tl);}}
+ });
+ if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#f1ede4');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
+ host.insertBefore(bg,host.firstChild);host.appendChild(fg);
+ var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#d2af7c');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
+ var hit=el('div',{cls:'hit',tabindex:'0','aria-label':'גרף: העבירו עכבר או חיצים לקריאת ערכים'}),tip=el('div',{cls:'tip'});tip.style.display='none';host.appendChild(hit);host.appendChild(tip);
+ function show(i){cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.display='';var tot=0,h='<b>'+esc(cfg.labels[i])+'</b>',any=false;
+  cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null){tot+=s.v[i];any=true;}});
+  cfg.series.forEach(function(s,si){if(!vis[si])return;var v=s.v[i];h+='<div class="tr"><span><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span><span class="tv">'+(v==null?'אין נתון':(cfg.fmt||f0)(v)+(tot>0&&v>=0?' · '+pc(v,tot):''))+'</span></div>';});
+  h+=cfg.noTot?'<div class="tr tt"><span>אין סכום: יחידות שונות</span><span class="tv">—</span></div>':'<div class="tr tt"><span>'+(cfg.totLabel||'סך הכול')+'</span><span class="tv">'+(any?(cfg.fmt||f0)(tot):'—')+'</span></div>';
+  tip.innerHTML=h;tip.style.display='';var x=X(i),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x+(x>W/2?-tw-12:12)))+'px';tip.style.top='8px';hit._i=i;}
+ function idx(cx){var r=host.getBoundingClientRect(),x=cx-r.left;return Math.max(0,Math.min(n-1,Math.round((x-pl)/(iw/(Math.max(1,n-1))))));}
+ hit.addEventListener('mousemove',function(e){show(idx(e.clientX));});
+ hit.addEventListener('touchstart',function(e){show(idx(e.touches[0].clientX));},{passive:true});
+ hit.addEventListener('mouseleave',function(){tip.style.display='none';cur.style.display='none';});
+ hit.addEventListener('keydown',function(e){var i=hit._i==null?n-1:hit._i;if(e.key==='ArrowLeft')show(Math.max(0,i-1));else if(e.key==='ArrowRight')show(Math.min(n-1,i+1));});
+ hit.addEventListener('blur',function(){tip.style.display='none';cur.style.display='none';});
+ if(!done)MV.arm(host);
+}
+var RS=[];function onResize(fn){RS.push(fn);}var rsT=0;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){RS.forEach(function(f){f();});},150);});
+
+/* ===================== TABLE ===================== */
+/* cols:[{h,num,fmt,key,pct:true}] rows:[{...}] tot:{...} opts:{search:true,sort:true,cardify} */
+function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
+ var t=el('table',{cls:'cardify'}),th=el('thead'),tr=el('tr');
+ cols.forEach(function(c,ci){var h=el('th',{cls:(c.num?'num ':'')+(opts.sort!==false?'sort':''),scope:'col'},esc(c.h));if(opts.sort!==false){h.onclick=function(){var d=h.getAttribute('data-dir')==='desc'?'asc':'desc';t.querySelectorAll('th').forEach(function(x){x.removeAttribute('data-dir');});h.setAttribute('data-dir',d);
+   var bodyRows=[].slice.call(tb.querySelectorAll('tr'));bodyRows.sort(function(a,b){var x=a._r[c.key],y=b._r[c.key];if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return d==='asc'?x.localeCompare(y,'he'):y.localeCompare(x,'he');return d==='asc'?x-y:y-x;});bodyRows.forEach(function(r){tb.appendChild(r);});};}
+  tr.appendChild(h);});th.appendChild(tr);t.appendChild(th);
+ var tb=el('tbody');
+ function cell(c,r,isTot){var v=r[c.key],td=el('td',{cls:c.num?'num':''});if(c.num)td.setAttribute('data-l',c.h);
+  var txt=c.fmt?c.fmt(v,r):(v==null?'—':esc(v));if(c.pct&&v!=null&&r!==tot&&c.base!=null){txt+='<small>'+pc(v,c.base)+'</small>';}if(c.pct&&r===tot&&v!=null)txt+='<small>100%</small>';td.innerHTML=txt;return td;}
+ rows.forEach(function(r){var row=el('tr');row._r=r;cols.forEach(function(c){row.appendChild(cell(c,r));});tb.appendChild(row);});t.appendChild(tb);
+ if(tot){var tf=el('tfoot'),rr=el('tr',{cls:'tot'});cols.forEach(function(c){rr.appendChild(cell(c,tot,true));});tf.appendChild(rr);t.appendChild(tf);}
+ host.appendChild(t);if(opts.search){var inp=$(opts.search);inp.oninput=function(){var q=inp.value.trim();[].forEach.call(tb.rows,function(r){var s=(r.cells[0].textContent+' '+(r.cells[1]?r.cells[1].textContent:''));r.hidden=q&&s.indexOf(q)<0;});};}
+ MV.rows(host);return t;}
+
+/* year table under a time chart: rows = periods, cols = series + total, with % small line */
+function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
+ series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
+ totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
+ if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ var cardify=labels.length>6;
+ if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+   var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
+ table(host,cols,rows,totals,{cardify:cardify});}
+
+/* ===================== BAR LIST ===================== */
+function barList(host,items,opts){opts=opts||{};var mode=host._mode||'desc';
+ function draw(){host.innerHTML='';host.classList.add('mvb');var done=host.classList.contains('in');
+  var ctl=el('div',{cls:'ctl'});ctl.appendChild(el('span',{cls:'lab'},'מיון'));var sg=el('span',{cls:'seg'});[['desc','גדול לקטן'],['asc','קטן לגדול'],['az','א–ת']].forEach(function(m){var b=el('button',{'aria-pressed':String(mode===m[0])},m[1]);b.onclick=function(){mode=host._mode=m[0];draw();};sg.appendChild(b);});ctl.appendChild(sg);host.appendChild(ctl);
+  var hdr=el('div',{cls:'row colh'},'<span>'+esc(opts.lh||'')+'</span><span></span><span class="bv" style="font-weight:400">'+esc(opts.vh||'ערך')+'</span><span class="pc">% מהסך</span>');host.appendChild(hdr);
+  var tot=sum(items.map(function(x){return x.v;})),mx=Math.max.apply(null,items.map(function(x){return x.v;}));
+  var arr=items.slice();if(mode==='desc')arr.sort(function(a,b){return b.v-a.v;});else if(mode==='asc')arr.sort(function(a,b){return a.v-b.v;});else arr.sort(function(a,b){return a.n.localeCompare(b.n,'he');});
+  arr.forEach(function(x,i){var r=el('div',{cls:'row',style:'--i:'+i,title:x.tip||''});r.innerHTML='<span>'+esc(x.n)+(x.calc?' <span class="na">*</span>':'')+'</span><span class="trk"><span class="fl" style="display:block;width:'+(x.v/mx*100).toFixed(1)+'%;background:'+(x.c||C.blue)+'"></span>'+(x.part!=null?'<span class="fl" style="display:block;position:absolute;top:0;right:0;height:100%;width:'+(x.part/mx*100).toFixed(1)+'%;background:'+C.sand+'"></span>':'')+'</span><span class="bv">'+(opts.fmt||f0)(x.v)+'</span><span class="pc">'+pc(x.v,tot)+'</span>';host.appendChild(r);});
+  var t=el('div',{cls:'row tot'});t.innerHTML='<span>סך הכול</span><span></span><span class="bv">'+(opts.fmt||f0)(tot)+'</span><span class="pc">100%</span>';host.appendChild(t);
+  if(opts.note)host.appendChild(el('div',{cls:'cap',style:'border:0;padding-top:4px;font-size:12px;color:var(--mut)'},opts.note));
+  if(done)host.classList.add('in');else MV.arm(host);}
+ draw();}
+
+/* ===================== DONUT ===================== */
+function donut(host,items,opts){opts=opts||{};host.innerHTML='';host.classList.add('mvd');var tot=sum(items.map(function(x){return x.v;}));
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.setAttribute('aria-label',opts.label||'תרשים עוגה');
+ var a0=-Math.PI/2,R=46,r=28;
+ var sel=host._sel;
+ items.forEach(function(x,i){var f=x.v/tot,a1=a0+f*2*Math.PI,large=f>0.5?1:0;
+  var p=document.createElementNS(ns,'path');var cx=60,cy=60,rm=(R+r)/2;
+  var d='M'+(cx+rm*Math.cos(a0))+' '+(cy+rm*Math.sin(a0))+' A'+rm+' '+rm+' 0 '+large+' 1 '+(cx+rm*Math.cos(a1-0.0001))+' '+(cy+rm*Math.sin(a1-0.0001));
+  p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',x.c);p.setAttribute('stroke-width',R-r);p.setAttribute('pathLength','100');p.setAttribute('stroke-dasharray','100 100');p.setAttribute('class','arc');p.style.setProperty('--i',i);
+  if(sel&&!sel.has(i))p.setAttribute('stroke-opacity','.18');
+  var ttl=document.createElementNS(ns,'title');ttl.textContent=x.n+': '+(opts.fmt||f1)(x.v)+' · '+pc(x.v,tot)+' מסך '+(opts.fmt||f1)(tot);p.appendChild(ttl);
+  p.style.cursor='pointer';p.addEventListener('click',function(){if(sel)sel.click(i);});svg.appendChild(p);a0=a1;});
+ host.appendChild(svg);
+ var lg=el('div',{cls:'lg'});items.forEach(function(x,i){var b=el('button',{'aria-label':x.n},'<i style="background:'+x.c+'"></i>');b.onclick=function(){if(sel)sel.click(i);};lg.appendChild(b);lg.appendChild(el('span',null,esc(x.n)+(x.calc?' <span class="na">*</span>':'')));lg.appendChild(el('span',{cls:'v tv'},(opts.fmt||f1)(x.v)));lg.appendChild(el('span',{cls:'p tv'},pc(x.v,tot)));});
+ lg.appendChild(el('span',{cls:'t'},''));lg.appendChild(el('span',{cls:'t'},'סך הכול'));lg.appendChild(el('span',{cls:'t v tv'},(opts.fmt||f1)(tot)));lg.appendChild(el('span',{cls:'t p tv'},'100%'));
+ host.appendChild(lg);MV.arm(host);}
+
+/* ===================== 100% STACK ===================== */
+function stack100(host,cols,segs){host.innerHTML='';cols.forEach(function(c,i){var col=el('div',{cls:'col'}),bar=el('div',{cls:'bar'});segs.forEach(function(s){var v=c[s.k];var g=el('div',{cls:'sg',style:'flex:'+v+' 0 0;background:'+s.c+';--i:'+i,title:s.n+' '+c.y+': '+f1(v)+'%'},v>=8?'<span>'+f1(v)+'%</span>':'');bar.appendChild(g);});col.appendChild(bar);col.appendChild(el('div',{cls:'yr'},esc(c.y)));host.appendChild(col);});MV.arm(host);}
+
+/* ===================== TREEMAP (squarified) ===================== */
+function treemap(host,items,opts){host.innerHTML='';var W=100,H=100,tot=sum(items.map(function(x){return x.v;}));var arr=items.slice().sort(function(a,b){return b.v-a.v;}),out=[];
+ function worst(row,w){var s=sum(row.map(function(r){return r.a;})),mx=Math.max.apply(null,row.map(function(r){return r.a;})),mn=Math.min.apply(null,row.map(function(r){return r.a;}));return Math.max(w*w*mx/(s*s),(s*s)/(w*w*mn));}
+ function lay(row,x,y,w,h){var s=sum(row.map(function(r){return r.a;}));if(w>=h){var cw=s/h,yy=y;row.forEach(function(r){var rh=r.a/cw;out.push({it:r.it,x:x,y:yy,w:cw,h:rh});yy+=rh;});return [x+cw,y,w-cw,h];}else{var ch=s/w,xx=x;row.forEach(function(r){var rw=r.a/ch;out.push({it:r.it,x:xx,y:y,w:rw,h:ch});xx+=rw;});return [x,y+ch,w,h-ch];}}
+ var rects=arr.map(function(it){return {it:it,a:it.v/tot*W*H};}),x=0,y=0,w=W,h=H,row=[];
+ while(rects.length){var c=rects[0],side=Math.min(w,h);if(!row.length||worst(row.concat([c]),side)<=worst(row,side)){row.push(c);rects.shift();}else{var r=lay(row,x,y,w,h);x=r[0];y=r[1];w=r[2];h=r[3];row=[];}}
+ if(row.length)lay(row,x,y,w,h);
+ out.forEach(function(o,i){var d=el('div',{cls:'c',style:'left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;background:'+o.it.c+';--i:'+i,title:o.it.n+': '+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+(o.it.tip?' · '+o.it.tip:'')});
+  var ar=o.w*o.h;d.innerHTML=(ar>150&&o.w>14?'<b>'+esc(o.it.n)+'</b><span>'+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+'</span>':ar>45&&o.w>9?'<span>'+esc(o.it.n)+'</span>':'');host.appendChild(d);});
+ MV.arm(host);}
+
+/* ===================== MARKET TAB ===================== */
+function kpis(host,list){host.innerHTML='';list.forEach(function(k){host.appendChild(el('div',{cls:'kpi '+(k.cls||'')},'<div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="kn">'+k.n+'</div>'));});MV.rows(host);}
+
+
+/* ===================== HUB DATA ===================== */
+var C={blue:'#6fa8dc',green:'#8fc897',coral:'#ef7f78',violet:'#b48ee0',teal:'#4fc1b0',sand:'#e6d27a',steel:'#8796ab',rose:'#d98cb3',lime:'#b5d86a',sky:'#9fd6f0',orange:'#f2a65a',slate:'#5d6b80'};
+var MAC={"_src": "Bank of Israel SDMX API (edge.boi.gov.il): NA, LBM, PRI, EXR, INSINV; pulled 04.12.2026. NA in billions ILS current prices (annual sum of quarters; 2026 = Q1-Q3). Wages ILS/month annual avg (2026 = Jan-Sep). CPI base 2024=100, annual avg (2026 = Jan-Oct). Institutional assets billions ILS year-end (2026 = Oct).", "years": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "gdp": [1171.2, 1227, 1279.9, 1342.3, 1417.3, 1408.5, 1570.2, 1748, 1864.8, 2006.2, 2128.3, 1688.4], "private_consumption": [618.8, 651.4, 674.3, 704.3, 736, 677.4, 763.4, 858.8, 899.9, 967.6, 1020.1, 799.6], "pc_nondurables": [516.1, 537.2, 563.8, 589.7, 618.6, 566.7, 624.5, 703.9, 751, 798.1, 852.5, 667.1], "pc_durables": [54.5, 62.2, 57.8, 58.6, 60, 57.6, 70.1, 78, 70.6, 76.4, 68.3, 55.9], "pc_services": [218.4, 229.8, 243, 254.8, 266.1, 210.1, 247.8, 297.8, 319.8, 337.3, 365.9, 280.1], "pc_housing": [122.4, 128.4, 134.7, 142.3, 150.1, 156.3, 162.9, 174.7, 190.1, 199.8, 214.3, 170.3], "gov_expenditure": [258.4, 270.6, 285, 302.8, 316.7, 330.9, 350.8, 369.6, 425, 505.8, 528.1, 405.2], "gov_defence": [61.5, 63.4, 62.6, 65.7, 67.6, 67.7, 72.2, 73.3, 102, 155.5, 158, 118.8], "investment": [260.6, 285.3, 299.1, 326.6, 341.2, 355.3, 415.8, 492.7, 502.1, 484.5, 524, 418.4], "inv_residential": [77.7, 82.9, 87, 89.6, 94.8, 88.5, 107.1, 132.2, 125.8, 112.1, 132.9, 107.7], "exports": [364, 367.2, 373.9, 401.2, 413.9, 384.1, 453.1, 544.2, 560.1, 572.3, 599.5, 496.6], "exports_services": [142, 152.3, 164.5, 185, 198.8, 181.4, 226.6, 276.8, 294.9, 303.5, 312.9, 237.6], "imports": [330.7, 347.5, 352.3, 392.6, 390.5, 339.2, 412.8, 517.4, 522.3, 524, 543.4, 431.5], "national_saving": [315, 324.9, 340, 361.2, 382, 408.9, 459.8, 531.1, 549.4, 546.1, 567.6, 410.1], "wage_avg": [9569, 9797, 10103, 10472, 10775, 11551, 11820, 12110, 12878, 13460, 13877, 14521], "wage_trade": [8215, 8355, 8554, 8918, 9209, 9542, 9883, 10133, 10530, 10915, 11258, 11698], "wage_hospitality": [4336, 4484, 4709, 4943, 5127, 5273, 5553, 5642, 5965, 6193, 6495, 6728], "wage_finance": [16885, 16919, 17763, 18662, 18808, 19618, 20062, 21155, 22117, 22656, 23931, 24859], "wage_ict": [18274, 19353, 19649, 21035, 22106, 23649, 25788, 27434, 29232, 31135, 32470, 33831], "wage_construction": [8721, 8943, 9282, 9603, 10021, 10774, 11304, 11372, 12025, 12494, 13095, 13775], "wage_realestate": [10347, 10773, 11352, 11659, 11943, 12967, 13299, 13496, 14133, 15990, 16232, 16734], "wage_manufacturing": [13240, 13493, 13980, 14416, 14804, 15668, 16359, 17005, 18258, 19440, 20118, 21349], "wage_transport": [10560, 10912, 11168, 11558, 11745, 11665, 12003, 12471, 13539, 14278, 14831, 15252], "unemployment": [5.34, 4.93, 4.31, 4.06, 3.89, 4.38, 5.06, 3.84, 3.51, 3.04, 3.0, 2.93], "employed_k": [3560.5, 3652.2, 3737.6, 3816.9, 3875.8, 3823.6, 3868.7, 4091.7, 4224.9, 4275.1, 4341.7, 4382.3], "emp_trade_k": [414.5, 424.2, 424.4, 414.8, 417.3, 409.2, 402.9, 422, 433.8, 438.1, 428.9, 420.8], "emp_hospitality_k": [153.2, 162.4, 162.5, 163.1, 173.4, 139.5, 134.6, 164.4, 172.1, 157.3, 158.6, 162.2], "emp_finance_k": [121.7, 121.8, 125.8, 126.2, 124.3, 123.7, 128.9, 133.4, 136, 141.1, 139.4, 142.5], "emp_ict_k": [173.1, 179.8, 179.9, 193.3, 214.9, 224.7, 238.5, 278.1, 285.9, 274.3, 278, 283.2], "emp_construction_k": [176.5, 183.2, 191.7, 194.9, 201.8, 193.3, 190.9, 207.9, 213.4, 230.5, 256.9, 249.1], "emp_transport_k": [148.7, 151.7, 159.8, 166.5, 167.7, 163.4, 154.2, 172.8, 190.7, 190.1, 183.3, 192.3], "cpi_total": [87.23, 86.76, 86.97, 87.67, 88.41, 87.89, 89.2, 93.12, 97.04, 100.02, 103.05, 104.68], "cpi_food": [86.09, 85.01, 85, 85.45, 86.44, 86.48, 87.78, 92.27, 96.36, 100.02, 104.11, 105.43], "cpi_housing": [78.65, 80.37, 81.8, 83.5, 85.22, 86.24, 87.42, 91.49, 96.98, 100.02, 104.02, 107.81], "cpi_clothing": [144.77, 144.47, 139.43, 133.94, 131.95, 124.38, 118.33, 112.57, 103.57, 100.03, 95.24, 89.38], "cpi_furniture": [107.45, 105.24, 102.24, 99.64, 97.96, 96.45, 99.75, 105, 101.92, 100.01, 98.48, 95.01], "cpi_transport_comm": [91.06, 87.69, 86.16, 87.31, 86.75, 84.02, 86.03, 92.32, 97.57, 100.01, 101.98, 102.14], "cpi_health": [90.02, 89.91, 90.83, 91.2, 91.17, 90.85, 91.34, 93.7, 97.31, 99.99, 102.95, 104.51], "cpi_misc": [88.5, 88.72, 89.68, 89.4, 89.23, 88.67, 89.35, 91.06, 94.59, 100, 105.78, 109.09], "cpi_vehicle_insurance": [74.53, 75.96, 73.33, 76.12, 75.89, 75.3, 73.23, 79.8, 92.72, 100.03, 96.37, 90.22], "cpi_hotels": [64.53, 68.63, 71.81, 75.2, 78.55, 70.99, 87.61, 93.75, 93.64, 100.02, 104.68, 102.44], "construction_input_idx": [76.99, 78.06, 79.25, 81.24, 82.38, 82.73, 85.68, 90.89, 93.24, 94.82, 100.08, 103.01], "usd_ils": [3.884, 3.841, 3.6, 3.597, 3.564, 3.437, 3.229, 3.358, 3.69, 3.699, 3.453, 3.06], "eur_ils": [4.312, 4.25, 4.062, 4.244, 3.993, 3.925, 3.82, 3.536, 3.99, 4.002, 3.893, 3.521], "inst_assets_total": [1357.5, 1440.7, 1590.4, 1638.7, 1913.6, 2054.4, 2396.5, 2289.9, 2507.9, 2860, 3315.7, 3581.6], "inst_pension_new": [250.7, 286.5, 337.1, 369.1, 453.2, 521.3, 640.3, 663.3, 789.9, 976.9, 1194.7, 1340.2], "inst_provident": [212.6, 219.2, 241.9, 247.2, 284, 307.1, 367.1, 344.2, 377.3, 443.8, 528.5, 588.2], "inst_study_funds": [169.4, 183.8, 206.8, 214.2, 250.2, 272.6, 321.5, 304.1, 345.2, 406.9, 480.9, 529.6], "latest": {"usd_ils_2026-12-04": 3.291, "eur_ils_2026-12-04": 3.559, "unemployment_2026-10": 3.06, "wage_avg_2026-09": 14667, "cpi_2026-10": 105.2, "boi_rate": "3.25% since 23.11.2026 (banks dashboard)"}, "emp_manufacturing_mining_k": [417.5, 420.2, 419.4, 419.7, 401.5, 375.9, 390, 397.8, 403.6, 396.4, 403.6, 411.6], "emp_realestate_k": [27.5, 32.1, 32.8, 35.3, 35.2, 36.3, 29.5, 29.3, 27.1, 31.3, 36.9, 36.2], "cpi_veg": [76.556, 76.927, 78.138, 80.119, 84.352, 84.839, 84.649, 86.423, 90.601, 99.971, 99.442, 102.61]};
+var DEBT={"_src": "Bank of Israel SDMX API, dataflow DEBT_AGG (edge.boi.gov.il), pulled 04.12.2026; billions ILS, Q4 balances; last point 2026-Q2 (industries 2026-Q1)", "years": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026*"], "business_total": [807.1, 850, 866.9, 924.6, 956, 977.4, 1104.4, 1240, 1305.4, 1400, 1547.4, 1659.6], "business_banks": [397.5, 402.1, 414.7, 440.9, 460.9, 490.4, 576, 662, 723.7, 781.9, 923.3, 1017.2], "business_institutional": [146.7, 159.7, 173, 187.7, 196.8, 203.8, 205.1, 229.2, 245.7, 247.4, 246.6, 251.6], "business_bonds_public": [95.6, 112.7, 122.8, 123.9, 122.2, 119.7, 142.2, 151.8, 151.4, 177.4, 192.1, 204.2], "business_nonresidents": [165, 172.8, 153.6, 168.3, 172.6, 160.6, 177.7, 192.4, 178.9, 186.7, 177.8, 178.1], "business_cards": [2, 2.3, 2.5, 3.5, 3.3, 2.6, 3, 4.2, 5.3, 6.3, 7.5, 8.1], "households_total": [474, 503, 529, 556.8, 587.6, 610.9, 692.1, 775.3, 792.8, 845.8, 904.2, 935.5], "households_housing": [299.7, 318.1, 337.3, 360.3, 385.6, 417, 477.3, 542.6, 567.7, 610.1, 652.9, 675.5], "households_nonhousing": [174.3, 184.9, 191.7, 196.5, 202.1, 193.9, 214.8, 232.7, 225.1, 235.7, 251.3, 260], "households_banks": [432.9, 455.5, 473.8, 495.9, 519.8, 543.8, 612.3, 682.2, 706.7, 755.8, 807.2, 832.5], "households_cards": [13.4, 16, 18.6, 20.6, 23.7, 23.4, 27.1, 33.6, 35.6, 40.3, 44.6, 47.6], "households_institutional": [11.1, 17, 23.8, 28.6, 32.8, 33, 42.1, 48.6, 40.1, 39.8, 43.5, 46.8], "private_nonfin_total": [1281.1, 1353.1, 1395.9, 1481.5, 1543.7, 1588.3, 1796.5, 2015.3, 2098.2, 2245.8, 2451.6, 2595], "hh_debt_gdp": [40.5, 41, 41.3, 41.5, 41.5, 43.4, 44.1, 44.4, 42.5, 42.2, 42.5, 42.6], "biz_debt_gdp": [68.9, 69.3, 67.7, 68.9, 67.5, 69.4, 70.3, 70.9, 70, 69.8, 72.7, 75.5], "industry": {"construction_realestate": [171.5, 180.6, 197.3, 215.6, 238.8, 259.4, 333.1, 391.6, 438, 477.3, 543.4, 564.4], "financial_services": [126.8, 131.6, 133.9, 134, 137.3, 137, 143, 166.3, 173.2, 195.9, 249.7, 262.4], "commerce": [114.1, 122.8, 118.2, 125.2, 126.1, 126.9, 139.9, 140.4, 142.1, 153, 153.4, 151.5], "manufacturing": [115.5, 112.5, 114.4, 132.2, 130.1, 119.4, 119.2, 137.9, 127, 127.8, 126.8, 126.8], "other_business_services": [33.4, 36.3, 36.6, 40.1, 39.2, 45.6, 54.8, 63.5, 65, 74.3, 94.7, 105], "electricity_gas": [50.5, 48.9, 45.3, 44.6, 42.5, 41.1, 47.4, 56.8, 64.7, 71.5, 75.7, 79.3], "transport_storage": [33.2, 34.2, 35.1, 37.8, 39.7, 41.2, 49.8, 54.9, 61.7, 63.6, 58.6, 58.1], "info_communication": [38, 52.4, 39.5, 37.6, 34.8, 37, 40.7, 39.2, 36.3, 35.8, 41.5, 43.5], "mining": [14.5, 14.4, 19.5, 24.9, 24.6, 21, 24.1, 25, 27.3, 26.2, 26.7, 27.7], "hotels_food": [15.5, 16.1, 17.4, 17.7, 17.7, 20.8, 21.4, 21.4, 22, 21.1, 23.6, 23], "public_community": [9.4, 10.3, 11.2, 12.8, 14.3, 16.2, 16.6, 18.2, 18.8, 18.8, 21, 21.5], "water_waste": [12.9, 12.8, 12.8, 13.9, 14.2, 15.6, 16.4, 18.5, 20, 20.1, 19.8, 19.2], "agriculture": [6.2, 6.3, 6.2, 6.3, 6.5, 7, 7.9, 8.4, 8.3, 8.1, 8, 8.7], "unclassified": [65.6, 70.8, 79.3, 82.1, 90.4, 89.1, 90.1, 97.8, 101, 106.4, 104.1, 102.4]}, "matrix_2026Q1": {"_note": "industry debt by lender, billions ILS; households=tradable bonds held by public", "Construction": {"banks": 251.15, "institutional": 7.56, "public_bonds": 18.52, "nonresidents": 2.42, "cards": 0.04}, "Real estate": {"banks": 134.13, "institutional": 64.97, "public_bonds": 81.68, "nonresidents": 3.97, "cards": 0}, "Financial & insurance": {"banks": 203.47, "institutional": 12.97, "public_bonds": 25.16, "nonresidents": 20.66, "cards": 0.14}, "Commerce": {"banks": 119.39, "institutional": 4.12, "public_bonds": 8.19, "nonresidents": 15.79, "cards": 3.96}, "Manufacturing": {"banks": 67, "institutional": 5.02, "public_bonds": 8.17, "nonresidents": 45.92, "cards": 0.65}, "Other business services": {"banks": 40.82, "institutional": 8.73, "public_bonds": 19, "nonresidents": 35.34, "cards": 1.09}, "Electricity & gas": {"banks": 33.49, "institutional": 19.68, "public_bonds": 18.37, "nonresidents": 7.73, "cards": 0.02}, "Transport & storage": {"banks": 28.26, "institutional": 4.71, "public_bonds": 3.01, "nonresidents": 21.92, "cards": 0.23}, "Hotels & food": {"banks": 21.65, "institutional": 0, "public_bonds": 0, "nonresidents": 0.14, "cards": 1.18}, "Info & communication": {"banks": 18.25, "institutional": 2.85, "public_bonds": 6.15, "nonresidents": 15.88, "cards": 0.31}, "Public & community": {"banks": 20, "institutional": 0.42, "public_bonds": 0.98, "nonresidents": 0.08, "cards": 0}, "Mining": {"banks": 12.78, "institutional": 4.49, "public_bonds": 3.7, "nonresidents": 6.73, "cards": 0}, "Water & waste": {"banks": 8.45, "institutional": 8.24, "public_bonds": 2.51, "nonresidents": 0, "cards": 0.01}, "Agriculture": {"banks": 7.82, "institutional": 0.2, "public_bonds": 0.38, "nonresidents": 0.2, "cards": 0.09}}};
+
+/* SECTORS: the registry. A new dashboard = one more line here (status:'live'), or turn a slot into live. */
+var SECTORS=[
+ {id:'fa',n:'אופנה והלבשה',href:'fashion.html',c:'#d08ad8',size:25,sizeT:'~₪25 מיליארד',def:'שוק הלבשה והנעלה, שנתי',conf:'🟡',status:'live'},
+ {id:'fo',n:'מזון וקמעונאות',href:'food.html',c:'#8fc897',size:77.5,sizeT:'₪75–80 מיליארד',def:'שוק המזון, שנתי',conf:'🟠',mid:true,status:'live'},
+ {id:'re',n:'מסעדנות והסעדה',href:'restaurants.html',c:'#f2a65a',size:28.5,sizeT:'₪20–37 מיליארד',def:'מחזור שנתי, אומדן',conf:'🟠',mid:true,status:'live'},
+ {id:'ne',n:'נדל״ן',href:'realestate.html',c:'#6fb3e8',size:209,sizeT:'~₪209 מיליארד',def:'עסקאות דירות 2025 (מספר × מחיר ממוצע)',conf:'🟠',status:'live'},
+ {id:'ca',n:'רכב',href:'cars.html',c:'#3fc1b0',size:62.2,sizeT:'₪62.2 מיליארד',def:'שוק הרכב החדש 2025, מחיר מחירון',conf:'🟢',status:'live'},
+ {id:'bk',n:'בנקאות',href:'banks.html',c:'#9dbde4',size:83.1,sizeT:'₪83.1 מיליארד',def:'הכנסות מערכת הבנקאות 2025',conf:'🟢',status:'live'},
+ {id:'in',n:'ביטוח וחיסכון',href:'insurance.html',c:'#f07167',size:55,sizeT:'₪55.0 מיליארד',def:'פרמיות ביטוח כללי ובריאות 2025',conf:'🟢',status:'live'},
+ {id:'tc',n:'תקשורת וסלולר',href:'telecom.html',c:'#b4e07a',size:20.3,sizeT:'₪20.3 מיליארד',def:'הכנסות 4 הקבוצות 2025',conf:'🟡',status:'live'},
+ {id:'tr',n:'תיירות ותעופה',href:'tourism.html',c:'#e6d27a',size:13.7,sizeT:'₪13.7 מיליארד',def:'פדיון מלונות התיירות 2025',conf:'🟢',status:'live'},
+ {id:'pm',n:'תשלומים',href:'payments.html',c:'#f58fc0',size:null,sizeT:'₪12.8 טריליון',def:'זרם התשלומים 2025; מכיל את כל השאר, ולכן לא נכנס לסכום',conf:'🟢',status:'live'},
+ /* slots: anchor = the nearest official figure, not a market size */
+ {id:'en',n:'אנרגיה, דלק וחשמל',href:'energy.html',c:'#b5651d',size:37.8,sizeT:'₪37.8 מיליארד',def:'הוצאה בכרטיסים על דלק, חשמל וגז, 2025',conf:'🟡',status:'live',anchor:'₪37.8 מיליארד',anchorDef:'הוצאה בכרטיסים על דלק, חשמל וגז, 2025 🟡',api:'נגה (API מפתחים), רשות החשמל, משרד האנרגיה, data.gov.il מחירי דלק',why:'עלות קבועה של כל בית ועסק; פתיחת שוק החשמל לספקים פרטיים; לאומי פרטנרס בדלק ישראל ובנופר אנרגיה'},
+ {id:'cm',n:'שוק ההון וקרנות',href:'capital-markets.html',c:'#2e86ab',size:null,sizeT:'~₪4.9 טריליון',def:'כסף מנוהל: מוסדיים, קרנות, סל ותיקים, 10.2026; חופף לשאר, ולכן לא בסכום',conf:'🟠',status:'live',anchor:'₪156.9 מיליארד',anchorDef:'הנפקות אג"ח קונצרני, 2025 (בנק ישראל) 🟢',api:'בנק ישראל INSINV, MF, REV; מאיה; הבורסה (TASE Data Hub)',why:'מממן את הנדל״ן ואת החברות; מחזיק את כל החברות הציבוריות; קרנות סל וכספיות במקום פיקדונות'},
+ {id:'nb',n:'אשראי חוץ-בנקאי',href:'nonbank-credit.html',c:'#d4a017',size:84,sizeT:'~₪84 מיליארד',def:'תיק האשראי החוץ-בנקאי, סוף 2025 (דוח הממונה)',conf:'🟡',status:'live',anchor:'₪84 מיליארד',anchorDef:'תיק האשראי החוץ-בנקאי, סוף 2025 (דוח הממונה, דרך FUNDER) 🟡',api:'רשות שוק ההון (דוח הממונה), בנק ישראל DEBT_AGG, מאגר נתוני האשראי',why:'כ-40 מיליארד חשיפה לנדל״ן; ממומן בחלקו בידי הבנקים; מימון רכב ו-BNPL'},
+ {id:'he',n:'בריאות ופארמה',href:'health.html',c:'#7b5ea7',size:75.8,sizeT:'~₪75.8 מיליארד',def:'סל שירותי הבריאות 2025 (חישוב מהתוספת)',conf:'🟡',status:'live',anchor:'₪35.9 מיליארד',anchorDef:'הוצאה בכרטיסים על תרופות ושירותי רפואה, 2025 🟡',api:'משרד הבריאות (data.gov.il), למ"ס, דוחות סופר-פארם/קופות',why:'ביטוח בריאות הוא הענף היקר בהפצה (22% עמלה); קופות החולים לא מופיעות באף דשבורד'},
+ {id:'el',n:'אלקטרוניקה, מחשבים ובית',href:'home-electronics.html',c:'#5c7cfa',size:52.5,sizeT:'₪52.5 מיליארד',def:'הוצאה בכרטיסים: חשמל ואלקטרוניקה, מחשבים וריהוט, 2025',conf:'🟡',status:'live',anchor:'₪52.5 מיליארד',anchorDef:'כרטיסים 2025: חשמל ואלקטרוניקה, מחשבים וריהוט (חישוב) 🟡',api:'בנק ישראל CARDS, למ"ס מדד פדיון, דוחות החברות',why:'ענף יבוא עם מחירים יורדים (ריהוט ‎−12% בעשור); קמעונאות חוץ-מזון שעוד לא נמדדה'},
+ {id:'gv',n:'ממשלה ורשויות מקומיות',href:'government.html',c:'#8d99ae',size:null,sizeT:'₪650.4 מיליארד',def:'הוצאות הממשלה נטו 2025; מכיל את השאר, ולכן לא בסכום',conf:'🟢',status:'live',anchor:'₪64.9 מיליארד',anchorDef:'תשלומים בכרטיס לשירותי ממשלה ועירייה, 2025 🟡',api:'משרד האוצר (תקציב פתוח), data.gov.il, למ"ס רשויות מקומיות',why:'הענף שצמח הכי מהר בכרטיסים (פי 1.9); ארנונה, אגרות ותקציב הביטחון'},
+ {id:'hi',n:'הייטק ויצוא',href:'hitech.html',c:'#00b4d8',size:292.8,sizeT:'$84.8 מיליארד',def:'יצוא ההייטק 2025 (~₪292.8 מיליארד בשער ממוצע)',conf:'🟢',status:'live',anchor:'₪312.9 מיליארד',anchorDef:'יצוא שירותים, 2025 (בנק ישראל, חשבונאות לאומית) 🟢',api:'בנק ישראל NA, BOP, LBM (שכר הייטק); רשות החדשנות',why:'המנוע שמביא מט"ח ומחזק את השקל; שכר פי 5 מההסעדה'},
+ {id:'df',n:'תעשייה ביטחונית',href:'defense.html',c:'#6b705c',size:158,sizeT:'₪158.0 מיליארד',def:'צריכה ציבורית ביטחונית 2025',conf:'🟢',status:'live',anchor:'₪158.0 מיליארד',anchorDef:'צריכה ציבורית לביטחון, 2025 (בנק ישראל) 🟢',api:'בנק ישראל NA; דוחות אלביט, תע"א; סיבט',why:'ההוצאה שהוכפלה פי 2.3 מאז 2019; בעל השליטה באלביט מחזיק גם במלונות דן'},
+ {id:'ag',n:'יצרני מזון וחקלאות',href:'food-producers.html',c:'#80b918',size:null,sizeT:'₪75–80 מיליארד',def:'שוק המזון לצרכן; צד הספקים של דשבורד המזון, ולכן לא בסכום',conf:'🟠',status:'live',anchor:'₪8.7 מיליארד',anchorDef:'חוב ענף החקלאות, Q1 2026 (בנק ישראל) 🟢',api:'למ"ס, משרד החקלאות, data.gov.il, דוחות תנובה/שטראוס',why:'צד הספקים של רשתות המזון; מסביר את מדד המזון (+22.5% מ-2015)'},
+ {id:'lg',n:'לוגיסטיקה, נמלים וסחר מקוון',href:'logistics-imports.html',c:'#c97c5d',size:null,sizeT:'₪543.4 מיליארד',def:'יבוא סחורות ושירותים 2025; חופף לשאר, ולכן לא בסכום',conf:'🟢',status:'live',anchor:'₪543.4 מיליארד',anchorDef:'יבוא סחורות ושירותים, 2025 (בנק ישראל) 🟢',api:'בנק ישראל EZER_PIK_MOS, רשות המסים (יבוא), רשות הנמלים',why:'פטור המע"מ על יבוא אישי לוחץ על האופנה; תחבורה ואחסנה תלויה ב-49% בבנקים'}
+];
+function S(id){for(var i=0;i<SECTORS.length;i++)if(SECTORS[i].id===id)return SECTORS[i];return null;}
+var LIVE=SECTORS.filter(function(s){return s.status==='live';});
+
+/* card spend by branch (Bank of Israel CARDS via payments.html): v = 2019..2025, then I–XI 2025, I–XI 2026 */
+var ACT=[
+ {n:'מזון ומשקאות (כולל הסעדה)',cov:['fo','re'],v:[78374,83045,91526,100488,110316,123065,135425,123479,135463]},
+ {n:'מוצרי תעשייה אחרים',cov:[],v:[38109,44008,56044,60688,59309,67637,73263,66703,72296]},
+ {n:'שירותי ממשלה ועירייה',cov:[],slot:'gv',v:[33546,36704,42216,46313,51638,57042,64858,59402,66755]},
+ {n:'ביטוח',cov:['in'],v:[27621,26406,28828,32235,34502,38073,40824,37172,38291]},
+ {n:'דלק, חשמל וגז',cov:[],slot:'en',v:[27264,25016,28801,32852,33648,37080,37800,34530,36550]},
+ {n:'תרופות ושירותי רפואה',cov:[],slot:'he',v:[22539,22809,26015,27786,29766,33279,35910,32591,35837]},
+ {n:'חשמל ואלקטרוניקה (כולל כלבו)',cov:[],slot:'el',v:[22926,25757,27536,28223,28503,30766,32337,29350,32146]},
+ {n:'הלבשה והנעלה',cov:['fa'],v:[18541,15437,19584,20900,21142,24539,25851,23184,25479]},
+ {n:'תעופה, תיירות ואירוח',cov:['tr'],v:[17767,5836,10021,18563,18974,19729,25588,23602,24379]},
+ {n:'רכב ושירותי תחבורה',cov:['ca'],v:[15731,15121,17286,18850,19556,21535,23934,21718,23518]},
+ {n:'תקשורת: ציוד ושירותים',cov:['tc'],v:[13543,13754,14173,14976,15298,15936,17053,15508,16311]},
+ {n:'חינוך ופנאי',cov:[],v:[10130,5952,9187,11786,12605,14594,16250,14826,16013]},
+ {n:'מחשבים ותוכנה',cov:[],slot:'el',v:[5544,6762,7461,7573,9126,9883,11120,9999,11064]},
+ {n:'ריהוט',cov:[],slot:'el',v:[6808,7707,8472,8151,7831,8496,9083,8228,8857]},
+ {n:'ספרים, ציוד משרדי ופרסום',cov:[],v:[4790,4439,4765,5233,5518,5501,5781,5274,5389]},
+ {n:'שירותים אחרים (שבר בסדרה)',cov:[],v:[3544,3937,4244,4563,4252,233,490,420,903]}
+];
+
+/* LINKS: every documented cross-market link. a,b = sector ids; src = dashboard where it is documented */
+var LINKS=[
+ {g:'רמי לוי',a:'fo',b:'tr',t:'בעלות',d:'בעל השליטה ברמי לוי שיווק השקמה שולט גם בישראייר',src:'tr',cf:'🟢'},
+ {g:'רמי לוי',a:'fo',b:'re',t:'בעלות',d:'רמי לוי רכשה את יתרת מניות Cofix, שנמחקה מהמסחר ב-08.2025',src:'re',cf:'🟢'},
+ {g:'קבוצת דלק',a:'pm',b:'in',t:'בעלות',d:'דלק (יצחק תשובה) קיבלה את השליטה בישראכרט (כ-40%), אחרי שבנק ישראל העדיף אותה על פני מבטחת',src:'pm',cf:'🟢'},
+ {g:'ישראכרט ואל על',a:'pm',b:'tr',t:'הפצה',d:'מועדון FLY CARD של אל על (כ-3.5 מיליון חברים) עבר מכאל לישראכרט מאפריל 2026 לעשר שנים',src:'pm',cf:'🟢'},
+ {g:'פדרמן',a:'tr',b:'df',t:'בעלות',d:'מיקי פדרמן שולט במלונות דן ובאלביט מערכות',src:'tr',cf:'🟢'},
+ {g:'כלל ביטוח',a:'in',b:'pm',t:'בעלות',d:'כלל ביטוח רכשה את מקס ב-2023 בכ-₪2.47 מיליארד',src:'pm',cf:'🟢'},
+ {g:'הפניקס',a:'in',b:'pm',t:'בעלות',d:'הפניקס מחזיקה 64.85% מ-BuyMe (תווי קנייה), כ-₪545 מיליון',src:'pm',cf:'🟢'},
+ {g:'הפניקס',a:'in',b:'tc',t:'בעלות',d:'הפניקס בין בעלי IBC (סיבים, כ-2.4 מיליון דירות), לצד מור, קרן נוי וחברת החשמל',src:'tc',cf:'🟡'},
+ {g:'הפניקס',a:'in',b:'nb',t:'בעלות',d:'גמא (אשראי) והפניקס סוכנויות (~₪5.4 מיליארד) הם הבריחה מתלות בבורסה',src:'in',cf:'🟢'},
+ {g:'מנורה, הראל',a:'in',b:'nb',t:'בעלות',d:'מנורה ופמה של הראל: אשראי כמקור הכנסה שאינו תלוי בנוסטרו',src:'in',cf:'🟢'},
+ {g:'דיסקונט',a:'bk',b:'pm',t:'בעלות',d:'דיסקונט מחזיק 72% מכאל (הבינלאומי 28%) ו-100% מפייבוקס',src:'pm',cf:'🟢'},
+ {g:'הפועלים',a:'bk',b:'pm',t:'בעלות',d:'ביט בבעלות הפועלים; ערוץ גיוס לקוחות לבנק',src:'pm',cf:'🟢'},
+ {g:'הבנקים',a:'bk',b:'pm',t:'מסילה',d:'שב"א ומס"ב בבעלות משותפת של הבנקים; כל עסקת כרטיס והוראת קבע עוברת שם',src:'pm',cf:'🟢'},
+ {g:'לאומי פרטנרס',a:'bk',b:'en',t:'השקעה',d:'213 מיליון ₪ בדלק ישראל (תחנות דלק ומסחר) וכ-5% בנופר אנרגיה',src:'bk',cf:'🟡'},
+ {g:'לאומי פרטנרס',a:'bk',b:'re',t:'השקעה',d:'200 מיליון ₪ בלנדורה (רשת ג\'פניקה)',src:'bk',cf:'🟡'},
+ {g:'לאומי פרטנרס',a:'bk',b:'ne',t:'השקעה',d:'17% באבני דרך; הבנק גם מממן את הענף באשראי',src:'bk',cf:'🟡'},
+ {g:'הבנקים',a:'bk',b:'ne',t:'מימון',d:'בינוי ונדל״ן = 23.4% מהחשיפה, מול תקרת 20%/24% בהוראה 315; משכנתאות ₪651 מיליארד',src:'bk',cf:'🟠'},
+ {g:'הבנקים',a:'bk',b:'fo',t:'מימון',d:'המסחר חייב ₪151.5 מיליארד, 79% מזה לבנקים (בנק ישראל)',src:'hub',cf:'🟢'},
+ {g:'הבנקים',a:'bk',b:'re',t:'מימון',d:'מלונות ואוכל חייבים ₪23.0 מיליארד, 94% מזה לבנקים (בנק ישראל)',src:'hub',cf:'🟢'},
+ {g:'הבנקים',a:'bk',b:'tr',t:'מימון',d:'מלונות נכללים בענף "מלונות ואוכל", 94% מהחוב לבנקים',src:'hub',cf:'🟢'},
+ {g:'יבואני הרכב',a:'ca',b:'in',t:'הפצה',d:'כלמוביל ביטוח, פריסבי ביטוח, לוביט: ביטוח נמכר עם הרכב',src:'in',cf:'🟢'},
+ {g:'יבואני הרכב',a:'ca',b:'nb',t:'בעלות',d:'קרסו, דלק וכלמוביל מחזיקות זרועות מימון; שכבת המימון עוברת מבנקים לחוץ-בנקאי',src:'ca',cf:'🟡'},
+ {g:'יוניון והראל',a:'ca',b:'pm',t:'עסקה',d:'מכירת כאל ליוניון (80%) והראל (20%) לפי ₪3.75 מיליארד לא אושרה',src:'pm',cf:'🟢'},
+ {g:'יוניון והראל',a:'in',b:'pm',t:'עסקה',d:'הראל ניסתה פעמיים להיכנס לכרטיסים (ישראכרט, כאל) ונכשלה',src:'in',cf:'🟢'},
+ {g:'ביטוח רכב',a:'in',b:'ca',t:'ביקוש',d:'ביטוח רכב = 37.8% מכל הפרמיות בכללי ובריאות; גניבות וחלפים מגיעים ישר לרווח',src:'in',cf:'🟢'},
+ {g:'אלרוב',a:'ne',b:'in',t:'בעלות',d:'אלרוב מחזיקה 14.51% מכלל ביטוח, שאין בה בעל שליטה',src:'in',cf:'🟢'},
+ {g:'שופרסל',a:'fo',b:'pm',t:'הפצה',d:'מועדון שופרסל מונפק בכאל; שופרסל יצאה מפייבוקס וקיבלה ₪77 מיליון על 49.9%',src:'pm',cf:'🟢'},
+ {g:'הגופים המוסדיים',a:'in',b:'tr',t:'בעלות',d:'הפניקס, הראל, מגדל, מנורה וכלל מחזיקים במקביל בפתאל ובאיסתא',src:'tr',cf:'🟢'},
+ {g:'הגופים המוסדיים',a:'in',b:'cm',t:'בעלות',d:'כל מבטחת מחזיקה 7–12% מהמתחרות דרך קופות הגמל; בהפניקס ובכלל אלה גוש ההצבעה',src:'in',cf:'🟢'},
+ {g:'הגופים המוסדיים',a:'cm',b:'ne',t:'מימון',d:'ענף פעילויות הנדל״ן: ₪65 מיליארד ממוסדיים ו-₪82 מיליארד באג"ח לציבור (בנק ישראל)',src:'hub',cf:'🟢'},
+ {g:'פתאל, ישרוטל',a:'tr',b:'cm',t:'מימון',d:'פתאל גייסה מעל 500 מיליון יורו ממוסדיים; ישרוטל הפיצה מניות ב-655 מיליון ₪',src:'tr',cf:'🟢'},
+ {g:'אל על',a:'tr',b:'pm',t:'ביקוש',d:'תעופה, תיירות ואירוח: ₪25.6 מיליארד בכרטיסים ב-2025, מעל רמת 2019 לראשונה',src:'pm',cf:'🟡'},
+ {g:'בזק ו-yes',a:'tc',b:'cm',t:'בעלות',d:'בי קומיוניקיישנס (סרצ\'לייט ופורר) ~15.9% בבזק; יציאת בעלי השליטה בבזק, סלקום ו-HOT',src:'tc',cf:'🟡'},
+ {g:'חברות הכרטיסים',a:'pm',b:'tr',t:'הפצה',d:'עמלות המרה במט"ח: ₪211 מיליון במקס ו-₪278 מיליון בכאל ב-2025, מהנסיעות לחו"ל',src:'pm',cf:'🟢'},
+ {g:'רשות התחרות',a:'bk',b:'tr',t:'רגולציה',d:'חמש הקבוצות הבנקאיות הוכרזו קבוצת ריכוז; אל על צפויה לקנס של 121 מיליון ₪',src:'bk',cf:'🟢'},
+ {g:'הבנקים',a:'bk',b:'nb',t:'מימון',d:'הבנקים מפנים אשראי צרכני למימון גופים חוץ-בנקאיים (בנק ישראל, 10.06.2026)',src:'hub',cf:'🟢'},
+ {g:'אשראי חוץ-בנקאי',a:'nb',b:'ne',t:'מימון',d:'כ-40 מיליארד ₪ מתוך ₪84 מיליארד חשופים לנדל״ן (דוח הממונה 2025)',src:'hub',cf:'🟡'},
+ {g:'יבוא אישי',a:'fa',b:'lg',t:'רגולציה',d:'צו להעלאת פטור המע"מ על יבוא אישי הופל פעמיים בשנה האחרונה; הסיכון פוליטי',src:'fa',cf:'🟡'},
+ {g:'רכב סיני',a:'ca',b:'lg',t:'ביקוש',d:'סין: 48.3% מהמסירות ב-2026; טורקיה ירדה מ-41 אלף לפחות מאלף אחרי הפסקת הסחר',src:'ca',cf:'🟢'},
+ {g:'פנסיה ונדל״ן',a:'in',b:'ne',t:'מימון',d:'החיסכון המוסדי (₪3.58 טריליון) קונה אג"ח של חברות נדל״ן ומחזיק נדל״ן מניב',src:'hub',cf:'🟡'}
+];
+var TYPES=['בעלות','מימון','הפצה','מסילה','השקעה','עסקה','ביקוש','רגולציה'];
+
+var GROUPS=[
+ {n:'רמי לוי',s:['fo','tr','re'],d:'רשת המזון, ישראייר ו-Cofix תחת בעל שליטה אחד. נאמנות ומבצעים משותפים אפשריים בין קמעונאות, תעופה והסעדה.',src:'תיירות, מסעדנות'},
+ {n:'קבוצת דלק (תשובה)',s:['pm','in','tr'],d:'שליטה בישראכרט (~40%); ישראכרט מנפיקה את FLY CARD של אל על. בנק ישראל העדיף מחזיק שאינו מבטחת גדולה.',src:'תשלומים, ביטוח'},
+ {n:'כלל ביטוח',s:['in','pm','ne'],d:'מבטחת בלי בעל שליטה שמחזיקה את מקס. אלרוב (נדל״ן ומלונות) היא בעלת המניות הגדולה (14.51%).',src:'תשלומים, ביטוח'},
+ {n:'הפניקס',s:['in','pm','tc','nb'],d:'BuyMe, גמא (אשראי), הפניקס סוכנויות ונתח ב-IBC. מבטחת שהפכה לקבוצת הפצה, אשראי ותשתיות.',src:'ביטוח, תשלומים, תקשורת'},
+ {n:'דיסקונט',s:['bk','pm','fo'],d:'כאל (72%) ופייבוקס (100%). מועדון שופרסל מונפק בכאל. חייב למכור את כאל.',src:'תשלומים, בנקאות'},
+ {n:'לאומי',s:['bk','en','re','ne'],d:'לאומי פרטנרס (~₪8 מיליארד): דלק ישראל, לנדורה (ג\'פניקה), נופר, אבני דרך. מלווה ומשקיע באותם ענפים.',src:'בנקאות'},
+ {n:'הפועלים',s:['bk','pm'],d:'ביט, ופועלים אקוויטי (~₪5.5 מיליארד). שותף בשב"א ובמס"ב.',src:'בנקאות, תשלומים'},
+ {n:'פדרמן',s:['tr','df'],d:'מלונות דן ואלביט מערכות. הקשר היחיד בין התיירות לתעשייה הביטחונית.',src:'תיירות'},
+ {n:'יבואני הרכב',s:['ca','in','nb','pm'],d:'14 מתוך 15 השחקנים מחזיקים צי ליסינג או השכרה, 4 מממנים, 4 מוכרים ביטוח. יוניון ניסתה לקנות את כאל.',src:'רכב, ביטוח, תשלומים'},
+ {n:'הגופים המוסדיים',s:['in','cm','tr','ne','tc'],d:'₪3.58 טריליון. מחזיקים בפתאל ובאיסתא, במבטחות המתחרות, באג"ח הנדל״ן וב-IBC.',src:'ביטוח, תיירות, הדף הזה'}
+];
+
+ACT.forEach(function(a){if(!a.cov.length&&a.slot&&S(a.slot)&&S(a.slot).status==='live')a.cov=[a.slot];});
+/* ===================== HELPERS ===================== */
+function pct1(a,b){return f1(a/b*100)+'%';}
+function chg(a,b){return (b/a-1)*100;}
+function sgn(v){return (v>=0?'+':'−')+f1(Math.abs(v))+'%';}
+function chipFilter(host,ids,sel,onChange){host.innerHTML='';host.appendChild(el('span',{cls:'lab'},'שוק'));ids.forEach(function(id,i){var s=S(id);var b=el('button',{cls:'chip','aria-pressed':String(sel.on!==null&&sel.has(i))},'<i style="background:'+s.c+'"></i>'+esc(s.n)+(s.status==='slot'?' <span class="na">בסיס</span>':''));if(sel.on!==null&&!sel.has(i))b.classList.add('off');b.onclick=function(){sel.click(i);};host.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(sel.on===null)},'הכול');a.onclick=function(){sel.reset();};host.appendChild(a);}
+function tag(id){var s=S(id);if(!s)return '';var inner='<i style="background:'+s.c+'"></i>'+esc(s.n);return s.href?'<a class="stag" href="'+s.href+'">'+inner+'</a>':'<a class="stag slot" href="#g-'+s.id+'">'+inner+' · בסיס</a>';}
+var YR=MAC.years.slice(0,11); /* 2015..2025 full years */
+
+/* ===================== KPIs ===================== */
+var cardTot=sum(ACT.map(function(a){return a.v[6];})),cov=sum(ACT.filter(function(a){return a.cov.length;}).map(function(a){return a.v[6];}));
+kpis($('#kpiM'),[
+ {l:'תמ"ג 2025',v:'₪'+f2(MAC.gdp[10]/1000)+' טריליון',n:'סכום 4 רבעונים, מחירים שוטפים 🟢'},
+ {l:'צריכה פרטית 2025',v:'₪'+f2(MAC.private_consumption[10]/1000)+' טריליון',n:pct1(MAC.private_consumption[10],MAC.gdp[10])+' מהתוצר (חישוב) 🟢'},
+ {l:'חוב המגזר הפרטי הלא-פיננסי',v:'₪'+f2(DEBT.private_nonfin_total[11]/1000)+' טריליון',n:'Q2 2026 · עסקים ומשקי בית 🟢',cls:'info'},
+ {l:'נכסי הגופים המוסדיים',v:'₪'+f2(MAC.inst_assets_total[11]/1000)+' טריליון',n:'10.2026, בלי נוסטרו 🟢',cls:'info'},
+ {l:'הוצאה בכרטיסים 2025',v:'₪'+f1(cardTot/1000)+' מיליארד',n:'16 ענפים, בנק ישראל 🟡'},
+ {l:'כיסוי הדשבורדים',v:pct1(cov,cardTot),n:pct1(cov+sum(ACT.filter(function(a){return !a.cov.length&&a.slot;}).map(function(a){return a.v[6];})),cardTot)+' עם שכבות הבסיס (חישוב) 🟠',cls:'warn'}
+]);
+
+/* ===================== 1. SIZE MAP ===================== */
+(function(){var items=LIVE.filter(function(s){return s.size;}).map(function(s){return {n:s.n,v:s.size,c:s.c,tip:s.def+' '+s.conf};});
+ treemap($('#tm-size'),items,{fmt:function(v){return '₪'+f1(v)+' מיליארד';}});
+ var tot=sum(items.map(function(x){return x.v;}));
+ var rows=LIVE.map(function(s){return {n:s.n,def:s.def,v:s.size,t:s.sizeT,cf:s.conf,href:s.href};});
+ table($('#tb-size'),[
+  {h:'שוק',key:'n',fmt:function(v,r){return r.href?'<a href="'+r.href+'">'+esc(v)+'</a>':esc(v);}},
+  {h:'מה נמדד',key:'def'},
+  {h:'מיליארד ₪',key:'v',num:true,fmt:function(v,r){if(r===undefined)return '';if(v==null)return '<span class="na">'+esc(r.t||'')+'</span>';return f1(v)+'<small>'+pc(v,tot)+'</small>';}},
+  {h:'ביטחון',key:'cf'}
+ ],rows,{n:'סך 9 שווקים',def:'סדר גודל; בלי תשלומים',v:tot,cf:'🟠'});})();
+
+/* ===================== 2. MACRO ===================== */
+var selMacro=new Sel(6,drawMacro);
+var MSER=[{n:'תמ"ג',c:C.sky,v:MAC.gdp},{n:'צריכה פרטית',c:C.green,v:MAC.private_consumption},{n:'יצוא',c:C.violet,v:MAC.exports},{n:'השקעה',c:C.orange,v:MAC.investment},{n:'הוצאות ממשלה',c:C.blue,v:MAC.gov_expenditure},{n:'מזה ביטחון',c:C.coral,v:MAC.gov_defence}];
+function drawMacro(){legend($('#lg-macro'),MSER,selMacro);lineChart($('#ch-macro'),{labels:YR,series:MSER.map(function(s){return {n:s.n,c:s.c,v:s.v.slice(0,11)};}),sel:selMacro,trend:true,noTot:true,fmt:f0});}
+drawMacro();onResize(drawMacro);
+(function(){var lab=MAC.years.map(function(y,i){return i===11?'2026 (Q1–Q3)':y;});
+ var cols=[{h:'שנה',key:'y'}].concat(MSER.map(function(s,i){return {h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '—';return f1(v)+(i>0?'<small>'+pc(v,r.s0)+' מהתמ"ג</small>':'');}};}));
+ var rows=lab.map(function(l,j){var r={y:l};MSER.forEach(function(s,i){r['s'+i]=s.v[j];});return r;});
+ var tot={y:'שינוי 2019–2025'};MSER.forEach(function(s,i){tot['s'+i]=null;});
+ table($('#tb-macro'),cols.map(function(c,ci){if(ci===0)return c;var cc=Object.assign({},c);var i=ci-1;var f=c.fmt;cc.fmt=function(v,r){if(r&&r.y==='שינוי 2019–2025'){return sgn(chg(MSER[i].v[4],MSER[i].v[10]));}return f(v,r);};return cc;}),rows,tot);})();
+
+/* ===================== 3. WALLET ===================== */
+(function(){var items=ACT.map(function(a){var c=a.cov.length?S(a.cov[0]).c:(a.slot?'#4b5563':'#3d4654');return {n:a.n,v:a.v[6],c:c,tip:a.cov.length?'מכוסה: '+a.cov.map(function(x){return S(x).n;}).join(' + '):(a.slot?'מועמד: '+S(a.slot).n:'לא מכוסה')};});
+ treemap($('#tm-wallet'),items,{fmt:function(v){return '₪'+f0(v)+' מ׳';}});
+ $('#tm-wallet').querySelectorAll('.c').forEach(function(c){if(/#4b5563|#3d4654/i.test(c.style.background)||/rgb\(75, 85, 99\)|rgb\(61, 70, 84\)/.test(c.style.background))c.style.color='#e6e9ee';});
+ var covS=[];LIVE.forEach(function(s){if(s.id==='pm')return;var v=sum(ACT.filter(function(a){return a.cov[0]===s.id;}).map(function(a){return a.v[6];}));if(v)covS.push({n:a2n(s),v:v/1000,c:s.c});});
+ function a2n(s){return s.id==='fo'?'מזון ומסעדנות':s.n;}
+ covS.push({n:'מועמדים לדשבורד חדש',v:sum(ACT.filter(function(a){return !a.cov.length&&a.slot;}).map(function(a){return a.v[6];}))/1000,c:'#6b7280'});
+ covS.push({n:'לא מכוסה, בלי מועמד',v:sum(ACT.filter(function(a){return !a.cov.length&&!a.slot;}).map(function(a){return a.v[6];}))/1000,c:'#454d5a'});
+ donut($('#dn-cover'),covS,{fmt:function(v){return '₪'+f1(v)+' מיליארד';},label:'כיסוי הדשבורדים'});
+ var rows=ACT.map(function(a){return {n:a.n,v19:a.v[0],v25:a.v[6],x:a.v[6]/a.v[0],y26:(a.v[8]/a.v[7]-1)*100,cov:a.cov.length?a.cov.map(function(x){return S(x).n;}).join(' + '):(a.slot?'מועמד: '+S(a.slot).n:'—')};});
+ table($('#tb-wallet'),[
+  {h:'ענף',key:'n'},
+  {h:'2019, מיליוני ₪',key:'v19',num:true,fmt:function(v){return f0(v);},pct:true,base:sum(ACT.map(function(a){return a.v[0];}))},
+  {h:'2025, מיליוני ₪',key:'v25',num:true,fmt:function(v){return f0(v);},pct:true,base:cardTot},
+  {h:'פי, 2025/2019',key:'x',num:true,fmt:function(v){return v==null?'—':f2(v);}},
+  {h:'I–XI 2026 מול 2025',key:'y26',num:true,fmt:function(v){return v==null?'—':sgn(v);}},
+  {h:'דשבורד',key:'cov'}
+ ],rows,{n:'סך 16 ענפים',v19:sum(ACT.map(function(a){return a.v[0];})),v25:cardTot,x:cardTot/sum(ACT.map(function(a){return a.v[0];})),y26:(sum(ACT.map(function(a){return a.v[8];}))/sum(ACT.map(function(a){return a.v[7];}))-1)*100,cov:pct1(cov,cardTot)+' מכוסה'});})();
+
+/* ===================== 4. PRICES ===================== */
+var selP=new Sel(9,drawPrices);
+function reb(a){return a.map(function(v){return v==null?null:Math.round(v/a[0]*1000)/10;});}
+var PSER=[{n:'מדד כללי',c:'#f1ede4',v:reb(MAC.cpi_total)},{n:'שכר ממוצע',c:C.green,v:reb(MAC.wage_avg)},{n:'מזון',c:C.lime,v:reb(MAC.cpi_food)},{n:'דיור (שכ"ד)',c:C.sky,v:reb(MAC.cpi_housing)},{n:'מלונות',c:C.sand,v:reb(MAC.cpi_hotels)},{n:'ביטוח רכב',c:C.coral,v:reb(MAC.cpi_vehicle_insurance)},{n:'תשומות בנייה',c:C.orange,v:reb(MAC.construction_input_idx)},{n:'ריהוט וציוד',c:C.steel,v:reb(MAC.cpi_furniture)},{n:'הלבשה והנעלה',c:C.violet,v:reb(MAC.cpi_clothing)}];
+var PLAB=MAC.years.map(function(y,i){return i===11?'2026*':y;});
+function drawPrices(){legend($('#lg-prices'),PSER,selP);lineChart($('#ch-prices'),{labels:PLAB,series:PSER,sel:selP,noTot:true,fmt:f0,trend:true,trendSkipLast:true});}
+drawPrices();onResize(drawPrices);
+(function(){var rows=PSER.map(function(s){return {n:s.n,v19:s.v[4],v24:s.v[9],v26:s.v[11],c:s.v[11]-100};});
+ table($('#tb-prices'),[{h:'סדרה',key:'n'},{h:'2019',key:'v19',num:true,fmt:f1},{h:'2024',key:'v24',num:true,fmt:f1},{h:'2026*',key:'v26',num:true,fmt:f1},{h:'שינוי מ-2015',key:'c',num:true,fmt:function(v){return v==null?'—':sgn(v);}}],rows,{n:'ממוצע 9 הסדרות (לא סכום: מדדים)',v19:sum(rows.map(function(r){return r.v19;}))/rows.length,v24:sum(rows.map(function(r){return r.v24;}))/rows.length,v26:sum(rows.map(function(r){return r.v26;}))/rows.length,c:sum(rows.map(function(r){return r.c;}))/rows.length});})();
+
+/* ===================== 5. DEBT ===================== */
+var DY=DEBT.years.map(function(y){return y==='2026*'?'Q2 2026':y;});
+var selB=new Sel(5,drawBiz),selH=new Sel(2,drawHH);
+var BSER=[{n:'בנקים',c:C.blue,v:DEBT.business_banks},{n:'מוסדיים',c:C.teal,v:DEBT.business_institutional},{n:'אג"ח לציבור',c:C.violet,v:DEBT.business_bonds_public},{n:'תושבי חוץ',c:C.sand,v:DEBT.business_nonresidents},{n:'חברות כרטיסים',c:C.rose,v:DEBT.business_cards}];
+var HSER=[{n:'לדיור',c:C.sky,v:DEBT.households_housing},{n:'שלא לדיור',c:C.orange,v:DEBT.households_nonhousing}];
+function drawBiz(){legend($('#lg-biz'),BSER,selB);lineChart($('#ch-biz'),{labels:DY,series:BSER,stacked:true,sel:selB,trend:true,fmt:f0});}
+function drawHH(){legend($('#lg-hh'),HSER,selH);lineChart($('#ch-hh'),{labels:DY,series:HSER,stacked:true,sel:selH,trend:true,fmt:f0});}
+drawBiz();drawHH();onResize(drawBiz);onResize(drawHH);
+(function(){var rows=DY.map(function(y,j){return {y:y,b:DEBT.business_total[j],bb:DEBT.business_banks[j],h:DEBT.households_total[j],hh:DEBT.households_housing[j],hc:DEBT.households_cards[j],t:DEBT.private_nonfin_total[j]};});
+ var c=[{h:'סוף',key:'y'},{h:'עסקי, סך',key:'b',num:true,fmt:function(v,r){return f1(v)+'<small>'+pc(v,r.t)+'</small>';}},{h:'מזה לבנקים',key:'bb',num:true,fmt:function(v,r){return f1(v)+'<small>'+pc(v,r.b)+' מהעסקי</small>';}},{h:'משקי בית, סך',key:'h',num:true,fmt:function(v,r){return f1(v)+'<small>'+pc(v,r.t)+'</small>';}},{h:'מזה דיור',key:'hh',num:true,fmt:function(v,r){return f1(v)+'<small>'+pc(v,r.h)+' מהמשקי בית</small>';}},{h:'משקי בית לחברות כרטיסים',key:'hc',num:true,fmt:f1},{h:'סך המגזר הפרטי',key:'t',num:true,fmt:f1}];
+ var L=rows.length-1,tot={y:'שינוי 2019 → Q2 2026'};['b','bb','h','hh','hc','t'].forEach(function(k){tot[k]=chg(rows[4][k],rows[L][k]);});
+ var cc=c.map(function(col,i){if(!i)return col;var o=Object.assign({},col),f=col.fmt;o.fmt=function(v,r){return r&&r.y===tot.y?sgn(v):f(v,r);};return o;});
+ var host=$('#tb-debt');host.innerHTML='';[['2015–2020',0,6],['2021–Q2 2026',6,12]].forEach(function(bk,bi){var d=el('div',{style:bi?'margin-top:10px':''});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+bk[0]));var sub=el('div');d.appendChild(sub);host.appendChild(d);table(sub,cc,rows.slice(bk[1],bk[2]),bi?tot:null);});})();
+
+/* ===================== 6. INDUSTRY ===================== */
+var INDN={construction_realestate:'בינוי ונדל״ן',financial_services:'שירותים פיננסיים',commerce:'מסחר',manufacturing:'תעשייה',other_business_services:'שירותים עסקיים אחרים',electricity_gas:'חשמל וגז',transport_storage:'תחבורה ואחסנה',info_communication:'מידע ותקשורת',mining:'כרייה וחציבה',hotels_food:'מלונות ואוכל',public_community:'שירותים ציבוריים',water_waste:'מים ופסולת',agriculture:'חקלאות',unclassified:'לא מסווג'};
+var INDC={construction_realestate:'#6fb3e8',financial_services:'#1f78b4',commerce:'#8fc897',manufacturing:'#8796ab',other_business_services:'#b48ee0',electricity_gas:'#e377c2',transport_storage:'#4fc1b0',info_communication:'#b4e07a',mining:'#a0785a',hotels_food:'#f2a65a',public_community:'#e6d27a',water_waste:'#17becf',agriculture:'#2ca02c',unclassified:'#ef7f78'};
+var IKEYS=Object.keys(DEBT.industry);
+var ISER=IKEYS.map(function(k){return {n:INDN[k],c:INDC[k],v:DEBT.industry[k],k:k};});
+var IY=DEBT.years.map(function(y){return y==='2026*'?'Q1 2026':y;});
+var selI=new Sel(ISER.length,drawInd);selI.on=[0,1,2,3,9];
+function drawInd(){legend($('#lg-ind'),ISER,selI);lineChart($('#ch-ind'),{labels:IY,series:ISER,sel:selI,trend:true,fmt:f0});}
+drawInd();onResize(drawInd);
+(function(){var tot19=sum(ISER.map(function(s){return s.v[4];})),totL=sum(ISER.map(function(s){return s.v[11];})),tot15=sum(ISER.map(function(s){return s.v[0];}));
+ var rows=ISER.map(function(s){return {n:s.n,v15:s.v[0],v19:s.v[4],vL:s.v[11],x19:s.v[11]/s.v[4],x15:s.v[11]/s.v[0]};});
+ table($('#tb-ind'),[{h:'ענף',key:'n'},{h:'2015',key:'v15',num:true,fmt:f1,pct:true,base:tot15},{h:'2019',key:'v19',num:true,fmt:f1,pct:true,base:tot19},{h:'Q1 2026',key:'vL',num:true,fmt:f1,pct:true,base:totL},{h:'פי, מ-2019',key:'x19',num:true,fmt:f2},{h:'פי, מ-2015',key:'x15',num:true,fmt:f2}],rows,{n:'סך כל הענפים',v15:tot15,v19:tot19,vL:totL,x19:totL/tot19,x15:totL/tot15});})();
+
+/* ===================== 7. MATRIX ===================== */
+(function(){var M=DEBT.matrix_2026Q1,HE={'Construction':'בינוי','Real estate':'פעילויות נדל״ן','Financial & insurance':'פיננסים וביטוח','Commerce':'מסחר','Manufacturing':'תעשייה','Other business services':'שירותים עסקיים אחרים','Electricity & gas':'חשמל וגז','Transport & storage':'תחבורה ואחסנה','Hotels & food':'מלונות ואוכל','Info & communication':'מידע ותקשורת','Public & community':'שירותים ציבוריים','Mining':'כרייה וחציבה','Water & waste':'מים ופסולת','Agriculture':'חקלאות'};
+ var DASH={'Construction':'ne','Real estate':'ne','Financial & insurance':'bk','Commerce':'fo','Hotels & food':'re','Info & communication':'tc','Transport & storage':'tr','Electricity & gas':'en'};
+ var L=['banks','institutional','public_bonds','nonresidents','cards'],LH=['בנקים','מוסדיים','אג"ח לציבור','תושבי חוץ','חברות כרטיסים'];
+ var rows=Object.keys(M).filter(function(k){return k[0]!=='_';}).map(function(k){var r={n:HE[k],d:DASH[k]||''},t=0;L.forEach(function(l){r[l]=M[k][l]||0;t+=r[l];});r.t=t;return r;});
+ var tot={n:'סך 14 הענפים',d:''};L.forEach(function(l){tot[l]=sum(rows.map(function(r){return r[l];}));});tot.t=sum(rows.map(function(r){return r.t;}));
+ var cols=[{h:'ענף',key:'n',fmt:function(v,r){return esc(v)+(r.d?' '+tag(r.d):'');}}].concat(L.map(function(l,i){return {h:LH[i],key:l,num:true,fmt:function(v,r){var p=v/r.t*100;return f1(v)+'<small class="'+(i===0&&p>=75?'hot':'')+'">'+f1(p)+'%</small>';}};})).concat([{h:'סך החוב',key:'t',num:true,fmt:function(v){return f1(v);},pct:true,base:tot.t}]);
+ table($('#tb-matrix'),cols,rows,tot);})();
+
+/* ===================== 8. SAVINGS ===================== */
+var selS=new Sel(4,drawSav);
+var other=MAC.inst_assets_total.map(function(v,i){return Math.round((v-MAC.inst_pension_new[i]-MAC.inst_provident[i]-MAC.inst_study_funds[i])*10)/10;});
+var SSER=[{n:'קרנות פנסיה חדשות',c:C.blue,v:MAC.inst_pension_new},{n:'קופות גמל ופיצויים',c:C.teal,v:MAC.inst_provident},{n:'קרנות השתלמות',c:C.violet,v:MAC.inst_study_funds},{n:'אחר (ותיקות, ביטוח)',c:C.steel,v:other}];
+var SLAB=MAC.years.map(function(y,i){return i===11?'10.2026':y;});
+function drawSav(){legend($('#lg-sav'),SSER,selS);lineChart($('#ch-sav'),{labels:SLAB,series:SSER,stacked:true,sel:selS,trend:true,fmt:f0});}
+drawSav();onResize(drawSav);
+yearTable($('#tb-sav'),SLAB,SSER,{fmt:f1,first:'סוף',split:function(){return [{t:'2015–2020',a:0,b:6},{t:'2021–10.2026',a:6,b:12}];}});
+/* yearTable sums stocks across years in its block total; replace with a clear last-row label */
+$('#tb-sav').querySelectorAll('tfoot tr').forEach(function(tr){tr.remove();});$('#tb-sav').appendChild(el('div',{cls:'note'},'אין שורת סיכום לשנים: יתרות סוף שנה אינן מצטברות. עמודת "סך הכול" היא סך הנכסים בכל שנה, וה-% מתחת לכל ערך הוא החלק שלו מהסך.'));
+
+/* ===================== 9. FLOW ===================== */
+(function(){var F=[
+ {h:'משקי הבית',v:'₪'+f0(MAC.private_consumption[10])+' מיליארד',d:'צריכה פרטית 2025 🟢. שכר ממוצע ₪'+f0(MAC.wage_avg[10])+' 🟢',s:[]},
+ {h:'מסילות התשלום',v:'₪'+f1(cardTot/1000)+' מיליארד בכרטיסים',d:'מתוך ₪12.8 טריליון בכל האמצעים; שב"א ומס"ב של הבנקים 🟢',s:['pm']},
+ {h:'השווקים הצרכניים',v:'מזון, אופנה, הסעדה, רכב, תקשורת, תיירות',d:pct1(cov,cardTot)+' מההוצאה בכרטיסים (חישוב) 🟠',s:['fo','fa','re','ca','tc','tr']},
+ {h:'החיסכון',v:'₪'+f2(MAC.inst_assets_total[11]/1000)+' טריליון',d:'נכסי המוסדיים 10.2026 🟢; ₪478 מיליארד בעו"ש שלא נושא ריבית (דשבורד הבנקאות) 🟡',s:['in','bk']},
+ {h:'האשראי',v:'₪'+f0(DEBT.business_total[11])+' מיליארד לעסקים',d:'61% מהבנקים, Q2 2026 (חישוב) 🟢; ₪'+f0(DEBT.households_total[11])+' מיליארד למשקי הבית 🟢',s:['bk']},
+ {h:'הנדל״ן',v:'₪'+f1(DEBT.industry.construction_realestate[11])+' מיליארד חוב',d:'35% מהחוב העסקי; משכנתאות ₪'+f0(DEBT.households_housing[11])+' מיליארד 🟢',s:['ne']}
+];var host=$('#flow');host.innerHTML='';F.forEach(function(x,i){var c=el('div',{cls:'fstep','style':'--i:'+i},'<div class="fh">'+esc(x.h)+'</div><div class="fv">'+esc(x.v)+'</div><div class="fd">'+esc(x.d)+'</div><div class="ft">'+x.s.map(tag).join('')+'</div>');c.classList.add('mvr');MV.arm(c,i*120);host.appendChild(c);if(i<F.length-1)host.appendChild(el('div',{cls:'farr','aria-hidden':'true'},'←'));});})();
+
+/* ===================== 10. GROUPS + LINKS ===================== */
+var GIDS=SECTORS.filter(function(s){return GROUPS.some(function(g){return g.s.indexOf(s.id)>=0;});}).map(function(s){return s.id;});
+var selG=new Sel(GIDS.length,drawGroups);
+function drawGroups(){chipFilter($('#flt-groups'),GIDS,selG);var host=$('#groups');host.innerHTML='';
+ GROUPS.filter(function(g){return selG.on===null||g.s.some(function(id){var i=GIDS.indexOf(id);return selG.has(i);});}).forEach(function(g){host.appendChild(el('div',{cls:'card'},'<h5>'+esc(g.n)+'</h5><div class="ft">'+g.s.map(tag).join('')+'</div><p>'+esc(g.d)+'</p><span class="s">מקור: '+esc(g.src)+' · '+g.s.length+' שווקים</span>'));});MV.rows(host);}
+drawGroups();
+var LIDS=SECTORS.filter(function(s){return LINKS.some(function(l){return l.a===s.id||l.b===s.id;});}).map(function(s){return s.id;});
+var selL=new Sel(LIDS.length,drawLinks);
+function drawLinks(){chipFilter($('#flt-links'),LIDS,selL);var on=function(id){var i=LIDS.indexOf(id);return selL.has(i);};
+ var rows=LINKS.filter(function(l){return selL.on===null||on(l.a)||on(l.b);}).map(function(l){return {g:l.g,ab:S(l.a).n+' ↔ '+S(l.b).n,a:l.a,b:l.b,t:l.t,d:l.d,src:l.src==='hub'?'הדף הזה (בנק ישראל)':S(l.src).n,cf:l.cf};});
+ table($('#tb-links'),[{h:'קבוצה / שחקן',key:'g'},{h:'שווקים',key:'ab',fmt:function(v,r){return tag(r.a)+tag(r.b);}},{h:'סוג',key:'t'},{h:'הקשר',key:'d'},{h:'מתועד ב',key:'src'},{h:'ביטחון',key:'cf'}],rows,{g:'סך הקשרים',ab:'',t:'',d:rows.length+' קשרים מתוך '+LINKS.length,src:'',cf:''},{search:'#q-links'});}
+drawLinks();
+(function(){var deg={};LINKS.forEach(function(l){[l.a,l.b].forEach(function(x){deg[x]=(deg[x]||0)+1;});});var items=Object.keys(deg).map(function(id){var s=S(id);var types={};LINKS.forEach(function(l){if(l.a===id||l.b===id)types[l.t]=(types[l.t]||0)+1;});return {n:s.n+(s.status==='slot'?' (בסיס)':''),v:deg[id],c:s.c,tip:Object.keys(types).map(function(t){return t+' '+types[t];}).join(' · ')};});
+ treemap($('#tm-deg'),items,{fmt:function(v){return v+' קשרים';}});window.__DEG=deg;})();
+
+/* ===================== 11. LABOR ===================== */
+var WKEYS=[['wage_ict','emp_ict_k','מידע ותקשורת',C.lime],['wage_finance','emp_finance_k','פיננסים וביטוח',C.blue],['wage_manufacturing','emp_manufacturing_mining_k','תעשייה (תעסוקה: כולל כרייה)',C.steel],['wage_realestate','emp_realestate_k','נדל״ן',C.sky],['wage_transport','emp_transport_k','תחבורה ואחסנה',C.teal],['wage_construction','emp_construction_k','בינוי',C.orange],['wage_trade','emp_trade_k','מסחר',C.green],['wage_hospitality','emp_hospitality_k','הסעדה ואירוח',C.coral]];
+var WSER=WKEYS.map(function(k){return {n:k[2],c:k[3],v:MAC[k[0]]};}),ESER=WKEYS.filter(function(k){return k[1];}).map(function(k){return {n:k[2],c:k[3],v:MAC[k[1]]};});
+var selW=new Sel(WSER.length,drawW),selE=new Sel(ESER.length,drawE);
+var WLAB=MAC.years.map(function(y,i){return i===11?'2026*':y;});
+function drawW(){legend($('#lg-wage'),WSER,selW);lineChart($('#ch-wage'),{labels:WLAB,series:WSER,sel:selW,noTot:true,fmt:f0,trend:true,trendSkipLast:true});}
+function drawE(){legend($('#lg-emp'),ESER,selE);lineChart($('#ch-emp'),{labels:WLAB,series:ESER,sel:selE,fmt:f0,trend:true,trendSkipLast:true,totLabel:'סך 8 הענפים'});}
+drawW();drawE();onResize(drawW);onResize(drawE);
+(function(){var rows=WKEYS.map(function(k){return {n:k[2],w19:MAC[k[0]][4],w26:MAC[k[0]][11],wr:MAC[k[0]][11]/MAC.wage_avg[11],e19:k[1]?MAC[k[1]][4]:null,e25:k[1]?MAC[k[1]][10]:null,ec:k[1]?chg(MAC[k[1]][4],MAC[k[1]][10]):null};});
+ table($('#tb-labor'),[{h:'ענף',key:'n'},{h:'שכר 2019, ₪',key:'w19',num:true,fmt:f0},{h:'שכר 2026*, ₪',key:'w26',num:true,fmt:f0},{h:'פי השכר הממוצע',key:'wr',num:true,fmt:f2},{h:'מועסקים 2019, אלפים',key:'e19',num:true,fmt:function(v){return v==null?'<span class="na">לא נשלף</span>':f1(v);}},{h:'מועסקים 2025, אלפים',key:'e25',num:true,fmt:function(v){return v==null?'<span class="na">לא נשלף</span>':f1(v);}},{h:'שינוי בתעסוקה',key:'ec',num:true,fmt:function(v){return v==null?'—':sgn(v);}}],rows,{n:'כלל המשק',w19:MAC.wage_avg[4],w26:MAC.wage_avg[11],wr:1,e19:MAC.employed_k[4],e25:MAC.employed_k[10],ec:chg(MAC.employed_k[4],MAC.employed_k[10])});})();
+
+/* ===================== 12. SOURCES ===================== */
+table($('#tb-src'),[{h:'מקור',key:'s'},{h:'מה נמשך',key:'w'},{h:'תקופה',key:'p'},{h:'נמשך',key:'d'}],[
+ {s:'בנק ישראל API · NA',w:'תמ"ג, צריכה פרטית ורכיביה, ממשלה, ביטחון, השקעה, יצוא, יבוא, חיסכון',p:'Q1 2015–Q3 2026',d:'04.12.2026'},
+ {s:'בנק ישראל API · DEBT_AGG',w:'חוב עסקי ומשקי בית לפי מלווה, מכשיר וענף (248 סדרות)',p:'2015–Q2 2026',d:'04.12.2026'},
+ {s:'בנק ישראל API · PRI',w:'מדד המחירים לצרכן וסעיפיו, מדד תשומות הבנייה',p:'2015–10.2026',d:'04.12.2026'},
+ {s:'בנק ישראל API · LBM',w:'שכר ומועסקים לפי ענף, אבטלה',p:'2015–10.2026',d:'04.12.2026'},
+ {s:'בנק ישראל API · INSINV, EXR',w:'נכסי המוסדיים; שער הדולר והאירו',p:'2015–12.2026',d:'04.12.2026'},
+ {s:'עשרת הדשבורדים',w:'גודל שוק, קשרים, בעלויות, הוצאה בכרטיסים לפי ענף',p:'עד Q3 2026',d:'04.12.2026'},
+ {s:'הלמ"ס, סקר הוצאות משק הבית 2024',w:'הרכב ההוצאה: דיור 25.0%, תחבורה ותקשורת 18.4%, מזון 17.9%',p:'2024',d:'13.10.2026'},
+ {s:'בנק ישראל, סקר מגמות באשראי',w:'ביקוש ומרווחים בבינוי ונדל״ן',p:'Q3 2026',d:'22.10.2026'},
+ {s:'בנק ישראל, מחקר על אשראי צרכני',w:'הבנקים מממנים גופים חוץ-בנקאיים',p:'2022–2025',d:'10.06.2026'},
+ {s:'רשות שוק ההון, דוח הממונה (דרך FUNDER)',w:'אשראי חוץ-בנקאי ₪84 מיליארד, חשיפה לנדל״ן ~₪40 מיליארד',p:'סוף 2025',d:'01.09.2026'}
+],{s:'סך הכול: 10 מקורות',w:'5 זרימות API של בנק ישראל ועוד 5 פרסומים',p:'',d:''},{sort:false});
+
+/* ===================== CONCLUSIONS ===================== */
+var CONCL=[
+ {h:'שלושה צינורות מחזיקים את כל השווקים',s:['bk','pm','in','ne'],f:['החוב הפרטי: ₪'+f2(DEBT.private_nonfin_total[11]/1000)+' טריליון (Q2 2026) 🟢','החיסכון המוסדי: ₪'+f2(MAC.inst_assets_total[11]/1000)+' טריליון (10.2026) 🟢','זרם התשלומים: ₪12.8 טריליון (2025) 🟢'],i:'כל שוק צרכני שבנינו הוא קצה של שלוש מערכות: מסילת התשלום (בנקים, שב"א, מס"ב), החיסכון (קופות, מבטחות) והאשראי שמגובה בנדל״ן. מי שרוצה להבין שוק אחד צריך לשאול קודם איפה הוא נוגע בשלושתן.',r:'מבט שוק-שוק מפספס סיכון משותף: אותה ריבית, אותה תקרת אשראי ואותה ירידה בבורסה פוגעות בכולם באותו רבעון.'},
+ {h:'האשראי זורם לנדל״ן, וכל השאר מקבל פחות',s:['ne','bk','in'],f:['חוב בינוי ונדל״ן: ₪171.5 ← ₪564.4 מיליארד, 2015 עד Q1 2026, פי 3.3 🟢','מ-21% ל-35% מהחוב העסקי (חישוב) 🟢','מסחר: פי 1.33; תעשייה: פי 1.10 באותן שנים 🟢','בנקים: 23.4% חשיפה מול תקרת 20%/24% (דשבורד הבנקאות) 🟠'],i:'הנדל״ן הוא לא עוד ענף: הוא הבטוחה שעליה בנוי האשראי של המשק. המשכנתאות, האשראי לקבלנים, האג"ח של חברות הנדל״ן והחשיפה של החוץ-בנקאי (כ-40 מתוך 84 מיליארד) מצביעים לאותו כיוון.',r:'הבנקים כבר מקשיחים מרווחים בענף וצופים ירידה בביקוש (סקר בנק ישראל, Q3 2026). ירידת מחירים (‎−1.5% בשנה) עם מלאי לא מכור גבוה היא התרחיש שבו הסיכון עובר מהקבלן לבנק ולחוסך.'},
+ {h:'הבנקים חזרו למרכז, גם כשנראה שהם יוצאים',s:['bk','pm','in'],f:['נתח הבנקים בחוב העסקי: 48.2% (2019) ← 61.3% (Q2 2026), חישוב 🟢','חוב עסקי לבנקים: פי 2.2 מאז 2019; למוסדיים: +28% 🟢','הבנקים מממנים את החוץ-בנקאי (בנק ישראל, 10.06.2026) 🟢','מלונות ואוכל 94%, מסחר 79%, בינוי 90% מהחוב מהבנקים 🟢'],i:'התחרות שנראית מבחוץ (חוץ-בנקאי, ביט, פייבוקס, בנקים דיגיטליים) יושבת ברובה על כסף ומסילות של הבנקים. ONE ZERO מחזיק פחות מ-0.2% מהפיקדונות (דשבורד הבנקאות).',r:'ענפים שתלויים בבנק אחד (עסקים קטנים: לאומי 35.8%) חשופים להחלטת אשראי אחת. מס מיוחד והפחתות ריבית (כ-4 מיליארד בשנה לפי בנק ישראל) ילחצו על הבנקים להעלות עמלות.'},
+ {h:'רווח ממחיר, לא מכמות',s:['bk','in','tc','ca','tr'],f:['בנקים: ROE 8.1% ← 15.5%; כל נקודת ריבית ≈ ₪3.2 מיליארד רווח 🟢','מבטחות: ROE 25–33% ב-2025; ביטוח רכב במדד +37% ב-2021–2024 🟢','תקשורת: הכנסות כמעט ללא שינוי בחמש שנים, רווח בזק +78% 🟢','רכב: מחיר ממוצע +51%, מס קנייה ממוצע ₪52.2 אלף 🟢'],i:'בכל הענפים המפוקחים והמרוכזים הרווח עלה מהר מהנפח: ריבית שלא עברה למפקידים, פרמיה שעלתה מהר מהנזק, ARPU עולה ו-CAPEX יורד, מס ומחירון. זה דפוס של שוק סגור.',r:'כל רווח כזה הפיך: הריבית יורדת (3.25%), שיעור התביעות ברכב כבר ירד והמחיר אחריו (ביטוח רכב ‎−10% מ-2024), והרגולטורים (מס מיוחד, הוראות פיקדונות, מחיר סיטונאי) כבר פועלים.'},
+ {h:'השוק הפתוח מוזיל, השוק הסגור מייקר',s:['fa','fo','ne','tr'],f:['הלבשה והנעלה ‎−38.3%, ריהוט ‎−11.6% מ-2015 🟢','מדד כללי +20.0%, מזון +22.5%, דיור +37.1%, מלונות +58.7% 🟢','שכר נומינלי +51.8%; ריאלי כ-+26% (חישוב) 🟢'],i:'היכן שהיבוא חופשי (אופנה, ריהוט, אלקטרוניקה) המחיר יורד והחברות המקומיות נלחמות על מרווח. היכן שהקרקע, הרגולציה או מספר קטן של שחקנים קובעים (דיור, מזון, מלונות) המחיר עולה מעל המדד. הדשבורדים של האופנה והמזון הם שני הצדדים של אותה מגמה.',r:'פטור המע"מ על יבוא אישי הוא הקו שבין שני העולמות; העלאה שלו תעצור את הירידה באופנה, והורדה שלו תלחץ על הקמעונאים המקומיים.'},
+ {h:'המלחמה שינתה את כיוון הזרימה',s:['tr','ca','fo'],f:['הוצאות ביטחון: ₪67.6 ← ₪158.0 מיליארד, 2019–2025, פי 2.3 🟢','כניסות תיירים ‎−71% מול 2019; גירעון תיירות שיא ~$9.2 מיליארד 🟢','נתח אל על 21.1% ← 30.1%; רכב סיני 48.3% מהמסירות, טורקי כמעט אפס 🟢','מועסקים בהסעדה ‎−9% מ-2019, בבינוי +27% 🟢'],i:'המלחמה לא רק הקטינה פעילות, היא העבירה אותה: מתייר זר לישראלי בחו"ל, מספק טורקי לסיני, מחברות תעופה זרות לאל על, ומצריכה פרטית לביטחון. אילת היא 27% מפדיון המלונות, כמעט רק ישראלים.',r:'חזרה של הזרות ושל תיירות נכנסת תהפוך חלק מהמגמות (נתח אל על, מחירי טיסות). ההוצאה הביטחונית הגבוהה תישאר ותדחק צריכה והשקעה אזרחית.'},
+ {h:'הכסף המוסדי הוא הבעלים השקט',s:['in','bk','tr','tc','ne'],f:['נכסי המוסדיים: ₪1.36 ← ₪3.58 טריליון, 2015–10.2026, פי 2.6; 156% מהתמ"ג 🟢','שלושה מששת הבנקים ושתי המבטחות הגדולות בלי בעל שליטה 🟢','אלטשולר: ‎−₪134 מיליארד נטו מ-2022; הכסף רודף אחרי התשואה של אשתקד 🟢'],i:'בעלות מפוזרת בחברות הגדולות פירושה שקופות הגמל של המתחרות הן המצביעות באסיפה, ושבנק ישראל ורשות התחרות הם המשמעת החיצונית היחידה. זה מחליף "טייקונים" בסוג אחר של ריכוז.',r:'שנה רעה בבורסה מוחקת את רווחי המבטחות (51% מהרווח מהשקעות) ומעבירה כסף בין מנהלים; ניוד המוני יכול לטלטל מחירי נכסים שבהם כולם מחזיקים יחד.'},
+ {h:'שקל חזק: טוב ליבואן ולנוסע, רע ליצואן',s:['ca','fa','tr','pm'],f:['דולר/שקל: ממוצע 3.699 (2024) ← 3.060 (2026), ‎−17.3% 🟢','שער יציג 04.12.2026: 3.291 🟢','חברות הטכנולוגיה בתשלומים: השקל החזק מקטין את ההכנסות בשקלים (דשבורד התשלומים) 🟡'],i:'רוב הדשבורדים שלנו הם שווקי יבוא (רכב, אופנה, אלקטרוניקה, טיסות), ולכן השקל החזק מוריד להם עלויות ומעודד יציאה לחו"ל. מי שמוכר בדולר (נאייקס, הייטק, תיירות נכנסת) נפגע.',r:'תנודת שקל גדולה (מ-3.06 בממוצע ל-3.29 היום) עוברת מהר למחירון הרכב ולמחירי הטיסות; היא גם קובעת את מדד המחירים ודרכו את הריבית.'},
+ {h:'הצרכן עובר לכרטיס, אבל המזומן לא נעלם',s:['pm','fo','bk'],f:['הוצאה בכרטיסים: 47% מהצריכה הפרטית ב-2019, 54% ב-2025 (חישוב) 🟡','מזומן במחזור: שיא של ₪140.2 מיליארד (11.2026) 🟢','מחוז תל אביב: ~34% מההוצאה בכרטיסים עם ~15% מהאוכלוסייה; בחברה הערבית 75% מההוצאות היומיות במזומן 🟡'],i:'שני כלכלות: אחת דיגיטלית, מרוכזת בתל אביב (שם גם רשומים מטות הקמעונאים), ואחת של מזומן ושיקים בפריפריה ובקבוצות מסוימות. הנתונים הרשמיים רואים טוב את הראשונה ופחות את השנייה.',r:'כל ניתוח אזורי שנשען על כרטיסים מנפח את המרכז; כל זעזוע ביטחוני מגדיל את מלאי המזומן.'}
+ ,{h:'הכסף עזב את הפיקדון, אבל לא את המערכת',s:['bk','cm','in','ne'],f:['קרנות כספיות: ₪12.0 ← ₪193.9 מיליארד, 2021 עד 10.2026 🟢','נכסי קרנות הנאמנות: ₪229 ← ₪633 מיליארד מ-2015 🟢','הנפקות אג"ח קונצרני: ₪156.9 מיליארד ב-2025, 65% מהן נדל״ן ובנקים (חישוב) 🟢','חוב משקי הבית לחברות כרטיסים: פי 3.6 מ-2015 🟢'],i:'כשהריבית עלתה, הציבור הוציא כסף מהעו"ש לקרנות כספיות, והקרנות קנו אג"ח קצר של בנקים וחברות. הבנקים איבדו פיקדון זול, אבל גייסו חוב בשוק, ומימנו חוץ-בנקאיים שמלווים לצרכן. הכסף זז בין התאים, לא יצא מהמערכת.',r:'כשהריבית יורדת הכספיות יאבדו קסם, והשאלה היא אם הכסף חוזר לבנק או רודף תשואה במניות ובאג"ח נדל״ן, בדיוק בענף שהבנקים כבר מקשיחים בו.'}
+ ,{h:'שתי כלכלות: יצוא שמביא מט"ח, ובית שמוציא אותו',s:['tr','ca','fa','pm'],f:['יצוא ההייטק: $84.8 מיליארד ב-2025, 58.7% מהיצוא 🟢','שירותי הייטק מעסיקים כ-289 אלף, 6.7% מהמועסקים, בשכר פי 2.4 מהממוצע (חישוב) 🟢','גירעון התיירות ~$9.2 מיליארד; יבוא מוצרי צריכה פי 1.9 מ-2015 🟢'],i:'קבוצה קטנה של עובדים מייצרת את רוב המט"ח. המט"ח מחזק את השקל, השקל החזק מוזיל את מה שמשקי הבית קונים מחו"ל (רכב, אופנה, אלקטרוניקה, טיסות), והקמעונאות המקומית מתחרה ביבוא ישיר. רוב הדשבורדים שלנו נמצאים בצד ההוצאה של המשוואה הזו.',r:'האטה בהייטק או ירידה בהשקעות זרות תחליש את השקל ותייקר בבת אחת את כל שווקי היבוא, כולל המדד והריבית.'}
+];
+var CIDS=SECTORS.map(function(s){return s.id;}).filter(function(id){return CONCL.some(function(c){return c.s.indexOf(id)>=0;});});
+var selC=new Sel(CIDS.length,drawConcl);
+function drawConcl(){chipFilter($('#flt-concl'),CIDS,selC);var host=$('#concl');host.innerHTML='';
+ CONCL.forEach(function(c,ci){if(selC.on!==null&&!c.s.some(function(id){return selC.has(CIDS.indexOf(id));}))return;
+  host.appendChild(el('article',{cls:'concl'},'<div class="cn">'+(ci+1)+'</div><div class="cb"><h4>'+esc(c.h)+'</h4><div class="ft">'+c.s.map(tag).join('')+'</div><div class="cg"><div><b>עובדות</b><ul>'+c.f.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div><div><b>פרשנות</b><p>'+esc(c.i)+'</p></div><div><b>סיכון</b><p>'+esc(c.r)+'</p></div></div></div>'));});host.querySelectorAll('.concl').forEach(function(a,i){a.classList.add('mvr');MV.arm(a,Math.min(i,4)*80);});}
+
+/* ===================== GAPS ===================== */
+function drawGaps(){var slots=SECTORS.filter(function(s){return ['cm','nb','en','hi','he','gv','el','df','ag','lg'].indexOf(s.id)>=0;});var pr={cm:1,nb:1,en:1,hi:2,he:2,gv:2,el:3,df:3,ag:3,lg:3};
+ var deg=window.__DEG||{};
+ var MISS={cm:'חברות (בורסה, בתי השקעות, מנהלי תיקים), דמי ניהול, בעלויות',nb:'חברות ציבוריות, ריביות, פיגורים, מימון רכב ו-BNPL',en:'חברת החשמל והיצרנים הפרטיים, דלק (פז, דלק, סונול), גז, תעריפים',hi:'חברות, גיוסים, מט"ח, מיקום',he:'קופות חולים, בתי חולים, סופר-פארם, ביטוחים משלימים',el:'רשתות (KSP, באג, אלקטרה צריכה), יבואנים, אונליין',gv:'דשבורד הכנסות המדינה בבנייה: מסים, ביטוח לאומי, ארנונה',df:'אלביט, תע"א, רפאל, יצוא ביטחוני',ag:'תנובה, שטראוס, אסם, פיקוח מחירים, מכסים',lg:'נמלים, דואר, חברות שילוח, יבוא אישי'};
+ var rows=slots.map(function(s){return {n:s.n,id:s.id,p:pr[s.id]||3,a:s.anchor,ad:s.anchorDef,l:deg[s.id]||0,w:s.why,api:s.api,miss:MISS[s.id]};});
+ table($('#tb-gaps'),[{h:'שוק',key:'n',fmt:function(v,r){return tag(r.id);}},{h:'עדיפות',key:'p',num:true,fmt:function(v){return v==null?'—':['','גבוהה','בינונית','נמוכה'][v];}},{h:'עוגן כספי',key:'a',fmt:function(v,r){return esc(v)+'<small>'+esc(r.ad)+'</small>';}},{h:'קשרים מתועדים',key:'l',num:true,fmt:f0},{h:'למה זה חשוב',key:'w'},{h:'לדשבורד מלא חסרים',key:'miss'},{h:'מאיפה להתחיל',key:'api'}],rows.sort(function(a,b){return a.p-b.p||b.l-a.l;}),{n:'',p:null,a:slots.length+' שווקים',ad:'',l:sum(rows.map(function(r){return r.l;})),w:'',miss:'',api:''});
+ table($('#tb-data'),[{h:'פער',key:'g'},{h:'מי נפגע',key:'s',fmt:function(v){return v.map(tag).join('');}},{h:'איך לסגור',key:'h'}],[
+  {g:'אין צריכה לפי מקום מגורים: כרטיסים נרשמים לפי בית העסק',s:['pm','fo','fa','re'],h:'סקר הוצאות משק הבית של הלמ"ס לפי מחוז; פילוח כרטיסים לפי מקום הלקוח (בקשה לבנק ישראל)'},
+  {g:'אין נתונים על עסקים קטנים ופרטיים: מחזור, רווחיות, מספר',s:['fo','re','fa','ca'],h:'מרשם העסקים של הלמ"ס, דיווחי מע"מ מצרפיים של רשות המסים, נתוני ניכיון שוברים'},
+  {g:'אין מדד ריכוזיות רשמי לפי שוק',s:['fo','bk','tc','in'],h:'רשימת הגורמים הריכוזיים (אוצר), החלטות רשות התחרות, HHI מתוך נתחי השוק שבדשבורדים'},
+  {g:'אין השוואת מחירים בינלאומית לפי סעיף',s:['fo','ca','tc','fa'],h:'Eurostat/OECD PPP לפי קבוצת מוצרים; מחירי מחירון של יבואנים מול אירופה'},
+  {g:'אין מאזן משק בית לפי עשירון (חוב, נכסים, חיסכון)',s:['bk','in','ne'],h:'סקר הכנסות והוצאות (הלמ"ס), מאגר נתוני האשראי (נתונים מצרפיים), דוח היציבות של בנק ישראל'},
+  {g:'אין סדרת ערבויות לפי בנק (~₪300 מיליארד שוק)',s:['bk','ne'],h:'FINREP של בנק ישראל ברמת ערבויות; דוחות הבנקים'},
+  {g:'אין פילוח אזורי במנויי תקשורת ובפוליסות',s:['tc','in'],h:'בקשות חופש מידע למשרד התקשורת ולרשות שוק ההון'},
+  {g:'השערים והמחירים במט"ח לא מוצמדים אוטומטית',s:['ca','tr','pm'],h:'זרימת EXR של בנק ישראל כבר מחוברת בדף הזה; לחבר אותה לכל הדשבורדים בעדכון הבא'}
+ ],{g:'סך הכול: 8 פערים',s:[],h:'סגירה של כל פער משפרת 2–4 דשבורדים'});}
+
+/* ===================== SLOTS ===================== */
+function drawSlots(){var host=$('#slots');host.innerHTML='';SECTORS.forEach(function(s){if(s.status==='live'){host.appendChild(el('a',{cls:'card slotc live',href:s.href,style:'--acc:'+s.c},'<span class="st"><i style="background:'+s.c+'"></i>פעיל</span><h5>'+esc(s.n)+'</h5><b class="sv">'+esc(s.sizeT)+'</b><span class="s">'+esc(s.def)+' '+s.conf+'</span>'));}else{host.appendChild(el('a',{cls:'card slotc open',href:'#g-'+s.id,style:'--acc:'+s.c},'<span class="st"><i style="background:'+s.c+'"></i>שכבת בסיס · דשבורד מלא עוד לא נבנה</span><h5>'+esc(s.n)+'</h5><b class="sv">'+esc(s.anchor)+'</b><span class="s">'+esc(s.anchorDef)+'</span><p>'+esc(s.why)+'</p><span class="s">API: '+esc(s.api)+'</span>'));}});MV.rows(host);}
+
+/* ===================== AUDIT ===================== */
+function drawAudit(){var chk=[];
+ var mSum=0,mOK=true;Object.keys(DEBT.matrix_2026Q1).forEach(function(k){if(k[0]==='_')return;var t=0;for(var l in DEBT.matrix_2026Q1[k])t+=DEBT.matrix_2026Q1[k][l];mSum+=t;});
+ var indSum=0;Object.keys(DEBT.industry).forEach(function(k){if(k!=='unclassified')indSum+=DEBT.industry[k][11];});
+ chk.push({w:'מטריצת ענף × מלווה מול סדרות הענף',t:'חישוב',h:'סכום 14 הענפים במטריצה '+f1(mSum)+' מול סכום סדרות הענף '+f1(indSum),r:Math.abs(mSum-indSum)<1?'מאומת 🟢':'פער 🟠'});
+ var bt=DEBT.business_banks[11]+DEBT.business_institutional[11]+DEBT.business_bonds_public[11]+DEBT.business_nonresidents[11]+DEBT.business_cards[11];
+ chk.push({w:'רכיבי החוב העסקי מול הסך (Q2 2026)',t:'חישוב',h:f1(bt)+' מול '+f1(DEBT.business_total[11]),r:Math.abs(bt-DEBT.business_total[11])<2?'מאומת 🟢':'פער 🟠'});
+ var ht=DEBT.households_housing[11]+DEBT.households_nonhousing[11];
+ chk.push({w:'חוב משקי בית: דיור + שלא לדיור מול הסך',t:'חישוב',h:f1(ht)+' מול '+f1(DEBT.households_total[11]),r:Math.abs(ht-DEBT.households_total[11])<1?'מאומת 🟢':'פער 🟠'});
+ var pn=DEBT.business_total[11]+DEBT.households_total[11];
+ chk.push({w:'עסקי + משקי בית מול חוב המגזר הפרטי',t:'חישוב',h:f1(pn)+' מול '+f1(DEBT.private_nonfin_total[11]),r:Math.abs(pn-DEBT.private_nonfin_total[11])<2?'מאומת 🟢':'פער 🟠'});
+ chk.push({w:'הוצאה בכרטיסים 2025, סך 16 ענפים',t:'נתון מדווח · חישוב',h:'₪'+f0(cardTot)+' מיליון מול ₪555,567 מיליון בדשבורד התשלומים',r:Math.abs(cardTot-555567)<1?'מאומת 🟢':'פער 🟠'});
+ chk.push({w:'תמ"ג 2025',t:'חישוב',h:'סכום 4 רבעונים של GDP_Q_N = ₪'+f1(MAC.gdp[10])+' מיליארד',r:'🟢'});
+ chk.push({w:'גודל השווקים',t:'נתון מדווח · אומדן',h:'מועתק מכרטיסי האינדקס; טווחים מוצגים באמצע הטווח',r:'🟢–🟠 לפי השוק'});
+ chk.push({w:'קשרים בין שווקים',t:'נתון מדווח',h:LINKS.length+' קשרים, לכל אחד דשבורד מקור או מקור רשמי; מה שלא תועד שם לא נכנס',r:'לפי הסימון בכל שורה'});
+ chk.push({w:'חיסכון מוסדי: הגדרה',t:'נתון מדווח',h:'₪3.58 טריליון (בנק ישראל, בלי נוסטרו) מול ₪3.0 טריליון בדשבורד הביטוח (גמל-נט, פנסיה-נט, ביטוח-נט)',r:'הגדרות שונות 🟡'});
+ var okN=chk.filter(function(c){return /מאומת/.test(c.r);}).length;table($('#tb-audit'),[{h:'מה נבדק',key:'w'},{h:'סוג',key:'t'},{h:'איך',key:'h'},{h:'תוצאה',key:'r'}],chk,{w:'סך הכול: '+chk.length+' בדיקות',t:'',h:okN+' בדיקות חשבון מאומתות',r:''},{sort:false});
+ window.__AUDIT=chk;}
+
+/* ===================== MISSING MARKETS (base layer) ===================== */
+var MIS={"_src": "Bank of Israel SDMX API (edge.boi.gov.il): MF, INSINV (HNP), BOP, LBM, PRI, NA, ECON_IND; pulled 04.12.2026. Balances = last month of year; flows = sum of months/quarters; indices/wages/employment = annual average. 2026 partial: MF/CPI to Oct, HNP to Jun, BOP hitech to Aug, LBM to Sep/Oct, NA Q1-Q3.", "years": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "mf_balance": [229.15, 214.08, 243.1, 220.45, 259.3, 240.09, 292.78, 273.25, 330.87, 429.71, 540.4, 632.54], "etf_balance": [null, null, null, 86.95, 93.3, 90.52, 105.37, 95.16, 125.36, 167.81, 216.64, 224.21], "mm_balance": [25.86, 17.65, 13.38, 15.28, 19.0, 15.21, 11.97, 43.13, 90.94, 128.78, 155.39, 193.87], "funds_net": [-33.67, -19.43, 19.43, -13.37, 13.48, -24.32, 27.61, 9.12, 56.23, 78.73, 73.47, 66.42], "bond_total": [51.62, 62.77, 61.18, 54.36, 71.02, 51.55, 77.23, 83.16, 77.87, 88.09, 156.91, 93.9], "bond_re": [15.3, 17.77, 20.14, 21.1, 23.72, 23.99, 28.77, 28.64, 26.75, 34.98, 44.75, 27.45], "bond_fin": [0.28, 1.37, 2.12, 3.43, 4.15, 1.98, 3.71, 5.34, 2.82, 5.75, 17.17, 5.85], "bond_banks": [18.32, 16.56, 9.51, 11.29, 22.36, 9.32, 20.04, 25.66, 20.54, 21.42, 57.68, 35.43], "bond_ins": [3.11, 1.78, 3.46, 2.86, 4.99, 1.3, 3.66, 3.71, 6.06, 1.38, 8.65, 4.14], "bond_comm": [8.72, 14.25, 5.83, 6.56, 7.46, 4.79, 5.68, 7.42, 7.48, 9.05, 7.65, 6.19], "bond_ind": [2.91, 5.21, 14.29, 6.16, 4.85, 8.65, 12.62, 10.08, 12.62, 12.8, 17.49, 12.63], "bond_inv": [2.98, 5.84, 5.84, 2.96, 3.49, 1.53, 2.74, 2.29, 1.61, 2.7, 3.52, 2.21], "hitech_exports_musd": [40.6, 41.18, 45.03, 46.9, 47.57, 51.25, 62.79, 71.19, 73.66, 76.75, 84.76, 65.54], "hitech_share_exports": [45.88, 45.83, 46.52, 45.58, 45.72, 51.73, 51.06, 48.83, 54.32, 56.27, 58.71, 60.71], "hitech_services_exports_musd": [17.94, 20.27, 24.1, 26.82, 30.82, 35.21, 42.65, 47.59, 52.0, 55.65, 63.22, 46.71], "hitech_wage": [20827, 21779, 22178, 23087, 24178, 25429, 26985, 28339, 30336, 32384, 33638, 35100], "hitech_services_emp_k": [157, 168.18, 173.37, 190.57, 215.92, 233.61, 250.41, 293.18, 302.26, 291.43, 288.99, 300.18], "cpi_electricity": [90.29, 85.01, 87.99, 86.19, 89.48, 85.86, 83.45, 89.24, 98.29, 99.96, 104.3, 105.18], "cpi_vehicle_fuel": [84.28, 78.04, 80.53, 85.89, 83.1, 73.73, 82.63, 93.36, 93.21, 99.97, 97.21, 102.55], "cpi_health_insurance": [82.87, 83.11, 84.7, 85.63, 85.42, 84.68, 85.09, 89.29, 95.42, 99.99, 104.01, 107.09], "cpi_home_electrical": [109.25, 107.08, 103.99, 100.62, 98.04, 95.94, 98.76, 101.53, 100.33, 99.97, 98.83, 94.98], "emp_health_k": [390.21, 395.75, 407.68, 420.74, 435.72, 456.27, 453.91, 483.47, 496.79, 522.08, 527.7, 528.55], "wage_health": [8419.3, 8634.4, 8962.4, 9198.7, 9371.3, 9248, 9036.4, 8896.6, 9245.9, 9497.4, 9816, 10257], "emp_agri_k": [37.67, 37.54, 38.25, 38.05, 37.86, 36.67, 32.09, 33.56, 35.4, 35.89, 33.96, 29.52], "wage_agri": [6511.5, 6690, 7057, 7235.9, 7353.2, 7801, 7997.2, 8384.9, 8649.5, 9563.2, 10053, 10467], "emp_electricity_k": [15.76, 16.53, 17.03, 16.77, 15.02, 15.93, 17.04, 17.12, 16.38, 17.5, 13.64, 17.09], "public_posts_k": [1184.6, 1223.6, 1270.3, 1313.3, 1355.9, 1319.1, 1398.7, 1485.7, 1536.8, 1588.2, 1631.9, 1643.8], "wage_public": [8924.7, 9078.5, 9379.8, 9562.2, 9783, 10170, 10134, 10135, 10761, 11107, 11307, 11792], "gov_civilian": [196.94, 207.24, 222.36, 237.04, 249.16, 263.26, 278.53, 296.38, 323.0, 350.29, 370.14, 286.42], "defence_imports": [13.78, 14.19, 11.17, 10.78, 11.32, 10.77, 12.81, 15.19, 18.44, 32.59, 33.49, 21.55], "retail_rev_idx": [75.8, 80.36, 85.16, 88.89, 91.7, 90.37, 96.86, 100.41, 100, 102.95, 105.24, null], "consumer_imports_idx": [60.67, 69.21, 71.25, 78.24, 82.23, 84.88, 109.88, 114.63, 100, 110.62, 117.02, null], "industrial_prod_idx": [79.02, 79.25, 80.64, 82.63, 85.4, 87.06, 91.08, 101.49, 100.13, 98.04, 108.06, null]};
+var GY=MIS.years;
+function lab26(note){return GY.map(function(y,i){return i===11?'2026 ('+note+')':y;});}
+function rebase(a){var b=null;for(var i=0;i<a.length;i++){if(a[i]!=null){b=a[i];break;}}return a.map(function(v){return v==null?null:Math.round(v/b*1000)/10;});}
+function A(key,from,to){var s=(MIS[key]||MAC[key]||DEBT[key]);return s.slice(from||0,to==null?s.length:to);}
+var USD25=MAC.usd_ils[10];
+
+var GAPS=[
+ {id:'cm',h:'שוק ההון וקרנות: הכסף שעזב את הפיקדון',
+  k:[{l:'נכסי קרנות הנאמנות',v:'₪'+f1(MIS.mf_balance[11])+' מיליארד',n:'10.2026; פי '+f2(MIS.mf_balance[11]/MIS.mf_balance[0])+' מ-2015 🟢'},{l:'מזה קרנות כספיות',v:'₪'+f1(MIS.mm_balance[11])+' מיליארד',n:'פי '+f1(MIS.mm_balance[11]/MIS.mm_balance[6])+' מ-2021 🟢',cls:'warn'},{l:'קרנות סל',v:'₪'+f1(MIS.etf_balance[11])+' מיליארד',n:'10.2026 🟢'},{l:'הנפקות אג"ח קונצרני 2025',v:'₪'+f1(MIS.bond_total[10])+' מיליארד',n:'פי '+f2(MIS.bond_total[10]/MIS.bond_total[9])+' מ-2024 (בנק ישראל) 🟢'}],
+  charts:[
+   {t:'נכסים בקרנות',u:'מיליארדי ₪, סוף שנה · הכספיות הן חלק מקרנות הנאמנות ולכן אין סכום',labels:lab26('10'),noTot:true,series:[{n:'קרנות נאמנות',c:C.blue,v:A('mf_balance')},{n:'מזה כספיות',c:C.orange,v:A('mm_balance')},{n:'קרנות סל',c:C.teal,v:A('etf_balance')}],tbl:'year',tfmt:f1,tavg:'יתרות: ממוצע השנים, לא סכום'},
+   {t:'הנפקות אג"ח קונצרני לפי ענף',u:'מיליארדי ₪ בשנה · 2026 = ינואר–יוני',labels:lab26('H1'),stacked:true,series:[{n:'נדל״ן ובינוי',c:'#6fb3e8',v:A('bond_re')},{n:'בנקים',c:'#1f78b4',v:A('bond_banks')},{n:'פיננסים',c:C.violet,v:A('bond_fin')},{n:'תעשייה וגז',c:C.steel,v:A('bond_ind')},{n:'מסחר ושירותים',c:C.green,v:A('bond_comm')},{n:'ביטוח',c:'#f07167',v:A('bond_ins')},{n:'השקעות',c:C.sand,v:A('bond_inv')}],tbl:'year',tfmt:f1}],
+  read:'הקרנות הכספיות קפצו מ-₪12 מיליארד ב-2021 לכ-₪194 מיליארד: זה הכסף שהציבור הוציא מהעו"ש ומהפיקדון כשהריבית עלתה, והוא נכנס לאג"ח קצר. ב-2025 הונפקו אג"ח קונצרני ב-₪156.9 מיליארד לפי בנק ישראל (הבורסה סופרת כ-₪186 מיליארד בהגדרה רחבה יותר), ונדל״ן ובנקים לקחו יחד 65% מזה (חישוב). כך נסגר המעגל עם הדשבורדים: הכסף שעוזב את הבנק חוזר לממן את הבנק ואת הנדל״ן דרך השוק.',
+  ext:[{t:'מחזור המסחר היומי במניות',v:'כ-₪3.4 מיליארד ב-2025, עלייה של כ-57%',s:'הבורסה, דרך ice'},{t:'הנפקות מניות',v:'כ-₪20.5 מיליארד ב-2025, יותר מפי 2 מ-2024',s:'מעריב'},{t:'משקיעי ריטייל',v:'קנו מניות ב-₪13.7 מיליארד נטו ב-2025, יותר מהמוסדיים ומהזרים',s:'כלכליסט'}],
+  links:['bk','in','ne'],src:'בנק ישראל API: MF (MF_B_IGALL, MF_B_IGMM, ETF_B_IGALL), INSINV (HNP_*), נמשך 04.12.2026'},
+ {id:'nb',h:'אשראי חוץ-בנקאי: מתחת לרדאר, על כסף של הבנקים',
+  k:[{l:'תיק האשראי החוץ-בנקאי',v:'₪84 מיליארד',n:'סוף 2025, דוח הממונה (דרך FUNDER) 🟡'},{l:'משקי בית לחברות כרטיסים',v:'₪'+f1(DEBT.households_cards[11])+' מיליארד',n:'Q2 2026; פי '+f2(DEBT.households_cards[11]/DEBT.households_cards[0])+' מ-2015 🟢',cls:'warn'},{l:'משקי בית לגופים מוסדיים',v:'₪'+f1(DEBT.households_institutional[11])+' מיליארד',n:'Q2 2026 🟢'},{l:'חשיפה לנדל״ן',v:'כ-₪40 מיליארד',n:'כמחצית מהתיק 🟡'}],
+  charts:[{t:'אשראי ממלווים שאינם בנקים',u:'מיליארדי ₪, סוף שנה; 2026 = Q2',labels:DEBT.years.map(function(y){return y==='2026*'?'Q2 2026':y;}),stacked:true,series:[{n:'משקי בית ← כרטיסים',c:C.rose,v:DEBT.households_cards},{n:'משקי בית ← מוסדיים',c:C.teal,v:DEBT.households_institutional},{n:'עסקים ← כרטיסים',c:C.violet,v:DEBT.business_cards}],tbl:'year',tfmt:f1,tavg:'יתרות: ממוצע השנים, לא סכום'}],
+  read:'החוב של משקי הבית לחברות כרטיסי האשראי גדל פי 3.6 מ-2015, מהר מכל סוג אשראי אחר בבנק ישראל. בנק ישראל מצא שאחרי עליות הריבית הבנקים העבירו חלק מהאשראי הצרכני לגופים חוץ-בנקאיים ומימנו אותם. מכאן שהתחרות לבנקים ממומנת בחלקה בידי הבנקים, ושכמחצית מהתיק החוץ-בנקאי נשענת על נדל״ן, אותה בטוחה שעליה נשען האשראי הבנקאי.',
+  ext:[{t:'18 חברות ציבוריות',v:'כ-47% מהתיק, וההיקף שלהן גדל בכ-20% ב-2025',s:'FUNDER, 01.09.2026'},{t:'הרכב התיק',v:'72% הלוואות, 18% ניכיון שיקים, 9% ניכיון שוברי אשראי',s:'דוח הממונה 2024'},{t:'רווח נקי',v:'כ-₪2.4 מיליארד',s:'FUNDER, 01.09.2026'}],
+  links:['bk','pm','ca','ne'],src:'בנק ישראל API: DEBT_AGG (CRA_OUT_0199, 0196, 0176); רשות שוק ההון'},
+ {id:'en',h:'אנרגיה, דלק וחשמל: מחיר קבוע לכל בית ועסק',
+  k:[{l:'הוצאה בכרטיסים על דלק, חשמל וגז',v:'₪37.8 מיליארד',n:'2025, בנק ישראל 🟡'},{l:'חוב ענף החשמל והגז',v:'₪'+f1(DEBT.industry.electricity_gas[11])+' מיליארד',n:'Q1 2026; פי '+f2(DEBT.industry.electricity_gas[11]/DEBT.industry.electricity_gas[4])+' מ-2019 🟢'},{l:'מחיר החשמל במדד',v:sgn(chg(MIS.cpi_electricity[0],MIS.cpi_electricity[11])),n:'2015–2026 🟢'},{l:'דלק לרכב במדד',v:sgn(chg(MIS.cpi_vehicle_fuel[0],MIS.cpi_vehicle_fuel[11])),n:'2015–2026 🟢'}],
+  charts:[{t:'מחירי אנרגיה מול המדד הכללי',u:'מאופס ל-100 ב-2015 · ממוצע שנתי, 2026 עד אוקטובר',labels:lab26('עד 10'),noTot:true,series:[{n:'חשמל',c:'#e377c2',v:rebase(A('cpi_electricity'))},{n:'דלק לרכב',c:C.orange,v:rebase(A('cpi_vehicle_fuel'))},{n:'מדד כללי',c:'#f1ede4',v:rebase(MAC.cpi_total)}],tbl:'year',tfmt:f1,tavg:'מדדים: ממוצע, לא סכום'}],
+  read:'החשמל התייקר פחות מהמדד הכללי בעשור, אבל כמעט כל העלייה הגיעה מ-2022. החוב של ענף החשמל והגז עלה פי 1.9 מ-2019, כי תחנות פרטיות ומתקנים סולאריים נבנים בהלוואות: 42% מהחוב מהבנקים ו-48% מהשוק (מוסדיים ואג"ח), כלומר ענף שמממן את עצמו בשוק ההון. המעבר לייצור פרטי ולספקים וירטואליים הופך את החשמל לשוק צרכני, והוא נוגע בבנקים, בנדל״ן ובמוסדיים.',
+  ext:[{t:'ייצור פרטי',v:'צפי של רשות החשמל ל-2025: לחברת החשמל רק 38% מהשוק',s:'ice'},{t:'גז טבעי',v:'כ-73% מייצור החשמל ב-2025, מול 44% ב-2013',s:'מרכז המחקר של הכנסת'},{t:'מתחדשות וצריכה',v:'כמעט 17% מהצריכה מחשמל ירוק; צריכה של 75.3 TWh ב-2025 (+1.2%)',s:'Bizportal'},{t:'ספקים פרטיים',v:'49 ספקים וירטואליים קיבלו רישיון עד 07.2025',s:'נגה'}],
+  links:['bk','cm','ca'],src:'בנק ישראל API: PRI (CP030401, CPM1201), DEBT_AGG (CRA_OUT_0657 וענף × מלווה)'},
+ {id:'hi',h:'הייטק ויצוא: המנוע שמחזיק את השקל',
+  k:[{l:'יצוא ענפי הייטק 2025',v:'$'+f1(MIS.hitech_exports_musd[10])+' מיליארד',n:'≈ ₪'+f0(MIS.hitech_exports_musd[10]*USD25)+' מיליארד בשער 3.453 (חישוב) 🟢'},{l:'חלק ההייטק ביצוא',v:f1(MIS.hitech_share_exports[10])+'%',n:'2025; '+f1(MIS.hitech_share_exports[11])+'% ב-2026 (עד 08) 🟢',cls:'info'},{l:'מועסקים בשירותי הייטק',v:f0(MIS.hitech_services_emp_k[10])+' אלף',n:'2025, ממוצע 🟢'},{l:'שכר ממוצע בהייטק',v:'₪'+f0(MIS.hitech_wage[10]),n:'פי '+f2(MIS.hitech_wage[10]/MAC.wage_avg[10])+' מהשכר הממוצע 🟢'}],
+  charts:[{t:'יצוא ענפי ההייטק',u:'מיליארדי $ בשנה · 2026 = ינואר–אוגוסט · שירותי הייטק הם חלק מהסך',labels:lab26('עד 08'),noTot:true,series:[{n:'יצוא הייטק, סך',c:'#00b4d8',v:A('hitech_exports_musd')},{n:'מזה שירותים',c:C.violet,v:A('hitech_services_exports_musd')}],tbl:'year',tfmt:f1,kind:'sum'}],
+  read:'יצוא ההייטק עלה מ-$40.6 ל-$84.8 מיליארד בעשור, והוא כבר כמעט 60% מכל היצוא. זה המט"ח שמחזק את השקל (פרק "שקל חזק" במסקנות), שמוזיל לצרכן את הרכב, האופנה והטיסות, ובאותו זמן מכביד על כל יצואן אחר. התעסוקה בשירותי ההייטק עצרה מ-2023 (302 אלף ב-2023, 289 אלף ב-2025), אבל היצוא המשיך לעלות: צמיחה בתפוקה לעובד, לא בעובדים.',
+  ext:[],links:['pm','ca','fa','tr'],src:'בנק ישראל API: BOP (BI_EX_HITECH_NO_STARTUP_M_SA, BI_EX_HITECH_R_EX_M_SA, LMS_EX_SERV_HITECH_NO_STARTUP_M), LBM (AW_HITECH_NO_61, EM_SERV_HITECH_Q)'},
+ {id:'he',h:'בריאות ופארמה: המעסיק הגדול שאין לו דשבורד',
+  k:[{l:'מועסקים בבריאות ורווחה',v:f0(MIS.emp_health_k[10])+' אלף',n:'2025; יותר מהמסחר ('+f0(MAC.emp_trade_k[10])+' אלף) 🟢',cls:'info'},{l:'שכר ממוצע בבריאות ורווחה',v:'₪'+f0(MIS.wage_health[10]),n:f0(MIS.wage_health[10]/MAC.wage_avg[10]*100)+'% מהשכר הממוצע 🟢'},{l:'ביטוח בריאות במדד',v:sgn(chg(MIS.cpi_health_insurance[0],MIS.cpi_health_insurance[11])),n:'2015–2026, קופות ומבטחות 🟢'},{l:'הוצאה בכרטיסים על תרופות ורפואה',v:'₪35.9 מיליארד',n:'2025 🟡'}],
+  charts:[{t:'מחירי הבריאות',u:'מאופס ל-100 ב-2015',labels:lab26('עד 10'),noTot:true,series:[{n:'ביטוח בריאות',c:'#f07167',v:rebase(A('cpi_health_insurance'))},{n:'בריאות, כל הסעיף',c:'#7b5ea7',v:rebase(MAC.cpi_health)},{n:'מדד כללי',c:'#f1ede4',v:rebase(MAC.cpi_total)}],tbl:'year',tfmt:f1,tavg:'מדדים: ממוצע, לא סכום'}],
+  read:'מחיר ביטוח הבריאות עלה ב-29% מ-2015, מעל המדד הכללי (+20%), וזה ממשיך את דשבורד הביטוח: בריאות היא הענף שבו הסוכן מקבל ~22% מהפרמיה. מצד שני, ענף הבריאות והרווחה מעסיק כ-528 אלף איש בשכר נמוך מהממוצע. זה שוק שנשען על תקציב ציבורי, על ביטוחים משלימים ועל כיס פרטי, ולכן הוא נוגע גם בממשלה, גם בביטוח וגם בתשלומים.',
+  ext:[{t:'סל שירותי הבריאות',v:'שיא של ₪75.8 מיליארד ב-2025 (+8.2%)',s:'כלכליסט, הדוחות הכספיים של המדינה'},{t:'הוצאה לאומית לבריאות',v:'כ-7% מהתוצר, נמוך ביחס ל-OECD',s:'הלמ"ס דרך ynet'},{t:'מבוטחים בקופות',v:'כ-9.8 מיליון בסוף 2025 (+1.2%)',s:'ביטוח לאומי, 03.2026'}],
+  links:['in','gv','pm'],src:'בנק ישראל API: LBM (CLS11_LMS_EM_Q, CLS11_LMS_AW_Q), PRI (CP070000, CP070101)'},
+ {id:'el',h:'אלקטרוניקה, מחשבים ובית: שוק יבוא שמוזיל',
+  k:[{l:'הוצאה בכרטיסים, 3 ענפים',v:'₪'+f1(52540/1000)+' מיליארד',n:'2025: חשמל ואלקטרוניקה, מחשבים, ריהוט 🟡'},{l:'ציוד חשמלי לבית במדד',v:sgn(chg(MIS.cpi_home_electrical[0],MIS.cpi_home_electrical[11])),n:'2015–2026 🟢',cls:'ok'},{l:'צריכת מוצרים בני-קיימא',v:'₪'+f1(MAC.pc_durables[10])+' מיליארד',n:'2025; שיא ₪'+f1(MAC.pc_durables[7])+' ב-2022 🟢'},{l:'מדד יבוא מוצרי צריכה',v:sgn(chg(MIS.consumer_imports_idx[0],MIS.consumer_imports_idx[10])),n:'2015–2025 🟢'}],
+  charts:[{t:'הוצאה בכרטיסים',u:'מיליוני ₪ בשנה, 2019–2025 · שכבות מצטברות',labels:['2019','2020','2021','2022','2023','2024','2025'],stacked:true,series:[{n:'חשמל ואלקטרוניקה (כולל כלבו)',c:'#5c7cfa',v:ACT[6].v.slice(0,7)},{n:'מחשבים ותוכנה',c:C.teal,v:ACT[12].v.slice(0,7)},{n:'ריהוט',c:C.sand,v:ACT[13].v.slice(0,7)}],tbl:'year',tfmt:f0}],
+  read:'מחירי הציוד החשמלי לבית ירדו ב-13% בעשור, בזמן שהמדד הכללי עלה ב-20%. זה אותו דפוס של האופנה: שוק פתוח ליבוא, עם שקל חזק, מוזיל. ההוצאה הצרכנית על מוצרים בני-קיימא הגיעה לשיא ב-2022 וירדה מאז, והכסף עבר לשירותים (תיירות, הסעדה).',
+  ext:[],links:['fa','pm','lg'],src:'בנק ישראל API: CARDS (דרך payments.html), PRI (CP040400), NA (C_DOM_DUR_Q_N), ECON_IND (MDD13_IMP_C_M)'},
+ {id:'gv',h:'ממשלה ורשויות: הלקוח והגובה הגדול במשק',
+  k:[{l:'הוצאות הממשלה 2025',v:'₪'+f1(MAC.gov_expenditure[10])+' מיליארד',n:pct1(MAC.gov_expenditure[10],MAC.gdp[10])+' מהתוצר (חישוב) 🟢'},{l:'מזה אזרחי',v:'₪'+f1(MIS.gov_civilian[10])+' מיליארד',n:'2025 🟢'},{l:'משרות במגזר הציבורי',v:f0(MIS.public_posts_k[10])+' אלף',n:'2025, ממוצע 🟢'},{l:'תשלומים בכרטיס לממשלה ולעירייה',v:'₪64.9 מיליארד',n:'2025; פי 1.93 מ-2019 🟡'}],
+  charts:[{t:'הוצאות הממשלה',u:'מיליארדי ₪ בשנה · שכבות מצטברות; 2026 = Q1–Q3',labels:lab26('Q1–Q3'),stacked:true,series:[{n:'אזרחי',c:'#8d99ae',v:A('gov_civilian')},{n:'ביטחון',c:C.coral,v:MAC.gov_defence}],tbl:'year',tfmt:f1}],
+  read:'הממשלה מוציאה כרבע מהתוצר, והביטחון הוא החלק שקפץ. מהצד של הצרכן, תשלומי הארנונה, האגרות והקנסות בכרטיס צמחו מהר מכל ענף אחר בתשלומים. דשבורד נפרד של הכנסות המדינה (מסים, ביטוח לאומי, ארנונה וחברות ממשלתיות) בבנייה, והוא יחליף את הפרק הזה.',
+  ext:[{t:'עלות המלחמה',v:'₪89.8 מיליארד ב-2025, ו-₪231.4 מיליארד מצטבר מאז 10.2023',s:'כלכליסט, הדוחות הכספיים של המדינה'},{t:'גירעון',v:'דומה ליעד המקורי (4.9%), כי ההכנסות הפתיעו לטובה',s:'בנק ישראל, דין וחשבון 2025'},{t:'חינוך',v:'הוצאה לאומית של ₪162.2 מיליארד, 7.6% מהתמ"ג, 2025',s:'הלמ"ס דרך מעריב'}],
+  links:['pm','df','he'],src:'בנק ישראל API: NA (G_Q_N, G_CIV_Q_N, G_DEF_Q_N), LBM (EP_8_Q_SA, AW_8_M_SA)'},
+ {id:'df',h:'ביטחון: ההוצאה שהוכפלה',
+  k:[{l:'צריכה ציבורית לביטחון 2025',v:'₪'+f1(MAC.gov_defence[10])+' מיליארד',n:pct1(MAC.gov_defence[10],MAC.gdp[10])+' מהתוצר; '+pct1(MAC.gov_defence[4],MAC.gdp[4])+' ב-2019 🟢',cls:'bad'},{l:'יבוא ביטחוני',v:'₪'+f1(MIS.defence_imports[10])+' מיליארד',n:'2025; פי '+f1(MIS.defence_imports[10]/MIS.defence_imports[4])+' מ-2019 🟢'},{l:'מה נשאר בארץ',v:'₪'+f1(MAC.gov_defence[10]-MIS.defence_imports[10])+' מיליארד',n:'צריכה פחות יבוא (חישוב) 🟠'}],
+  charts:[{t:'הוצאת הביטחון',u:'מיליארדי ₪ בשנה; 2026 = Q1–Q3 · היבוא הוא חלק מהצריכה',labels:lab26('Q1–Q3'),noTot:true,series:[{n:'צריכה ציבורית לביטחון',c:C.coral,v:MAC.gov_defence},{n:'מזה יבוא ביטחוני',c:'#6b705c',v:A('defence_imports')}],tbl:'year',tfmt:f1}],
+  read:'ההוצאה הביטחונית עלתה פי 2.3 מ-2019, והיבוא הביטחוני פי 3. רוב הכסף נשאר בארץ: שכר מילואים, תעשייה ביטחונית ושירותים, והוא אחד ההסברים לכך שהצריכה הפרטית קטנה כחלק מהתוצר. בתעשייה הביטחונית עצמה (אלביט, תע"א, רפאל) אין עדיין נתונים בדף; הקשר היחיד שתועד לדשבורדים הוא מלונות דן ואלביט תחת אותו בעל שליטה.',
+  ext:[],links:['tr','gv','hi'],src:'בנק ישראל API: NA (G_DEF_Q_N, M_DEF_Q_N)'},
+ {id:'ag',h:'חקלאות ויצרני מזון: צד הספקים של רשתות המזון',
+  k:[{l:'ירקות ופירות במדד',v:sgn(chg(MAC.cpi_veg[0],MAC.cpi_veg[11])),n:'2015–2026; מדד כללי '+sgn(chg(MAC.cpi_total[0],MAC.cpi_total[11]))+' 🟢',cls:'warn'},{l:'מועסקים בחקלאות',v:f1(MIS.emp_agri_k[10])+' אלף',n:'2025; '+f1(MIS.emp_agri_k[11])+' אלף ב-2026 🟢',cls:'bad'},{l:'שכר בחקלאות',v:'₪'+f0(MIS.wage_agri[10]),n:'2025; '+sgn(chg(MIS.wage_agri[4],MIS.wage_agri[10]))+' מ-2019 🟢'},{l:'חוב ענף החקלאות',v:'₪'+f1(DEBT.industry.agriculture[11])+' מיליארד',n:'Q1 2026; 90% מהבנקים 🟢'}],
+  charts:[{t:'מחירי מזון',u:'מאופס ל-100 ב-2015',labels:lab26('עד 10'),noTot:true,series:[{n:'ירקות ופירות',c:'#80b918',v:rebase(MAC.cpi_veg)},{n:'מזון בלי ירקות ופירות',c:C.lime,v:rebase(MAC.cpi_food)},{n:'מדד כללי',c:'#f1ede4',v:rebase(MAC.cpi_total)}],tbl:'year',tfmt:f1,tavg:'מדדים: ממוצע, לא סכום'}],
+  read:'הירקות והפירות התייקרו ב-34% בעשור, יותר מכל סעיף מזון אחר, בזמן שהתעסוקה החקלאית ירדה (מ-37.9 אלף ב-2019 ל-34.0 אלף ב-2025 ופחות מ-30 אלף ב-2026) והשכר עלה ב-37%. חוסר הידיים העובדות מהמלחמה עובר ישר למחיר בקופה של רשתות המזון. היצרנים הגדולים (תנובה, שטראוס, אסם) עוד לא בדף, והם החוליה שחסרה כדי להסביר את מרווח הרשתות.',
+  ext:[],links:['fo','re','bk'],src:'בנק ישראל API: PRI (CP000000, CP010000), LBM (CLS11_LMS_EM_A, CLS11_LMS_AW_A), DEBT_AGG'},
+ {id:'lg',h:'יבוא, לוגיסטיקה וסחר מקוון: המדף עובר לחו"ל',
+  k:[{l:'יבוא סחורות ושירותים 2025',v:'₪'+f1(MAC.imports[10])+' מיליארד',n:pct1(MAC.imports[10],MAC.gdp[10])+' מהתוצר (חישוב) 🟢'},{l:'יבוא מוצרי צריכה',v:sgn(chg(MIS.consumer_imports_idx[0],MIS.consumer_imports_idx[10])),n:'מדד, 2015–2025 🟢',cls:'warn'},{l:'פדיון הקמעונאות',v:sgn(chg(MIS.retail_rev_idx[0],MIS.retail_rev_idx[10])),n:'מדד, 2015–2025 🟢'},{l:'מועסקים בתחבורה ואחסנה',v:f1(MAC.emp_transport_k[10])+' אלף',n:'2025 🟢'}],
+  charts:[{t:'יבוא מוצרי צריכה מול פדיון הקמעונאות',u:'מאופס ל-100 ב-2015 · ממוצע שנתי',labels:GY.slice(0,11),noTot:true,series:[{n:'יבוא מוצרי צריכה',c:'#c97c5d',v:rebase(A('consumer_imports_idx',0,11))},{n:'פדיון הקמעונאות',c:C.green,v:rebase(A('retail_rev_idx',0,11))}],tbl:'year',tfmt:f1,tavg:'מדדים: ממוצע, לא סכום'}],
+  read:'יבוא מוצרי הצריכה גדל פי 1.9 בעשור, פדיון הקמעונאות רק פי 1.4. חלק מהפער הוא יבוא שעוקף את הקמעונאי הישראלי (קנייה ישירה מחו"ל בפטור ממע"מ, אתרי סחר), וחלק הוא יבואני רכב ואלקטרוניקה. זה הלחץ שעומד מאחורי דשבורד האופנה, וגם החוליה שתקבע אם הקמעונאות המקומית תחזיק את המרווח שלה.',
+  ext:[],links:['fa','ca','el','fo'],src:'בנק ישראל API: NA (M_NO_TAX_Q_N), ECON_IND (MDD13_IMP_C_M, MDD13_REV_MISHAR_M), LBM'}
+];
+
+
+function gapTable(host,c){host.innerHTML='';var add=!!c.stacked,kind=c.kind||(c.tavg?'avg':'sum'),fmt=c.tfmt||f1;
+ var cols=[{h:'שנה',key:'y'}];c.series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';return fmt(v)+(add&&r.t?'<small>'+pc(v,r.t)+'</small>':'');}});});
+ if(add)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':fmt(v);}});
+ var rows=c.labels.map(function(l,j){var r={y:l},t=null;c.series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;return r;});
+ var half=Math.ceil(rows.length/2),blocks=[[0,half],[half,rows.length]];
+ blocks.forEach(function(bk,bi){var rr=rows.slice(bk[0],bk[1]),tot={y:kind==='sum'?'סך '+rr[0].y+'–'+rr[rr.length-1].y:'ממוצע '+rr[0].y+'–'+rr[rr.length-1].y};
+  cols.slice(1).forEach(function(col){var vs=rr.map(function(r){return r[col.key];}).filter(function(v){return v!=null;});tot[col.key]=vs.length?(kind==='sum'?sum(vs):sum(vs)/vs.length):null;});
+  var d=el('div',{style:bi?'margin-top:10px':''});var sub=el('div');d.appendChild(sub);host.appendChild(d);table(sub,cols,rr,tot);});
+ host.appendChild(el('div',{cls:'note'},kind==='sum'?'שורת הסיכום היא סכום השנים בכל בלוק'+(add?'; עמודת הסך והאחוזים: הסדרות מצטברות.':'.'):'שורת הסיכום היא ממוצע ולא סכום: '+(c.tavg||'יתרות ומדדים אינם מצטברים')+'.'+(add?'':' אין עמודת סך כי הסדרות חופפות או ביחידות שונות.')));}
+var GSEL={};
+function drawGapSecs(){var host=$('#gapsecs');host.innerHTML='';
+ GAPS.forEach(function(g,gi){var s=S(g.id);
+  var sec=el('section',{id:'g-'+g.id});
+  sec.innerHTML='<div class="part" style="margin:0 0 10px"><b>'+(gi+1)+'</b><span>'+tag(g.id)+'</span></div><h3>'+esc(g.h)+'</h3><div class="band gband" id="gk-'+g.id+'"></div>';
+  host.appendChild(sec);kpis($('#gk-'+g.id),g.k);
+  g.charts.forEach(function(c,ci){var id=g.id+ci;var box=el('div',{cls:'box',style:'margin-top:12px'},'<h4>'+esc(c.t)+'</h4><div class="u">'+esc(c.u)+'</div><div class="ctl" id="lg-'+id+'"></div><div class="ch" id="ch-'+id+'"></div><div id="tb-'+id+'"></div>');sec.appendChild(box);
+   var sel=GSEL[id]=GSEL[id]||new Sel(c.series.length,function(){draw();});
+   function draw(){legend($('#lg-'+id),c.series,sel);lineChart($('#ch-'+id),{labels:c.labels,series:c.series,stacked:!!c.stacked,sel:sel,noTot:!!c.noTot,fmt:c.tfmt===f0?f0:f1,trend:true,trendSkipLast:/\(/.test(c.labels[c.labels.length-1])});}
+   draw();onResize(draw);
+   gapTable($('#tb-'+id),c);
+  });
+  if(g.ext.length){var eb=el('div',{cls:'box',style:'margin-top:12px'},'<h4>מפרסומים רשמיים ועיתונות כלכלית</h4><div class="u">לא מה-API; כל שורה עם המקור שלה</div>');var ex=el('div');eb.appendChild(ex);sec.appendChild(eb);
+   table(ex,[{h:'מה',key:'t'},{h:'הנתון',key:'v'},{h:'מקור',key:'s'}],g.ext,{t:'סך הכול: '+g.ext.length+' נתונים',v:'',s:''},{sort:false});}
+  sec.appendChild(el('div',{cls:'gl'},'<span class="lab">מתחבר ל:</span>'+g.links.map(tag).join('')));
+  sec.appendChild(el('p',{cls:'read'},'<b>קריאה (פרשנות):</b> '+esc(g.read)));
+  sec.appendChild(el('div',{cls:'cap',style:'font-size:12px;color:var(--mut);margin-top:6px'},'מקור: '+esc(g.src)+'. כל השינויים והיחסים הם חישוב.'));
+ });}
+
+/* ===================== TABS ===================== */
+var drawn={};
+function setTab(id,keep){['m','g','p'].forEach(function(t){var on=t===id;$('#t-'+t).setAttribute('aria-selected',String(on));$('#p-'+t).hidden=!on;$('#nav-'+t).hidden=!on;});
+ if(id==='p'&&!drawn.p){drawn.p=1;drawConcl();drawGaps();drawSlots();drawAudit();}
+ else if(id==='g'&&!drawn.g){drawn.g=1;drawGapSecs();}
+ else RS.forEach(function(f){f();});
+ topH();if(!keep)window.scrollTo(0,0);}
+['m','g','p'].forEach(function(t){$('#t-'+t).onclick=function(){setTab(t);};});
+function topH(){var h=$('#top').offsetHeight;document.documentElement.style.setProperty('--topH',(h+8)+'px');}
+topH();addEventListener('resize',topH);
+function goTo(sel){var t=document.querySelector(sel);if(!t)return;var y=t.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();
+ if(/^#g-/.test(h)&&$('#p-g').hidden){setTab('g',true);setTimeout(function(){goTo(h);},60);return;}
+ if(/^#c-/.test(h)&&$('#p-p').hidden){setTab('p',true);setTimeout(function(){goTo(h);},60);return;}
+ if(/^#s-/.test(h)&&$('#p-m').hidden){setTab('m',true);setTimeout(function(){goTo(h);},60);return;}
+ goTo(h);});
+var qt=(location.search.match(/[?&]tab=([mgp])\b/)||[])[1];if(qt&&qt!=='m')setTab(qt);
+
+</script>
+<script>/* bidi v1: numbers carrying ₪ ~ ≈ ≥ ± + − or a range keep their visual order inside Hebrew text, including content redrawn later */
+(()=>{const RX=/(?:[~≈≥≤±+−]\s?)?₪?\d[\d,.]*%?(?:\s?–\s?[~₪]?\d[\d,.]*%?)?/g,NEED=/[~≈≥≤±+−₪–]/,SKIP='script,style,svg,bdi[data-iso],bdi.n,textarea,input,[dir=ltr]';
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;RX.lastIndex=0;const m=n.data.match(RX);return m&&m.some(x=>NEED.test(x))?1:2}});const L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
+const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+<script>if('serviceWorker' in navigator){let r0=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}</script>
+<script>/* split-wide v1: at any width, a table wider than its box is split into column blocks, so nothing scrolls inside */
+(()=>{const MQ={matches:true};let busy=false;
+const undo=()=>{document.querySelectorAll('[data-split-clone]').forEach(n=>n.remove());document.querySelectorAll('table[data-split-orig]').forEach(t=>{t.hidden=false;t.removeAttribute('data-split-orig')})};
+const cols=t=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r?r.cells.length:0};
+const keep=(t,set)=>{[...t.rows].forEach(r=>{const cs=[...r.cells];if(cs.length===1&&cs[0].colSpan>1)return;let c=0;cs.forEach(cell=>{const span=cell.colSpan||1;if(!set.has(c))cell.remove();c+=span})})};
+const run=()=>{if(busy)return;busy=true;undo();if(MQ.matches){document.querySelectorAll('table').forEach(t=>{const box=t.parentElement;if(!t.offsetParent||t.closest('[data-split-clone]'))return;if(box.scrollWidth<=box.clientWidth+2)return;const n=cols(t);if(n<4)return;
+ let k=2;for(;k<=6;k++){const per=Math.ceil((n-1)/k);const probe=t.cloneNode(true);keep(probe,new Set([0,...Array.from({length:per},(_,i)=>i+1)]));probe.style.visibility='hidden';box.appendChild(probe);const ok=box.scrollWidth<=box.clientWidth+2;probe.remove();if(ok)break}
+ const per=Math.ceil((n-1)/k),frag=document.createDocumentFragment();for(let b=0;b<k;b++){const set=new Set([0]);for(let i=1+b*per;i<Math.min(n,1+(b+1)*per);i++)set.add(i);if(set.size<2)continue;const c=t.cloneNode(true);c.removeAttribute('id');c.dataset.splitClone='';c.style.marginTop=b?'10px':'';keep(c,set);frag.appendChild(c)}
+ const tn=t.tFoot&&t.tFoot.querySelector('tr>td:first-child .tn, tr>th:first-child .tn');if(tn){frag.querySelectorAll('tfoot .tn').forEach(x=>x.remove());const d=document.createElement('div');d.className='note';d.dataset.splitClone='';d.textContent=tn.textContent;frag.appendChild(d)}t.dataset.splitOrig='';t.hidden=true;t.after(frag)})}busy=false};
+let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},250)};
+addEventListener('resize',sched);document.addEventListener('click',()=>setTimeout(sched,300),true);
+(document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();</script>
+</body>
+</html>

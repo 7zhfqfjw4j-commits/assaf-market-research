@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaf Market Research · שוק ההון וקרנות</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tv{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:7px max(3vw,10px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:16px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--br2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font-size:13px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:5px 12px;min-height:32px;cursor:pointer}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+nav.lk{display:flex;flex-wrap:wrap;gap:3px;max-width:1500px;margin:5px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;min-height:26px;display:inline-flex;align-items:center}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+main{max-width:1500px;margin:0 auto;padding:16px max(3vw,10px) 48px}
+.panel[hidden]{display:none}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2)}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:92ch;margin:0;font-size:14.5px}
+.conf{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.info{border-top-color:var(--info)}.kpi.warn{border-top-color:var(--warn)}
+.kl{font-size:12px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:12px;color:var(--mut)}
+.part{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;scroll-margin-top:var(--topH,90px)}
+section h3{font-size:22px;font-weight:600;color:var(--br2);margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:104ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:12px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:12px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.read{background:var(--br-wash);border:1px solid var(--br);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);margin:10px 0 0}
+.read b{color:var(--br2)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.ctl .lab{font-size:12px;color:var(--mut)}
+.chip{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:3px 10px;min-height:28px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chip[aria-pressed=true]{border-color:var(--br);color:var(--ink);background:var(--br-tint)}
+.chip.off{opacity:.45}
+.seg{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--bd-control);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;border-radius:6px;color:var(--ink2);font-size:12px;padding:3px 10px;min-height:28px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--onbr);font-weight:600}
+/* line chart */
+.ch{position:relative;direction:ltr;height:270px;margin:4px 0 0}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch .yl,.ch .xl,.ch .ev{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap;pointer-events:none}
+.ch .yl{transform:translateY(-50%);text-align:right}
+.ch .xl{transform:translateX(-50%);top:calc(100% - 18px)}
+.ch .ev{font-size:11px;color:var(--warn);transform:translateX(-50%);background:var(--card3);padding:0 3px;border-radius:3px}
+.ch .hit{position:absolute;inset:0;cursor:crosshair}
+.tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tip b{color:var(--br2)}
+.tip .tr{display:flex;justify-content:space-between;gap:12px}
+.tip .tr i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
+.tip .tt{border-top:1px solid var(--bd);margin-top:4px;padding-top:4px;font-weight:600}
+/* bar list */
+.bl .hd{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em 3.9em;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.row .pc{font-size:12px;color:var(--mut);text-align:left}
+.trk{height:13px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;transform-origin:right center}
+.bv{text-align:left;font-weight:600}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.colh{font-size:12px;color:var(--mut);margin:0}
+/* dumbbell */
+.db{position:relative;height:13px;background:var(--track);border-radius:4px}
+.db .dt{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(50%,-50%);border:2px solid var(--card3)}
+.db .ln{position:absolute;top:50%;height:2px;background:var(--bd-control);transform:translateY(-50%)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:12px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:6px 7px;border-bottom:1px solid var(--bd)}
+th.sort{cursor:pointer;user-select:none}
+th.sort::after{content:" ⇅";color:var(--mut);font-weight:400}
+th.sort[data-dir=asc]::after{content:" ↑";color:var(--br2)}
+th.sort[data-dir=desc]::after{content:" ↓";color:var(--br2)}
+td{padding:6px 7px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+td.num small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+tr[hidden]{display:none}
+.srch{background:var(--card3);border:1px solid var(--bd-control);border-radius:6px;color:var(--ink);padding:4px 8px;font-size:12.5px;min-height:28px;width:min(100%,220px)}
+.gap td{color:var(--mut)}
+/* donut, stack, treemap */
+.dn{display:grid;grid-template-columns:minmax(0,190px) minmax(0,440px);gap:14px;align-items:center}
+.dn svg{width:100%;height:auto;max-width:190px}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 10px;font-size:12.5px;align-items:center}
+.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lg .v,.lg .p{text-align:left}
+.lg .p{color:var(--mut);font-size:12px}
+.lg .t{border-top:2px solid var(--br);padding-top:4px;font-weight:700}
+.lg button{all:unset;cursor:pointer}
+.stk{display:flex;gap:12px;align-items:flex-end;height:210px;direction:ltr;padding-top:6px}
+.stk .col{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%;min-width:30px}
+.stk .bar{flex:1;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
+.stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d242d;transform-origin:bottom}
+.stk .yr{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.tm{position:relative;height:300px;direction:ltr}
+.tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#1d242d;font-size:12px;line-height:1.25;cursor:default}
+.tm .c b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm .c>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .c span{font-size:11px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px}
+.card.f{background:rgba(143,200,151,.08);border-color:rgba(143,200,151,.45)}.card.r{background:rgba(224,176,96,.08);border-color:rgba(224,176,96,.45)}.card.b{background:rgba(234,158,142,.08);border-color:rgba(234,158,142,.45)}
+.card h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.card p{margin:0;font-size:12.5px;color:var(--ink2)}
+.card .s{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 11px;position:relative;font-size:13px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.gapsbox{background:var(--card3);border:1px dashed var(--warn);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.gapsbox li{margin:0 0 5px}
+.perbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+@media (max-width:640px){
+ .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em 3.4em;font-size:12px}
+ .dn{grid-template-columns:1fr}.dn svg{margin:0 auto}
+ .ch{height:230px}
+ .tm{height:340px}
+ nav.lk a{font-size:12px;padding:1px 6px;min-height:24px}
+ .tab{padding:4px 9px;font-size:12.5px}
+ table.cardify thead{display:none}
+ table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}
+ table.cardify td{border:0;padding:3px 6px}
+ table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}
+ table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+ table.cardify td.num{text-align:right}
+}
+.mapwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:14px}
+.mapcol{display:flex;flex-direction:column;align-items:center}
+.mapfig{position:relative;height:min(600px,74vh);aspect-ratio:170.5/400;max-width:100%}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mlbls{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.2;text-align:center;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.ml b{display:block;font-size:13px;font-weight:600;font-feature-settings:"tnum" 1,"lnum" 1}
+.ml b.na{color:var(--mut);font-weight:500;font-size:12px}
+.dist{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:fill .25s}
+.dist:hover,.dist:focus-visible{stroke:var(--br2);stroke-width:1.3}
+.dist.sel{stroke:var(--br2);stroke-width:1.8}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:10px}
+.mlegend .ramp{display:inline-flex;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.mlegend .ramp span{width:22px;height:10px}
+.rcard{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px;margin-bottom:12px}
+.rcard h4{margin:0 0 6px;font-size:16px;color:var(--br2);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rcard .bk{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:2px 10px;min-height:28px;cursor:pointer}
+.mvm .dist{fill-opacity:0}.mvm .ml{opacity:0}
+.mvm.in .dist{fill-opacity:1;transition:fill-opacity .8s cubic-bezier(.22,.61,.36,1)}.mvm.in .ml{opacity:1;transition:opacity .5s .4s}
+html.mvoff .mvm .dist{fill-opacity:1}html.mvoff .mvm .ml{opacity:1}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(520px,68vh)}}
+/* motion */
+.mvw .plot{clip-path:inset(0 100% 0 0)}
+.mvw.in .plot{clip-path:inset(0 0 0 0);transition:clip-path 1700ms cubic-bezier(.33,0,.15,1)}
+.mvb .fl{transform:scaleX(0)}
+.mvb.in .fl{transform:scaleX(1);transition:transform 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvb .bv,.mvb .pc{opacity:0}.mvb.in .bv,.mvb.in .pc{opacity:1;transition:opacity 300ms;transition-delay:calc(var(--i,0)*90ms + 850ms)}
+.mvs .sg{transform:scaleY(0)}
+.mvs.in .sg{transform:scaleY(1);transition:transform 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*110ms)}
+.mvs .sg span{opacity:0}.mvs.in .sg span{opacity:1;transition:opacity 250ms;transition-delay:calc(var(--i,0)*110ms + 830ms)}
+.mvd .arc{stroke-dashoffset:100}
+.mvd.in .arc{stroke-dashoffset:0;transition:stroke-dashoffset 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*120ms)}
+.mvt .c{opacity:0;transform:scale(.9)}
+.mvt.in .c{opacity:1;transform:none;transition:opacity 520ms,transform 520ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*70ms)}
+.mvp .dt{right:0 !important;opacity:0}.mvp .ln{width:0 !important}
+.mvp.in .dt{transition:right 1000ms cubic-bezier(.22,.61,.36,1),opacity 300ms;opacity:1;transition-delay:calc(var(--i,0)*90ms)}
+.mvp.in .dt{right:var(--x) !important}.mvp.in .ln{width:var(--w) !important;transition:width 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvr{opacity:0;transform:translateY(14px)}
+.mvr.in{opacity:1;transform:none;transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)}
+html.mvoff .mvw .plot{clip-path:none}html.mvoff .mvb .fl{transform:none}html.mvoff .mvb .bv,html.mvoff .mvb .pc,html.mvoff .mvs .sg span{opacity:1}
+html.mvoff .mvs .sg{transform:none}html.mvoff .mvd .arc{stroke-dashoffset:0}html.mvoff .mvt .c{opacity:1;transform:none}
+html.mvoff .mvp .dt{right:var(--x) !important;opacity:1}html.mvoff .mvp .ln{width:var(--w) !important}html.mvoff .mvr{opacity:1;transform:none}
+html.mvoff *{transition:none !important}
+@media print{.top{position:static}}
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-brand{font-weight:700}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+</style>
+<style>
+.sector .sx-bk i{background:#9dbde4}.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{color:var(--ink);border-bottom-color:#f07167;background:rgba(240,113,103,.12)}
+.box.wide{grid-column:1/-1}
+.tm{position:absolute}
+#t-prof small.p2,#t-crate small.p2,#t-csm small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+html{background:#2a333f}
+@media(max-width:600px){.ytab table.sortable{font-size:10.5px}.ytab table.sortable td,.ytab table.sortable th{padding:3px 2px}.ytab td.num{letter-spacing:-.03em}}
+</style>
+<style>
+.sector .sx-tc i{background:#b4e07a}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#b4e07a;background:rgba(180,224,122,.12)}
+.sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+</style>
+<style>.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}</style>
+<style>.sector .sx-pm-x i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}
+#tm-cat{position:relative;height:420px}
+@media(min-width:521px) and (max-width:900px){#tb-mix table.cardify thead,#tb-geo table.cardify thead{display:none}#tb-mix table.cardify tr,#tb-geo table.cardify tr{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}#tb-mix table.cardify td,#tb-geo table.cardify td{border:0;padding:3px 6px}#tb-mix table.cardify td:first-child,#tb-geo table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}#tb-mix table.cardify td[data-l]::before,#tb-geo table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}#tb-mix table.cardify td.num,#tb-geo table.cardify td.num{text-align:right}}
+</style>
+<style id="amr-polish">
+.tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
+.tk b{color:var(--br2,#e2c692);font-weight:700}
+small.p2{font-size:max(11px,.82em)!important}
+@media(max-width:600px){.ytab table.sortable{font-size:11px!important}}
+.lg button[aria-label]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
+.sbt{min-height:28px}
+.mrow{min-height:28px}
+[id="p-m"] section>h3,[id="p-p"] section>h3{font-size:22px;line-height:1.3}
+.lgb .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
+tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
+</style>
+<style>
+.hubh,.hubr{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 92px 64px 26px;gap:10px;align-items:center}
+.hubh{font-size:11px;color:var(--mut);padding:0 8px 4px;border-bottom:1px solid var(--bd)}
+.hubh .hsc{position:relative;height:16px}.hubh .hsc span{position:absolute;transform:translateX(50%);white-space:nowrap}
+.hubh .hnm,.hubh .hv,.hubh .hp{font-weight:600}.hubh .hv,.hubh .hp,.hubr .hv,.hubr .hp{text-align:left;font-variant-numeric:tabular-nums lining-nums}
+.hubr{padding:5px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent;min-height:34px}
+.hubr:hover,.hubr:focus-visible{background:var(--card);outline:none;border-color:var(--bd2)}
+.hubr[aria-pressed=true]{background:var(--card);border-color:var(--br)}
+.hubr .hnm{font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:center;line-height:1.25}
+.hubr .hnm i{flex:0 0 9px;height:9px;border-radius:50%}
+.hubr.hsub .hnm{color:var(--ink2);padding-inline-start:14px;font-size:12px}
+.hubr.off{opacity:.38}
+.hubr .htk{position:relative;height:22px}
+.hubr .htk .hg{position:absolute;top:0;bottom:0;width:1px;background:var(--bd)}
+.hubr .ln{position:absolute;right:0;top:10px;height:2px;border-radius:2px}
+.hubr .ln.est{background:none !important;border-top:2px dashed var(--c)}
+.hubr .rg{position:absolute;top:7px;height:8px;border-radius:4px;opacity:.35}
+.hubr .dt{position:absolute;top:4px;width:14px;height:14px;margin-right:-7px;border-radius:50%;border:2px solid var(--card3);box-sizing:border-box}
+.hubr .dt.ring{background:var(--card3) !important;border:2px solid var(--c)}
+.hubr .na{font-size:11.5px;color:var(--mut)}
+.hubr.tot{cursor:default;border-top:1px solid var(--br);border-radius:0;margin-top:4px;font-weight:700}
+.hubr.tot:hover{background:none;border-color:transparent;border-top-color:var(--br)}
+.hubtip{position:fixed;z-index:20;pointer-events:none;background:var(--band);border:1px solid var(--bd2);border-radius:8px;padding:8px 10px;font-size:12px;max-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none}
+.hubtip b{color:var(--br2)}
+.hubk{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:6px 0 10px}
+.hubk>div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 9px}
+.hubk .kl{font-size:11px;color:var(--mut)}.hubk .kv{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+.hubf{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}
+.hubgo{align-self:flex-start;margin-top:10px;font-size:13px;font-weight:600;color:var(--onbr);background:var(--br);border:0;border-radius:8px;padding:6px 14px;min-height:32px;cursor:pointer}
+details.more{margin-top:12px;border:1px solid var(--bd);border-radius:8px;background:var(--card3);padding:8px 12px}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--br2);min-height:28px;line-height:28px}
+details.more>summary::marker{color:var(--br)}
+.part .pamt{font-size:12px;color:var(--br2);font-weight:600;white-space:nowrap;order:2}
+.part .tohub{margin-inline-start:auto;order:3;font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:1px 8px}
+.part .tohub:hover{color:var(--br2);border-color:var(--br)}
+@media(max-width:640px){.part{flex-wrap:wrap;row-gap:4px}.part .pamt{white-space:normal}.part::after{display:none}}
+@media(max-width:640px){.hubh,.hubr{grid-template-columns:minmax(96px,120px) minmax(0,1fr) 62px;gap:6px}.hubh .hp,.hubr .hp,.hubh .hcf,.hubr .hcf{display:none}.hubr .hnm{font-size:12px}.hubr.hsub .hnm{padding-inline-start:6px}}
+.clmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.clcol{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:10px;border-top:3px solid var(--c)}
+.clcol h4{margin:0 0 2px;font-size:15px}.clcol .u{font-size:12px;color:var(--mut);margin-bottom:8px}
+.cltile{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.cltile .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cltile .t b{font-size:14px;color:var(--ink)}
+.cltile .ag{font-size:11px;color:var(--ink2);border:1px solid var(--bd2);border-radius:999px;padding:0 7px;white-space:nowrap}
+.cltile .op{font-size:12.5px;color:var(--ink2);margin-top:2px}.cltile .op b{color:var(--br2);font-weight:600}
+.cltile .sz{font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums lining-nums}.cltile .sz span{color:var(--mut)}
+@media(max-width:900px){.clmap{grid-template-columns:1fr}}
+</style><style>
+.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}
+.top .made a{color:var(--ink2);text-decoration:none}.top .made a:hover{color:var(--br2)}
+.tm.mvt{position:relative;height:340px;width:100%}
+#tm-wallet{height:380px}
+.stag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--bd-control);border-radius:999px;padding:1px 8px;margin:2px 0 2px 4px;white-space:nowrap}
+.stag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+a.stag:hover{border-color:var(--br);color:var(--br2)}
+.stag.slot{border-style:dashed;color:var(--ink2)}
+.ft{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 6px}
+small.hot{color:var(--warn) !important;font-weight:600}
+td small{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+/* flow chain */
+.flow{display:grid;grid-template-columns:repeat(11,auto);align-items:stretch;gap:6px}
+.fstep{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:10px;min-width:0}
+.fh{font-size:12px;font-weight:600;color:var(--br2)}
+.fv{font-size:16px;font-weight:600;margin:3px 0;font-variant-numeric:tabular-nums lining-nums}
+.fd{font-size:12px;color:var(--ink2)}
+.farr{display:flex;align-items:center;justify-content:center;color:var(--br);font-size:18px;font-weight:700}
+@media(max-width:1100px){.flow{grid-template-columns:1fr}.farr{transform:rotate(-90deg);height:18px}}
+/* conclusions */
+.concl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:0 0 12px}
+.cn{width:36px;height:36px;border-radius:50%;border:2px solid var(--br);color:var(--br2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.concl h4{font-size:17px;margin:2px 0 2px;color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:6px}
+.cg b{display:block;font-size:12px;color:var(--br2);margin-bottom:3px}
+.cg ul{margin:0;padding-inline-start:18px;font-size:13px}.cg li{margin:0 0 4px}
+.cg p{margin:0;font-size:13px;color:var(--ink2)}
+/* slots board */
+.slots{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.slotc{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);background:var(--card3);border:1px solid var(--bd);border-top:3px solid var(--acc)}
+.slotc.open{border-style:dashed;border-top-style:solid;background:transparent}
+.slotc .st{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+.slotc .st i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.slotc h5{font-size:15px;margin:2px 0 0}
+.slotc .sv{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+.slotc p{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+a.slotc:hover{border-color:var(--acc)}
+
+.nw{white-space:nowrap}
+@media(max-width:600px){.top h1{font-size:14px}.top .made{font-size:11px}nav.lk{gap:2px}nav.lk a{min-height:24px;padding:1px 6px;font-size:11.5px}.tab{min-height:30px;padding:4px 10px}}
+.gl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0 0}.gl .lab{font-size:12px;color:var(--mut);margin-inline-end:4px}
+.gband{margin:8px 0 4px}
+#gapsecs section h3{margin-top:2px}
+
+.srch{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid var(--bd-control);background:var(--card3);color:var(--ink);font:inherit}
+#notes ul{margin:0;padding-inline-start:18px;font-size:13px}#notes li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx sx-hub" href="connected.html"><i aria-hidden="true"></i>התמונה המחוברת</a><a class="sx" href="capital-markets.html" aria-current="page"><i style="background:#2e86ab" aria-hidden="true"></i>שוק ההון</a><a class="sx" href="nonbank-credit.html"><i style="background:#d4a017" aria-hidden="true"></i>אשראי חוץ-בנקאי</a><a class="sx" href="energy.html"><i style="background:#b5651d" aria-hidden="true"></i>אנרגיה</a><a class="sx" href="hitech.html"><i style="background:#00b4d8" aria-hidden="true"></i>הייטק ויצוא</a><a class="sx" href="health.html"><i style="background:#7b5ea7" aria-hidden="true"></i>בריאות</a><a class="sx" href="government.html"><i style="background:#8d99ae" aria-hidden="true"></i>ממשלה ורשויות</a><a class="sx" href="home-electronics.html"><i style="background:#5c7cfa" aria-hidden="true"></i>אלקטרוניקה ובית</a><a class="sx" href="logistics-imports.html"><i style="background:#c97c5d" aria-hidden="true"></i>לוגיסטיקה ויבוא</a><a class="sx" href="food-producers.html"><i style="background:#80b918" aria-hidden="true"></i>יצרני מזון</a><a class="sx" href="defense.html"><i style="background:#6b705c" aria-hidden="true"></i>תעשייה ביטחונית</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<header class="top" id="top">
+ <div class="tr1">
+  <div class="brand"><h1>שוק ההון, קרנות וניהול השקעות בישראל</h1><span class="made">Assaf Market Research · <span lang="en" dir="ltr">Made for Assaf Shachar™</span> · <a class="nw" href="tel:+972547700732"><bdi dir="ltr">054-7700732</bdi></a> · <a class="nw" href="mailto:ashachar17@gmail.com"><bdi dir="ltr">ashachar17@gmail.com</bdi></a></span></div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-m" aria-selected="true" aria-controls="p-m">שוק</button>
+   <button class="tab" role="tab" id="t-p" aria-selected="false" aria-controls="p-p">חברות</button>
+   <button class="tab" role="tab" id="t-c" aria-selected="false" aria-controls="p-c">מסקנות ותחזית</button>
+  </div>
+ </div>
+ <nav class="lk" id="nav-m" aria-label="ניווט בלשונית השוק">
+  <a href="#s-map">כל הנכסים</a><a href="#s-mf">קרנות נאמנות</a><a href="#s-mm">כספיות וריבית</a><a href="#s-flow">צבירה נטו</a><a href="#s-etf">קרנות סל</a><a href="#s-inst">מוסדיים</a><a href="#s-bond">הנפקות אג"ח</a><a href="#s-tase">הבורסה</a><a href="#s-hidden">זוויות נסתרות</a><a href="#s-links">קשרים</a><a href="#s-src">מקורות</a>
+ </nav>
+ <nav class="lk" id="nav-p" aria-label="ניווט בלשונית החברות" hidden>
+  <a href="#c-kpi">מבט על</a><a href="#c-rev">הכנסות</a><a href="#c-net">רווח</a><a href="#c-tbl">טבלת חברות</a><a href="#c-aum">נכסים מנוהלים</a><a href="#c-notes">הערות</a>
+ </nav>
+ <nav class="lk" id="nav-c" aria-label="ניווט בלשונית המסקנות" hidden>
+  <a href="#x-concl">מסקנות</a><a href="#x-fc">תחזית 2027–2029</a><a href="#x-risk">סיכונים וסיכויים</a><a href="#x-plan">תוכנית עבודה</a><a href="#x-gaps">פערי נתונים</a><a href="#x-audit">בדיקת נאותות</a>
+ </nav>
+</header>
+<main>
+<div class="panel" id="p-m" role="tabpanel" aria-labelledby="t-m">
+ <div class="lead">
+  <h2>החוסך הישראלי יצא מהפיקדון, ושוק ההון הפך למקום שבו מתנהל רוב הכסף של המשק</h2>
+  <p>כל הכסף שמנוהל בשוק ההון הישראלי בתמונה אחת: גופים מוסדיים, קרנות נאמנות לפי סוג, קרנות סל, צבירה נטו מול עליית ערך, הנפקות אג"ח קונצרני לפי ענף, והבורסה עצמה. הסדרות נמשכו ישירות מה-API הפתוח של בנק ישראל (MF, INSINV, BR), ודוחות החברות מ-Bizportal ומהודעותיהן. הכותרת היא פרשנות.</p>
+  <div class="eyebrow" style="margin-top:8px">שוק · נתונים עד אוקטובר 2026</div>
+  <div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div>
+ </div>
+ <div class="band" id="kpiM"></div>
+
+ <div class="part"><b>1</b><span>כמה כסף, ואיפה הוא יושב</span></div>
+ <section id="s-map">
+  <h3>כל הנכסים המנוהלים, לפי ערוץ</h3>
+  <p class="sub">מיליארדי ₪, יתרה אחרונה. גופים מוסדיים בלי נוסטרו (10.2026), קרנות נאמנות וסל (10.2026), ניהול תיקים (2025, רשות ניירות ערך דרך FUNDER). הערוצים חופפים בחלקם (מוסדיים מחזיקים קרנות סל, תיקים מחזיקים קרנות), ולכן הסכום הוא סדר גודל.</p>
+  <div class="grid2">
+   <div class="box"><h4>מפת הנכסים</h4><div class="u">שטח = יתרה · ריחוף מציג ערך ו-%</div><div class="tm mvt" id="tm-aum"></div><div class="cap">בנק ישראל API: INSINV (MSD_TOT_ASST_*), MF (MF_B_IGALL, ETF_B_IGALL), נמשך 04.12.2026 🟢 · ניהול תיקים ₪493 מיליארד, 2025 🟡</div></div>
+   <div class="box"><h4>הטבלה</h4><div class="u">מיליארדי ₪ · % מהסך</div><div id="tb-aum"></div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> שני שלישים מהכסף יושבים בפנסיה, בגמל ובהשתלמות, כלומר בכסף שהציבור לא בוחר לחסוך: הוא מופקד מהמשכורת. הקרנות והתיקים הם הכסף שהציבור בוחר בעצמו, והוא זה שגדל הכי מהר מאז 2022.</p>
+ </section>
+
+ <section id="s-mf">
+  <h3>קרנות הנאמנות לפי סוג, 2015–10.2026</h3>
+  <p class="sub">מיליארדי ₪, יתרה בסוף שנה (2026 = אוקטובר). כספיות כוללות שקליות ומט"ח. "אחר" = גמישות, ממונפות, גידור, קרנות קרנות, סחורות, נכסים דיגיטליים, סגורות, ושארית עיגול (עד 0.4% מהסך).</p>
+  <div class="box"><div class="ctl" id="lg-mf"></div><div class="ch" id="ch-mf"></div><div id="tb-mf"></div><div class="cap">בנק ישראל API, MF: MF_B_IGMM_IGMMFC, MF_B_IGGB_IGSB, MF_B_IGCB_IGAB, MF_B_IGIS, MF_B_IGOS, MF_B_IGOB; סך MF_B_IGALL 🟢. קו מקווקו = מגמה (2026 החלקית לא בהתאמה).</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> הקרנות גדלו פי 2.8 מ-2015, אבל ההרכב השתנה יותר מהגודל. אג"ח ממשלתי ירד מ-29% מהסך ל-6%, הכספיות ירדו מ-12% ב-2015 ל-5.6% ב-2021 ועלו לכשליש, ומניות ישראל קפצו פי 3 בשלוש שנים. זו לא קרן אחת שגדלה, זו העברה מאפיק סולידי אחד לאחר.</p>
+ </section>
+
+ <section id="s-mm">
+  <h3>הכספיות: הפיקדון החדש, ומה הריבית עושה לו</h3>
+  <p class="sub">יתרת הקרנות הכספיות (שקל ומט"ח) וצבירה נטו שנתית, מיליארדי ₪, מול ריבית בנק ישראל בסוף השנה.</p>
+  <div class="box"><div class="ctl" id="lg-mm"></div><div class="ch" id="ch-mm"></div><div id="tb-mm"></div><div class="cap">בנק ישראל API: MF (MF_B_IGMM_IGMMFC, MF_NA_IGMM_IGMMFC), BR (MNT_RIB_BOI_D) 🟢. הצבירה 2026 = ינואר–אוקטובר.</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> ב-2021, בריבית 0.1%, הכספיות החזיקו ₪16.5 מיליארד. אחרי שהריבית עלתה ל-4.75% נכנסו אליהן ₪86 מיליארד נטו בשנתיים (2022–2023). הכסף לא חזר כשהריבית התחילה לרדת: ב-2026, בריבית 3.25%, נכנסו עוד ₪37.5 מיליארד עד אוקטובר. הכספית הפכה ממוצר ריבית למוצר הרגל.</p>
+ </section>
+
+ <section id="s-flow">
+  <h3>כסף חדש מול עליית ערך: הצבירה נטו לפי סוג קרן</h3>
+  <p class="sub">מיליארדי ₪ בשנה: הפקדות פחות פדיונות. ערך שלילי = יותר פדיונות. 2026 = ינואר–אוקטובר.</p>
+  <div class="box"><div class="ctl" id="lg-fl"></div><div class="ch" id="ch-fl"></div><div id="tb-fl"></div><div class="cap">בנק ישראל API, MF_NA_* 🟢. "אחר" = סכום שאר סוגי הקרנות (חישוב).</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> מ-2022 עד 10.2026 נכנסו לקרנות הנאמנות כ-₪242 מיליארד נטו, ו-76% מזה לכספיות (חישוב). אג"ח קונצרני ואג"ח ממשלתי הם המדד לפחד: הציבור פדה אותם ב-2022–2023 וחזר אליהם רק ב-2025. בקרנות מניות חו"ל הכסף עצר ב-2025, השנה שבה השקל התחזק.</p>
+ </section>
+
+ <section id="s-etf">
+  <h3>קרנות הסל לפי סוג, 2018–10.2026</h3>
+  <p class="sub">מיליארדי ₪, יתרה בסוף שנה. "אחר" = אג"ח ממשלתי, אג"ח חו"ל, ממונפות, סחורות ונכסים דיגיטליים.</p>
+  <div class="box"><div class="ctl" id="lg-etf"></div><div class="ch" id="ch-etf"></div><div id="tb-etf"></div><div class="cap">בנק ישראל API, MF: ETF_B_IGIS, ETF_B_IGOS, ETF_B_IGCB_IGAB ושאר הסוגים; סך ETF_B_IGALL 🟢</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> קרנות הסל על מניות ישראל קפצו מ-₪58 ל-₪97 מיליארד ב-2025, ואז איבדו ₪15 מיליארד בפדיונות נטו ב-2026. אלה הכסף החם של השוק. כשהן קונות, מניות הדגל עולות; כשהן פודות, אותן מניות יורדות יחד.</p>
+ </section>
+
+ <section id="s-inst">
+  <h3>הגופים המוסדיים לפי ערוץ, 2015–10.2026</h3>
+  <p class="sub">מיליארדי ₪, נכסים בלי נוסטרו, סוף שנה. ששת הערוצים מסתכמים בדיוק לסך שבנק ישראל מפרסם (נבדק).</p>
+  <div class="box"><div class="ctl" id="lg-inst"></div><div class="ch" id="ch-inst"></div><div id="tb-inst"></div><div class="cap">בנק ישראל API, INSINV: MSD_TOT_ASST_PENS_NEW, _PENS_OLD, _FUND, _KRN_HISHT, _INSUR_PROFIT, _INSUR_YIELD, _TOT_INST 🟢</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> קרנות הפנסיה החדשות גדלו פי 5.3 בעשור והן היום 37% מהכסף המוסדי. הקרנות הוותיקות קפואות סביב ₪400 מיליארד ומתכווצות לאט. הפוליסות המשתתפות ברווחים עדיין ₪590 מיליארד: כסף ישן, יקר לניהול, שיושב אצל המבטחות.</p>
+ </section>
+
+ <section id="s-bond">
+  <h3>הנפקות אג"ח קונצרני לפי ענף, 2015–2026</h3>
+  <p class="sub">מיליארדי ₪ בשנה, הנפקות בבורסת תל אביב. 2026 = ינואר–יוני (נתון בנק ישראל האחרון). הסכום לפי ענף זהה לסך (נבדק).</p>
+  <div class="box"><div class="ctl" id="lg-bond"></div><div class="ch" id="ch-bond"></div><div id="tb-bond"></div><div class="cap">בנק ישראל API, INSINV: HNP_* 🟢. הבורסה סופרת כ-₪186 מיליארד ל-2025 בהגדרה רחבה יותר (דרך ice) 🟡.</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> 2025 הייתה שנת שיא: ₪156.9 מיליארד, פי 1.78 מ-2024. הבנקים הנפיקו ₪57.7 מיליארד (פי 2.7), בעיקר חוב נדחה והון רובד 2, ונדל״ן ובינוי ₪44.8 מיליארד. יחד הם 65% מכל ההנפקות. הכסף שהציבור העביר לכספיות ולקרנות האג"ח חזר דרך ההנפקות לבנקים ולנדל״ן.</p>
+ </section>
+
+ <section id="s-tase">
+  <h3>הבורסה: מחזורים, הנפקות ומי סוחר</h3>
+  <p class="sub">נתוני פעילות מפרסומי הבורסה ומהעיתונות הכלכלית. כל שורה עם המקור ותאריכו.</p>
+  <div id="tb-tase"></div>
+  <p class="read"><b>קריאה (פרשנות):</b> הבורסה נהנית ממחזורים, ולא מהשווי. המחזור היומי במניות עלה ב-52% ב-2026, וההכנסות ב-31%. כשהמחזור יירד, ההכנסות יירדו באותו קצב: Q3 2026 כבר היה נמוך מ-Q2 (₪175.3 מול ₪185.4 מיליון).</p>
+ </section>
+
+ <div class="part"><b>2</b><span>מה לא רואים במבט ראשון</span></div>
+ <section id="s-hidden"><h3>זוויות נסתרות</h3><p class="sub">כל זווית: עובדה עם מקור, פרשנות וסיכון.</p><div class="cards" id="hidden"></div></section>
+ <section id="s-links"><h3>קשרים לשווקים אחרים</h3><p class="sub">איפה שוק ההון נוגע בדשבורדים האחרים של האתר. סינון לפי שוק בלחיצה.</p><div class="ctl" id="flt-links"></div><div id="tb-links"></div></section>
+ <section id="s-src"><h3>מקורות</h3><div id="tb-src"></div></section>
+</div>
+
+<div class="panel" id="p-p" role="tabpanel" aria-labelledby="t-p" hidden>
+ <div class="lead">
+  <h2>שש חברות ציבוריות: הבורסה, ארבעה בתי השקעות ומנהלת חיסכון אחת</h2>
+  <p>הכנסות ורווח נקי לכל רבעון מטבלאות הדוחות ב-Bizportal (Q3 2025–Q3 2026), נבדקו מול הודעות החברות. רווח נקי = סך הרווח כולל זכויות מיעוט, כפי שבדוח; הרווח המיוחס לבעלים מוצג בנפרד. לחיצה על חברה מציגה רק אותה, לחיצה על עוד חברה מוסיפה.</p>
+  <div class="eyebrow" style="margin-top:8px">חברות · עד Q3 2026</div>
+ </div>
+ <div class="ctl" id="flt-co"></div>
+ <div class="ctl"><span class="lab">תקופה</span><span class="seg" id="seg-per"></span></div>
+ <div class="band" id="kpiP"></div>
+ <section id="c-kpi"><h3>מבט על</h3><p class="sub">הכנסות בתקופה הנבחרת, ונתח כל חברה מסך ההכנסות של השש.</p><div class="grid2"><div class="box"><h4>חלוקת ההכנסות</h4><div class="u">מיליוני ₪</div><div class="dn mvd" id="dn-rev"></div><div class="cap">Bizportal, טבלאות הדוחות 🟢</div></div><div class="box"><h4>שולי רווח נקי</h4><div class="u">סך רווח נקי ÷ הכנסות (חישוב)</div><div id="tb-mg"></div></div></div></section>
+ <section id="c-rev"><h3>הכנסות לפי רבעון</h3><p class="sub">מיליוני ₪. ריחוף מציג כל חברה וסך.</p><div class="box"><div class="ch" id="ch-rev"></div><div id="tb-rev"></div></div></section>
+ <section id="c-net"><h3>סך רווח נקי לפי רבעון</h3><p class="sub">מיליוני ₪, כולל זכויות מיעוט.</p><div class="box"><div class="ch" id="ch-net"></div><div id="tb-net"></div></div></section>
+ <section id="c-tbl"><h3>טבלת החברות</h3><p class="sub">חיפוש בשם החברה ובתחום. מיון בלחיצה על כותרת.</p><div class="ctl"><span class="lab">חיפוש</span><input class="srch" id="q-co" type="search" placeholder="שם חברה או תחום" aria-label="חיפוש חברה"></div><div id="tb-co"></div></section>
+ <section id="c-aum"><h3>נכסים מנוהלים לפי חברה</h3><p class="sub">הנתון האחרון שכל חברה פרסמה, עם התאריך שלו. מיליארדי ₪. ההגדרות שונות בין חברות (מה נכלל), ולכן אין סכום.</p><div id="tb-aumco"></div></section>
+ <section id="c-notes"><h3>הערות לנתונים</h3><div id="notes"></div></section>
+</div>
+
+<div class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hidden>
+ <div class="lead">
+  <h2>הכסף ימשיך לזרום לשוק ההון; השאלה היא אם הוא יישאר כשהריבית והבורסה יפסיקו לעזור</h2>
+  <p>מסקנות מהנתונים, תחזית בשלושה תרחישים ל-2027–2029, מרשם סיכונים וסיכויים, ותוכנית עבודה מומלצת. התחזית והתוכנית הן פרשנות ואומדן (🟠), וההנחות כתובות לידן.</p>
+  <div class="eyebrow" style="margin-top:8px">מסקנות ותחזית · 04.12.2026</div>
+ </div>
+ <section id="x-concl"><h3>מסקנות</h3><div id="concl"></div></section>
+ <section id="x-fc"><h3>תחזית 2027–2029: שלושה תרחישים</h3><p class="sub">נכסי הגופים המוסדיים (בלי נוסטרו) וקרנות הנאמנות, מיליארדי ₪, סוף שנה. 2015–10.2026 בפועל, 2027–2029 אומדן. בחרו מדד.</p><div class="ctl"><span class="lab">מדד</span><span class="seg" id="seg-fc"></span></div><div class="box"><div class="ch" id="ch-fc"></div><div id="tb-fc"></div><div class="cap">בפועל: בנק ישראל API 🟢. תרחישים: אומדן שלי 🟠, ההנחות בטבלה שמתחת.</div></div><div id="tb-fca" style="margin-top:12px"></div></section>
+ <section id="x-risk"><h3>מרשם סיכונים וסיכויים</h3><p class="sub">הסתברות והשפעה הן אומדן (🟠). מיון בלחיצה על כותרת.</p><div id="tb-risk"></div></section>
+ <section id="x-plan"><h3>תוכנית עבודה מומלצת ל-3 שנים</h3><p class="sub">למי שפועל, משקיע או נכנס לשוק. פרשנות.</p><div id="tb-plan"></div></section>
+ <section id="x-gaps"><h3>פערי נתונים</h3><div id="tb-gaps"></div></section>
+ <section id="x-audit"><h3>בדיקת נאותות</h3><div id="tb-audit"></div></section>
+</div>
+</main>
+
+<script>
+
+/* ===================== UTIL ===================== */
+function $(s,r){return (r||document).querySelector(s);}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a){if(k==='cls')e.className=a[k];else if(k==='style')e.style.cssText=a[k];else e.setAttribute(k,a[k]);}if(h!=null)e.innerHTML=h;return e;}
+function f0(v){return v==null?'—':Math.round(v).toLocaleString('en-US').replace(/^-/,'−');}
+function f1(v){return v==null?'—':(Math.round(v*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}).replace(/^-/,'−');}
+function f2(v){return v==null?'—':(Math.round(v*100)/100).toFixed(2);}
+function pc(a,b){return b?f1(a/b*100)+'%':'—';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function sum(a){var s=0,n=0;a.forEach(function(v){if(v!=null&&isFinite(v)){s+=v;n++;}});return n?s:null;}
+function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+function trendFit(vals){var xs=[],ys=[];vals.forEach(function(v,i){if(v!=null){xs.push(i);ys.push(v);}});var n=xs.length;if(n<3)return null;var mx=sum(xs)/n,my=sum(ys)/n,sxy=0,sxx=0;for(var i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}var b=sxy/sxx;return {a:my-b*mx,b:b};}
+
+/* multi-select legend: first click = only that, click another = add, click selected = remove, empty = all */
+function Sel(n,onChange){this.n=n;this.on=null;this.cb=onChange;}
+Sel.prototype.click=function(i){if(this.on===null){this.on=[i];}else{var k=this.on.indexOf(i);if(k>=0)this.on.splice(k,1);else this.on.push(i);if(!this.on.length||this.on.length===this.n)this.on=null;}this.cb();};
+Sel.prototype.has=function(i){return this.on===null||this.on.indexOf(i)>=0;};
+Sel.prototype.reset=function(){this.on=null;this.cb();};
+function legend(host,items,sel){host.innerHTML='';items.forEach(function(it,i){var b=el('button',{cls:'chip','aria-pressed':String(sel.on!==null&&sel.has(i))},'<i style="background:'+it.c+'"></i>'+esc(it.n));if(sel.on!==null&&!sel.has(i))b.classList.add('off');b.onclick=function(){sel.click(i);};host.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(sel.on===null)},'הכול');a.onclick=function(){sel.reset();};host.appendChild(a);}
+
+/* ===================== MOTION ===================== */
+var MV=(function(){
+ var OFF=/[?&]motion=off\b/.test(location.search)||!('IntersectionObserver' in window);
+ var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ function calm(){return OFF||(mq&&mq.matches);}
+ var io=null,pend=[];
+ function go(e){if(e.classList.contains('in'))return;e.classList.add('in');}
+ function finishAll(){document.documentElement.classList.add('mvoff');document.querySelectorAll('.mvw,.mvb,.mvs,.mvd,.mvt,.mvp,.mvr').forEach(function(e){e.classList.add('in');});}
+ function seen(es){es.forEach(function(en){var e=en.target;if(e.classList.contains('in')||e._b)return;var r=e.getBoundingClientRect(),vh=innerHeight||1,vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+   var ok=en.isIntersecting&&r.height>0&&(vis/r.height>=0.6||vis/vh>=0.55);
+   if(e.classList.contains('mvr'))ok=en.isIntersecting&&r.top<vh*0.9;
+   if(ok){e._b=setTimeout(function(){e._b=0;go(e);io.unobserve(e);},150+(e._d||0));}});}
+ function arm(e,delay){if(!e)return;if(calm()){e.classList.add('in');return;}if(e.classList.contains('in'))return;e._d=delay||0;
+   if(!io)io=new IntersectionObserver(seen,{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});io.observe(e);pend.push(e);}
+ function sweep(){var vh=innerHeight;pend=pend.filter(function(e){if(e.classList.contains('in'))return false;var r=e.getBoundingClientRect();if(!r.width&&!r.height)return true;if(r.bottom<0){e.classList.add('mvskip');go(e);return false;}
+   if(e.classList.contains('mvr')&&r.top<vh*0.9&&!e._b){e._b=setTimeout(function(){e._b=0;go(e);},150+(e._d||0));}return true;});}
+ function rows(host){if(calm())return;var groups=new Map();host.querySelectorAll('tbody tr, .kpi, .card, .tl li, .lg > *').forEach(function(r){var p=r.parentElement,g=groups.get(p)||0;groups.set(p,g+1);r.classList.add('mvr');arm(r,Math.min(g,16)*55);});}
+ if(calm())document.documentElement.classList.add('mvoff');
+ if(mq){var on=function(){if(mq.matches)finishAll();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}
+ addEventListener('beforeprint',finishAll);addEventListener('scroll',function(){requestAnimationFrame(sweep);},{passive:true});setInterval(sweep,700);
+ return {arm:arm,rows:rows,finishAll:finishAll,calm:calm};
+})();
+window.CHART_GROW=MV;
+
+/* ===================== LINE / AREA CHART ===================== */
+/* cfg: {labels:[], series:[{n,c,v:[]}], stacked:bool, fmt:fn, trend:bool, events:[{i,t}], zero:bool, sel:Sel, unit:'' } */
+function lineChart(host,cfg){
+ var done=host.classList.contains('in')||MV.calm();
+ host.innerHTML='';host.classList.add('mvw');if(done)host.classList.add('in');
+ var W=host.clientWidth||600,H=host.clientHeight||260,pl=52,pr=16,pt=14,pb=26;
+ var iw=W-pl-pr,ih=H-pt-pb,n=cfg.labels.length;
+ var vis=cfg.series.map(function(s,i){return !cfg.sel||cfg.sel.has(i);});
+ var mx=0,mn=0;
+ for(var j=0;j<n;j++){var st=0;cfg.series.forEach(function(s,i){if(!vis[i]||s.v[j]==null)return;if(cfg.stacked){st+=s.v[j];mx=Math.max(mx,st);}else{mx=Math.max(mx,s.v[j]);mn=Math.min(mn,s.v[j]);}});}
+ var span=(mx-(mn<0?mn:0))*1.05||1,stp=niceMax(span/5),top=Math.ceil(mx*1.02/stp)*stp||stp,bot=mn<0?Math.floor(mn*1.02/stp)*stp:0;
+ function X(i){return pl+(n<=1?iw/2:iw*i/(n-1));}
+ function Y(v){return pt+ih*(1-(v-bot)/(top-bot));}
+ var ns='http://www.w3.org/2000/svg';
+ var bg=document.createElementNS(ns,'svg'),fg=document.createElementNS(ns,'svg');
+ bg.setAttribute('viewBox','0 0 '+W+' '+H);fg.setAttribute('viewBox','0 0 '+W+' '+H);bg.setAttribute('aria-hidden','true');fg.setAttribute('aria-hidden','true');
+ var gp=document.createElementNS(ns,'g');gp.setAttribute('class','plot');fg.appendChild(gp);
+ var ticks=Math.round((top-bot)/stp);for(var t=0;t<=ticks;t++){var v=bot+stp*t,y=Y(v);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',pl);ln.setAttribute('x2',W-pr);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke',Math.abs(v)<1e-9&&bot<0?'#919daf':'rgba(255,255,255,.08)');ln.setAttribute('stroke-width',Math.abs(v)<1e-9&&bot<0?1.4:1);bg.appendChild(ln);
+  var yl=el('div',{cls:'yl',style:'left:0;width:'+(pl-6)+'px;top:'+y+'px'},(cfg.fmt||f0)(v));host.appendChild(yl);}
+ var step=Math.max(1,Math.ceil(n/(W<500?6:12)));
+ cfg.labels.forEach(function(l,i){if(i%step&&i!==n-1)return;if(i===n-1&&i%step&&(n-1)%step<step*0.6)return;host.appendChild(el('div',{cls:'xl',style:'left:'+X(i)+'px'},esc(l)));});
+ (cfg.events||[]).forEach(function(ev){var x=X(ev.i);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',pt);ln.setAttribute('y2',pt+ih);ln.setAttribute('stroke','#e0b060');ln.setAttribute('stroke-dasharray','3 3');ln.setAttribute('stroke-width','1');bg.appendChild(ln);host.appendChild(el('div',{cls:'ev',style:'left:'+x+'px;top:'+(pt-2)+'px'},esc(ev.t)));});
+ var base=new Array(n).fill(0);
+ cfg.series.forEach(function(s,si){if(!vis[si])return;
+  var pts=[],lo=[];for(var i=0;i<n;i++){if(s.v[i]==null){pts.push(null);lo.push(null);continue;}var b=cfg.stacked?base[i]:0,v=s.v[i]+b;pts.push([X(i),Y(v)]);lo.push([X(i),Y(b)]);if(cfg.stacked)base[i]=v;}
+  var segs=[],cur=[];pts.forEach(function(p,i){if(p){cur.push(i);}else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
+  segs.forEach(function(sg){var d=sg.map(function(i,k){return (k?'L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1);}).join(' ');
+   if(cfg.stacked){var a=d+' '+sg.slice().reverse().map(function(i){return 'L'+lo[i][0].toFixed(1)+' '+lo[i][1].toFixed(1);}).join(' ')+' Z';var ar=document.createElementNS(ns,'path');ar.setAttribute('d',a);ar.setAttribute('fill',s.c);ar.setAttribute('fill-opacity','.55');gp.appendChild(ar);}
+   var p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',s.c);p.setAttribute('stroke-width','2.4');p.setAttribute('stroke-linejoin','round');gp.appendChild(p);
+   if(sg.length===1||n<=14)sg.forEach(function(i){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1]);c.setAttribute('r','3');c.setAttribute('fill',s.c);gp.appendChild(c);});});
+  if(cfg.trend&&!cfg.stacked){var tv=s.v.slice();if(cfg.trendSkipLast)tv[tv.length-1]=null;var fit=trendFit(tv);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',s.c);tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');tl.setAttribute('stroke-opacity','.8');gp.appendChild(tl);}}
+ });
+ if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#f1ede4');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
+ host.insertBefore(bg,host.firstChild);host.appendChild(fg);
+ var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#d2af7c');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
+ var hit=el('div',{cls:'hit',tabindex:'0','aria-label':'גרף: העבירו עכבר או חיצים לקריאת ערכים'}),tip=el('div',{cls:'tip'});tip.style.display='none';host.appendChild(hit);host.appendChild(tip);
+ function show(i){cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.display='';var tot=0,h='<b>'+esc(cfg.labels[i])+'</b>',any=false;
+  cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null){tot+=s.v[i];any=true;}});
+  cfg.series.forEach(function(s,si){if(!vis[si])return;var v=s.v[i];h+='<div class="tr"><span><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span><span class="tv">'+(v==null?'אין נתון':(cfg.fmt||f0)(v)+(tot>0&&v>=0?' · '+pc(v,tot):''))+'</span></div>';});
+  h+=cfg.noTot?'<div class="tr tt"><span>אין סכום: יחידות שונות</span><span class="tv">—</span></div>':'<div class="tr tt"><span>'+(cfg.totLabel||'סך הכול')+'</span><span class="tv">'+(any?(cfg.fmt||f0)(tot):'—')+'</span></div>';
+  tip.innerHTML=h;tip.style.display='';var x=X(i),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x+(x>W/2?-tw-12:12)))+'px';tip.style.top='8px';hit._i=i;}
+ function idx(cx){var r=host.getBoundingClientRect(),x=cx-r.left;return Math.max(0,Math.min(n-1,Math.round((x-pl)/(iw/(Math.max(1,n-1))))));}
+ hit.addEventListener('mousemove',function(e){show(idx(e.clientX));});
+ hit.addEventListener('touchstart',function(e){show(idx(e.touches[0].clientX));},{passive:true});
+ hit.addEventListener('mouseleave',function(){tip.style.display='none';cur.style.display='none';});
+ hit.addEventListener('keydown',function(e){var i=hit._i==null?n-1:hit._i;if(e.key==='ArrowLeft')show(Math.max(0,i-1));else if(e.key==='ArrowRight')show(Math.min(n-1,i+1));});
+ hit.addEventListener('blur',function(){tip.style.display='none';cur.style.display='none';});
+ if(!done)MV.arm(host);
+}
+var RS=[];function onResize(fn){RS.push(fn);}var rsT=0;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){RS.forEach(function(f){f();});},150);});
+
+/* ===================== TABLE ===================== */
+/* cols:[{h,num,fmt,key,pct:true}] rows:[{...}] tot:{...} opts:{search:true,sort:true,cardify} */
+function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
+ var t=el('table',{cls:'cardify'}),th=el('thead'),tr=el('tr');
+ cols.forEach(function(c,ci){var h=el('th',{cls:(c.num?'num ':'')+(opts.sort!==false?'sort':''),scope:'col'},esc(c.h));if(opts.sort!==false){h.onclick=function(){var d=h.getAttribute('data-dir')==='desc'?'asc':'desc';t.querySelectorAll('th').forEach(function(x){x.removeAttribute('data-dir');});h.setAttribute('data-dir',d);
+   var bodyRows=[].slice.call(tb.querySelectorAll('tr'));bodyRows.sort(function(a,b){var x=a._r[c.key],y=b._r[c.key];if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return d==='asc'?x.localeCompare(y,'he'):y.localeCompare(x,'he');return d==='asc'?x-y:y-x;});bodyRows.forEach(function(r){tb.appendChild(r);});};}
+  tr.appendChild(h);});th.appendChild(tr);t.appendChild(th);
+ var tb=el('tbody');
+ function cell(c,r,isTot){var v=r[c.key],td=el('td',{cls:c.num?'num':''});if(c.num)td.setAttribute('data-l',c.h);
+  var txt=c.fmt?c.fmt(v,r):(v==null?'—':esc(v));if(c.pct&&v!=null&&r!==tot&&c.base!=null){txt+='<small>'+pc(v,c.base)+'</small>';}if(c.pct&&r===tot&&v!=null)txt+='<small>100%</small>';td.innerHTML=txt;return td;}
+ rows.forEach(function(r){var row=el('tr');row._r=r;cols.forEach(function(c){row.appendChild(cell(c,r));});tb.appendChild(row);});t.appendChild(tb);
+ if(tot){var tf=el('tfoot'),rr=el('tr',{cls:'tot'});cols.forEach(function(c){rr.appendChild(cell(c,tot,true));});tf.appendChild(rr);t.appendChild(tf);}
+ host.appendChild(t);if(opts.search){var inp=$(opts.search);inp.oninput=function(){var q=inp.value.trim();[].forEach.call(tb.rows,function(r){var s=(r.cells[0].textContent+' '+(r.cells[1]?r.cells[1].textContent:''));r.hidden=q&&s.indexOf(q)<0;});};}
+ MV.rows(host);return t;}
+
+/* year table under a time chart: rows = periods, cols = series + total, with % small line */
+function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
+ series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
+ totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
+ if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ var cardify=labels.length>6;
+ if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+   var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
+ table(host,cols,rows,totals,{cardify:cardify});}
+
+/* ===================== BAR LIST ===================== */
+function barList(host,items,opts){opts=opts||{};var mode=host._mode||'desc';
+ function draw(){host.innerHTML='';host.classList.add('mvb');var done=host.classList.contains('in');
+  var ctl=el('div',{cls:'ctl'});ctl.appendChild(el('span',{cls:'lab'},'מיון'));var sg=el('span',{cls:'seg'});[['desc','גדול לקטן'],['asc','קטן לגדול'],['az','א–ת']].forEach(function(m){var b=el('button',{'aria-pressed':String(mode===m[0])},m[1]);b.onclick=function(){mode=host._mode=m[0];draw();};sg.appendChild(b);});ctl.appendChild(sg);host.appendChild(ctl);
+  var hdr=el('div',{cls:'row colh'},'<span>'+esc(opts.lh||'')+'</span><span></span><span class="bv" style="font-weight:400">'+esc(opts.vh||'ערך')+'</span><span class="pc">% מהסך</span>');host.appendChild(hdr);
+  var tot=sum(items.map(function(x){return x.v;})),mx=Math.max.apply(null,items.map(function(x){return x.v;}));
+  var arr=items.slice();if(mode==='desc')arr.sort(function(a,b){return b.v-a.v;});else if(mode==='asc')arr.sort(function(a,b){return a.v-b.v;});else arr.sort(function(a,b){return a.n.localeCompare(b.n,'he');});
+  arr.forEach(function(x,i){var r=el('div',{cls:'row',style:'--i:'+i,title:x.tip||''});r.innerHTML='<span>'+esc(x.n)+(x.calc?' <span class="na">*</span>':'')+'</span><span class="trk"><span class="fl" style="display:block;width:'+(x.v/mx*100).toFixed(1)+'%;background:'+(x.c||C.blue)+'"></span>'+(x.part!=null?'<span class="fl" style="display:block;position:absolute;top:0;right:0;height:100%;width:'+(x.part/mx*100).toFixed(1)+'%;background:'+C.sand+'"></span>':'')+'</span><span class="bv">'+(opts.fmt||f0)(x.v)+'</span><span class="pc">'+pc(x.v,tot)+'</span>';host.appendChild(r);});
+  var t=el('div',{cls:'row tot'});t.innerHTML='<span>סך הכול</span><span></span><span class="bv">'+(opts.fmt||f0)(tot)+'</span><span class="pc">100%</span>';host.appendChild(t);
+  if(opts.note)host.appendChild(el('div',{cls:'cap',style:'border:0;padding-top:4px;font-size:12px;color:var(--mut)'},opts.note));
+  if(done)host.classList.add('in');else MV.arm(host);}
+ draw();}
+
+/* ===================== DONUT ===================== */
+function donut(host,items,opts){opts=opts||{};host.innerHTML='';host.classList.add('mvd');var tot=sum(items.map(function(x){return x.v;}));
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.setAttribute('aria-label',opts.label||'תרשים עוגה');
+ var a0=-Math.PI/2,R=46,r=28;
+ var sel=host._sel;
+ items.forEach(function(x,i){var f=x.v/tot,a1=a0+f*2*Math.PI,large=f>0.5?1:0;
+  var p=document.createElementNS(ns,'path');var cx=60,cy=60,rm=(R+r)/2;
+  var d='M'+(cx+rm*Math.cos(a0))+' '+(cy+rm*Math.sin(a0))+' A'+rm+' '+rm+' 0 '+large+' 1 '+(cx+rm*Math.cos(a1-0.0001))+' '+(cy+rm*Math.sin(a1-0.0001));
+  p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',x.c);p.setAttribute('stroke-width',R-r);p.setAttribute('pathLength','100');p.setAttribute('stroke-dasharray','100 100');p.setAttribute('class','arc');p.style.setProperty('--i',i);
+  if(sel&&!sel.has(i))p.setAttribute('stroke-opacity','.18');
+  var ttl=document.createElementNS(ns,'title');ttl.textContent=x.n+': '+(opts.fmt||f1)(x.v)+' · '+pc(x.v,tot)+' מסך '+(opts.fmt||f1)(tot);p.appendChild(ttl);
+  p.style.cursor='pointer';p.addEventListener('click',function(){if(sel)sel.click(i);});svg.appendChild(p);a0=a1;});
+ host.appendChild(svg);
+ var lg=el('div',{cls:'lg'});items.forEach(function(x,i){var b=el('button',{'aria-label':x.n},'<i style="background:'+x.c+'"></i>');b.onclick=function(){if(sel)sel.click(i);};lg.appendChild(b);lg.appendChild(el('span',null,esc(x.n)+(x.calc?' <span class="na">*</span>':'')));lg.appendChild(el('span',{cls:'v tv'},(opts.fmt||f1)(x.v)));lg.appendChild(el('span',{cls:'p tv'},pc(x.v,tot)));});
+ lg.appendChild(el('span',{cls:'t'},''));lg.appendChild(el('span',{cls:'t'},'סך הכול'));lg.appendChild(el('span',{cls:'t v tv'},(opts.fmt||f1)(tot)));lg.appendChild(el('span',{cls:'t p tv'},'100%'));
+ host.appendChild(lg);MV.arm(host);}
+
+/* ===================== 100% STACK ===================== */
+function stack100(host,cols,segs){host.innerHTML='';cols.forEach(function(c,i){var col=el('div',{cls:'col'}),bar=el('div',{cls:'bar'});segs.forEach(function(s){var v=c[s.k];var g=el('div',{cls:'sg',style:'flex:'+v+' 0 0;background:'+s.c+';--i:'+i,title:s.n+' '+c.y+': '+f1(v)+'%'},v>=8?'<span>'+f1(v)+'%</span>':'');bar.appendChild(g);});col.appendChild(bar);col.appendChild(el('div',{cls:'yr'},esc(c.y)));host.appendChild(col);});MV.arm(host);}
+
+/* ===================== TREEMAP (squarified) ===================== */
+function treemap(host,items,opts){host.innerHTML='';var W=100,H=100,tot=sum(items.map(function(x){return x.v;}));var arr=items.slice().sort(function(a,b){return b.v-a.v;}),out=[];
+ function worst(row,w){var s=sum(row.map(function(r){return r.a;})),mx=Math.max.apply(null,row.map(function(r){return r.a;})),mn=Math.min.apply(null,row.map(function(r){return r.a;}));return Math.max(w*w*mx/(s*s),(s*s)/(w*w*mn));}
+ function lay(row,x,y,w,h){var s=sum(row.map(function(r){return r.a;}));if(w>=h){var cw=s/h,yy=y;row.forEach(function(r){var rh=r.a/cw;out.push({it:r.it,x:x,y:yy,w:cw,h:rh});yy+=rh;});return [x+cw,y,w-cw,h];}else{var ch=s/w,xx=x;row.forEach(function(r){var rw=r.a/ch;out.push({it:r.it,x:xx,y:y,w:rw,h:ch});xx+=rw;});return [x,y+ch,w,h-ch];}}
+ var rects=arr.map(function(it){return {it:it,a:it.v/tot*W*H};}),x=0,y=0,w=W,h=H,row=[];
+ while(rects.length){var c=rects[0],side=Math.min(w,h);if(!row.length||worst(row.concat([c]),side)<=worst(row,side)){row.push(c);rects.shift();}else{var r=lay(row,x,y,w,h);x=r[0];y=r[1];w=r[2];h=r[3];row=[];}}
+ if(row.length)lay(row,x,y,w,h);
+ out.forEach(function(o,i){var d=el('div',{cls:'c',style:'left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;background:'+o.it.c+';--i:'+i,title:o.it.n+': '+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+(o.it.tip?' · '+o.it.tip:'')});
+  var ar=o.w*o.h;d.innerHTML=(ar>150&&o.w>14?'<b>'+esc(o.it.n)+'</b><span>'+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+'</span>':ar>45&&o.w>9?'<span>'+esc(o.it.n)+'</span>':'');host.appendChild(d);});
+ MV.arm(host);}
+
+/* ===================== MARKET TAB ===================== */
+function kpis(host,list){host.innerHTML='';list.forEach(function(k){host.appendChild(el('div',{cls:'kpi '+(k.cls||'')},'<div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="kn">'+k.n+'</div>'));});MV.rows(host);}
+
+
+/* ===================== CAPITAL MARKETS DATA ===================== */
+var C={blue:'#4e8fe0',green:'#9bd65f',coral:'#e5566a',violet:'#a070e0',teal:'#2fb59a',sand:'#ecd572',steel:'#6b7689',rose:'#e8a0d8',sky:'#9fd6f0',orange:'#f29a4a'};
+var D={"years": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "_src": "Bank of Israel SDMX API, flow MF, pulled 04.12.2026; balances = year-end (2026 = Oct), billions ILS; net accumulation = annual sum (2026 = Jan-Oct)", "mf": {"MM_IGMMFC": [27.4, 18.9, 15.4, 23.0, 29.8, 22.6, 16.5, 50.3, 107.3, 149.9, 178.8, 222.2], "GB_IGSB": [66.3, 52.2, 48.1, 42.6, 47.5, 40.4, 34.4, 26.4, 20.2, 19.5, 27.4, 36.7], "CB_IGAB": [100.4, 104.8, 132.9, 111.2, 127.6, 116.1, 160.2, 130.7, 120.2, 139.0, 171.0, 190.9], "IS": [10.3, 13.2, 17.2, 13.7, 20.7, 18.2, 29.9, 26.1, 22.8, 33.3, 64.1, 71.3], "OS": [11.3, 10.5, 14.6, 13.6, 18.4, 28.0, 36.7, 28.2, 44.2, 62.3, 67.5, 77.4], "OB": [10.1, 9.2, 8.2, 9.0, 8.2, 8.2, 7.0, 5.0, 9.2, 15.6, 14.6, 14.4]}, "mf_other": [3.4, 5.3, 6.7, 7.4, 7.1, 6.6, 8.1, 6.5, 7.0, 10.1, 17.0, 19.6], "mf_total": [229.2, 214.1, 243.1, 220.5, 259.3, 240.1, 292.8, 273.2, 330.9, 429.7, 540.4, 632.5], "mf_net": {"MM": [-26.7, -8.5, -3.3, 6.5, 6.8, -6.2, -6.0, 32.8, 53.4, 36.8, 24.4, 37.5], "GB": [-10.3, -14.0, -5.1, -3.2, 3.1, -6.4, 2.5, -5.9, -6.7, -1.4, 6.5, 8.6], "CB": [0.4, 1.6, 22.4, -16.6, 7.9, -10.5, 26.7, -18.8, -17.5, 8.6, 19.9, 15.9], "IS": [1.3, 1.9, 2.4, -2.4, 2.9, -2.2, 4.6, 1.7, -4.2, 3.3, 11.0, 5.3], "OS": [1.1, -1.1, 2.6, 3.0, 1.4, 5.7, 5.3, -1.0, 6.9, 8.6, -0.7, 3.0], "OB": [0.2, -1.1, -0.7, 0.6, -0.8, 0.1, -1.0, -2.1, 3.7, 5.8, -0.8, 0.0]}, "mf_net_other": [0.2, 1.9, 1.2, 0.3, -1.3, -0.8, 0.1, -0.4, -0.3, 1.5, 4.1, 2.2], "etf": {"IS": [null, null, null, 19.1, 25.4, 26.0, 36.0, 37.0, 44.1, 58.2, 97.3, 85.2], "OS": [null, null, null, 39.7, 38.3, 32.9, 36.2, 30.3, 50.9, 77.1, 84.1, 101.2], "CB": [null, null, null, 20.9, 23.0, 25.5, 27.2, 23.4, 25.3, 28.1, 29.9, 31.3], "OTH": [null, null, null, 7.2, 6.7, 6.1, 6.0, 4.4, 5.0, 4.4, 5.4, 6.5]}, "etf_total": [null, null, null, 86.9, 93.3, 90.5, 105.4, 95.2, 125.4, 167.8, 216.6, 224.2], "etf_net": {"IS": [null, null, null, -0.0, 2.2, 2.0, -0.6, 5.6, 5.2, 0.6, 6.7, -15.3], "OS": [null, null, null, -0.7, -9.4, -8.3, -3.7, -0.3, 12.4, 14.5, 2.1, 7.3], "ALL": [null, null, null, -2.0, -6.5, -3.9, -4.5, 2.9, 20.9, 15.6, 9.1, -6.1]}, "rate_avg": [0.12, 0.1, 0.1, 0.11, 0.25, 0.14, 0.1, 1.25, 4.51, 4.5, 4.48, 3.68], "rate_end": [0.1, 0.1, 0.1, 0.25, 0.25, 0.1, 0.1, 3.25, 4.75, 4.5, 4.25, 3.25], "inst": {"pension_new": [250.7, 286.5, 337.1, 369.1, 453.2, 521.3, 640.3, 663.3, 789.9, 976.9, 1194.7, 1340.2], "pension_old": [394.0, 395.2, 408.4, 392.6, 445.1, 444.7, 481.0, 418.2, 409.9, 409.5, 412.2, 400.8], "provident": [212.6, 219.2, 241.9, 247.2, 284.0, 307.1, 367.1, 344.2, 377.3, 443.8, 528.5, 588.2], "study": [169.4, 183.8, 206.8, 214.2, 250.2, 272.6, 321.5, 304.1, 345.2, 406.9, 480.9, 529.6], "ins_profit": [247.7, 269.6, 306.3, 322.9, 380.6, 407.9, 480.3, 451.1, 473.4, 508.6, 564.1, 589.7], "ins_yield": [83.1, 86.4, 90.0, 92.8, 100.6, 100.8, 106.2, 108.9, 112.4, 114.4, 135.3, 133.1], "total": [1357.5, 1440.7, 1590.4, 1638.7, 1913.6, 2054.4, 2396.5, 2289.9, 2507.9, 2860.0, 3315.7, 3581.6]}, "bonds": {"bond_total": [51.62, 62.77, 61.18, 54.36, 71.02, 51.55, 77.23, 83.16, 77.87, 88.09, 156.91, 93.9], "bond_re": [15.3, 17.77, 20.14, 21.1, 23.72, 23.99, 28.77, 28.64, 26.75, 34.98, 44.75, 27.45], "bond_banks": [18.32, 16.56, 9.51, 11.29, 22.36, 9.32, 20.04, 25.66, 20.54, 21.42, 57.68, 35.43], "bond_fin": [0.28, 1.37, 2.12, 3.43, 4.15, 1.98, 3.71, 5.34, 2.82, 5.75, 17.17, 5.85], "bond_ind": [2.91, 5.21, 14.29, 6.16, 4.85, 8.65, 12.62, 10.08, 12.62, 12.8, 17.49, 12.63], "bond_comm": [8.72, 14.25, 5.83, 6.56, 7.46, 4.79, 5.68, 7.42, 7.48, 9.05, 7.65, 6.19], "bond_ins": [3.11, 1.78, 3.46, 2.86, 4.99, 1.3, 3.66, 3.71, 6.06, 1.38, 8.65, 4.14], "bond_inv": [2.98, 5.84, 5.84, 2.96, 3.49, 1.53, 2.74, 2.29, 1.61, 2.7, 3.52, 2.21]}};
+var YL=D.years.map(function(y,i){return i===11?'10.2026':y;});
+function pct1(a,b){return f1(a/b*100)+'%';}
+function sgn(v){return (v>=0?'+':'−')+f1(Math.abs(v))+'%';}
+function sgv(v){return v==null?'—':(v>=0?'':'−')+f1(Math.abs(v));}
+function cagr(a,b,n){return (Math.pow(b/a,1/n)-1)*100;}
+var LINKSECT={bk:['בנקאות','banks.html'],in:['ביטוח וחיסכון','insurance.html'],ne:['נדל״ן','realestate.html'],pm:['תשלומים','payments.html'],hub:['התמונה המחוברת','connected.html'],tr:['תיירות ותעופה','tourism.html'],tc:['תקשורת','telecom.html']};
+function stag(k){var s=LINKSECT[k];return '<a class="stag" href="'+s[1]+'">'+esc(s[0])+'</a>';}
+
+/* ===================== KPIs ===================== */
+var PM=493; /* portfolio management AUM 2025, ISA via FUNDER, ₪bn 🟡 */
+var IN=D.inst.total[11],MF=D.mf_total[11],ETF=D.etf_total[11];
+kpis($('#kpiM'),[
+ {l:'גודל השוק: כסף מנוהל',v:'~₪'+f1((IN+MF+ETF+PM)/1000)+' טריליון',n:'מוסדיים + קרנות + סל + תיקים; כולל חפיפה 🟠',cls:'info'},
+ {l:'נכסי הגופים המוסדיים',v:'₪'+f2(IN/1000)+' טריליון',n:'10.2026, בלי נוסטרו; פי '+f2(IN/D.inst.total[0])+' מ-2015 🟢'},
+ {l:'קרנות נאמנות',v:'₪'+f0(MF)+' מיליארד',n:'10.2026; +'+f0((MF/D.mf_total[10]-1)*100)+'% מתחילת השנה 🟢'},
+ {l:'מזה כספיות',v:'₪'+f0(D.mf.MM_IGMMFC[11])+' מיליארד',n:pct1(D.mf.MM_IGMMFC[11],MF)+' מהקרנות; 5.6% ב-2021 🟢',cls:'warn'},
+ {l:'קרנות סל',v:'₪'+f0(ETF)+' מיליארד',n:'10.2026; פי '+f2(ETF/D.etf_total[3])+' מ-2018 🟢'},
+ {l:'הנפקות אג"ח קונצרני 2025',v:'₪'+f1(D.bonds.bond_total[10])+' מיליארד',n:'שיא; פי '+f2(D.bonds.bond_total[10]/D.bonds.bond_total[9])+' מ-2024 🟢'}
+]);
+
+/* ===================== 1. ALL AUM ===================== */
+(function(){var items=[
+ {n:'קרנות פנסיה חדשות',v:D.inst.pension_new[11],c:C.blue},{n:'פוליסות משתתפות ברווחים',v:D.inst.ins_profit[11],c:C.coral},{n:'קופות גמל',v:D.inst.provident[11],c:C.teal},{n:'קרנות השתלמות',v:D.inst.study[11],c:C.violet},{n:'קרנות פנסיה ותיקות',v:D.inst.pension_old[11],c:C.steel},{n:'ביטוח מבטיח תשואה',v:D.inst.ins_yield[11],c:C.rose},
+ {n:'קרנות נאמנות',v:MF,c:C.green},{n:'ניהול תיקים',v:PM,c:C.sand},{n:'קרנות סל',v:ETF,c:C.orange}];
+ items.forEach(function(x){x.tip='₪'+f1(x.v)+' מיליארד';});
+ treemap($('#tm-aum'),items,{fmt:function(v){return '₪'+f0(v)+' מיליארד';}});
+ var tot=sum(items.map(function(x){return x.v;}));
+ var ch={'קרנות נאמנות':'MF','ניהול תיקים':'תיקים','קרנות סל':'ETF'};
+ table($('#tb-aum'),[{h:'ערוץ',key:'n'},{h:'מיליארד ₪',key:'v',num:true,fmt:function(v){return f1(v);},pct:true,base:tot},{h:'מקור',key:'s'}],
+  items.map(function(x){return {n:x.n,v:x.v,s:ch[x.n]==='תיקים'?'2025 🟡':(ch[x.n]?'10.2026 🟢':'INSINV 10.2026 🟢')};}),{n:'סך 9 ערוצים (עם חפיפה)',v:tot,s:'🟠'});})();
+
+/* ===================== 2. MUTUAL FUNDS ===================== */
+var MFS=[{n:'כספיות',c:C.sky,v:D.mf.MM_IGMMFC},{n:'אג"ח קונצרני',c:C.violet,v:D.mf.CB_IGAB},{n:'אג"ח ממשלתי',c:C.blue,v:D.mf.GB_IGSB},{n:'מניות חו"ל',c:C.orange,v:D.mf.OS},{n:'מניות ישראל',c:C.green,v:D.mf.IS},{n:'אג"ח חו"ל',c:C.teal,v:D.mf.OB},{n:'אחר',c:C.steel,v:D.mf_other}];
+var selMF=new Sel(MFS.length,drawMF);
+function drawMF(){legend($('#lg-mf'),MFS,selMF);lineChart($('#ch-mf'),{labels:YL,series:MFS,stacked:true,sel:selMF,trend:true,trendSkipLast:true,fmt:f0});}
+drawMF();onResize(drawMF);
+function stockTable(host,labels,series,note,blocks){var cols=[{h:'סוף',key:'y'}].concat(series.map(function(s,i){return {h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">—</span>';return f1(v)+(r.t?'<small>'+pc(v,r.t)+'</small>':'');}};})).concat([{h:'סך',key:'t',num:true,fmt:function(v){return v==null?'—':f1(v);}}]);
+ var rows=labels.map(function(l,j){var r={y:l},t=0,any=false;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null){t+=s.v[j];any=true;}});r.t=any?t:null;return r;}).filter(function(r){return r.t!=null;});
+ host.innerHTML='';var L=rows.length-1,F=0;
+ (blocks||[[0,Math.ceil(rows.length/2)],[Math.ceil(rows.length/2),rows.length]]).forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+esc(rows[b[0]].y)+'–'+esc(rows[b[1]-1].y)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+  var tt=null;if(bi===1||blocks&&bi===blocks.length-1){tt={y:'שינוי '+rows[F].y+' → '+rows[L].y};series.forEach(function(s,i){var a=rows[F]['s'+i],z=rows[L]['s'+i];tt['s'+i]=(a&&z)?(z/a-1)*100:null;});tt.t=(rows[L].t/rows[F].t-1)*100;}
+  var cc=cols.map(function(c,ci){if(!ci)return c;var o=Object.assign({},c),f=c.fmt;o.fmt=function(v,r){return tt&&r&&r.y===tt.y?(v==null?'—':sgn(v)):f(v,r);};return o;});
+  table(sub,cc,rows.slice(b[0],b[1]),tt);});
+ host.appendChild(el('div',{cls:'note'},note||'יתרות סוף שנה אינן מצטברות, ולכן שורת הסיכום היא השינוי מהשנה הראשונה לאחרונה; ה-% מתחת לכל ערך הוא חלקו מהסך באותה שנה.'));}
+stockTable($('#tb-mf'),YL,MFS);
+
+/* ===================== 3. MONEY MARKET vs RATE ===================== */
+var MMS=[{n:'יתרת הכספיות',c:C.sky,v:D.mf.MM_IGMMFC},{n:'צבירה נטו בשנה',c:C.orange,v:D.mf_net.MM}];
+var selMM=new Sel(2,drawMM);
+function drawMM(){legend($('#lg-mm'),MMS,selMM);lineChart($('#ch-mm'),{labels:YL,series:MMS,sel:selMM,noTot:true,trend:true,trendSkipLast:true,fmt:f0});}
+drawMM();onResize(drawMM);
+(function(){var rows=YL.map(function(y,j){return {y:y,b:D.mf.MM_IGMMFC[j],n:D.mf_net.MM[j],r:D.rate_end[j],ra:D.rate_avg[j],s:D.mf.MM_IGMMFC[j]/D.mf_total[j]*100};});
+ var cols=[{h:'שנה',key:'y'},{h:'יתרה, מיליארד ₪',key:'b',num:true,fmt:f1},{h:'צבירה נטו',key:'n',num:true,fmt:function(v,r){return r&&r.y==='ממוצע / סך'?f1(v)+'<small>סך 2015–10.2026</small>':sgv(v);}},{h:'ריבית סוף שנה',key:'r',num:true,fmt:function(v){return f2(v)+'%';}},{h:'% מכל הקרנות',key:'s',num:true,fmt:function(v){return f1(v)+'%';}}];
+ var host=$('#tb-mm');host.innerHTML='';[[0,6],[6,12]].forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'}),sub=el('div');d.appendChild(sub);host.appendChild(d);
+  table(sub,cols,rows.slice(b[0],b[1]),bi?{y:'ממוצע / סך',b:sum(rows.map(function(r){return r.b;}))/12,n:sum(rows.map(function(r){return r.n;})),r:sum(rows.map(function(r){return r.r;}))/12,s:sum(rows.map(function(r){return r.s;}))/12}:null);});
+ host.appendChild(el('div',{cls:'note'},'שורת הסיכום: יתרה, ריבית ונתח הם ממוצע 12 התקופות (יתרות ושיעורים לא מצטברים); הצבירה נטו היא סכום.'));})();
+
+/* ===================== 4. NET FLOWS ===================== */
+var FLS=[{n:'כספיות',c:C.sky,v:D.mf_net.MM},{n:'אג"ח קונצרני',c:C.violet,v:D.mf_net.CB},{n:'אג"ח ממשלתי',c:C.blue,v:D.mf_net.GB},{n:'מניות חו"ל',c:C.orange,v:D.mf_net.OS},{n:'מניות ישראל',c:C.green,v:D.mf_net.IS},{n:'אג"ח חו"ל',c:C.teal,v:D.mf_net.OB},{n:'אחר',c:C.steel,v:D.mf_net_other}];
+var selFL=new Sel(FLS.length,drawFL);selFL.on=[0,1,2,3,4];
+function drawFL(){legend($('#lg-fl'),FLS,selFL);lineChart($('#ch-fl'),{labels:YL,series:FLS,sel:selFL,trend:true,trendSkipLast:true,fmt:f0,totLabel:'סך נטו'});}
+drawFL();onResize(drawFL);
+(function(){var cols=[{h:'שנה',key:'y'}].concat(FLS.map(function(s,i){return {h:s.n,key:'s'+i,num:true,fmt:sgv};})).concat([{h:'סך נטו',key:'t',num:true,fmt:sgv}]);
+ var rows=YL.map(function(y,j){var r={y:y},t=0;FLS.forEach(function(s,i){r['s'+i]=s.v[j];t+=s.v[j];});r.t=Math.round(t*10)/10;return r;});
+ var host=$('#tb-fl');host.innerHTML='';[[0,6,'2015–2020'],[6,12,'2021–10.2026']].forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+b[2]));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+  var rr=rows.slice(b[0],b[1]),tt={y:'סך '+b[2]};FLS.forEach(function(s,i){tt['s'+i]=Math.round(sum(rr.map(function(r){return r['s'+i];}))*10)/10;});tt.t=Math.round(sum(rr.map(function(r){return r.t;}))*10)/10;table(sub,cols,rr,tt);});})();
+
+/* ===================== 5. ETF ===================== */
+var EY=YL.slice(3);
+var ETS=[{n:'מניות חו"ל',c:C.orange,v:D.etf.OS.slice(3)},{n:'מניות ישראל',c:C.green,v:D.etf.IS.slice(3)},{n:'אג"ח קונצרני',c:C.violet,v:D.etf.CB.slice(3)},{n:'אחר',c:C.steel,v:D.etf.OTH.slice(3)}];
+var selET=new Sel(ETS.length,drawET);
+function drawET(){legend($('#lg-etf'),ETS,selET);lineChart($('#ch-etf'),{labels:EY,series:ETS,stacked:true,sel:selET,trend:true,trendSkipLast:true,fmt:f0});}
+drawET();onResize(drawET);
+stockTable($('#tb-etf'),EY,ETS,'יתרות סוף שנה; צבירה נטו בכל קרנות הסל: '+EY.map(function(y,j){return y+' '+sgv(D.etf_net.ALL[j+3]);}).join(' · ')+' (מיליארדי ₪, בנק ישראל ETF_NA_IGALL 🟢).',[[0,4],[4,9]]);
+
+/* ===================== 6. INSTITUTIONAL ===================== */
+var INS=[{n:'פנסיה חדשות',c:C.blue,v:D.inst.pension_new},{n:'פוליסות משתתפות',c:C.coral,v:D.inst.ins_profit},{n:'קופות גמל',c:C.teal,v:D.inst.provident},{n:'השתלמות',c:C.violet,v:D.inst.study},{n:'פנסיה ותיקות',c:C.steel,v:D.inst.pension_old},{n:'מבטיח תשואה',c:C.rose,v:D.inst.ins_yield}];
+var selIN=new Sel(INS.length,drawIN);
+function drawIN(){legend($('#lg-inst'),INS,selIN);lineChart($('#ch-inst'),{labels:YL,series:INS,stacked:true,sel:selIN,trend:true,trendSkipLast:true,fmt:f0});}
+drawIN();onResize(drawIN);
+stockTable($('#tb-inst'),YL,INS);
+
+/* ===================== 7. BONDS ===================== */
+var BL=D.years.map(function(y,i){return i===11?'H1 2026':y;});
+var BOS=[{n:'נדל״ן ובינוי',c:C.sky,v:D.bonds.bond_re},{n:'בנקים',c:C.blue,v:D.bonds.bond_banks},{n:'תעשייה',c:C.steel,v:D.bonds.bond_ind},{n:'שירותים פיננסיים',c:C.violet,v:D.bonds.bond_fin},{n:'מסחר ושירותים',c:C.green,v:D.bonds.bond_comm},{n:'ביטוח',c:C.coral,v:D.bonds.bond_ins},{n:'השקעה ואחזקות',c:C.sand,v:D.bonds.bond_inv}];
+var selBO=new Sel(BOS.length,drawBO);
+function drawBO(){legend($('#lg-bond'),BOS,selBO);lineChart($('#ch-bond'),{labels:BL,series:BOS,stacked:true,sel:selBO,trend:true,trendSkipLast:true,fmt:f0});}
+drawBO();onResize(drawBO);
+(function(){var cols=[{h:'שנה',key:'y'}].concat(BOS.map(function(s,i){return {h:s.n,key:'s'+i,num:true,fmt:function(v,r){return f1(v)+'<small>'+pc(v,r.t)+'</small>';}};})).concat([{h:'סך',key:'t',num:true,fmt:f1}]);
+ var rows=BL.map(function(y,j){var r={y:y},t=0;BOS.forEach(function(s,i){r['s'+i]=s.v[j];t+=s.v[j];});r.t=Math.round(t*100)/100;return r;});
+ var host=$('#tb-bond');host.innerHTML='';[[0,6,'2015–2020'],[6,12,'2021–H1 2026']].forEach(function(b){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+b[2]));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+  var rr=rows.slice(b[0],b[1]),tt={y:'סך '+b[2]};BOS.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=sum(rr.map(function(r){return r.t;}));table(sub,cols,rr,tt);});
+ window.__BONDCHK=rows.map(function(r,j){return Math.abs(r.t-D.bonds.bond_total[j]);});})();
+
+/* ===================== 8. TASE ===================== */
+table($('#tb-tase'),[{h:'מדד',key:'m'},{h:'ערך',key:'v'},{h:'מקור ותאריך',key:'s'}],[
+ {m:'מחזור יומי ממוצע במניות, 9 חודשים 2026',v:'₪5.2 מיליארד, +52.4%',s:'הבורסה, PRNewswire 10.11.2026 🟢'},
+ {m:'הכנסות הבורסה, 9 חודשים 2026',v:'₪544 מיליון, +31%',s:'הבורסה, PRNewswire 10.11.2026 🟢'},
+ {m:'רווח נקי של הבורסה, 9 חודשים 2026',v:'₪224.7 מיליון, +74%',s:'FUNDER 10.11.2026 🟢'},
+ {m:'חשבונות ניירות ערך חדשים מתחילת 2026',v:'כ-155 אלף',s:'FUNDER 10.11.2026 🟡'},
+ {m:'שווי המניות בידי הציבור',v:'כ-₪1.4 טריליון (08.2026)',s:'FUNDER 10.11.2026 🟡'},
+ {m:'חברות חדשות למסחר, 9 חודשים 2026',v:'21, גייסו כ-₪7.8 מיליארד',s:'מעריב, 2026 🟡'},
+ {m:'מסחר בימים ב׳–ו׳',v:'מ-05.01.2026',s:'ביזפורטל 🟢'}
+],{m:'סך הכול: 7 מדדים',v:'',s:''},{sort:false});
+
+/* ===================== 9. HIDDEN ANGLES ===================== */
+var HID=[
+ {h:'הכספית היא הפיקדון החדש, והבנקים מממנים אותה',f:'כספיות: ₪16.5 ← ₪222.2 מיליארד, 2021–10.2026 🟢',i:'הכסף יצא מהעו"ש לכספית, והכספית מפקידה חלק גדול ממנו חזרה בבנקים בריבית גבוהה יותר. הבנק משלם יותר על אותו כסף, והציבור מקבל את מה שהבנק לא נתן לו ישירות.',r:'ירידת ריבית מהירה תחזיר חלק מהכסף למניות או לעו"ש; הכספיות הן הכסף הכי נזיל בשוק.'},
+ {h:'הפרש הריבית יוצר את הגל, לא הבורסה',f:'צבירה לכספיות: +₪32.8 מיליארד ב-2022, השנה שבה הריבית קפצה מ-0.1% ל-3.25% 🟢',i:'כל עלייה בריבית בנק ישראל מעבירה כסף מהמערכת הבנקאית לבתי ההשקעות בלי שום מאמץ שיווקי. בתי ההשקעות נהנו מהמדיניות, לא מיתרון תחרותי.',r:'כשהריבית תרד ל-~3% (תחזית בנק ישראל) יירד גם דמי הניהול האפקטיבי בכספיות.'},
+ {h:'המוסדיים קונים את הבנקים, והבנקים מנפיקים למוסדיים',f:'בנקים הנפיקו ₪57.7 מיליארד אג"ח ב-2025, פי 2.7 מ-2024 🟢',i:'הבנקים גייסו הון רובד 2 וחוב נדחה כדי לממן את צמיחת האשראי לנדל״ן; את האג"ח האלה קונים הקופות וקרנות האג"ח. החוסך מחזיק את הבנק משני הצדדים: מניה ואג"ח.',r:'משבר בענף הנדל״ן יפגע בחוסך פעמיים: דרך הבנק ודרך אג"ח הנדל״ן (₪44.8 מיליארד הנפקות ב-2025).'},
+ {h:'נדל״ן הוא הלווה הגדול של שוק האג"ח',f:'נדל״ן ובינוי: 28.5% מההנפקות ב-2025, וכשליש בממוצע 2015–2024 (חישוב) 🟢',i:'שוק האג"ח הקונצרני הישראלי הוא בעיקר שוק מימון לנדל״ן ולבנקים. תעשייה וטכנולוגיה כמעט לא מגייסות כאן.',r:'ירידת מחירי דירות (‎−1.5% בשנה בדשבורד הנדל״ן) מגיעה ישר לתשואות האג"ח ולקרנות האג"ח הקונצרני.'},
+ {h:'הכסף הכפוי מנצח את הכסף הבוחר',f:'פנסיה חדשה: ₪250.7 ← ₪1,340.2 מיליארד, פי 5.3, 2015–10.2026 🟢',i:'הפקדות החובה מהמשכורת מבטיחות לגופים המוסדיים זרם קבוע בלי קשר לביצועים. מי ששולט בקופות גמל ופנסיה צומח גם בשנה רעה.',r:'רפורמה בדמי הניהול או בקרן ברירת המחדל (המכרז של רשות שוק ההון) משנה את חלוקת הזרם בבת אחת.'},
+ {h:'הנתח עובר מבית השקעות לבית השקעות לפי התשואה של אשתקד',f:'אלטשולר: נכסי הגמל והפנסיה ~₪144 מיליארד ב-30.09.2026, אחרי שנים של פדיונות; מור ומיטב צומחים 18–20% מתחילת השנה 🟢',i:'הציבור עובר בין גופים לפי טבלאות התשואה. המנצח של שנה אחת מקבל את הזרם בשנה הבאה, ונשאר עם ציפייה שקשה לעמוד בה.',r:'שנה חלשה אחת למור או למיטב תחזיר את התנועה בכיוון ההפוך.'},
+ {h:'קרנות הסל מכתיבות את מחיר מניות הדגל',f:'סל מניות ישראל: +₪6.7 מיליארד נטו ב-2025, ‎−₪15.3 מיליארד עד 10.2026 🟢',i:'המדדים הגדולים (ת"א 35, ת"א בנקים) מוחזקים יותר ויותר דרך קרנות פסיביות. כשהן פודות, כל מניות המדד יורדות יחד, בלי קשר לחברה.',r:'עדכון משקלות במדד או יציאה של משקיעים זרים מגדילים את התנודה דווקא במניות הגדולות.'},
+ {h:'הבורסה עצמה היא מניית מחזורים',f:'הכנסות הבורסה: ₪147.1 ← ₪185.4 מיליון ברבעון, Q3 2025 עד Q2 2026, ואז ₪175.3 מיליון ב-Q3 2026 🟢',i:'הכנסות הבורסה נעות עם המחזור והנפקות, ולכן הרבעון הראשון של ירידה במסחר מוריד את הרווח מהר. מסחר ביום שישי ורישום כפול הוסיפו נפח.',r:'רבעון שקט בשווקים יוריד את ההכנסות של הבורסה ושל הברוקראז׳ (מיטב טרייד) באותו רבעון.'},
+ {h:'ריכוזיות ניהול: ארבעה גופים מחזיקים את רוב החיסכון',f:'מיטב ₪485 מיליארד ומור ₪230 מיליארד נכסים מנוהלים (2026) 🟢; הראל, הפניקס, מגדל, כלל ומנורה בדשבורד הביטוח',i:'כמה גופים מצביעים באסיפות של רוב החברות הציבוריות ומחליטים מי יקבל מימון. הם בעלי השליטה בפועל במשק בלי בעל שליטה.',r:'החלטת השקעה אחת של גוף גדול מזיזה מחיר; ניגודי עניינים כשמבטחת מחזיקה מניות של מתחרה.'}
+];
+(function(){var host=$('#hidden');host.innerHTML='';HID.forEach(function(x,i){host.appendChild(el('div',{cls:'card'},'<h5>'+(i+1)+'. '+esc(x.h)+'</h5><p><b>עובדה:</b> '+esc(x.f)+'</p><p><b>פרשנות:</b> '+esc(x.i)+'</p><p><b>סיכון:</b> '+esc(x.r)+'</p>'));});MV.rows(host);})();
+
+/* ===================== 10. LINKS ===================== */
+var LK=[
+ {s:'bk',t:'מימון',d:'הבנקים הנפיקו ₪57.7 מיליארד אג"ח ב-2025 (בנק ישראל HNP) 🟢',w:'הון הבנקים תלוי בקונים של שוק ההון'},
+ {s:'bk',t:'תחרות',d:'כספיות: ₪222.2 מיליארד, מול ₪478 מיליארד בעו"ש שלא נושא ריבית (דשבורד הבנקאות) 🟡',w:'כל שקל שעובר לכספית הוא פיקדון יקר יותר לבנק'},
+ {s:'in',t:'בעלות',d:'מבטחות מנהלות את רוב ₪3.58 טריליון; פוליסות משתתפות ₪589.7 מיליארד 🟢',w:'רווחי המבטחות תלויים בתשואת הבורסה (נוסטרו)'},
+ {s:'ne',t:'מימון',d:'נדל״ן ובינוי: ₪44.8 מיליארד הנפקות ב-2025; ענף פעילויות הנדל״ן ₪82 מיליארד באג"ח לציבור 🟢',w:'ירידת מחירים מגיעה לקרנות האג"ח הקונצרני'},
+ {s:'pm',t:'בעלות',d:'כלל (מקס) ודלק (ישראכרט) מחזיקות חברות כרטיסים; IPO של ישראכרט בבורסה 🟢',w:'חברות התשלומים הן גם מניות בתיק המוסדי'},
+ {s:'tr',t:'מימון',d:'פתאל גייסה מעל 500 מיליון יורו ממוסדיים; ישרוטל הפיצה מניות ב-₪655 מיליון 🟢',w:'המלונאות מממנת צמיחה דרך המוסדיים'},
+ {s:'tc',t:'בעלות',d:'יציאת בעלי השליטה בבזק, סלקום ו-HOT; המניות עוברות לגופים מוסדיים 🟡',w:'חברות התקשורת הופכות לחברות בלי בעל שליטה'},
+ {s:'hub',t:'מערכת',d:'החיסכון המוסדי הוא אחד משלושת הצינורות של המשק (חוב, חיסכון, תשלומים) 🟢',w:'מבט על כל השווקים יחד'}
+];
+var LKIDS=Object.keys(LINKSECT).filter(function(k){return LK.some(function(l){return l.s===k;});});
+var selLK=new Sel(LKIDS.length,drawLK);
+function drawLK(){var h=$('#flt-links');h.innerHTML='';h.appendChild(el('span',{cls:'lab'},'שוק'));LKIDS.forEach(function(k,i){var b=el('button',{cls:'chip','aria-pressed':String(selLK.on!==null&&selLK.has(i))},esc(LINKSECT[k][0]));if(selLK.on!==null&&!selLK.has(i))b.classList.add('off');b.onclick=function(){selLK.click(i);};h.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(selLK.on===null)},'הכול');a.onclick=function(){selLK.reset();};h.appendChild(a);
+ var rows=LK.filter(function(l){return selLK.has(LKIDS.indexOf(l.s));}).map(function(l){return {s:LINKSECT[l.s][0],k:l.s,t:l.t,d:l.d,w:l.w};});
+ table($('#tb-links'),[{h:'שוק',key:'s',fmt:function(v,r){return r.k?stag(r.k):esc(v);}},{h:'סוג',key:'t'},{h:'הקשר',key:'d'},{h:'למה זה חשוב',key:'w'}],rows,{s:'סך הקשרים',t:'',d:rows.length+' מתוך '+LK.length,w:''});}
+drawLK();
+
+/* ===================== 11. SOURCES ===================== */
+table($('#tb-src'),[{h:'מקור',key:'s'},{h:'מה נמשך',key:'w'},{h:'תקופה',key:'p'},{h:'פורסם / נמשך',key:'d'}],[
+ {s:'בנק ישראל API · MF',w:'יתרות וצבירה נטו של קרנות נאמנות וסל לפי סוג',p:'2015–10.2026',d:'נמשך 04.12.2026'},
+ {s:'בנק ישראל API · INSINV',w:'נכסי הגופים המוסדיים לפי ערוץ; הנפקות אג"ח לפי ענף (HNP)',p:'2015–10.2026 / H1 2026',d:'נמשך 04.12.2026'},
+ {s:'בנק ישראל API · BR',w:'ריבית בנק ישראל',p:'2015–2026',d:'נמשך 04.12.2026'},
+ {s:'Bizportal, טבלאות הדוחות',w:'הכנסות ורווח רבעוני של 6 החברות',p:'Q3 2025–Q3 2026',d:'נמשך 04.12.2026'},
+ {s:'הבורסה, הודעת תוצאות Q3 2026',w:'מחזורים, הכנסות, רווח, חשבונות',p:'9 חודשים 2026',d:'10.11.2026'},
+ {s:'מיטב, הודעת תוצאות Q3 2026 (FUNDER)',w:'נכסים מנוהלים ₪485 מיליארד',p:'30.09.2026',d:'19.11.2026'},
+ {s:'מור, הודעת תוצאות Q3 2026 (FUNDER)',w:'נכסים מנוהלים ₪230 מיליארד; קרנות ₪69 מיליארד',p:'10.11.2026',d:'11.2026'},
+ {s:'אלטשולר שחם, הודעת תוצאות Q3 2026 (FUNDER)',w:'גמל ופנסיה ₪144 מיליארד',p:'30.09.2026',d:'11.2026'},
+ {s:'אנליסט, הודעת תוצאות Q2 2026 (FUNDER)',w:'נכסים מנוהלים ₪126.7 מיליארד',p:'19.08.2026',d:'20.08.2026'},
+ {s:'רשות ניירות ערך דרך FUNDER',w:'ניהול תיקים ₪493 מיליארד',p:'2025',d:'2026'}
+],{s:'סך הכול: 10 מקורות',w:'3 זרימות API ו-7 פרסומים',p:'',d:''},{sort:false});
+
+/* ===================== COMPANIES ===================== */
+var Q=['Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026'];
+/* thousand ₪ → million ₪; Bizportal order reversed to chronological. net = סך רווח נקי (incl. minority), own = רווח נקי לבעלים */
+var CO=[
+ {n:'מיטב',seg:'בית השקעות: גמל, קרנות, ברוקראז׳',c:'#2fb59a',rev:[718,567,598,615,643],net:[552,127,143,152,153],own:[542,116,131,143,148],aum:485,aumD:'30.09.2026',aumS:'FUNDER 19.11.2026'},
+ {n:'איביאי',seg:'בית השקעות: קרנות, תיקים, ברוקראז׳, אלטרנטיבי',c:'#a070e0',rev:[373.0,436.0,458.3,474.9,419.1],net:[64.6,89.6,131.8,95.7,64.4],own:[45.5,61.3,94.4,64.9,46.9],aum:null,aumD:'',aumS:'לא נשלף בתור הזה'},
+ {n:'מור',seg:'בית השקעות: גמל ופנסיה, קרנות, תיקים',c:'#f29a4a',rev:[252.4,280.0,304.7,305.4,326.3],net:[30.2,36.6,58.8,44.0,59.5],own:[23.9,30.9,49.9,38.0,50.0],aum:230,aumD:'10.11.2026',aumS:'FUNDER 11.2026'},
+ {n:'אלטשולר שחם פיננסים',seg:'גמל ופנסיה, אלטרנטיבי, אשראי',c:'#e5566a',rev:[234.5,234.0,226.7,217.1,208.9],net:[25.3,75.6,28.0,20.7,25.2],own:[28.4,44.3,28.7,22.1,25.2],aum:144,aumD:'30.09.2026',aumS:'FUNDER 11.2026 (גמל ופנסיה בלבד)'},
+ {n:'הבורסה לניירות ערך',seg:'תשתית: מסחר, סליקה, דאטה',c:'#4e8fe0',rev:[147.1,149.3,183.3,185.4,175.3],net:[50.0,51.7,77.4,78.9,68.3],own:[50.0,51.7,77.4,78.9,68.3],aum:null,aumD:'',aumS:'לא רלוונטי'},
+ {n:'אנליסט',seg:'בית השקעות: גמל, קרנות',c:'#ecd572',rev:[135.4,153.1,161.2,171.6,173.5],net:[28.9,34.4,40.5,38.3,32.6],own:[28.9,34.4,40.5,38.3,32.6],aum:126.7,aumD:'19.08.2026',aumS:'FUNDER 20.08.2026'}
+];
+var PER=[{k:'q',t:'Q3 2026',ix:[4]},{k:'ytd',t:'9 חודשים 2026',ix:[2,3,4]},{k:'l4',t:'4 רבעונים אחרונים',ix:[1,2,3,4]},{k:'all',t:'5 רבעונים',ix:[0,1,2,3,4]}];
+var per=PER[1],selC=new Sel(CO.length,drawP);
+(function(){var h=$('#seg-per');PER.forEach(function(p,i){var b=el('button',{'data-v':p.k,'aria-pressed':String(i===1)},esc(p.t));b.onclick=function(){per=p;h.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});drawP();};h.appendChild(b);});})();
+function agg(c,k){return sum(per.ix.map(function(i){return c[k][i];}));}
+function drawP(){var on=CO.filter(function(c,i){return selC.has(i);});
+ legend($('#flt-co'),CO,selC);
+ var tr=sum(on.map(function(c){return agg(c,'rev');})),tn=sum(on.map(function(c){return agg(c,'net');}));
+ kpis($('#kpiP'),[{l:'הכנסות, '+per.t,v:'₪'+f0(tr)+' מיליון',n:on.length+' חברות 🟢'},{l:'סך רווח נקי',v:'₪'+f0(tn)+' מיליון',n:'כולל זכויות מיעוט 🟢'},{l:'שולי רווח נקי',v:pct1(tn,tr),n:'חישוב'},{l:'נכסים מנוהלים, ארבעה בתי השקעות',v:'~₪'+f0(485+230+144+126.7)+' מיליארד',n:'תאריכים שונים; איביאי לא נכלל 🟡',cls:'info'}]);
+ donut($('#dn-rev'),on.map(function(c){return {n:c.n,v:agg(c,'rev'),c:c.c};}),{fmt:function(v){return '₪'+f0(v)+' מ׳';},label:per.t});
+ var mrows=on.map(function(c){return {n:c.n,r:agg(c,'rev'),t:agg(c,'net'),m:agg(c,'net')/agg(c,'rev')*100};});
+ table($('#tb-mg'),[{h:'חברה',key:'n'},{h:'הכנסות',key:'r',num:true,fmt:f0},{h:'רווח',key:'t',num:true,fmt:f0},{h:'שולי רווח',key:'m',num:true,fmt:function(v){return f1(v)+'%';}}],mrows,{n:'סך',r:tr,t:tn,m:tn/tr*100});
+ var S1=CO.map(function(c){return {n:c.n,c:c.c,v:c.rev};}),S2=CO.map(function(c){return {n:c.n,c:c.c,v:c.net};});
+ lineChart($('#ch-rev'),{labels:Q,series:S1,sel:selC,stacked:true,trend:true,fmt:f0});lineChart($('#ch-net'),{labels:Q,series:S2,sel:selC,stacked:true,trend:true,fmt:f0});
+ qTable($('#tb-rev'),S1);qTable($('#tb-net'),S2);
+ var q=($('#q-co').value||'').trim();
+ var crow=on.filter(function(c){return !q||c.n.indexOf(q)>=0||c.seg.indexOf(q)>=0;}).map(function(c){var r=agg(c,'rev'),n=agg(c,'net'),o=agg(c,'own');return {n:c.n,seg:c.seg,r:r,n2:n,o:o,g:(c.rev[4]/c.rev[0]-1)*100};});
+ table($('#tb-co'),[{h:'חברה',key:'n'},{h:'תחום',key:'seg'},{h:'הכנסות, ₪ מ׳',key:'r',num:true,fmt:f0,pct:true,base:sum(crow.map(function(r){return r.r;}))},{h:'סך רווח נקי',key:'n2',num:true,fmt:f0},{h:'מיוחס לבעלים',key:'o',num:true,fmt:f0},{h:'הכנסות Q3 2026 מול Q3 2025',key:'g',num:true,fmt:sgn}],crow,{n:'סך '+crow.length+' חברות',seg:per.t,r:sum(crow.map(function(r){return r.r;})),n2:sum(crow.map(function(r){return r.n2;})),o:sum(crow.map(function(r){return r.o;})),g:(sum(on.map(function(c){return c.rev[4];}))/sum(on.map(function(c){return c.rev[0];}))-1)*100});
+ MV.rows($('#kpiP'));}
+function qTable(host,S){var on=S.filter(function(s,i){return selC.has(i);});var cols=[{h:'חברה',key:'n'}].concat(Q.map(function(q,j){return {h:q,key:'q'+j,num:true,fmt:function(v,r){return f1(v)+'<small>'+pc(v,r.isT?v:colT[j])+'</small>';}};}));
+ var colT=Q.map(function(q,j){return sum(on.map(function(s){return s.v[j];}));});
+ var rows=on.map(function(s){var r={n:s.n};Q.forEach(function(q,j){r['q'+j]=s.v[j];});return r;});var t={n:'סך',isT:true};Q.forEach(function(q,j){t['q'+j]=colT[j];});table(host,cols,rows,t);}
+$('#q-co').addEventListener('input',drawP);
+
+table($('#tb-aumco'),[{h:'חברה',key:'n'},{h:'נכסים מנוהלים, מיליארד ₪',key:'v',num:true,fmt:function(v){return v==null?'<span class="na">—</span>':f1(v);}},{h:'נכון ל',key:'d'},{h:'מקור',key:'s'}],
+ CO.map(function(c){return {n:c.n,v:c.aum,d:c.aumD,s:c.aumS};}),{n:'אין סכום',v:null,d:'הגדרות ותאריכים שונים',s:''});
+(function(){var N=[
+ 'רווח נקי = "סך רווח נקי" בטבלת Bizportal, כולל זכויות מיעוט; העמודה "מיוחס לבעלים" היא שורת "רווח נקי" באותה טבלה.',
+ 'מיטב Q3 2025: הכנסות ₪718 מיליון ורווח ₪552 מיליון כוללים רווח חד-פעמי (הכנסה = רווח גולמי, והוצאות המימון חיוביות ₪225 מיליון). המקור של הרווח לא נבדק בתור הזה: לא אומת. ההשוואה הרבעונית של מיטב מעוותת בגלל הרבעון הזה.',
+ 'מיטב: Bizportal מציג את מיטב באלפי ₪ מעוגלים למיליון (643,000), ולכן אין ספרה אחרי הנקודה.',
+ 'אלטשולר Q4 2025: רווח ₪75.6 מיליון כולל ₪31.3 מיליון זכויות מיעוט וסעיף מימון חיובי של ₪50 מיליון; לא רבעון מייצג.',
+ 'איביאי Q3 2026: Bizportal ₪419.1 מיליון; בעיתונות דווח ₪426.3 מיליון. הוצג נתון Bizportal 🟡.',
+ 'הכנסות 9 חודשים 2026 של הבורסה מ-Bizportal: ₪544.0 מיליון, זהה להודעת הבורסה (₪544 מיליון) 🟢; רווח 9 חודשים ₪224.7 מיליון, זהה 🟢.',
+ 'איביאי: נכסים מנוהלים לא נשלפו בתור הזה ולא נכללו בסכום.'
+];var h=$('#notes');h.innerHTML='';h.appendChild(el('ul',{},N.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')));})();
+
+/* ===================== CONCLUSIONS ===================== */
+var CON=[
+ {h:'הריבית העבירה ~₪200 מיליארד מהבנקים לבתי ההשקעות',f:['כספיות: ₪16.5 ← ₪222.2 מיליארד, 2021–10.2026, +₪205.7 מיליארד 🟢','צבירה נטו לכספיות 2022–10.2026: ₪184.9 מיליארד (חישוב) 🟢'],i:'זו הצמיחה הגדולה של שוק ההון בחמש השנים, והיא לא נבעה מתשואה: היא נבעה מפער בין ריבית בנק ישראל לריבית על הפיקדון.',r:'זה הכסף הכי רגיש לירידת ריבית. אם הריבית תרד מתחת ל-3%, חלק ממנו יעבור למניות ולאג"ח, וחלק יחזור לבנק.'},
+ {h:'החיסכון הכפוי הוא העוגן של כל הענף',f:['נכסי המוסדיים: ₪1,357.5 ← ₪3,581.6 מיליארד, 2015–10.2026 🟢','קצב שנתי 2015–2025: '+f1(cagr(D.inst.total[0],D.inst.total[10],10))+'% (חישוב) 🟢','פנסיה חדשה: 37.4% מהנכסים המוסדיים 🟢'],i:'ההפקדות מהשכר נכנסות כל חודש בלי קשר לשוק. הכסף הזה מממן את הבנקים, את הנדל״ן ואת החברות הציבוריות, ומחזיק את המחירים בבורסה.',r:'ירידה בתעסוקה או בשכר מאטה את הזרם; ירידה חדה בבורסה מקטינה את הנכסים, אבל לא את ההפקדות.'},
+ {h:'בתי ההשקעות מרוויחים מזרם, לא מתשואה',f:['הכנסות 6 החברות, 9 חודשים 2026: ₪'+f0(sum(CO.map(function(c){return c.rev[2]+c.rev[3]+c.rev[4];})))+' מיליון (חישוב) 🟢','מור: הכנסות +29.3% Q3 2026 מול Q3 2025; אנליסט +28.1% (חישוב) 🟢','אלטשולר: ‎−10.9% באותה תקופה (חישוב) 🟢'],i:'ההכנסות של בית השקעות הן אחוז מהנכסים. הנכסים גדלים מהפקדות ומעליית ערך, ולכן רוב הצמיחה ברווח היא אפקט שוק. ההבדל בין החברות הוא בזרם הנטו, ושם אלטשולר מפסידה.',r:'שנה של ירידות תכה בכל החברות יחד; מי שנשען על דמי הצלחה או על ברוקראז׳ ייפגע ראשון.'},
+ {h:'שוק האג"ח הוא בנק שני לנדל״ן ולבנקים',f:['2025: ₪156.9 מיליארד הנפקות; בנקים ונדל״ן 65.3% (חישוב) 🟢','H1 2026: ₪93.9 מיליארד, קצב שנתי מעל 2025 (חישוב) 🟠'],i:'הכסף שהציבור מפקיד בקרנות האג"ח חוזר כהלוואה לקבלנים ולבנקים. שוק ההון לא מגוון את הסיכון של המשק, הוא מרכז אותו באותו ענף שבו הבנקים חשופים.',r:'מחזור אשראי בנדל״ן יגיע במקביל לבנקים, לקרנות האג"ח ולחיסכון הפנסיוני.'},
+ {h:'ריכוזיות של מנהלים, פיזור של בעלות',f:['מיטב ₪485 מיליארד, מור ₪230 מיליארד, אנליסט ₪126.7 מיליארד, אלטשולר ₪144 מיליארד (גמל ופנסיה) 🟢','חמש המבטחות הגדולות בדשבורד הביטוח 🟢'],i:'כעשרה גופים מנהלים את רוב הכסף, ולכן הם המצביעים המכריעים ברוב החברות הציבוריות. זה כוח רב יותר ממה שנראה בדוחות שלהם.',r:'הרגולטור בוחן ריכוזיות ודמי ניהול; ניגודי עניינים בין ניהול לנוסטרו ולבעלות במתחרות.'}
+];
+function drawConcl(){var h=$('#concl');h.innerHTML='';CON.forEach(function(c,i){h.appendChild(el('div',{cls:'concl'},'<div class="cn">'+(i+1)+'</div><div><h4>'+esc(c.h)+'</h4><div class="cg"><div><b>עובדות</b><ul>'+c.f.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div><div><b>פרשנות</b><p>'+esc(c.i)+'</p></div><div><b>סיכון</b><p>'+esc(c.r)+'</p></div></div></div>'));});MV.rows(h);}
+
+/* forecast: base = 10.2026 treated as end-2026 (two months of flows ignored) 🟠 */
+var FC={inst:{n:'נכסי המוסדיים',a:D.inst.total,g:{bull:[11,11,11],base:[8,8,8],bear:[-4,6,7]}},mf:{n:'קרנות הנאמנות',a:D.mf_total,g:{bull:[14,12,12],base:[8,8,7],bear:[-12,3,6]}}};
+var fcK='inst';
+(function(){var h=$('#seg-fc');[['inst','מוסדיים'],['mf','קרנות נאמנות']].forEach(function(p,i){var b=el('button',{'data-v':p[0],'aria-pressed':String(!i)},p[1]);b.onclick=function(){fcK=p[0];h.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});drawFC();};h.appendChild(b);});})();
+var selFC=new Sel(4,drawFC);
+function proj(base,g){var o=[],v=base;g.forEach(function(x){v=v*(1+x/100);o.push(Math.round(v*10)/10);});return o;}
+function drawFC(){var f=FC[fcK],L=YL.concat(['2027','2028','2029']),last=f.a[11],pad=function(arr){var o=[];for(var i=0;i<11;i++)o.push(null);o.push(last);return o.concat(arr);};
+ var act=f.a.concat([null,null,null]);
+ var S=[{n:'בפועל',c:'#d9dee6',v:act},{n:'תרחיש חיובי',c:C.green,v:pad(proj(last,f.g.bull))},{n:'תרחיש בסיס',c:C.sky,v:pad(proj(last,f.g.base))},{n:'תרחיש שלילי',c:C.coral,v:pad(proj(last,f.g.bear))}];
+ var ch=$('#ch-fc');var lg=ch.previousElementSibling;if(!lg||!lg.classList.contains('ctl')){lg=el('div',{cls:'ctl'});ch.parentNode.insertBefore(lg,ch);}legend(lg,S,selFC);
+ lineChart(ch,{labels:L,series:S,sel:selFC,noTot:true,fmt:f0});
+ var rows=['bull','base','bear'].map(function(k,i){var p=proj(last,f.g[k]);return {n:['חיובי','בסיס','שלילי'][i],a:p[0],b:p[1],c:p[2],g:cagr(last,p[2],3)};});
+ table($('#tb-fc'),[{h:'תרחיש · '+f.n,key:'n'},{h:'2027',key:'a',num:true,fmt:f0},{h:'2028',key:'b',num:true,fmt:f0},{h:'2029',key:'c',num:true,fmt:f0},{h:'קצב שנתי',key:'g',num:true,fmt:function(v){return f1(v)+'%';}}],rows,{n:'בסיס בפועל: 10.2026 = ₪'+f0(last)+' מיליארד',a:null,b:null,c:null,g:f.n==='נכסי המוסדיים'?cagr(f.a[0],f.a[10],10):cagr(f.a[0],f.a[10],10)},{sort:false});
+ $('#tb-fc').appendChild(el('div',{cls:'note'},'שורת הסיכום: קצב שנתי בפועל 2015–2025 ('+f1(cagr(f.a[0],f.a[10],10))+'%), להשוואה עם התרחישים. 🟠 אומדן.'));}
+var FCA=[
+ {s:'חיובי',a:'ריבית בנק ישראל יורדת ל-~2.75% עד 2028 בלי מיתון; צמיחה 4–5%; רייטינג משתפר; משקיעים זרים חוזרים; מסחר בימי שישי ורישום כפול מגדילים נזילות',m:'מוסדיים +11% בשנה, קרנות +12–14%: הפקדות +5–6% ותשואה 6%. הכסף בכספיות עובר למניות ולאג"ח ולא יוצא מהקרנות'},
+ {s:'בסיס',a:'ריבית ~3.0% ב-Q2 2027 (תחזית בנק ישראל), ~2.75–3% עד 2029; צמיחה 3–4%; תשואה ממוצעת בתיק המוסדי 3–4% ריאלי',m:'מוסדיים +8% בשנה (הפקדות ~4.5% + תשואה ~3.5%); קרנות +7–8%. קצב נמוך מ-2015–2025 (9.3%/9.0%) כי שנות 2023–2025 נהנו מעליות חריגות'},
+ {s:'שלילי',a:'ירידה של 20–25% במניות ב-2027 (הסלמה ביטחונית, הורדת דירוג או משבר נדל״ן), עלייה בפדיונות; הריבית נשארת גבוהה בגלל אינפלציה',m:'מוסדיים ‎−4% ב-2027 (ההפקדות מרככות), אחר כך התאוששות; קרנות ‎−12% (פדיונות כמו ב-2022: אג"ח קונצרני ‎−₪18.8 מיליארד)'}
+];
+function drawFCA(){table($('#tb-fca'),[{h:'תרחיש',key:'s'},{h:'הנחות',key:'a'},{h:'מה זה עושה לנכסים',key:'m'}],FCA,{s:'סך: 3 תרחישים',a:'הסתברות (אומדן): חיובי 25% · בסיס 50% · שלילי 25% 🟠',m:''},{sort:false});}
+
+var RISK=[
+ {k:'סיכון',n:'ירידה חדה בבורסה (20%+)',p:25,i:5,d:'פוגעת בנכסים, בדמי ההצלחה, בנוסטרו של המבטחות ובפדיונות מקרנות',w:'תנודתיות ת"א 35, פדיונות שבועיים'},
+ {k:'סיכון',n:'משבר אשראי בנדל״ן',p:20,i:5,d:'28.5% מההנפקות ב-2025; קרנות אג"ח קונצרני ₪190.9 מיליארד',w:'מרווחי אג"ח נדל״ן, מלאי דירות לא מכור'},
+ {k:'סיכון',n:'ירידת ריבית מהירה',p:35,i:3,d:'בריחה מהכספיות (₪222.2 מיליארד) והורדת הכנסות בתי ההשקעות מהן',w:'החלטות ריבית, צבירה חודשית בכספיות'},
+ {k:'סיכון',n:'הסלמה ביטחונית או הורדת דירוג',p:20,i:4,d:'יציאת משקיעים זרים, ירידה במחזורים ובהנפקות',w:'פרמיית CDS, תשואת אג"ח ממשלתי 10 שנים'},
+ {k:'סיכון',n:'רגולציה על דמי ניהול',p:40,i:3,d:'הפחתת תקרות או מכרז קרנות ברירת מחדל לוחצת על הכנסות הגמל והפנסיה',w:'טיוטות רשות שוק ההון'},
+ {k:'סיכון',n:'ריכוזיות: ניגודי עניינים',p:30,i:3,d:'מבטחות מחזיקות מתחרות; גוף אחד מכריע באסיפות',w:'הוראות הממונה, תביעות ייצוגיות'},
+ {k:'סיכון',n:'מעבר לקרנות פסיביות וסל',p:60,i:2,d:'מוריד את דמי הניהול הממוצעים; מעביר כוח לגופים גדולים ולמנפיקי מדדים',w:'צבירה בסל מול קרנות מנוהלות'},
+ {k:'סיכון',n:'ירידה במחזורי המסחר',p:35,i:3,d:'פוגעת ישר בבורסה ובברוקראז׳',w:'מחזור יומי ממוצע'},
+ {k:'סיכון',n:'זרם הפקדות נחלש (אבטלה)',p:15,i:3,d:'עוגן הצמיחה של הענף',w:'שיעור תעסוקה, הפקדות חודשיות'},
+ {k:'סיכוי',n:'חזרת משקיעים זרים',p:40,i:4,d:'מסחר ביום שישי, רישום כפול (פאלו אלטו) ושיפור דירוג',w:'נתח זרים במחזור'},
+ {k:'סיכוי',n:'העברת כסף מכספיות למניות ואג"ח',p:50,i:4,d:'₪222.2 מיליארד שיחפשו תשואה כשהריבית תרד',w:'צבירה נטו בקרנות מניות'},
+ {k:'סיכוי',n:'גל הנפקות (IPO) חדש',p:45,i:3,d:'21 חברות ב-9 חודשים 2026; הכנסות לבורסה, לחתמים ולבתי ההשקעות',w:'מספר הנפקות ברבעון'},
+ {k:'סיכוי',n:'אלטרנטיבי ואשראי פרטי',p:55,i:3,d:'אלטשולר (₪3.08 מיליארד), מיטב, איביאי: דמי ניהול גבוהים יותר',w:'גיוסים לקרנות פרטיות'},
+ {k:'סיכוי',n:'הרחבת חיסכון פנסיוני (חובה לעצמאים, הגדלת שיעורים)',p:30,i:3,d:'מגדיל את הזרם הקבוע',w:'הצעות חוק, נתוני הפקדות'}
+];
+function drawRisk(){var rows=RISK.map(function(r){return {k:r.k,n:r.n,p:r.p,i:r.i,s:r.p*r.i/100,d:r.d,w:r.w};});
+ table($('#tb-risk'),[{h:'סוג',key:'k'},{h:'אירוע',key:'n'},{h:'הסתברות ל-3 שנים',key:'p',num:true,fmt:function(v){return f0(v)+'%';}},{h:'השפעה 1–5',key:'i',num:true,fmt:function(v){return v%1?f1(v):f0(v);}},{h:'ציון',key:'s',num:true,fmt:f2},{h:'מה זה עושה',key:'d'},{h:'מה לעקוב',key:'w'}],rows,{k:'סך: '+rows.length,n:'9 סיכונים, 5 סיכויים',p:sum(rows.map(function(r){return r.p;}))/rows.length,i:sum(rows.map(function(r){return r.i;}))/rows.length,s:sum(rows.map(function(r){return r.s;}))/rows.length,d:'שורת הסיכום: ממוצע (הסתברויות לא מצטברות)',w:''});}
+
+var PLAN=[
+ {y:'2027',w:'למי שמשקיע או מנהל כסף',a:'להחליט מראש מה עושים עם הכסף בכספיות כשהריבית יורדת: לא להשאיר אותו שם מהרגל, ולא להעביר הכול למניות בבת אחת. לבדוק את החשיפה לאג"ח נדל״ן בקרנות ובקופות.',k:'חלק הכספיות בתיק; חשיפה לאג"ח נדל״ן'},
+ {y:'2027',w:'למי שפועל בענף',a:'להיכנס לאלטרנטיבי ולאשראי פרטי לפני שהריבית יורדת, כשיש עוד ביקוש לתשואה קבועה. להכין את ההפצה לזרם שיצא מהכספיות.',k:'גיוס נטו למוצרים מחוץ לכספיות'},
+ {y:'2028',w:'לכל המשתתפים',a:'לעקוב אחרי מחזור הנדל״ן: אם המלאי והמרווחים ממשיכים לעלות, להקטין חשיפה לאג"ח הענף לפני הבנקים. לבנות תיק עם חשיפה למשקיעים זרים (מניות דואליות, ת"א 35).',k:'מרווח אג"ח נדל״ן מול ממשלתי'},
+ {y:'2028',w:'בתי השקעות',a:'להעביר הכנסות מדמי הצלחה ומברוקראז׳ לדמי ניהול על נכסים קבועים (גמל, פנסיה). הצמיחה של מור ושל אנליסט באה משם.',k:'נתח הכנסות חוזרות'},
+ {y:'2029',w:'לכל המשתתפים',a:'לבחון מחדש לפי התרחיש שהתממש: בבסיס, להגדיל חשיפה למניות ישראל; בשלילי, לחפש הזדמנויות קנייה באג"ח ובבתי השקעות שירדו יותר מהנכסים שלהם.',k:'קצב הגידול בנכסים מול 8%'},
+ {y:'שוטף',w:'מעקב',a:'לבדוק כל רבעון: צבירה נטו לפי סוג קרן (בנק ישראל MF), הנפקות לפי ענף (HNP), דוחות 6 החברות, ריבית.',k:'עדכון הדשבורד כל רבעון'}
+];
+function drawPlan(){table($('#tb-plan'),[{h:'שנה',key:'y'},{h:'למי',key:'w'},{h:'מה לעשות',key:'a'},{h:'מדד הצלחה',key:'k'}],PLAN,{y:'סך: '+PLAN.length+' צעדים',w:'',a:'פרשנות 🟠',k:''},{sort:false});}
+
+var GAPS=[
+ {g:'דמי ניהול בפועל לפי מוצר וגוף',w:'כדי לחשב את גודל השוק בהכנסות ולא רק בנכסים',s:'גמל-נט, פנסיה-נט (רשות שוק ההון)'},
+ {g:'נכסים מנוהלים של איביאי',w:'חסר בטבלת החברות',s:'דוח Q3 2026 של איביאי'},
+ {g:'נתח משקיעים זרים במסחר',w:'הסיכוי המרכזי בתרחיש החיובי',s:'הבורסה, סקירות חודשיות'},
+ {g:'הרכב השקעות המוסדיים לפי אפיק',w:'כמה מהחיסכון באג"ח נדל״ן ובבנקים',s:'בנק ישראל INSINV (סדרות החזקות)'},
+ {g:'צבירה נטו לפי גוף מנהל',w:'מי מרוויח את הזרם',s:'פאנדר, גמל-נט חודשי'},
+ {g:'נתוני ניהול תיקים 2026',w:'ערוץ של ₪493 מיליארד מעודכן רק ל-2025',s:'רשות ניירות ערך'}
+];
+function drawGaps(){table($('#tb-gaps'),[{h:'מה חסר',key:'g'},{h:'למה זה חשוב',key:'w'},{h:'איפה להשיג',key:'s'}],GAPS,{g:'סך: '+GAPS.length+' פערים',w:'',s:''},{sort:false});}
+
+function drawAudit(){var chk=[];
+ var mfd=Math.max.apply(null,D.years.map(function(y,j){return Math.abs(sum(Object.keys(D.mf).map(function(k){return D.mf[k][j];}))+D.mf_other[j]-D.mf_total[j]);}));
+ chk.push({w:'קרנות נאמנות: סכום הסוגים מול הסך',t:'חישוב',h:'הפרש מרבי '+f2(mfd)+' מיליארד',r:mfd<0.15?'מאומת 🟢':'פער 🔴'});
+ var ind=Math.max.apply(null,D.years.map(function(y,j){return Math.abs(['pension_new','pension_old','provident','study','ins_profit','ins_yield'].reduce(function(a,k){return a+D.inst[k][j];},0)-D.inst.total[j]);}));
+ chk.push({w:'מוסדיים: 6 ערוצים מול הסך',t:'חישוב',h:'הפרש מרבי '+f2(ind)+' מיליארד',r:ind<0.2?'מאומת 🟢':'פער 🔴'});
+ var bd=Math.max.apply(null,window.__BONDCHK);
+ chk.push({w:'הנפקות: סכום הענפים מול הסך',t:'חישוב',h:'הפרש מרבי '+f2(bd)+' מיליארד',r:bd<0.2?'מאומת 🟢':'פער 🔴'});
+ var ed=Math.max.apply(null,D.years.slice(3).map(function(y,j){j+=3;return Math.abs(D.etf.IS[j]+D.etf.OS[j]+D.etf.CB[j]+D.etf.OTH[j]-D.etf_total[j]);}));
+ chk.push({w:'קרנות סל: סכום הסוגים מול הסך',t:'חישוב',h:'הפרש מרבי '+f2(ed)+' מיליארד',r:ed<0.8?'מאומת 🟢':'פער 🔴'});
+ chk.push({w:'הכנסות ורווח 6 החברות',t:'נתון מדווח',h:'נשלף מ-Bizportal 04.12.2026; מיטב 643 ונכסים 485 מול הודעת החברה (FUNDER, 19.11.2026)',r:'מאומת 🟢'});
+ chk.push({w:'הבורסה: 9 חודשים מול הודעת החברה',t:'נתון מדווח',h:'Bizportal Q1–Q3 2026 = '+f1(183.294+185.368+175.334)+' מול ₪544 בהודעה',r:'מאומת 🟢'});
+ chk.push({w:'אנליסט Q3 2026',t:'נתון מדווח',h:'Bizportal 173.5 מול הודעת החברה 173.5',r:'מאומת 🟢'});
+ chk.push({w:'מיטב Q3 2025',t:'נתון מדווח',h:'רבעון חריג; מקור הרווח החד-פעמי לא נבדק',r:'לא אומת 🟡'});
+ chk.push({w:'גודל השוק ~₪4.9 טריליון',t:'אומדן',h:'סכום ערוצים עם חפיפה (מוסדיים מחזיקים קרנות וסל)',r:'סדר גודל 🟠'});
+ chk.push({w:'תחזית ותרחישים',t:'אומדן / מודל',h:'הנחות בטבלת התרחישים; בסיס 10.2026',r:'🟠'});
+ chk.push({w:'כותרות וקריאות',t:'פרשנות',h:'כל בלוק "קריאה" מסומן פרשנות',r:'—'});
+ var ok=chk.filter(function(c){return /מאומת/.test(c.r)&&!/לא/.test(c.r);}).length;
+ table($('#tb-audit'),[{h:'מה נבדק',key:'w'},{h:'סוג המידע',key:'t'},{h:'מקור ואיך',key:'h'},{h:'סטטוס',key:'r'}],chk,{w:'סך: '+chk.length+' בדיקות',t:'',h:ok+' מאומתות בתור הזה',r:''},{sort:false});window.__AUDIT=chk;}
+
+/* ===================== TABS ===================== */
+var drawn={};
+function setTab(id,keep){['m','p','c'].forEach(function(t){var on=t===id;$('#t-'+t).setAttribute('aria-selected',String(on));$('#p-'+t).hidden=!on;$('#nav-'+t).hidden=!on;});
+ if(id==='p'){drawP();}
+ else if(id==='c'){if(!drawn.c){drawn.c=1;drawConcl();drawFCA();drawRisk();drawPlan();drawGaps();drawAudit();}drawFC();}
+ else RS.forEach(function(f){f();});
+ topH();if(!keep)window.scrollTo(0,0);}
+['m','p','c'].forEach(function(t){$('#t-'+t).onclick=function(){setTab(t);};});
+function topH(){var h=$('#top').offsetHeight;document.documentElement.style.setProperty('--topH',(h+8)+'px');}
+topH();addEventListener('resize',topH);
+onResize(function(){if(!$('#p-c').hidden)drawFC();if(!$('#p-p').hidden)drawP();});
+function goTo(sel){var t=document.querySelector(sel);if(!t)return;var y=t.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();
+ var tab=/^#c-/.test(h)?'p':/^#x-/.test(h)?'c':/^#s-/.test(h)?'m':null;
+ if(tab&&$('#p-'+tab).hidden){setTab(tab,true);setTimeout(function(){goTo(h);},60);return;}
+ goTo(h);});
+var qt=(location.search.match(/[?&]tab=([mpc])\b/)||[])[1];if(qt&&qt!=='m')setTab(qt);
+
+</script>
+<script>/* bidi v1: numbers carrying ₪ ~ ≈ ≥ ± + − or a range keep their visual order inside Hebrew text, including content redrawn later */
+(()=>{const RX=/(?:[~≈≥≤±+−]\s?)?₪?\d[\d,.]*%?(?:\s?–\s?[~₪]?\d[\d,.]*%?)?/g,NEED=/[~≈≥≤±+−₪–]/,SKIP='script,style,svg,bdi[data-iso],bdi.n,textarea,input,[dir=ltr]';
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;RX.lastIndex=0;const m=n.data.match(RX);return m&&m.some(x=>NEED.test(x))?1:2}});const L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
+const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+<script>if('serviceWorker' in navigator){let r0=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}</script>
+<script>/* split-wide v1: at any width, a table wider than its box is split into column blocks, so nothing scrolls inside */
+(()=>{const MQ={matches:true};let busy=false;
+const undo=()=>{document.querySelectorAll('[data-split-clone]').forEach(n=>n.remove());document.querySelectorAll('table[data-split-orig]').forEach(t=>{t.hidden=false;t.removeAttribute('data-split-orig')})};
+const cols=t=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r?r.cells.length:0};
+const keep=(t,set)=>{[...t.rows].forEach(r=>{const cs=[...r.cells];if(cs.length===1&&cs[0].colSpan>1)return;let c=0;cs.forEach(cell=>{const span=cell.colSpan||1;if(!set.has(c))cell.remove();c+=span})})};
+const run=()=>{if(busy)return;busy=true;const sy=scrollY;undo();if(MQ.matches){document.querySelectorAll('table').forEach(t=>{const box=t.parentElement;if(!t.offsetParent||t.closest('[data-split-clone]'))return;if(box.scrollWidth<=box.clientWidth+2)return;const n=cols(t);if(n<4)return;
+ let k=2;for(;k<=6;k++){const per=Math.ceil((n-1)/k);const probe=t.cloneNode(true);keep(probe,new Set([0,...Array.from({length:per},(_,i)=>i+1)]));probe.style.visibility='hidden';box.appendChild(probe);const ok=box.scrollWidth<=box.clientWidth+2;probe.remove();if(ok)break}
+ const per=Math.ceil((n-1)/k),frag=document.createDocumentFragment();for(let b=0;b<k;b++){const set=new Set([0]);for(let i=1+b*per;i<Math.min(n,1+(b+1)*per);i++)set.add(i);if(set.size<2)continue;const c=t.cloneNode(true);c.removeAttribute('id');c.dataset.splitClone='';c.style.marginTop=b?'10px':'';keep(c,set);frag.appendChild(c)}
+ const tn=t.tFoot&&t.tFoot.querySelector('tr>td:first-child .tn, tr>th:first-child .tn');if(tn){frag.querySelectorAll('tfoot .tn').forEach(x=>x.remove());const d=document.createElement('div');d.className='note';d.dataset.splitClone='';d.textContent=tn.textContent;frag.appendChild(d)}t.dataset.splitOrig='';t.hidden=true;t.after(frag)})}if(Math.abs(scrollY-sy)>1)scrollTo(0,sy);busy=false};
+let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},250)};
+addEventListener('resize',sched);document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)setTimeout(sched,300)},true);
+(document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();</script>
+</body>
+</html>
