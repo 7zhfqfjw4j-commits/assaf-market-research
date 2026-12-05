@@ -84,15 +84,15 @@ def norm(t):
 
 # ---------- index parsing ----------
 def index_cards(ix):
-    css = dict(re.findall(r'\.card\.([a-z]+)\{--acc:(#[0-9a-fA-F]{6})', ix))
-    cards = []
-    for cls, href, body in re.findall(r'<a class="card ([a-z]+)" href="([^"#?]+\.html)[^"]*"[^>]*>(.*?)</a>', ix, re.S):
+    """Dashboards = the hub link plus every directory tile (a.tile) on the index. A new tile is counted automatically."""
+    cards = [{'file': 'connected.html', 'title': 'התמונה המחוברת', 'color': '#c3b1f2'}]
+    assert 'class="hub-main" href="connected.html"' in ix, 'hub link missing'
+    for href, acc, body in re.findall(r'<a class="tile" href="([^"#?]+\.html)[^"]*"[^>]*style="--acc:(#[0-9a-fA-F]{6})">(.*?)</a>', ix, re.S):
         if any(c['file'] == href for c in cards):
             continue
-        h2 = re.search(r'<h2>(.*?)</h2>', body, re.S).group(1)
-        tag = re.search(r'<span class="tag">(.*?)</span>', body, re.S).group(1)
-        cards.append({'file': href, 'cls': cls, 'title': html.unescape(re.sub('<[^>]+>', '', h2)),
-                      'tag': html.unescape(tag), 'color': css.get(cls, '#9dbde4')})
+        h3 = re.search(r'<h3>(.*?)</h3>', body, re.S).group(1)
+        cards.append({'file': href, 'title': html.unescape(re.sub('<[^>]+>', '', h3)), 'color': acc})
+    assert len(cards) > 1, 'no tiles found'
     return cards
 
 SHORT = {'connected.html': 'התמונה המחוברת', 'fashion.html': 'אופנה', 'food.html': 'מזון וקמעונאות',
@@ -163,10 +163,8 @@ def main():
 
 # ---------- index injection ----------
 def chip_inject(ix, data):
-    ix = re.sub(r'<span class="srcchip">.*?</span>', '', ix)
     for d in data['dash']:
-        pat = re.compile(r'(<a class="card [a-z]+" href="' + re.escape(d['file']) + r'"[^>]*>.*?<div class="tabs">)', re.S)
-        ix = pat.sub(lambda m: m.group(1) + f'<span class="srcchip">{d["n"]} מקורות</span>', ix, count=1)
+        ix = re.sub(r'(<span class="srcchip" data-f="' + re.escape(d['file']) + r'">)[^<]*(</span>)', lambda m: m.group(1) + f'{d["n"]} מקורות' + m.group(2), ix)
     return ix
 
 def inject(ix, data):
@@ -174,12 +172,8 @@ def inject(ix, data):
     block = tpl.replace('/*@@DATA@@*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     block = block.replace('@@TOTAL@@', str(data['total'])).replace('@@ASOF@@', data['asOf'])
     block = '<!--SRC-CENSUS:START-->' + block + '<!--SRC-CENSUS:END-->'
-    if '<!--SRC-CENSUS:START-->' in ix:
-        ix = re.sub(r'<!--SRC-CENSUS:START-->.*?<!--SRC-CENSUS:END-->', lambda m: block, ix, flags=re.S)
-    else:
-        anchor = '  <div class="grid">'
-        assert anchor in ix
-        ix = ix.replace(anchor, block + '\n' + anchor, 1)
+    assert '<!--SRC-CENSUS:START-->' in ix, 'census marker missing in index.html'
+    ix = re.sub(r'<!--SRC-CENSUS:START-->.*?<!--SRC-CENSUS:END-->', lambda m: block, ix, flags=re.S)
     return chip_inject(ix, data)
 
 if __name__ == '__main__':
