@@ -3,6 +3,9 @@ from playwright.async_api import async_playwright
 S='/home/claude/site/'
 pages=sorted(os.path.basename(f)[:-5] for f in glob.glob(S+'*.html') if not os.path.basename(f).startswith('_'))
 dash=[p for p in pages if p!='index']
+for _p in dash:
+  _s=open(S+_p+'.html',encoding='utf8').read(); _v=re.findall(r'split-wide v([0-9])',_s)
+  if _v!=['3']: print('ISS',_p,'split-wide versions',_v,'(must be exactly one v3)')
 async def m():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')

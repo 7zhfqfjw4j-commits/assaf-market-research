@@ -1,8 +1,14 @@
+"""Page-level layer for every dashboard: frozen headers on tables over 10 rows, sort never moves the page, uniform headings (old pages), split-wide v3.
+Usage: python3 scripts/build_uni.py [file.html ...]   (default: every dashboard in /home/claude/site). Idempotent."""
 import re,sys,glob,os
-J=open('/home/claude/uni/uni.js').read();C=open('/home/claude/uni/uni.css').read();H=open('/home/claude/uni/head.css').read()
-SW='<script>'+open('/home/claude/uni/split.js').read()+'</script>'
+U=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','uni')
+if not os.path.isfile(os.path.join(U,'uni.js')): U='/home/claude/uni'
+rd=lambda n: open(os.path.join(U,n),encoding='utf8').read()
+J=rd('uni.js');C=rd('uni.css');H=rd('head.css')
+SW='<script>'+rd('split.js')+'</script>'
 OLD={'banks','cars','fashion','food','insurance','realestate','restaurants','telecom'}
-for f in sorted(glob.glob('/home/claude/site/*.html')):
+files=sys.argv[1:] or sorted(glob.glob('/home/claude/site/*.html'))
+for f in files:
   n=os.path.basename(f)[:-5]
   if n=='index' or n.startswith('_'): continue
   s=open(f,encoding='utf8').read()

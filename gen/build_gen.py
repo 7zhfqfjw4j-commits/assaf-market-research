@@ -3,15 +3,18 @@ import re, json, sys, html
 sid = sys.argv[1]; SITE = sys.argv[2] if len(sys.argv) > 2 else '/home/claude/site'
 cfg = json.load(open(f'/home/claude/gen/{sid}.json', encoding='utf8'))
 pay = open('/home/claude/7zhfqfjw4j-commits/assaf-market-research/payments.html', encoding='utf8').read()
+import os
+pay = re.sub(r'<!--(xc|uni)-start-->.*?<!--\1-end-->', '', pay, flags=re.S)  # page-level layers are added by scripts/build_xc.py and scripts/build_uni.py, not copied
+SPLIT = '<script>' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'uni', 'split.js'), encoding='utf8').read() + '</script>'  # split-wide v3, the only version
 E = lambda s: html.escape(str(s), quote=False)
 head = pay[:pay.find('<style>')].replace('<title>Assaf Market Research · שוק התשלומים</title>', f'<title>Assaf Market Research · {E(cfg["navLabel"])}</title>')
 assert cfg['navLabel'] in head
 styles = re.findall(r'<style[^>]*>.*?</style>', pay, re.S)
 scripts = re.findall(r'(<script[^>]*>)(.*?)</script>', pay, re.S)
 big = max((s for t, s in scripts), key=len); lib = big[:big.find('var GEO=')]
-fix = lambda t: t.replace("const run=()=>{if(busy)return;busy=true;", "const run=()=>{if(busy)return;busy=true;const sy=scrollY;").replace("t.after(frag)})}busy=false};", "t.after(frag)})}if(Math.abs(scrollY-sy)>1)scrollTo(0,sy);busy=false};").replace("document.addEventListener('click',()=>setTimeout(sched,300),true);", "document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^=\"#\"]');if(!a)setTimeout(sched,300)},true);")
-small = [fix(t + s + '</script>') if 'split-wide' in s else t + s + '</script>' for t, s in scripts if len(s) < 5000 and 'amr-polish' not in t]
-assert any('const sy=scrollY' in x for x in small)
+small = [SPLIT if 'split-wide' in s else t + s + '</script>' for t, s in scripts if len(s) < 5000 and 'amr-polish' not in t]
+if not any('split-wide v3' in x for x in small): small.append(SPLIT)
+assert sum('split-wide' in x for x in small) == 1 and any('split-wide v3' in x for x in small)
 nav = re.search(r'<nav class="sector"[^>]*>(.*?)</nav>', pay, re.S).group(1).replace(' aria-current="page"', '')
 nav = re.sub(r'<a class="sx" href="[^"]+"><i style="[^"]*" aria-hidden="true"></i>[^<]*</a>', '', nav)  # drop generated links already present in payments.html; NAVX re-adds them
 NAVX = json.load(open('/home/claude/gen/_nav.json', encoding='utf8'))  # [[file,label,color],...] new dashboards
@@ -68,3 +71,6 @@ app = open('/home/claude/gen/engine.js', encoding='utf8').read().replace('%%CFG%
 css = open('/home/claude/hub/extra.css', encoding='utf8').read() + '\n.srch{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid var(--bd-control);background:var(--card3);color:var(--ink);font:inherit}\n#notes ul{margin:0;padding-inline-start:18px;font-size:13px}#notes li{margin:0 0 6px}\n'
 out = head + '\n'.join(styles) + '<style>\n' + css + '</style>\n</head>\n<body>\n' + body + '\n<script>\n' + lib + '\n' + app + '\n</script>\n' + '\n'.join(small) + '\n</body>\n</html>\n'
 open(f'{SITE}/{cfg["file"]}', 'w', encoding='utf8').write(out); print(cfg['file'], len(out))
+# page-level layer (frozen headers, sort keeps the page, split-wide v3): always applied, so a new dashboard starts with it
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts', 'build_uni.py'), f'{SITE}/{cfg["file"]}'], check=True)
