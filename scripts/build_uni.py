@@ -1,5 +1,5 @@
 import re,sys,glob,os
-J=open('/home/claude/uni/uni.js').read();C=open('/home/claude/uni/uni.css').read();H=open('/home/claude/uni/head.css').read()
+J=open('/home/claude/uni/uni.js').read()+'\n'+open('/home/claude/uni/srclink.js').read();C=open('/home/claude/uni/uni.css').read();H=open('/home/claude/uni/head.css').read()
 E=open('/home/claude/site/energy.html',encoding='utf8').read()
 SW=re.search(r'<script>/\* split-wide v1.*?</script>',E,re.S).group(0)
 assert 'const sy=scrollY' in SW

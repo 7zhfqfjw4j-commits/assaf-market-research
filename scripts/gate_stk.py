@@ -8,7 +8,7 @@ async def check(page):
   for i in range(n):
     r=await page.evaluate("""async(i)=>{const t=[...document.querySelectorAll('table')].filter(t=>t.tHead&&[...t.tBodies].reduce((a,b)=>a+b.rows.length,0)>10)[i];if(!t||!t.offsetParent||t.hidden||(t.checkVisibility&&!t.checkVisibility({visibilityProperty:true})))return null;
       const T=document.querySelector('.top');const ob=T?Math.max(0,T.getBoundingClientRect().bottom):0;const b=t.getBoundingClientRect();if(b.height<260)return null;const lift=Math.min(300,b.height-160);
-      scrollTo(0,scrollY+b.top-ob+lift);await new Promise(r=>setTimeout(r,250));const b2=t.getBoundingClientRect();const T2=Math.max(0,T.getBoundingClientRect().bottom);scrollTo(0,scrollY+b2.top-T2+lift);await new Promise(r=>setTimeout(r,120));
+      scrollTo({top:scrollY+b.top-ob+lift,behavior:'instant'});await new Promise(r=>setTimeout(r,250));const b2=t.getBoundingClientRect();const T2=Math.max(0,T.getBoundingClientRect().bottom);scrollTo({top:scrollY+b2.top-T2+lift,behavior:'instant'});await new Promise(r=>setTimeout(r,120));
       const th=t.tHead.rows[0].cells[0].getBoundingClientRect();if(!th.height)return null;const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;if(atEnd&&t.getBoundingClientRect().top>Math.max(0,T.getBoundingClientRect().bottom)-20)return null;const o2=Math.max(0,Math.round(document.querySelector('.top').getBoundingClientRect().bottom));return {o:Math.round(T2),top:Math.round(th.top),id:t.id||t.closest('section')?.id||i}}""",i)
     if not r: continue
     out['stk']+=1

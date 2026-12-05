@@ -42,7 +42,7 @@ function rLinks(s){var keys=[];s.items.forEach(function(l){if(keys.indexOf(l.s)<
   var rows=s.items.filter(function(l){return sel.has(keys.indexOf(l.s));});
   table($('#tb-'+s.id),[{h:'שוק',key:'s',fmt:function(v,r){return r.href?'<a class="stag" href="'+r.href+'">'+esc(v)+'</a>':esc(v);}},{h:'סוג',key:'t'},{h:'הקשר',key:'d'},{h:'למה זה חשוב',key:'w'}],rows,{s:'סך הקשרים',t:'',d:rows.length+' מתוך '+s.items.length,w:''});}
  draw();}
-function rSrc(s){table($('#tb-'+s.id),[{h:'מקור',key:'s'},{h:'מה נמשך',key:'w'},{h:'תקופה',key:'p'},{h:'פורסם / נמשך',key:'d'}],s.rows,{s:'סך הכול: '+s.rows.length+' מקורות',w:'',p:'',d:''},{sort:false});}
+function rSrc(s){table($('#tb-'+s.id),[{h:'מקור',key:'s',fmt:function(v,r){return r.u?'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(v)+'</a>':esc(v);}},{h:'מה נמשך',key:'w'},{h:'תקופה',key:'p',fmt:function(v){return '<bdi dir="ltr">'+esc(v)+'</bdi>';}},{h:'פורסם / נמשך',key:'d'}],s.rows,{s:'סך הכול: '+s.rows.length+' מקורות',w:'',p:'',d:''},{sort:false});}
 G.sections.forEach(function(s){if(s.type==='chart')rChart(s);else if(s.type==='tm')rTm(s);else if(s.type==='table')rTable(s);else if(s.type==='cards')rCards(s);else if(s.type==='links')rLinks(s);else if(s.type==='src')rSrc(s);});
 
 /* ---------- companies ---------- */

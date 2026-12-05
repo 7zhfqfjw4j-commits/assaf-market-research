@@ -4,7 +4,12 @@ const rows=t=>[...t.tBodies].reduce((a,b)=>a+b.rows.length,0);
 const free=t=>{let p=t.parentElement;while(p&&p!==document.body){const s=getComputedStyle(p);if(/(auto|scroll|hidden|clip)/.test(s.overflowX+' '+s.overflowY))p.style.overflow='visible';p=p.parentElement}};
 const run=()=>{const o=bar();lastO=o;document.querySelectorAll('table').forEach(t=>{if(!t.tHead||!t.offsetParent)return;if(rows(t)>10){t.classList.add('stk-h');t.style.setProperty('--stk',o+'px');free(t);let acc=0;[...t.tHead.rows].forEach(r=>{[...r.cells].forEach(c=>{if(c.rowSpan<2||acc===0)c.style.top=acc?`calc(var(--stk) + ${acc}px)`:''});acc+=r.getBoundingClientRect().height})}else t.classList.remove('stk-h')})};
 let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},200)};
-addEventListener('resize',sched);document.addEventListener('click',()=>setTimeout(sched,600),true);
+addEventListener('resize',sched);document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href^="#"]'))return;setTimeout(sched,600)},true);
+/* anchor settle: when content above the target changes height during the smooth scroll (lazy tables, split blocks), the scroll ends short. On scroll end, scroll again to the target, up to 4 times; any user input cancels. */
+let AS=null;const asOff=()=>{if(AS){removeEventListener('scrollend',AS);AS=null}};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,e=>{if(ev==='mousedown'&&e.target.closest&&e.target.closest('a[href^="#"]'))return;asOff()},{passive:true,capture:true}));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;let t;try{t=document.querySelector(h)}catch(_){return}if(!t)return;asOff();let n=0;
+ AS=()=>{if(!t.isConnected||!t.offsetParent||++n>4)return asOff();const maxY=document.documentElement.scrollHeight-innerHeight;const w=Math.min(Math.max(0,Math.round(t.getBoundingClientRect().top+scrollY-bar()-8)),maxY);if(Math.abs(scrollY-w)>6)scrollTo({top:w,behavior:'smooth'});else asOff()};
+ addEventListener('scrollend',AS)},false);
 /* sort guard: a click on a sortable header or sort control keeps the page where it was */
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('th,[data-sort],.sort,.srt,[class*=sort] button,[class*=sort] a');if(!h||h.closest('a[href^="#"]'))return;const sy=scrollY;const anc=h.closest('table,section,.card')||h;const top0=anc.getBoundingClientRect().top;
  const fix=()=>{const d=anc.isConnected?anc.getBoundingClientRect().top-top0:0;const want=anc.isConnected?scrollY+d:sy;if(Math.abs(scrollY-want)>1)scrollTo(0,want)};

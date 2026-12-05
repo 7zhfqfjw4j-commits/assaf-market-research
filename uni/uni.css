@@ -1,3 +1,4 @@
 table.stk-h thead th{position:sticky;top:var(--stk,0);z-index:4;background:linear-gradient(var(--wash-th,rgba(255,255,255,.05)),var(--wash-th,rgba(255,255,255,.05))),var(--card,#3a4553)}
 @media(max-width:1000px){.mapwrap{grid-template-columns:minmax(0,1fr)!important}}
 .top.xc-tight .pill{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top.xc-tight .tab{padding-inline:8px!important}
+.sl-pub{font-size:11px;color:var(--mut,#a8b2bd);text-decoration:none;white-space:nowrap;border-bottom:1px dotted currentColor}.sl-pub:hover{color:var(--br2,#e2c692)}.cf-e{font-weight:400}

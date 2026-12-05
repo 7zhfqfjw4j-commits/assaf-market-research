@@ -1,0 +1,20 @@
+/* amr-srclink v1: every source entry gets a link. Entries with their own link keep it; the rest get the publisher's site, marked as such. Also: colour dots (cg/cy/co/cr) are shown as the site-wide 🟢🟡🟠🔴 marks. */
+(()=>{const SEL='ol.src, #tb-src, #srcl, #srcs, #src2';
+const PUB=[[/בנק ישראל|edge\.boi|boi\.org/,'https://www.boi.org.il/'],[/ה?למ["״]ס|cbs\.gov|הלשכה המרכזית/,'https://www.cbs.gov.il/'],[/data\.gov\.il|גמל-נט|פנסיה-נט|ביטוח-נט/,'https://data.gov.il/'],
+[/ביטוח לאומי/,'https://www.btl.gov.il/'],[/הכנסת|מרכז המחקר והמידע/,'https://main.knesset.gov.il/'],[/משרד הביטחון|סיבט/,'https://mod.gov.il/'],[/משרד החינוך/,'https://meyda.education.gov.il/'],
+[/משרד האוצר|החשב(ת)? הכללי(ת)?|אגף הכלכלן|^אוצר|רשות המסים|רשות שוק ההון|הממונה על שוק ההון|משרד |רשות |מנהל התכנון|רשם /,'https://www.gov.il/'],
+[/^מאיה|maya\.tase|הבורסה לני/,'https://maya.tase.co.il/'],[/bizportal|ביזפורטל/i,'https://www.bizportal.co.il/'],[/funder/i,'https://www.funder.co.il/'],[/^ice\b|\bice,|אייס/i,'https://www.ice.co.il/'],
+[/גלובס|globes/i,'https://www.globes.co.il/'],[/כלכליסט|calcalist/i,'https://www.calcalist.co.il/'],[/TheMarker|דה ?מרקר/i,'https://www.themarker.com/'],[/ynet/i,'https://www.ynet.co.il/'],[/וואלה|walla/i,'https://www.walla.co.il/'],
+[/מעריב/,'https://www.maariv.co.il/'],[/mako/i,'https://www.mako.co.il/'],[/ישראל היום/,'https://www.israelhayom.co.il/'],[/Times of Israel/i,'https://www.timesofisrael.com/'],[/JPost/i,'https://www.jpost.com/'],
+[/OECD/,'https://www.oecd.org/'],[/Duns|D&B|dunsguide|דנסגייד/i,'https://www.duns100.co.il/'],[/Lloyd.s List/i,'https://www.lloydslist.com/'],[/KPMG/,'https://kpmg.com/il/'],[/Euromonitor/i,'https://www.euromonitor.com/'],
+[/Statista/i,'https://www.statista.com/'],[/PRNewswire/i,'https://www.prnewswire.com/'],[/דפי זהב/,'https://www.d.co.il/'],[/ויקיפדיה|Wikipedia/i,'https://he.wikipedia.org/'],[/News1/i,'https://www.news1.co.il/'],[/סטורנקסט|StoreNext/i,'https://storenext.co.il/'],[/כאן\b/,'https://www.kan.org.il/'],[/מרכז הנדל/,'https://www.nadlancenter.co.il/'],[/מפעל הפיס|obudget|מפתח התקציב/,'https://next.obudget.org/'],[/Payoneer|Playtika|SEC\b|Nasdaq/i,'https://www.sec.gov/edgar/search/'],[/CofaceBDi|BDi/i,'https://www.cofacebdi.co.il/'],[/^הבורסה|TASE/,'https://www.tase.co.il/'],[/^\d+ הדשבורדים|^דשבורד /,'index.html'],[/הודעת תוצאות|הודעות תוצאות|דוח תקופתי|דוחות כספיים|רבעון|Q[1-4] 20\d\d/,'https://maya.tase.co.il/']];
+const DOM=/\b((?:[a-z0-9-]+\.)+(?:gov\.il|org\.il|co\.il|ac\.il|com|org))\b/i;
+const mark=el=>{if(el.dataset.sl)return;el.dataset.sl=1;if(el.querySelector('a[href^="http"],a[href$=".html"]'))return;const t=el.innerText||'';
+ let u=null,lab='אתר המפרסם';const d=t.match(DOM);if(d){u='https://'+d[1].replace(/^www\./,'www.')+'/';lab=d[1]}else{for(const[rx,url]of PUB){if(rx.test(t)){u=url;break}}}
+ if(!u)return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.className='sl-pub';a.textContent=lab+' ↗';a.title='קישור לאתר הגוף המפרסם, לא למסמך עצמו';
+ const host=el.tagName==='TR'?el.cells[0]:el;host.appendChild(document.createTextNode(' '));host.appendChild(a)};
+const run=()=>{document.querySelectorAll(SEL).forEach(c=>{let it=[...c.querySelectorAll('li, tbody tr, p')];if(!it.length)it=[...c.querySelectorAll('tr')];it.forEach(x=>{if(x.closest('thead,tfoot'))return;mark(x)})});
+ document.querySelectorAll('b.cg,b.cy,b.co,b.cr,span.cg,span.cy,span.co,span.cr').forEach(b=>{if(b.textContent.trim()==='●'){b.textContent={cg:'🟢',cy:'🟡',co:'🟠',cr:'🔴'}[[...b.classList].find(k=>/^c[gyor]$/.test(k))];b.classList.add('cf-e')}})};
+let q=0;const sched=()=>{clearTimeout(q);q=setTimeout(run,250)};
+(document.readyState==='loading'?addEventListener('DOMContentLoaded',()=>setTimeout(run,600)):setTimeout(run,600));
+try{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
