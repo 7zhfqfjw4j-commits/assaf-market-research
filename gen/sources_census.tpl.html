@@ -33,14 +33,18 @@
     @media(max-width:1000px){.sc-grid{grid-template-columns:176px minmax(0,1fr)}.sc-stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}}
   @media(max-width:620px){.sc-grid{grid-template-columns:1fr;gap:16px}.sc-donut{margin:0 auto}.sc-stats{grid-template-columns:1fr 1fr}.sc-stats b{font-size:22px}}
   
-  .srcchip.sb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;color:var(--ink2);font-size:12px}
+  .srcchip.sb{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;width:100%;color:var(--ink2);font-size:12px}
   .srcchip.sb::before{display:none}
   .srcchip.sb .sl{white-space:nowrap}.srcchip.sb .sl b{color:var(--ink);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums lining-nums;margin-inline-end:4px}
   .srcchip.sb .tb{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
   .srcchip.sb .tf{display:flex;height:100%;width:0;border-radius:4px;overflow:hidden;transition:width .9s cubic-bezier(.16,1,.3,1)}
   .srcchip.sb .tf s{display:block;height:100%;text-decoration:none}
   .srcchip.sb .tf s+s{box-shadow:inset -1px 0 0 rgba(0,0,0,.4)}
-  .srcchip.sb .pc{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums lining-nums}
+  .srcchip.sb .sk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11.5px;color:var(--ink2);margin-top:-2px}
+  .srcchip.sb .sk>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .srcchip.sb .sk i{width:8px;height:8px;border-radius:2px;display:inline-block}
+  .srcchip.sb .sk b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+  .srcchip.sb .sk .pc{font-style:normal;flex-basis:100%;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums lining-nums}
   </style>
   <div id="sources" aria-labelledby="h-src">
     <div class="sc-hd">
@@ -60,7 +64,7 @@ const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'
 const CAT=D.cats.map(([id,l,c])=>({id,l,c})),CM=Object.fromEntries(CAT.map(c=>[c.id,c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let shown=RM,sort='desc',sel=new Set(),open=new Set();
 const act=()=>sel.size?CAT.filter(c=>sel.has(c.id)):CAT,cnt=d=>act().reduce((a,c)=>a+d.cnt[c.id],0);
-const fmt=n=>n.toLocaleString('he-IL'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'0%';
+const SH={gov:'רשמי',co:'חברות',res:'מחקר',med:'תקשורת'};const fmt=n=>n.toLocaleString('he-IL'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'0%';
 const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const count=(el,to)=>{if(RM||!shown){el.textContent=fmt(to);el.dataset.v=to;return}const t0=performance.now(),fr=+el.dataset.v||0;el.dataset.v=to;const st=t=>{const k=Math.min(1,(t-t0)/800);el.textContent=fmt(Math.round(fr+(to-fr)*(1-Math.pow(1-k,4))));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 $('#sc-stats').innerHTML=[[D.total,'מקורות'],[D.publishers,'גופים מפרסמים'],[Math.round(D.primary/D.total*100),'ראשוניים','%'],[D.dash.length,'דשבורדים']].map(([v,l,p])=>`<span><b><bdi dir="ltr"><i style="font-style:normal" data-to="${v}">${RM?fmt(v):0}</i>${p||''}</bdi></b>${l}</span>`).join('');
@@ -75,7 +79,7 @@ $('#sc-lg').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 const toggle=c=>{if(sel.has(c))sel.delete(c);else sel.add(c);if(sel.size===CAT.length)sel.clear();render()};
 const tiles=[...document.querySelectorAll('.srcchip[data-f]')];
 const drawTiles=()=>{const tot=D.dash.reduce((a,d)=>a+cnt(d),0),mx=Math.max(1,...D.dash.map(cnt));tiles.forEach((el,i)=>{const d=D.dash.find(x=>x.file===el.dataset.f);if(!d)return;const n=cnt(d);el.classList.add('sb');
- el.innerHTML=`<span class="sl"><b>${fmt(n)}</b>מקורות${sel.size?' בסינון':''}</span><span class="tb" aria-hidden="true"><span class="tf" data-w="${n/mx*100}" style="width:${shown?n/mx*100:0}%;transition-delay:${shown?0:Math.min(i,12)*45}ms">${act().filter(c=>d.cnt[c.id]).map(c=>`<s data-c="${c.id}" style="flex:${d.cnt[c.id]};background:${c.c}"></s>`).join('')}</span></span><span class="pc">${pc(n,tot)} מהסך</span>`;
+ el.innerHTML=`<span class="sl"><b>${fmt(n)}</b>מקורות${sel.size?' בסינון':''}</span><span class="tb" aria-hidden="true"><span class="tf" data-w="${100}" style="width:${shown?100:0}%;transition-delay:${shown?0:Math.min(i,12)*45}ms">${act().filter(c=>d.cnt[c.id]).map(c=>`<s data-c="${c.id}" style="flex:${d.cnt[c.id]};background:${c.c}"></s>`).join('')}</span></span><span class="sk">${act().filter(c=>d.cnt[c.id]).map(c=>`<span><i style="background:${c.c}"></i>${SH[c.id]} <b>${fmt(d.cnt[c.id])}</b></span>`).join('')}<em class="pc">${pc(n,tot)} מכלל המקורות באתר</em></span>`;
  el.title=act().filter(c=>d.cnt[c.id]).map(c=>`${c.l}: ${d.cnt[c.id]}`).join(' · ')})};
 const render=()=>{drawLg();drawDonut();drawTiles()};render();
 const go=()=>{if(shown)return;shown=true;document.querySelectorAll('#sc-stats [data-to]').forEach(el=>count(el,+el.dataset.to));drawDonut();};

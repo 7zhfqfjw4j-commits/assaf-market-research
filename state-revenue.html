@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaf Market Research · הכנסות המדינה מהציבור</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tv{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:7px max(3vw,10px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:16px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--br2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font-size:13px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:5px 12px;min-height:32px;cursor:pointer}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+nav.lk{display:flex;flex-wrap:wrap;gap:3px;max-width:1500px;margin:5px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;min-height:26px;display:inline-flex;align-items:center}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+main{max-width:1500px;margin:0 auto;padding:16px max(3vw,10px) 48px}
+.panel[hidden]{display:none}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2)}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:92ch;margin:0;font-size:14.5px}
+.conf{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.info{border-top-color:var(--info)}.kpi.warn{border-top-color:var(--warn)}
+.kl{font-size:12px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:12px;color:var(--mut)}
+.part{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;scroll-margin-top:var(--topH,90px)}
+section h3{font-size:22px;font-weight:600;color:var(--br2);margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:104ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:12px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:12px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.read{background:var(--br-wash);border:1px solid var(--br);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);margin:10px 0 0}
+.read b{color:var(--br2)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.ctl .lab{font-size:12px;color:var(--mut)}
+.chip{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:3px 10px;min-height:28px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chip[aria-pressed=true]{border-color:var(--br);color:var(--ink);background:var(--br-tint)}
+.chip.off{opacity:.45}
+.seg{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--bd-control);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;border-radius:6px;color:var(--ink2);font-size:12px;padding:3px 10px;min-height:28px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--onbr);font-weight:600}
+/* line chart */
+.ch{position:relative;direction:ltr;height:270px;margin:4px 0 0}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch .yl,.ch .xl,.ch .ev{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap;pointer-events:none}
+.ch .yl{transform:translateY(-50%);text-align:right}
+.ch .xl{transform:translateX(-50%);top:calc(100% - 18px)}
+.ch .ev{font-size:11px;color:var(--warn);transform:translateX(-50%);background:var(--card3);padding:0 3px;border-radius:3px}
+.ch .hit{position:absolute;inset:0;cursor:crosshair}
+.tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tip b{color:var(--br2)}
+.tip .tr{display:flex;justify-content:space-between;gap:12px}
+.tip .tr i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
+.tip .tt{border-top:1px solid var(--bd);margin-top:4px;padding-top:4px;font-weight:600}
+/* bar list */
+.bl .hd{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em 3.9em;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.row .pc{font-size:12px;color:var(--mut);text-align:left}
+.trk{height:13px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;transform-origin:right center}
+.bv{text-align:left;font-weight:600}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.colh{font-size:12px;color:var(--mut);margin:0}
+/* dumbbell */
+.db{position:relative;height:13px;background:var(--track);border-radius:4px}
+.db .dt{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(50%,-50%);border:2px solid var(--card3)}
+.db .ln{position:absolute;top:50%;height:2px;background:var(--bd-control);transform:translateY(-50%)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:12px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:6px 7px;border-bottom:1px solid var(--bd)}
+th.sort{cursor:pointer;user-select:none}
+th.sort::after{content:" ⇅";color:var(--mut);font-weight:400}
+th.sort[data-dir=asc]::after{content:" ↑";color:var(--br2)}
+th.sort[data-dir=desc]::after{content:" ↓";color:var(--br2)}
+td{padding:6px 7px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+td.num small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+tr[hidden]{display:none}
+.srch{background:var(--card3);border:1px solid var(--bd-control);border-radius:6px;color:var(--ink);padding:4px 8px;font-size:12.5px;min-height:28px;width:min(100%,220px)}
+.gap td{color:var(--mut)}
+/* donut, stack, treemap */
+.dn{display:grid;grid-template-columns:minmax(0,190px) minmax(0,440px);gap:14px;align-items:center}
+.dn svg{width:100%;height:auto;max-width:190px}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 10px;font-size:12.5px;align-items:center}
+.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lg .v,.lg .p{text-align:left}
+.lg .p{color:var(--mut);font-size:12px}
+.lg .t{border-top:2px solid var(--br);padding-top:4px;font-weight:700}
+.lg button{all:unset;cursor:pointer}
+.stk{display:flex;gap:12px;align-items:flex-end;height:210px;direction:ltr;padding-top:6px}
+.stk .col{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%;min-width:30px}
+.stk .bar{flex:1;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
+.stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d242d;transform-origin:bottom}
+.stk .yr{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.tm{position:relative;height:300px;direction:ltr}
+.tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#1d242d;font-size:12px;line-height:1.25;cursor:default}
+.tm .c b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm .c>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .c span{font-size:11px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px}
+.card.f{background:rgba(143,200,151,.08);border-color:rgba(143,200,151,.45)}.card.r{background:rgba(224,176,96,.08);border-color:rgba(224,176,96,.45)}.card.b{background:rgba(234,158,142,.08);border-color:rgba(234,158,142,.45)}
+.card h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.card p{margin:0;font-size:12.5px;color:var(--ink2)}
+.card .s{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 11px;position:relative;font-size:13px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.gapsbox{background:var(--card3);border:1px dashed var(--warn);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.gapsbox li{margin:0 0 5px}
+.perbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+@media (max-width:640px){
+ .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em 3.4em;font-size:12px}
+ .dn{grid-template-columns:1fr}.dn svg{margin:0 auto}
+ .ch{height:230px}
+ .tm{height:340px}
+ nav.lk a{font-size:12px;padding:1px 6px;min-height:24px}
+ .tab{padding:4px 9px;font-size:12.5px}
+ table.cardify thead{display:none}
+ table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}
+ table.cardify td{border:0;padding:3px 6px}
+ table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}
+ table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+ table.cardify td.num{text-align:right}
+}
+.mapwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:14px}
+.mapcol{display:flex;flex-direction:column;align-items:center}
+.mapfig{position:relative;height:min(600px,74vh);aspect-ratio:170.5/400;max-width:100%}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mlbls{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.2;text-align:center;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.ml b{display:block;font-size:13px;font-weight:600;font-feature-settings:"tnum" 1,"lnum" 1}
+.ml b.na{color:var(--mut);font-weight:500;font-size:12px}
+.dist{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:fill .25s}
+.dist:hover,.dist:focus-visible{stroke:var(--br2);stroke-width:1.3}
+.dist.sel{stroke:var(--br2);stroke-width:1.8}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:10px}
+.mlegend .ramp{display:inline-flex;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.mlegend .ramp span{width:22px;height:10px}
+.rcard{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px;margin-bottom:12px}
+.rcard h4{margin:0 0 6px;font-size:16px;color:var(--br2);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rcard .bk{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:2px 10px;min-height:28px;cursor:pointer}
+.mvm .dist{fill-opacity:0}.mvm .ml{opacity:0}
+.mvm.in .dist{fill-opacity:1;transition:fill-opacity .8s cubic-bezier(.22,.61,.36,1)}.mvm.in .ml{opacity:1;transition:opacity .5s .4s}
+html.mvoff .mvm .dist{fill-opacity:1}html.mvoff .mvm .ml{opacity:1}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(520px,68vh)}}
+/* motion */
+.mvw .plot{clip-path:inset(0 100% 0 0)}
+.mvw.in .plot{clip-path:inset(0 0 0 0);transition:clip-path 1700ms cubic-bezier(.33,0,.15,1)}
+.mvb .fl{transform:scaleX(0)}
+.mvb.in .fl{transform:scaleX(1);transition:transform 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvb .bv,.mvb .pc{opacity:0}.mvb.in .bv,.mvb.in .pc{opacity:1;transition:opacity 300ms;transition-delay:calc(var(--i,0)*90ms + 850ms)}
+.mvs .sg{transform:scaleY(0)}
+.mvs.in .sg{transform:scaleY(1);transition:transform 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*110ms)}
+.mvs .sg span{opacity:0}.mvs.in .sg span{opacity:1;transition:opacity 250ms;transition-delay:calc(var(--i,0)*110ms + 830ms)}
+.mvd .arc{stroke-dashoffset:100}
+.mvd.in .arc{stroke-dashoffset:0;transition:stroke-dashoffset 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*120ms)}
+.mvt .c{opacity:0;transform:scale(.9)}
+.mvt.in .c{opacity:1;transform:none;transition:opacity 520ms,transform 520ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*70ms)}
+.mvp .dt{right:0 !important;opacity:0}.mvp .ln{width:0 !important}
+.mvp.in .dt{transition:right 1000ms cubic-bezier(.22,.61,.36,1),opacity 300ms;opacity:1;transition-delay:calc(var(--i,0)*90ms)}
+.mvp.in .dt{right:var(--x) !important}.mvp.in .ln{width:var(--w) !important;transition:width 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvr{opacity:0;transform:translateY(14px)}
+.mvr.in{opacity:1;transform:none;transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)}
+html.mvoff .mvw .plot{clip-path:none}html.mvoff .mvb .fl{transform:none}html.mvoff .mvb .bv,html.mvoff .mvb .pc,html.mvoff .mvs .sg span{opacity:1}
+html.mvoff .mvs .sg{transform:none}html.mvoff .mvd .arc{stroke-dashoffset:0}html.mvoff .mvt .c{opacity:1;transform:none}
+html.mvoff .mvp .dt{right:var(--x) !important;opacity:1}html.mvoff .mvp .ln{width:var(--w) !important}html.mvoff .mvr{opacity:1;transform:none}
+html.mvoff *{transition:none !important}
+@media print{.top{position:static}}
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-ed i{background:#00e5ff}.sector .sx-ed[aria-current=page]{color:var(--ink);border-bottom-color:#00e5ff;background:rgba(0,229,255,.12)}
+.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}
+.sector .sx-cm i{background:#2e86ab}.sector .sx-cm[aria-current=page]{color:var(--ink);border-bottom-color:#2e86ab;background:rgba(46,134,171,.14)}
+.sector .sx-nb i{background:#d4a017}.sector .sx-nb[aria-current=page]{color:var(--ink);border-bottom-color:#d4a017;background:rgba(212,160,23,.12)}
+.sector .sx-en i{background:#b5651d}.sector .sx-en[aria-current=page]{color:var(--ink);border-bottom-color:#b5651d;background:rgba(181,101,29,.14)}
+</style>
+.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-brand{font-weight:700}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+</style><style>
+.sector .sx-bk i{background:#9dbde4}.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{color:var(--ink);border-bottom-color:#f07167;background:rgba(240,113,103,.12)}
+.box.wide{grid-column:1/-1}
+.tm{position:absolute}
+#t-prof small.p2,#t-crate small.p2,#t-csm small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+html{background:#2a333f}
+@media(max-width:600px){.ytab table.sortable{font-size:10.5px}.ytab table.sortable td,.ytab table.sortable th{padding:3px 2px}.ytab td.num{letter-spacing:-.03em}}
+</style>
+<style>
+.sector .sx-tc i{background:#b4e07a}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#b4e07a;background:rgba(180,224,122,.12)}
+.sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+</style>
+<style>.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}</style>
+
+
+
+
+
+
+
+
+
+
+<style>.sector .sx-pm-x i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}
+#tm-cat{position:relative;height:420px}
+@media(min-width:521px) and (max-width:900px){#tb-mix table.cardify thead,#tb-geo table.cardify thead{display:none}#tb-mix table.cardify tr,#tb-geo table.cardify tr{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}#tb-mix table.cardify td,#tb-geo table.cardify td{border:0;padding:3px 6px}#tb-mix table.cardify td:first-child,#tb-geo table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}#tb-mix table.cardify td[data-l]::before,#tb-geo table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}#tb-mix table.cardify td.num,#tb-geo table.cardify td.num{text-align:right}}
+</style>
+<style id="amr-polish">
+.tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
+.tk b{color:var(--br2,#e2c692);font-weight:700}
+small.p2{font-size:max(11px,.82em)!important}
+@media(max-width:600px){.ytab table.sortable{font-size:11px!important}}
+.lg button[aria-label]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
+.sbt{min-height:28px}
+.mrow{min-height:28px}
+[id="p-m"] section>h3,[id="p-p"] section>h3{font-size:22px;line-height:1.3}
+.lgb .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
+tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
+</style>
+<style>.sector .sx-gv i{background:#e63946}.sector .sx-gv[aria-current=page]{color:var(--ink);border-bottom-color:#e63946;background:rgba(230,57,70,.12)}
+#tm-tax{position:relative;height:420px}
+table.sthead thead th{position:sticky;top:calc(var(--topH,8px) - 8px);z-index:4;background:linear-gradient(var(--wash-th),var(--wash-th)),var(--card3);box-shadow:0 1px 0 var(--bd)}
+table,.mvb,.box{overflow-anchor:none}
+.src li{margin:3px 0;font-size:13px;color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx sx-hub" href="connected.html"><i aria-hidden="true"></i>התמונה המחוברת</a><a class="sx" href="capital-markets.html"><i style="background:#2e86ab" aria-hidden="true"></i>שוק ההון</a><a class="sx" href="nonbank-credit.html"><i style="background:#d4a017" aria-hidden="true"></i>אשראי חוץ-בנקאי</a><a class="sx" href="energy.html"><i style="background:#b5651d" aria-hidden="true"></i>אנרגיה</a><a class="sx" href="hitech.html"><i style="background:#00b4d8" aria-hidden="true"></i>הייטק ויצוא</a><a class="sx" href="health.html"><i style="background:#7b5ea7" aria-hidden="true"></i>בריאות</a><a class="sx" href="government.html"><i style="background:#8d99ae" aria-hidden="true"></i>ממשלה ורשויות</a><a class="sx" href="home-electronics.html"><i style="background:#5c7cfa" aria-hidden="true"></i>אלקטרוניקה ובית</a><a class="sx" href="logistics-imports.html"><i style="background:#c97c5d" aria-hidden="true"></i>לוגיסטיקה ויבוא</a><a class="sx" href="food-producers.html"><i style="background:#80b918" aria-hidden="true"></i>יצרני מזון</a><a class="sx" href="defense.html"><i style="background:#6b705c" aria-hidden="true"></i>תעשייה ביטחונית</a><a class="sx" href="entertainment.html"><i style="background:#d9488f" aria-hidden="true"></i>בידור ותרבות</a><a class="sx" href="education.html"><i style="background:#00e5ff" aria-hidden="true"></i>חינוך</a><a class="sx" href="state-revenue.html" aria-current="page"><i style="background:#e63946" aria-hidden="true"></i>הכנסות המדינה</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<header class="top" id="top">
+ <div class="tr1">
+  <div class="brand"><h1>הכנסות המדינה מהציבור</h1><span class="made">Assaf Market Research</span></div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-m" aria-selected="true" aria-controls="p-m">התמונה הלאומית</button>
+   <button class="tab" role="tab" id="t-p" aria-selected="false" aria-controls="p-p">הגובים: רשויות, ביטוח לאומי, חברות</button>
+  </div>
+ </div>
+ <nav class="lk" id="nav-m" aria-label="ניווט בלשונית הלאומית">
+  <a href="#s-rev">ממה מורכב השקל</a><a href="#s-who">מי גובה</a><a href="#s-tax">מס לפי סוג</a><a href="#s-mon">חודש אחר חודש</a><a href="#s-long">16 שנה</a><a href="#s-hb">פרטי מול עסקי</a><a href="#s-ntx">לא-מסים</a><a href="#s-exp">לאן זה הולך</a><a href="#s-src">מקורות וביקורת</a>
+ </nav>
+ <nav class="lk" id="nav-p" aria-label="ניווט בלשונית הגובים" hidden>
+  <a href="#c-map">רשויות לפי מחוז</a><a href="#c-la">כל 260 הרשויות</a><a href="#c-water">מים</a><a href="#c-nii">ביטוח לאומי</a><a href="#c-div">דיבידנדים</a><a href="#c-co">חברות ממשלתיות</a><a href="#c-audit">ביקורת</a>
+ </nav>
+</header>
+<main>
+<!-- ========== NATIONAL TAB ========== -->
+<div class="panel" id="p-m" role="tabpanel" aria-labelledby="t-m">
+ <div class="lead">
+  <h2>₪809 מיליארד ב-2025: כמה המגזר הממשלתי גובה מאיתנו, ממה, ומי גובה</h2>
+  <p>כל מה שאזרחים ועסקים משלמים למדינה, לביטוח הלאומי ולרשויות המקומיות, על ציר אחד. הנתונים נמשכו מממשקי API פתוחים: הלמ"ס (פעולות המגזר הממשלתי, SDDS), בנק ישראל (סדרות המגזר הציבורי) ו-data.gov.il (הדוחות המבוקרים של 260 הרשויות המקומיות). פירוט המסים לפי סוג, ביטוח לאומי והחברות הממשלתיות לקוחים מדוחות רשמיים שאין להם API, ומסומנים ככאלה.</p>
+  <div class="eyebrow" style="margin-top:8px">נתונים עד אוקטובר 2026 · נמשך 04.12.2026</div>
+  <div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או חישוב על נתון רשמי</span><span>🟠 אומדן או שארית</span><span>🔴 ניחוש (אין כאלה בדשבורד)</span></div>
+ </div>
+ <div class="band" id="kp-m"></div>
+
+ <div class="part"><b>1</b><span>ממה מורכבות ההכנסות</span></div>
+ <section id="s-rev">
+  <h3>כל הכנסות המגזר הממשלתי, 2010–2025</h3>
+  <p class="sub">₪ מיליארד, מחירים שוטפים. המגזר הממשלתי = הממשלה, הביטוח הלאומי, הרשויות המקומיות והמוסדות הלא-עסקיים שלהם. "הפרשות סוציאליות" הן בעיקר דמי ביטוח לאומי. "הכנסות אחרות" כוללות מכירת שירותים, ריבית ודיבידנדים, קרקעות ותמלוגים. "מענקים" הם בעיקר סיוע חוץ.</p>
+  <div class="box">
+   <div class="ctl" id="lg-rev"></div>
+   <div class="ch" id="ch-rev"></div>
+   <div id="tb-rev"></div>
+   <div class="cap">מקור: הלמ"ס, API סדרות (apis.cbs.gov.il), SDDS Plus › Fiscal Sector › פעולות המגזר הממשלתי, סדרות 59050–59054, עודכן 20.05.2026. 🟢 סכום הרכיבים שווה לסך ההכנסות בכל שנה (נבדק).</div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box"><h4>הרכב ההכנסות, 2025</h4><div class="u">% מ-₪809.2 מיליארד</div><div class="dn mvd" id="dn-rev"></div><div class="cap">לחיצה על פלח מבודדת אותו בגרף ובטבלה. 🟢</div></div>
+   <div class="box"><h4>מה השתנה</h4><div class="u">פרשנות על הנתונים</div>
+    <p class="read" style="margin-top:0"><b>קריאה (פרשנות):</b> ההכנסות עלו מ-₪497 מיליארד ב-2019 ל-₪809 מיליארד ב-2025, גידול של 63% בשש שנים. מרבית הקפיצה הגיעה ב-2021–2022 (התאוששות ומחירים) וב-2024–2025 (העלאות מס למימון המלחמה: מע"מ 18%, הקפאת מדרגות, מס יסף). המסים הם 72% מכל ההכנסות.</p>
+    <div class="cap">חישובים על סדרות הלמ"ס. 🟡</div></div>
+  </div>
+ </section>
+
+ <div class="part"><b>2</b><span>מי גובה</span></div>
+ <section id="s-who">
+  <h3>שלושה גובים: המדינה, הביטוח הלאומי והרשויות</h3>
+  <p class="sub">נטל המס של הלמ"ס הוא סך התשלומים שחובה לשלם: מסי המדינה, דמי ביטוח לאומי ומס בריאות, ומסי הרשויות המקומיות. פירקנו אותו לפי הגובה.</p>
+  <div class="grid2">
+   <div class="box"><h4>נטל המס לפי גובה, 2025</h4><div class="u">₪ מיליארד</div><div id="bl-who"></div><div class="cap">מסי המדינה: אגף הכלכלן הראשי, הודעה 13.01.2026. ביטוח לאומי: סקירה שנתית 2025, פרק 4, לוח 1. נטל המס: הלמ"ס דרך API בנק ישראל (TAX_TOT_A_N). 🟢</div></div>
+   <div class="box"><h4>שלוש שנים</h4><div class="u">₪ מיליארד · ב-2023 מסי המדינה לפי סדרת בנק ישראל</div><div id="tb-who"></div><div class="cap">2023: סדרת I_TAX_TOT_M של בנק ישראל (מקור: רשות המסים). 2024–2025: טבלת האוצר. ההפרש בין שני המקורות ב-2025: ₪9 מיליון בלבד (519,514 מול 519,505). 🟢</div></div>
+  </div>
+ </section>
+
+ <div class="part"><b>3</b><span>מסי המדינה לפי סוג</span></div>
+ <section id="s-tax">
+  <h3>מאיפה מגיעים ₪519.5 מיליארד של מסי המדינה</h3>
+  <p class="sub">₪ מיליארד. "הגדרת התקציב" כוללת התאמות עיתוי והפרשה לקרן הפיצויים, ולכן היא שונה מעט מהכנסות רשות המסים (₪509.2 מיליארד ב-2025).</p>
+  <div class="ctl"><span class="lab">שנה</span><span class="seg" id="tx-yr"><button aria-pressed="false" data-v="0">2024</button><button aria-pressed="true" data-v="1">2025</button></span></div>
+  <div class="grid2">
+   <div class="box"><h4>מפת המסים</h4><div class="u">שטח = סכום</div><div class="tm mvt" id="tm-tax"></div><div class="cap" id="tm-tax-n"></div></div>
+   <div class="box"><h4>ישירים, עקיפים ואגרות</h4><div class="u">₪ מיליארד</div><div id="bl-tax3"></div><h4 style="margin-top:14px">ברוטו מול נטו</h4><div class="u">כמה נגבה וכמה הוחזר</div><div id="tb-vat"></div><div class="cap">החזרי מע"מ 2025: ₪62.7 מיליארד, 29% מהמע"מ ברוטו. 🟢</div></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h4>כל הסעיפים</h4><div class="ctl"><input id="q-tax" type="search" placeholder="חיפוש סעיף" aria-label="חיפוש סעיף" style="background:var(--card3);border:1px solid var(--bd-control);border-radius:6px;color:var(--ink);padding:4px 8px;min-height:30px"></div><div id="tb-tax"></div>
+   <div class="cap">מקור: אגף הכלכלן הראשי, "הכנסות המדינה ממסים – דצמבר 2025", נספח הטבלה, פורסם 13.01.2026 (gov.il). השינוי הריאלי הוא כפי שפרסם האוצר. סכום כל השורות שווה בדיוק לסך (455,399 ו-519,505 מיליון ₪, נבדק). 🟢 אין לטבלה הזו API: זה דוח PDF.</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> מס הכנסה נטו קפץ ב-₪43 מיליארד בשנה אחת. האוצר מייחס חלק לחקיקה על רווחים לא מחולקים, שהקדימה משיכת דיבידנדים, ולמס היסף. המע"מ עלה ב-₪14 מיליארד, בעיקר מהעלאת השיעור ל-18%. מס הקנייה על יבוא ירד, אחרי הקדמת יבוא רכב לדצמבר 2024.</p>
+ </section>
+
+ <section id="s-mon">
+  <h3>חודש אחר חודש: 2026 מול 2025</h3>
+  <p class="sub">הכנסות המדינה ממסים, ₪ מיליארד לחודש. ינואר גבוה בכל שנה בגלל תשלומים שנתיים ודיבידנדים.</p>
+  <div class="box">
+   <div class="ctl" id="lg-mon"></div>
+   <div class="ch" id="ch-mon"></div>
+   <div id="tb-mon"></div>
+   <div class="cap">מקור: בנק ישראל, API סדרות (edge.boi.gov.il), PS › I_TAX_TOT_M (מקור הנתון: רשות המסים), נמשך 04.12.2026. 🟢 נובמבר ודצמבר 2026 טרם פורסמו. השינוי נומינלי, לפני מדד.</div>
+  </div>
+ </section>
+
+ <div class="part"><b>4</b><span>התמונה הארוכה</span></div>
+ <section id="s-long">
+  <h3>16 שנה של מסים, נטל וגירעון</h3>
+  <p class="sub">₪ מיליארד ו-% תוצר. נטל המס בישראל נע בין 28.9% ל-31.7% תוצר. 2025 היא השנה הגבוהה בטווח.</p>
+  <div class="grid2">
+   <div class="box"><h4>מסים בשקלים</h4><div class="u">₪ מיליארד · קו מקווקו = מגמה</div><div class="ctl" id="lg-long"></div><div class="ch" id="ch-long"></div></div>
+   <div class="box"><h4>ביחס לתוצר</h4><div class="u">% תוצר</div><div class="ctl" id="lg-gdp"></div><div class="ch" id="ch-gdp"></div></div>
+  </div>
+  <div class="box" style="margin-top:14px"><div id="tb-long"></div><div class="cap">מקור: בנק ישראל, API, PS: I_TAX_TOT_M (סכום 12 חודשים, חישוב), TAX_TOT_A_N, TAX_TOT_R_GDP_A, E_TOTAL_R_GDP_A, DEF_TOTAL_R_GDP_A (מקור: הלמ"ס). 🟢 שורת הסיכום היא ממוצע, כי שיעורים לא מחברים.</div></div>
+ </section>
+
+ <div class="part"><b>5</b><span>פרטי מול עסקי</span></div>
+ <section id="s-hb">
+  <h3>מי משלם: משקי בית או עסקים</h3>
+  <p class="sub">אין מקור רשמי שמפצל את כל ההכנסות בין משקי בית לעסקים. כאן רק מה שכן מפוצל בנתונים, וכל שורה מסומנת לפי סוג המידע. מס שמשולם בידי עסק אינו בהכרח נטל על העסק: את המע"מ גובים העסקים, אבל משלם אותו בסוף הצרכן.</p>
+  <div class="box"><div id="tb-hb"></div><div class="cap">סוגי מידע: נתון מדווח · חישוב משיעור מדווח · פרשנות. מס החברות: 14.8% × ₪455.4 מיליארד = כ-₪67.4 מיליארד, חישוב 🟡. דמי ביטוח לאומי של שכירים ושל מעסיקים מדווחים יחד, ולכן בעמודת "מעורב".</div></div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box"><h4>ארנונה: חיוב</h4><div class="u">2024, 260 רשויות</div><div id="bl-arn"></div></div>
+   <div class="box"><h4>ארנונה: גבייה בפועל</h4><div class="u">2024, 260 רשויות</div><div id="bl-arnc"></div></div>
+  </div>
+  <p class="read"><b>קריאה (פרשנות):</b> עסקים משלמים יותר ארנונה ממשקי הבית: 52% מהחיוב ו-55% מהגבייה. בתל אביב החלק העסקי מגיע ל-71% מהחיוב. הרשויות שבהן יש אזור תעשייה גדול גובות הרבה יותר לתושב, וזה מסביר חלק גדול מהפערים בין רשויות.</p>
+ </section>
+
+ <div class="part"><b>6</b><span>הכנסות שאינן מסים</span></div>
+ <section id="s-ntx">
+  <h3>מים, חשמל, קרקע, תמלוגים, קנסות וסיוע חוץ</h3>
+  <p class="sub">₪ מיליארד, 2025. מהדוחות הכספיים המאוחדים של מדינת ישראל (החשבת הכללית). הם נערכים על בסיס צבירה וכוללים גופים מאוחדים, ולכן הם לא מתחברים לטבלת המסים של האוצר. הם כן מראים מקורות הכנסה שאין להם סדרה פתוחה.</p>
+  <div class="grid2">
+   <div class="box"><h4>ארבע קבוצות ההכנסה</h4><div class="u">2025, ₪ מיליארד</div><div id="bl-ntx"></div></div>
+   <div class="box"><h4>עסקאות חליפין: מה הציבור קונה מהמדינה</h4><div class="u">2025, ₪ מיליארד</div><div id="bl-ex"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <div class="box"><h4>העברות והכנסות אחרות</h4><div class="u">2025, ₪ מיליארד</div><div id="bl-tr"></div></div>
+   <div class="box"><h4>תמלוגים לפי סוג</h4><div class="u">2025, ₪ מיליון</div><div id="bl-roy"></div><div class="cap">היטל רווחי נפט וגז (₪1.3 מיליארד) נרשם כמס בביאור 25, לא כתמלוג.</div></div>
+  </div>
+  <div class="cap" style="margin-top:8px">מקור: החשבת הכללית, הדוחות הכספיים המאוחדים של מדינת ישראל ליום 31.12.2025, ביאורים 25–28 (gov.il). PDF, אין API. 🟡 העמודות חולצו מה-PDF. כיוון העמודות אומת בהצלבה: דמי הביטוח הלאומי בביאור 25 (₪111.9 מיליארד) תואמים את דוח הביטוח הלאומי ל-2025 (₪111.6 מיליארד). סכום הסעיפים בכל ביאור שווה לסך שמודפס בו. ביאור 28: הטבלה וההערה בדוח סותרות זו את זו על ₪2.6 מיליארד "נכסי פיקוח".</div>
+  <p class="read"><b>קריאה (פרשנות):</b> בנק ישראל לא העביר רווחים למדינה על 2025: הוא סיים את השנה בהפסד של ₪1.7 מיליארד לפי החוק, ובהון שלו יש גירעון של ₪115.8 מיליארד. הקרן לאזרחי ישראל (קרן העושר) העבירה לתקציב 51.7 מיליון דולר. מקור: הודעות בנק ישראל, 31.03.2026. 🟢</p>
+ </section>
+
+ <div class="part"><b>7</b><span>לאן הכסף הולך</span></div>
+ <section id="s-exp">
+  <h3>הכנסות מול הוצאות של המגזר הממשלתי</h3>
+  <p class="sub">₪ מיליארד. מאזן תפעולי שלילי = ההוצאות גבוהות מההכנסות, והפער ממומן בחוב.</p>
+  <div class="grid2">
+   <div class="box"><h4>הכנסות והוצאות</h4><div class="u">₪ מיליארד</div><div class="ctl" id="lg-gap"></div><div class="ch" id="ch-gap"></div><div id="tb-gap"></div></div>
+   <div class="box"><h4>על מה הוצאנו ב-2025</h4><div class="u">% מ-₪897.1 מיליארד</div><div class="dn mvd" id="dn-exp"></div><div class="cap">סיווג כלכלי (GFS), לא לפי משרד. הביטחון מפוזר בין שכר וקניות. 🟢</div></div>
+  </div>
+  <div class="cap" style="margin-top:8px">מקור: הלמ"ס, API סדרות, SDDS Plus › פעולות המגזר הממשלתי, סדרות 59055–59064. 🟢 סכום הרכיבים שווה לסך ההוצאות (נבדק).</div>
+ </section>
+
+ <section id="s-src">
+  <h3>מקורות, הגדרות וביקורת</h3>
+  <ul class="src" id="srcl">
+   <li><b>הלמ"ס, API סדרות</b> (apis.cbs.gov.il): פעולות המגזר הממשלתי, שנתי ורבעוני, עד רבעון 2 2026. 🟢</li>
+   <li><b>בנק ישראל, API SDMX</b> (edge.boi.gov.il, זרם PS): מסים חודשיים, נטל מס, גירעון, הוצאות. נמשך 04.12.2026. 🟢</li>
+   <li><b>data.gov.il, CKAN API</b>: "דוחות מבוקרים של הרשויות המקומיות לפי שנים", קובץ 2024 (משרד הפנים, עודכן 27.05.2026), ו"רשימת הרשויות המוניציפאליות" לשיוך מחוז. 🟢</li>
+   <li><b>אגף הכלכלן הראשי</b>: הכנסות המדינה ממסים, דצמבר 2025 (13.01.2026). PDF, אין API. 🟢</li>
+   <li><b>המוסד לביטוח לאומי</b>: סקירה שנתית 2025, פרק 4 "גבייה". PDF, אין API. 🟢</li>
+   <li><b>אוצר</b>: דוח הכנסות המדינה 2023–2024, פרק 5 (מס חברות). PDF. 🟢</li>
+   <li><b>החשבת הכללית</b>: דוחות כספיים מאוחדים של המדינה 2025, ביאורים 25–28 ובאור 4 (דיבידנדים). PDF. 🟡</li>
+   <li><b>מקורות</b>: דוחות כספיים מאוחדים 2025 (gov.il). 🟢 · <b>רשות החברות הממשלתיות</b>: דוח שנתי 2025. 🟢 · <b>בנק ישראל</b>: דוחות כספיים 2025 (31.03.2026). 🟢</li>
+   <li><b>הלמ"ס</b>: אוכלוסייה 10.203 מיליון בסוף 2025, כפי שדווח בהודעת ערב ראש השנה (09.09.2026) ובעיתונות. 🟡</li>
+  </ul>
+  <p class="read"><b>מה עדיין לא נכלל ולמה:</b> אגרות לפי סוג (רישוי רכב, דרכונים, בתי משפט) מדווחות רק כסך (₪10.3 מיליארד). אין סכום מאוחד של חשבונות המים ב-56 התאגידים: כל תאגיד מפרסם דוח נפרד. אין מקור רשמי שמפצל את כל ההכנסות בין משקי בית לעסקים.</p>
+ </section>
+</div>
+
+<!-- ========== COLLECTORS TAB ========== -->
+<div class="panel" id="p-p" role="tabpanel" aria-labelledby="t-p" hidden>
+ <div class="lead">
+  <h2>הגובים: 260 רשויות, ביטוח לאומי וחברות ממשלתיות</h2>
+  <p>הרשויות המקומיות גבו ב-2024 כ-₪41.6 מיליארד במסים מקומיים, בעיקר ארנונה, מתוך ₪98.5 מיליארד תקבולים בתקציב הרגיל. הביטוח הלאומי גבה מהציבור ₪111.6 מיליארד ב-2025. הנתונים של הרשויות נמשכו מ-API של data.gov.il, מהדוחות הכספיים המבוקרים שמגישות הרשויות למשרד הפנים.</p>
+  <div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני או חישוב</span><span>🟠 אומדן או שארית</span></div>
+ </div>
+
+ <section id="c-map">
+  <h3>הרשויות המקומיות לפי מחוז, 2024</h3>
+  <p class="sub">לחיצה על מחוז במפה או ברשימה פותחת את מבנה התקבולים שלו ואת 12 הרשויות הגדולות בו. ₪ מיליון.</p>
+  <div class="ctl" id="map-met"></div>
+  <div class="mapwrap"><div class="mapcol"><div class="mapfig mvm" id="tm-fig"><svg id="tm-svg" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="מפת מחוזות"></svg><div class="mlbls" id="tm-lbl"></div></div></div><div><div class="mlegend" id="tm-legend"></div><div id="tm-side"></div></div></div>
+  <div class="cap">מקור: משרד הפנים, דוחות כספיים מבוקרים 2024, data.gov.il (resource 6e153ddd), טופס 2 ונספח 2. "מסים מקומיים" = שורת "מיסים" בטופס 2 (קוד 1330), ברובה ארנונה. שיוך למחוז: רשימת הרשויות המוניציפאליות של data.gov.il; שבע רשויות שלא הותאמו בשם שויכו ידנית לפי המחוז הרשמי. 🟢</div>
+ </section>
+
+ <section id="c-la">
+  <h3>כל 260 הרשויות</h3>
+  <p class="sub">מיון לפי כל עמודה בלחיצה על הכותרת. חיפוש לפי שם רשות או מחוז.</p>
+  <div class="grid2">
+   <div class="box"><h4>לפי סוג רשות</h4><div class="u">₪ מיליארד</div><div id="bl-latype"></div></div>
+   <div class="box"><h4>ממה חיות הרשויות</h4><div class="u">תקבולי התקציב הרגיל 2024, ₪98.5 מיליארד</div><div class="dn mvd" id="dn-lasrc"></div><div class="cap">* "אחר" הוא חישוב: סך התקבולים פחות הרכיבים המדווחים. 🟡</div></div>
+  </div>
+  <div class="box" style="margin-top:14px"><div class="ctl"><input id="q-la" type="search" placeholder="חיפוש רשות או מחוז" aria-label="חיפוש רשות" style="background:var(--card3);border:1px solid var(--bd-control);border-radius:6px;color:var(--ink);padding:4px 8px;min-height:30px"></div><div id="tb-la"></div>
+   <div class="cap">"חלק העסקים" = חיוב ארנונה לנכסים שאינם למגורים ÷ כל החיוב הראשוני. "הנחות ופטורים" = כל ההנחות ÷ החיוב הראשוני. "נגבה בפועל" כולל גביית פיגורים, ולכן יכול לעלות על החיוב השנתי. ברישום התקציבי ההנחות נרשמות כהוצאה, ולכן "מסים מקומיים" קרוב לחיוב לפני הנחות. חישובים על נתוני משרד הפנים. 🟢/🟡</div></div>
+  <p class="read"><b>קריאה (פרשנות):</b> 82 עיריות גובות 82% מהמסים המקומיים. תל אביב וירושלים לבדן: ₪8.3 מיליארד, 20%. ההנחות והפטורים מגיעים בירושלים ל-34% מהחיוב, בבני ברק ל-39% ובתל אביב ל-24%. רשויות חלשות חיות ממענקים ומהעברות של משרדי הממשלה: ברהט המסים המקומיים הם 12% מהתקבולים.</p>
+ </section>
+
+ <section id="c-water">
+  <h3>מים: מי גובה, וכמה מדווח</h3>
+  <p class="sub">חשבון המים של משק בית לא עובר דרך המדינה. 56 תאגידי מים וביוב גובים אותו ומספקים שירות לכ-8 מיליון תושבים. ב-23 רשויות שלא הקימו תאגיד, הרשות עצמה גובה את אגרות המים והביוב. התאגידים קונים את רוב המים מ"מקורות", החברה הממשלתית. המחיר נקבע בידי רשות המים.</p>
+  <div class="box"><div id="tb-water"></div>
+   <div class="cap">מקורות: "מקורות", דוחות כספיים מאוחדים ליום 31.12.2025, הכנסות ₪5,245 מיליון (2024: ₪5,359 מיליון), רווח נקי ₪189 מיליון 🟢 · מפעלי הרשויות: משרד הפנים, דוחות מבוקרים 2024, טופס 2, "סך מפעלים – תקבולים" (מים, ביוב ומפעלים נוספים) 🟢 · מספר התאגידים, התושבים והרשויות שלא תאגדו: דברי ההסבר להצעת תקציב משק המים 2025 (הכנסת) 🟢. ההכנסות של מקורות כוללות מכירות לתאגידים, ולכן אסור לחבר אותן לחשבונות שהתאגידים גובים: זו אותה כמות מים שנמכרת פעמיים.</div></div>
+  <div class="box" style="margin-top:12px"><h4>56 התאגידים: דוח רווח והפסד מבוקר 2025</h4><div class="u">₪ מיליון · לחיצה על כותרת ממיינת</div>
+   <p class="read" id="wc-k" style="margin-top:4px"></p>
+   <input id="wc-q" type="search" placeholder="חיפוש תאגיד" aria-label="חיפוש תאגיד" style="margin:6px 0 8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;width:220px;max-width:100%">
+   <div id="tb-wc"></div>
+   <div class="cap">מקור: הדוחות הכספיים המבוקרים ליום 31.12.2025 של כל 56 התאגידים, כפי שפורסמו בדפי התאגידים ברשות המים (gov.il/BlobFolder/unit/&lt;תאגיד&gt;), 2026. "הכנסות" = הכנסות משירותי מים וביוב בדוח רווח והפסד. כל שורה נבדקה בחשבון: הכנסות פחות עלות השירותים = רווח גולמי 🟢. "סריקה" = נקרא מתמונת העמוד, "טקסט" = חולץ מה-PDF. הכנסה לתושב: מספר התושבים מדף התאגיד ב-gov.il, ושם הוא לא מתוארך 🟠. בדוח מאוחד (הגיחון, מעיינות השרון) נלקח המאוחד.</div></div>
+  <p class="read"><b>קריאה:</b> 56 התאגידים גבו ב-2025 כ-₪6.9 מיליארד, עלייה של 6.2%. זה סכום גבוה מכל הכנסות "מקורות" (₪5.2 מיליארד), אבל אסור לחבר ביניהם: חלק גדול מעלות השירותים של התאגידים הוא קניית מים מ"מקורות". הגיחון ומי אביבים לבד מחזיקים 19.5% מהסך. הרווח הנקי הממוצע נמוך, כ-9.4%, כי הרגולציה מכוונת את התעריף לכיסוי עלות ולא לרווח. ב-2024 הוגדרו כ-804 אלף צרכנים כזכאים פוטנציאליים להנחה במים, וסכום התמיכה שהועבר לספקים היה כ-₪83 מיליון (רשות המים, דוח השירות במשק המים 2024). 🟢</p>
+ </section>
+
+ <section id="c-nii">
+  <h3>הביטוח הלאומי: דמי ביטוח ומס בריאות</h3>
+  <p class="sub">₪ מיליארד, גבייה מהציבור בלבד. מס הבריאות נגבה בידי הביטוח הלאומי ומועבר לקופות החולים.</p>
+  <div class="grid2">
+   <div class="box"><h4>2023–2025</h4><div class="u">₪ מיליארד</div><div id="tb-nii"></div></div>
+   <div class="box"><h4>מי משלם דמי ביטוח, 2025</h4><div class="u">₪ מיליארד</div><div id="bl-nii"></div></div>
+  </div>
+  <div class="cap" style="margin-top:8px">מקור: המוסד לביטוח לאומי, סקירה שנתית 2025, פרק 4, לוחות 1 ו-4 (btl.gov.il). PDF, אין API. 🟢 הלמ"ס מדווחת ₪119.7 מיליארד "הפרשות סוציאליות" ב-2025, הגדרה רחבה יותר.</div>
+ </section>
+
+ <section id="c-div">
+  <h3>דיבידנדים מחברות ממשלתיות</h3>
+  <p class="sub">₪ מיליון, דיבידנד שהוכרז ב-2025. רוב החברות מעבירות למדינה עד מחצית מהרווח, בכפוף להחלטת הדירקטוריון.</p>
+  <div class="grid2">
+   <div class="box"><h4>לפי חברה, 2025</h4><div class="u">₪ מיליון</div><div id="bl-div"></div></div>
+   <div class="box"><h4>הצלבה</h4><p class="read" style="margin-top:0">החשבת הכללית: ₪1,728 מיליון דיבידנד שהוכרז ב-2025 (באור 4, השקעה בחברות מוחזקות). רשות החברות הממשלתיות: דיבידנדים של כ-₪1.6 מיליארד שאושרו במהלך 2025. נמל אשדוד: ₪300 מיליון, אושר באוגוסט 2025 (ice.co.il). ההפרש בין 1.6 ל-1.73 נובע כנראה מהבדל בין "אושר" ל"הוכרז" ובהיקף החברות: זו פרשנות, לא נבדק.</p></div>
+  </div>
+  <div class="cap" style="margin-top:8px">מקור: החשבת הכללית, דוחות כספיים 2025, באור 4(א)א, עמ' 264 🟡 (חולץ מ-PDF; סכום החברות = 1,728, נבדק) · רשות החברות הממשלתיות, דוח שנתי 2025 🟢.</div>
+ </section>
+
+ <section id="c-co">
+  <h3>חברות ממשלתיות</h3>
+  <p class="sub">68 חברות ממשלתיות הכניסו ב-2024 כ-₪102 מיליארד. רובן אינן גבייה מאזרחים: רפאל והתעשייה האווירית מוכרות בעיקר לצבא ולחו"ל. החברות שגובות ישירות מהציבור הן בעיקר חשמל, מים ותחבורה.</p>
+  <div class="grid2">
+   <div class="box"><h4>חברות שגובות מהציבור</h4><div class="u">הכנסות 2024, ₪ מיליארד</div><div id="bl-co"></div></div>
+   <div class="box"><h4>מה חסר כאן</h4><p class="read" style="margin-top:0">מקורות מופיעה בחלק "מים", מהדוח המבוקר שלה. נתיבי ישראל ותאגידי המים העירוניים לא נכנסו: לא אומתו מול דוח רשמי בסבב הזה. שורה תתווסף רק אחרי אימות.</p></div>
+  </div>
+  <div class="cap" style="margin-top:8px">מקורות: גלובס, 08.07.2025, על דוח רשות החברות הממשלתיות (סך ₪102 מיליארד, 68 חברות); ice.co.il על דוחות 2024 של חברת החשמל (₪26.18 מיליארד) ורכבת ישראל (₪3.48 מיליארד). 🟡 לא נבדק מול הדוח עצמו.</div>
+ </section>
+
+ <section id="c-audit">
+  <h3>ביקורת: מה נבדק ואיך</h3>
+  <div class="box"><table class="cardify" id="pAudit"><thead><tr><th scope="col">מה נבדק</th><th scope="col">סוג המידע</th><th scope="col">מקור ותאריך</th><th scope="col">סטטוס</th></tr></thead><tbody>
+   <tr><td>הכנסות המגזר הממשלתי 2010–2025: סכום 4 רכיבים = סך</td><td>נתון מדווח</td><td>הלמ"ס API, 20.05.2026</td><td>מאומת, הפרש 0.4 מיליון ₪ (עיגול)</td></tr>
+   <tr><td>הוצאות המגזר הממשלתי: סכום 8 רכיבים = סך</td><td>נתון מדווח</td><td>הלמ"ס API</td><td>מאומת</td></tr>
+   <tr><td>מסים רבעוניים 2025 = נתון שנתי (584,640)</td><td>נתון מדווח</td><td>הלמ"ס API</td><td>מאומת</td></tr>
+   <tr><td>טבלת האוצר: סכום סעיפים = סך המסים, 2024 ו-2025</td><td>נתון מדווח</td><td>אוצר, 13.01.2026</td><td>מאומת, הפרש 0</td></tr>
+   <tr><td>מסי המדינה 2025: אוצר מול בנק ישראל</td><td>נתון מדווח</td><td>519,505 מול 519,514</td><td>מאומת, הפרש 0.002%</td></tr>
+   <tr><td>ביטוח לאומי: דמי ביטוח + בריאות = סך הגבייה מהציבור</td><td>נתון מדווח</td><td>ביטוח לאומי, סקירה 2025</td><td>מאומת (111,580 מול 111,579)</td></tr>
+   <tr><td>שארית נטל המס 2024 מול מסים מקומיים מבוקרים</td><td>חישוב</td><td>40.5 מול 41.6 מיליארד</td><td>תואם, פער 2.6% (הגדרות)</td></tr>
+   <tr><td>260 רשויות: סכומי עמודות בדפדפן ובקובץ</td><td>נתון מדווח</td><td>data.gov.il, 04.12.2026</td><td>מאומת</td></tr>
+   <tr><td>ביאורים 25–28 בדוח המאוחד: סכום הסעיפים = הסך בכל ביאור</td><td>נתון מדווח</td><td>החשבת הכללית, 2025</td><td>מאומת. כיוון העמודות אומת מול נתוני הביטוח הלאומי</td></tr>
+   <tr><td>דיבידנדים 2025: סכום החברות = 1,728</td><td>נתון מדווח</td><td>החשבת הכללית מול רשות החברות (1.6) ונמל אשדוד</td><td>מאומת חלקית</td></tr>
+   <tr><td>הכנסות מקורות 2025</td><td>נתון מדווח</td><td>הדוח המבוקר של מקורות</td><td>מאומת</td></tr>
+   <tr><td>הכנסות חברת החשמל ורכבת ישראל</td><td>נתון משני</td><td>ice.co.il</td><td>לא אומת מול הדוח</td></tr>
+   <tr><td>שיעור מס החברות 14.8%</td><td>חישוב משיעור מדווח</td><td>אוצר, פרק 5</td><td>השיעור מאומת, הסכום חישוב</td></tr>
+   <tr><td>אוכלוסייה 10.203 מיליון</td><td>נתון משני</td><td>הלמ"ס דרך כיפה, 09.09.2026</td><td>לא אומת מול לוח הלמ"ס</td></tr>
+   <tr><td>56 תאגידי מים: הכנסות 2025 ו-2024 ורווח נקי, לכל תאגיד הכנסות פחות עלות = רווח גולמי</td><td>נתון מדווח</td><td>דוחות מבוקרים 2025, רשות המים ב-gov.il, 2026</td><td>מאומת, 56 מתוך 56. מי בת ים: סדר העמודות 🟡</td></tr>
+   <tr><td>כותרות ו"קריאה"</td><td>פרשנות</td><td>—</td><td>פרשנות</td></tr>
+  </tbody><tfoot><tr class="tot"><td>סך הכול: 16 בדיקות</td><td>11 מדווח · 2 חישוב · 2 משני · 1 פרשנות</td><td></td><td>11 מאומתות · 2 חלקיות · 2 לא אומתו</td></tr></tfoot></table></div>
+ </section>
+</div>
+</main>
+
+<script>
+/* keep the element where the reader sees it after a re-sort or redraw: no jump to the top */
+function keepY(e,y0,sx,sy){var f=function(){if(Math.abs(scrollY-sy)>1)scrollTo(sx,sy);var d=e.getBoundingClientRect().top-y0;if(Math.abs(d)>1)scrollBy(0,d);};f();requestAnimationFrame(f);setTimeout(f,120);}
+/* sticky table headers on every table with more than 10 body rows */
+function stickTables(){document.querySelectorAll('table').forEach(function(t){var b=t.tBodies[0];if(b&&b.rows.length>10)t.classList.add('sthead');});}
+/* ===================== UTIL ===================== */
+function $(s,r){return (r||document).querySelector(s);}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a){if(k==='cls')e.className=a[k];else if(k==='style')e.style.cssText=a[k];else e.setAttribute(k,a[k]);}if(h!=null)e.innerHTML=h;return e;}
+function f0(v){return v==null?'—':Math.round(v).toLocaleString('en-US').replace(/^-/,'−');}
+function f1(v){return v==null?'—':(Math.round(v*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}).replace(/^-/,'−');}
+function f2(v){return v==null?'—':(Math.round(v*100)/100).toFixed(2);}
+function pc(a,b){return b?f1(a/b*100)+'%':'—';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function sum(a){var s=0,n=0;a.forEach(function(v){if(v!=null&&isFinite(v)){s+=v;n++;}});return n?s:null;}
+function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+function trendFit(vals){var xs=[],ys=[];vals.forEach(function(v,i){if(v!=null){xs.push(i);ys.push(v);}});var n=xs.length;if(n<3)return null;var mx=sum(xs)/n,my=sum(ys)/n,sxy=0,sxx=0;for(var i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}var b=sxy/sxx;return {a:my-b*mx,b:b};}
+
+/* multi-select legend: first click = only that, click another = add, click selected = remove, empty = all */
+function Sel(n,onChange){this.n=n;this.on=null;this.cb=onChange;}
+Sel.prototype.click=function(i){if(this.on===null){this.on=[i];}else{var k=this.on.indexOf(i);if(k>=0)this.on.splice(k,1);else this.on.push(i);if(!this.on.length||this.on.length===this.n)this.on=null;}this.cb();};
+Sel.prototype.has=function(i){return this.on===null||this.on.indexOf(i)>=0;};
+Sel.prototype.reset=function(){this.on=null;this.cb();};
+function legend(host,items,sel){host.innerHTML='';items.forEach(function(it,i){var b=el('button',{cls:'chip','aria-pressed':String(sel.on!==null&&sel.has(i))},'<i style="background:'+it.c+'"></i>'+esc(it.n));if(sel.on!==null&&!sel.has(i))b.classList.add('off');b.onclick=function(){sel.click(i);};host.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(sel.on===null)},'הכול');a.onclick=function(){sel.reset();};host.appendChild(a);}
+
+/* ===================== MOTION ===================== */
+var MV=(function(){
+ var OFF=/[?&]motion=off\b/.test(location.search)||!('IntersectionObserver' in window);
+ var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ function calm(){return OFF||(mq&&mq.matches);}
+ var io=null,pend=[];
+ function go(e){if(e.classList.contains('in'))return;e.classList.add('in');}
+ function finishAll(){document.documentElement.classList.add('mvoff');document.querySelectorAll('.mvw,.mvb,.mvs,.mvd,.mvt,.mvp,.mvr').forEach(function(e){e.classList.add('in');});}
+ function seen(es){es.forEach(function(en){var e=en.target;if(e.classList.contains('in')||e._b)return;var r=e.getBoundingClientRect(),vh=innerHeight||1,vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+   var ok=en.isIntersecting&&r.height>0&&(vis/r.height>=0.6||vis/vh>=0.55);
+   if(e.classList.contains('mvr'))ok=en.isIntersecting&&r.top<vh*0.9;
+   if(ok){e._b=setTimeout(function(){e._b=0;go(e);io.unobserve(e);},150+(e._d||0));}});}
+ function arm(e,delay){if(!e)return;if(calm()){e.classList.add('in');return;}if(e.classList.contains('in'))return;e._d=delay||0;
+   if(!io)io=new IntersectionObserver(seen,{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});io.observe(e);pend.push(e);}
+ function sweep(){var vh=innerHeight;pend=pend.filter(function(e){if(e.classList.contains('in'))return false;var r=e.getBoundingClientRect();if(!r.width&&!r.height)return true;if(r.bottom<0){e.classList.add('mvskip');go(e);return false;}
+   if(e.classList.contains('mvr')&&r.top<vh*0.9&&!e._b){e._b=setTimeout(function(){e._b=0;go(e);},150+(e._d||0));}return true;});}
+ function rows(host){if(calm())return;var groups=new Map();host.querySelectorAll('tbody tr, .kpi, .card, .tl li, .lg > *').forEach(function(r){var p=r.parentElement,g=groups.get(p)||0;groups.set(p,g+1);r.classList.add('mvr');arm(r,Math.min(g,16)*55);});}
+ if(calm())document.documentElement.classList.add('mvoff');
+ if(mq){var on=function(){if(mq.matches)finishAll();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}
+ addEventListener('beforeprint',finishAll);addEventListener('scroll',function(){requestAnimationFrame(sweep);},{passive:true});setInterval(sweep,700);
+ return {arm:arm,rows:rows,finishAll:finishAll,calm:calm};
+})();
+window.CHART_GROW=MV;
+
+/* ===================== LINE / AREA CHART ===================== */
+/* cfg: {labels:[], series:[{n,c,v:[]}], stacked:bool, fmt:fn, trend:bool, events:[{i,t}], zero:bool, sel:Sel, unit:'' } */
+function lineChart(host,cfg){
+ var done=host.classList.contains('in')||MV.calm();
+ host.innerHTML='';host.classList.add('mvw');if(done)host.classList.add('in');
+ var W=host.clientWidth||600,H=host.clientHeight||260,pl=52,pr=16,pt=14,pb=26;
+ var iw=W-pl-pr,ih=H-pt-pb,n=cfg.labels.length;
+ var vis=cfg.series.map(function(s,i){return !cfg.sel||cfg.sel.has(i);});
+ var mx=0,mn=0;
+ for(var j=0;j<n;j++){var st=0;cfg.series.forEach(function(s,i){if(!vis[i]||s.v[j]==null)return;if(cfg.stacked){st+=s.v[j];mx=Math.max(mx,st);}else{mx=Math.max(mx,s.v[j]);mn=Math.min(mn,s.v[j]);}});}
+ var span=(mx-(mn<0?mn:0))*1.05||1,stp=niceMax(span/5),top=Math.ceil(mx*1.02/stp)*stp||stp,bot=mn<0?Math.floor(mn*1.02/stp)*stp:0;
+ function X(i){return pl+(n<=1?iw/2:iw*i/(n-1));}
+ function Y(v){return pt+ih*(1-(v-bot)/(top-bot));}
+ var ns='http://www.w3.org/2000/svg';
+ var bg=document.createElementNS(ns,'svg'),fg=document.createElementNS(ns,'svg');
+ bg.setAttribute('viewBox','0 0 '+W+' '+H);fg.setAttribute('viewBox','0 0 '+W+' '+H);bg.setAttribute('aria-hidden','true');fg.setAttribute('aria-hidden','true');
+ var gp=document.createElementNS(ns,'g');gp.setAttribute('class','plot');fg.appendChild(gp);
+ var ticks=Math.round((top-bot)/stp);for(var t=0;t<=ticks;t++){var v=bot+stp*t,y=Y(v);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',pl);ln.setAttribute('x2',W-pr);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke',Math.abs(v)<1e-9&&bot<0?'#919daf':'rgba(255,255,255,.08)');ln.setAttribute('stroke-width',Math.abs(v)<1e-9&&bot<0?1.4:1);bg.appendChild(ln);
+  var yl=el('div',{cls:'yl',style:'left:0;width:'+(pl-6)+'px;top:'+y+'px'},(cfg.fmt||f0)(v));host.appendChild(yl);}
+ var step=Math.max(1,Math.ceil(n/(W<500?6:12)));
+ cfg.labels.forEach(function(l,i){if(i%step&&i!==n-1)return;if(i===n-1&&i%step&&(n-1)%step<step*0.6)return;host.appendChild(el('div',{cls:'xl',style:'left:'+X(i)+'px'},esc(l)));});
+ (cfg.events||[]).forEach(function(ev){var x=X(ev.i);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',pt);ln.setAttribute('y2',pt+ih);ln.setAttribute('stroke','#e0b060');ln.setAttribute('stroke-dasharray','3 3');ln.setAttribute('stroke-width','1');bg.appendChild(ln);host.appendChild(el('div',{cls:'ev',style:'left:'+x+'px;top:'+(pt-2)+'px'},esc(ev.t)));});
+ var base=new Array(n).fill(0);
+ cfg.series.forEach(function(s,si){if(!vis[si])return;
+  var pts=[],lo=[];for(var i=0;i<n;i++){if(s.v[i]==null){pts.push(null);lo.push(null);continue;}var b=cfg.stacked?base[i]:0,v=s.v[i]+b;pts.push([X(i),Y(v)]);lo.push([X(i),Y(b)]);if(cfg.stacked)base[i]=v;}
+  var segs=[],cur=[];pts.forEach(function(p,i){if(p){cur.push(i);}else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
+  segs.forEach(function(sg){var d=sg.map(function(i,k){return (k?'L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1);}).join(' ');
+   if(cfg.stacked){var a=d+' '+sg.slice().reverse().map(function(i){return 'L'+lo[i][0].toFixed(1)+' '+lo[i][1].toFixed(1);}).join(' ')+' Z';var ar=document.createElementNS(ns,'path');ar.setAttribute('d',a);ar.setAttribute('fill',s.c);ar.setAttribute('fill-opacity','.55');gp.appendChild(ar);}
+   var p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',s.c);p.setAttribute('stroke-width','2.4');p.setAttribute('stroke-linejoin','round');gp.appendChild(p);
+   if(sg.length===1||n<=14)sg.forEach(function(i){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1]);c.setAttribute('r','3');c.setAttribute('fill',s.c);gp.appendChild(c);});});
+  if(cfg.trend&&!cfg.stacked){var tv=s.v.slice();if(cfg.trendSkipLast)tv[tv.length-1]=null;var fit=trendFit(tv);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',s.c);tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');tl.setAttribute('stroke-opacity','.8');gp.appendChild(tl);}}
+ });
+ if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#f1ede4');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
+ host.insertBefore(bg,host.firstChild);host.appendChild(fg);
+ var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#d2af7c');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
+ var hit=el('div',{cls:'hit',tabindex:'0','aria-label':'גרף: העבירו עכבר או חיצים לקריאת ערכים'}),tip=el('div',{cls:'tip'});tip.style.display='none';host.appendChild(hit);host.appendChild(tip);
+ function show(i){cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.display='';var tot=0,h='<b>'+esc(cfg.labels[i])+'</b>',any=false;
+  cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null){tot+=s.v[i];any=true;}});
+  cfg.series.forEach(function(s,si){if(!vis[si])return;var v=s.v[i];h+='<div class="tr"><span><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span><span class="tv">'+(v==null?'אין נתון':(cfg.fmt||f0)(v)+(tot>0&&v>=0?' · '+pc(v,tot):''))+'</span></div>';});
+  h+=cfg.noTot?'<div class="tr tt"><span>אין סכום: יחידות שונות</span><span class="tv">—</span></div>':'<div class="tr tt"><span>'+(cfg.totLabel||'סך הכול')+'</span><span class="tv">'+(any?(cfg.fmt||f0)(tot):'—')+'</span></div>';
+  tip.innerHTML=h;tip.style.display='';var x=X(i),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x+(x>W/2?-tw-12:12)))+'px';tip.style.top='8px';hit._i=i;}
+ function idx(cx){var r=host.getBoundingClientRect(),x=cx-r.left;return Math.max(0,Math.min(n-1,Math.round((x-pl)/(iw/(Math.max(1,n-1))))));}
+ hit.addEventListener('mousemove',function(e){show(idx(e.clientX));});
+ hit.addEventListener('touchstart',function(e){show(idx(e.touches[0].clientX));},{passive:true});
+ hit.addEventListener('mouseleave',function(){tip.style.display='none';cur.style.display='none';});
+ hit.addEventListener('keydown',function(e){var i=hit._i==null?n-1:hit._i;if(e.key==='ArrowLeft')show(Math.max(0,i-1));else if(e.key==='ArrowRight')show(Math.min(n-1,i+1));});
+ hit.addEventListener('blur',function(){tip.style.display='none';cur.style.display='none';});
+ if(!done)MV.arm(host);
+}
+var RS=[];function onResize(fn){RS.push(fn);}var rsT=0;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){RS.forEach(function(f){f();});},150);});
+
+/* ===================== TABLE ===================== */
+/* cols:[{h,num,fmt,key,pct:true}] rows:[{...}] tot:{...} opts:{search:true,sort:true,cardify} */
+function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
+ var t=el('table',{cls:'cardify'}),th=el('thead'),tr=el('tr');
+ cols.forEach(function(c,ci){var h=el('th',{cls:(c.num?'num ':'')+(opts.sort!==false?'sort':''),scope:'col'},esc(c.h));if(opts.sort!==false){h.onclick=function(){var d=h.getAttribute('data-dir')==='desc'?'asc':'desc';t.querySelectorAll('th').forEach(function(x){x.removeAttribute('data-dir');});h.setAttribute('data-dir',d);
+   var y0=h.getBoundingClientRect().top,sx=scrollX,sy=scrollY;var bodyRows=[].slice.call(tb.querySelectorAll('tr'));bodyRows.sort(function(a,b){var x=a._r[c.key],y=b._r[c.key];if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return d==='asc'?x.localeCompare(y,'he'):y.localeCompare(x,'he');return d==='asc'?x-y:y-x;});var fr=document.createDocumentFragment();bodyRows.forEach(function(r){r.classList.add('in');fr.appendChild(r);});tb.appendChild(fr);keepY(h,y0,sx,sy);};}
+  tr.appendChild(h);});th.appendChild(tr);t.appendChild(th);
+ var tb=el('tbody');
+ function cell(c,r,isTot){var v=r[c.key],td=el('td',{cls:c.num?'num':''});if(c.num)td.setAttribute('data-l',c.h);
+  var txt=c.fmt?c.fmt(v,r):(v==null?'—':esc(v));if(c.pct&&v!=null&&r!==tot&&c.base!=null){txt+='<small>'+pc(v,c.base)+'</small>';}if(c.pct&&r===tot&&v!=null)txt+='<small>100%</small>';td.innerHTML=txt;return td;}
+ rows.forEach(function(r){var row=el('tr');row._r=r;cols.forEach(function(c){row.appendChild(cell(c,r));});tb.appendChild(row);});t.appendChild(tb);
+ if(tot){var tf=el('tfoot'),rr=el('tr',{cls:'tot'});cols.forEach(function(c){rr.appendChild(cell(c,tot,true));});tf.appendChild(rr);t.appendChild(tf);}
+ host.appendChild(t);if(rows.length>10)t.classList.add('sthead');if(opts.search){var inp=$(opts.search);inp.oninput=function(){var q=inp.value.trim();[].forEach.call(tb.rows,function(r){var s=(r.cells[0].textContent+' '+(r.cells[1]?r.cells[1].textContent:''));r.hidden=q&&s.indexOf(q)<0;});};}
+ MV.rows(host);return t;}
+
+/* year table under a time chart: rows = periods, cols = series + total, with % small line */
+function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
+ series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
+ totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
+ if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ var cardify=labels.length>6;
+ if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+   var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
+ table(host,cols,rows,totals,{cardify:cardify});}
+
+/* ===================== BAR LIST ===================== */
+function barList(host,items,opts){opts=opts||{};var mode=host._mode||'desc';
+ var keep=null;
+ function draw(){host.innerHTML='';host.classList.add('mvb');var done=host.classList.contains('in');
+  var ctl=el('div',{cls:'ctl'});ctl.appendChild(el('span',{cls:'lab'},'מיון'));var sg=el('span',{cls:'seg'});[['desc','גדול לקטן'],['asc','קטן לגדול'],['az','א–ת']].forEach(function(m){var b=el('button',{'aria-pressed':String(mode===m[0])},m[1]);b.onclick=function(){var y0=host.getBoundingClientRect().top,sx=scrollX,sy=scrollY;host.style.minHeight=host.offsetHeight+'px';mode=host._mode=m[0];draw();host.style.minHeight='';keepY(host,y0,sx,sy);};sg.appendChild(b);});ctl.appendChild(sg);host.appendChild(ctl);
+  var hdr=el('div',{cls:'row colh'},'<span>'+esc(opts.lh||'')+'</span><span></span><span class="bv" style="font-weight:400">'+esc(opts.vh||'ערך')+'</span><span class="pc">% מהסך</span>');host.appendChild(hdr);
+  var tot=sum(items.map(function(x){return x.v;})),mx=Math.max.apply(null,items.map(function(x){return x.v;}));
+  var arr=items.slice();if(mode==='desc')arr.sort(function(a,b){return b.v-a.v;});else if(mode==='asc')arr.sort(function(a,b){return a.v-b.v;});else arr.sort(function(a,b){return a.n.localeCompare(b.n,'he');});
+  arr.forEach(function(x,i){var r=el('div',{cls:'row',style:'--i:'+i,title:x.tip||''});r.innerHTML='<span>'+esc(x.n)+(x.calc?' <span class="na">*</span>':'')+'</span><span class="trk"><span class="fl" style="display:block;width:'+(x.v/mx*100).toFixed(1)+'%;background:'+(x.c||C.blue)+'"></span>'+(x.part!=null?'<span class="fl" style="display:block;position:absolute;top:0;right:0;height:100%;width:'+(x.part/mx*100).toFixed(1)+'%;background:'+C.sand+'"></span>':'')+'</span><span class="bv">'+(opts.fmt||f0)(x.v)+'</span><span class="pc">'+pc(x.v,tot)+'</span>';host.appendChild(r);});
+  var t=el('div',{cls:'row tot'});t.innerHTML='<span>סך הכול</span><span></span><span class="bv">'+(opts.fmt||f0)(tot)+'</span><span class="pc">100%</span>';host.appendChild(t);
+  if(opts.note)host.appendChild(el('div',{cls:'cap',style:'border:0;padding-top:4px;font-size:12px;color:var(--mut)'},opts.note));
+  if(done)host.classList.add('in');else MV.arm(host);}
+ draw();}
+
+/* ===================== DONUT ===================== */
+function donut(host,items,opts){opts=opts||{};host.innerHTML='';host.classList.add('mvd');var tot=sum(items.map(function(x){return x.v;}));
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.setAttribute('aria-label',opts.label||'תרשים עוגה');
+ var a0=-Math.PI/2,R=46,r=28;
+ var sel=host._sel;
+ items.forEach(function(x,i){var f=x.v/tot,a1=a0+f*2*Math.PI,large=f>0.5?1:0;
+  var p=document.createElementNS(ns,'path');var cx=60,cy=60,rm=(R+r)/2;
+  var d='M'+(cx+rm*Math.cos(a0))+' '+(cy+rm*Math.sin(a0))+' A'+rm+' '+rm+' 0 '+large+' 1 '+(cx+rm*Math.cos(a1-0.0001))+' '+(cy+rm*Math.sin(a1-0.0001));
+  p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',x.c);p.setAttribute('stroke-width',R-r);p.setAttribute('pathLength','100');p.setAttribute('stroke-dasharray','100 100');p.setAttribute('class','arc');p.style.setProperty('--i',i);
+  if(sel&&!sel.has(i))p.setAttribute('stroke-opacity','.18');
+  var ttl=document.createElementNS(ns,'title');ttl.textContent=x.n+': '+(opts.fmt||f1)(x.v)+' · '+pc(x.v,tot)+' מסך '+(opts.fmt||f1)(tot);p.appendChild(ttl);
+  p.style.cursor='pointer';p.addEventListener('click',function(){if(sel)sel.click(i);});svg.appendChild(p);a0=a1;});
+ host.appendChild(svg);
+ var lg=el('div',{cls:'lg'});items.forEach(function(x,i){var b=el('button',{'aria-label':x.n},'<i style="background:'+x.c+'"></i>');b.onclick=function(){if(sel)sel.click(i);};lg.appendChild(b);lg.appendChild(el('span',null,esc(x.n)+(x.calc?' <span class="na">*</span>':'')));lg.appendChild(el('span',{cls:'v tv'},(opts.fmt||f1)(x.v)));lg.appendChild(el('span',{cls:'p tv'},pc(x.v,tot)));});
+ lg.appendChild(el('span',{cls:'t'},''));lg.appendChild(el('span',{cls:'t'},'סך הכול'));lg.appendChild(el('span',{cls:'t v tv'},(opts.fmt||f1)(tot)));lg.appendChild(el('span',{cls:'t p tv'},'100%'));
+ host.appendChild(lg);MV.arm(host);}
+
+/* ===================== 100% STACK ===================== */
+function stack100(host,cols,segs){host.innerHTML='';cols.forEach(function(c,i){var col=el('div',{cls:'col'}),bar=el('div',{cls:'bar'});segs.forEach(function(s){var v=c[s.k];var g=el('div',{cls:'sg',style:'flex:'+v+' 0 0;background:'+s.c+';--i:'+i,title:s.n+' '+c.y+': '+f1(v)+'%'},v>=8?'<span>'+f1(v)+'%</span>':'');bar.appendChild(g);});col.appendChild(bar);col.appendChild(el('div',{cls:'yr'},esc(c.y)));host.appendChild(col);});MV.arm(host);}
+
+/* ===================== TREEMAP (squarified) ===================== */
+function treemap(host,items,opts){host.innerHTML='';var W=100,H=100,tot=sum(items.map(function(x){return x.v;}));var arr=items.slice().sort(function(a,b){return b.v-a.v;}),out=[];
+ function worst(row,w){var s=sum(row.map(function(r){return r.a;})),mx=Math.max.apply(null,row.map(function(r){return r.a;})),mn=Math.min.apply(null,row.map(function(r){return r.a;}));return Math.max(w*w*mx/(s*s),(s*s)/(w*w*mn));}
+ function lay(row,x,y,w,h){var s=sum(row.map(function(r){return r.a;}));if(w>=h){var cw=s/h,yy=y;row.forEach(function(r){var rh=r.a/cw;out.push({it:r.it,x:x,y:yy,w:cw,h:rh});yy+=rh;});return [x+cw,y,w-cw,h];}else{var ch=s/w,xx=x;row.forEach(function(r){var rw=r.a/ch;out.push({it:r.it,x:xx,y:y,w:rw,h:ch});xx+=rw;});return [x,y+ch,w,h-ch];}}
+ var rects=arr.map(function(it){return {it:it,a:it.v/tot*W*H};}),x=0,y=0,w=W,h=H,row=[];
+ while(rects.length){var c=rects[0],side=Math.min(w,h);if(!row.length||worst(row.concat([c]),side)<=worst(row,side)){row.push(c);rects.shift();}else{var r=lay(row,x,y,w,h);x=r[0];y=r[1];w=r[2];h=r[3];row=[];}}
+ if(row.length)lay(row,x,y,w,h);
+ out.forEach(function(o,i){var d=el('div',{cls:'c',style:'left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;background:'+o.it.c+';--i:'+i,title:o.it.n+': '+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+(o.it.tip?' · '+o.it.tip:'')});
+  var ar=o.w*o.h;d.innerHTML=(ar>150&&o.w>14?'<b>'+esc(o.it.n)+'</b><span>'+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+'</span>':ar>45&&o.w>9?'<span>'+esc(o.it.n)+'</span>':'');host.appendChild(d);});
+ MV.arm(host);}
+
+/* ===================== MARKET TAB ===================== */
+function kpis(host,list){host.innerHTML='';list.forEach(function(k){host.appendChild(el('div',{cls:'kpi '+(k.cls||'')},'<div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="kn">'+k.n+'</div>'));});MV.rows(host);}
+
+
+var GEO={"JS":[[[35.232,32.543],[35.225,32.552],[35.218,32.549],[35.215,32.544],[35.199,32.539],[35.195,32.532],[35.188,32.524],[35.181,32.524],[35.177,32.519],[35.164,32.509],[35.161,32.504],[35.155,32.503],[35.145,32.496],[35.139,32.496],[35.138,32.495],[35.14,32.493],[35.126,32.484],[35.114,32.48],[35.109,32.476],[35.107,32.475],[35.102,32.478],[35.092,32.476],[35.086,32.469],[35.082,32.468],[35.073,32.459],[35.072,32.454],[35.066,32.449],[35.066,32.443],[35.061,32.437],[35.06,32.43],[35.057,32.423],[35.057,32.42],[35.053,32.416],[35.055,32.412],[35.054,32.403],[35.04,32.381],[35.042,32.378],[35.049,32.376],[35.052,32.367],[35.051,32.364],[35.048,32.36],[35.044,32.359],[35.041,32.356],[35.042,32.351],[35.041,32.349],[35.036,32.346],[35.029,32.347],[35.027,32.34],[35.02,32.341],[35.016,32.338],[35.015,32.306],[35.014,32.303],[35.013,32.307],[35.011,32.294],[35.013,32.292],[35.009,32.281],[35.013,32.28],[35.016,32.28],[35.02,32.279],[35.024,32.275],[35.026,32.274],[35.031,32.266],[35.029,32.26],[35.026,32.259],[35.024,32.255],[35.024,32.249],[35.019,32.242],[35.02,32.234],[35.018,32.234],[35.014,32.236],[35.005,32.224],[34.991,32.213],[34.989,32.208],[34.985,32.207],[34.983,32.204],[34.978,32.203],[34.975,32.201],[34.963,32.2],[34.957,32.191],[34.96,32.176],[34.965,32.173],[34.964,32.169],[34.967,32.169],[34.971,32.167],[34.977,32.159],[34.974,32.152],[34.979,32.149],[34.987,32.148],[34.99,32.142],[34.989,32.139],[34.988,32.138],[34.989,32.134],[34.986,32.13],[34.985,32.126],[34.989,32.119],[34.989,32.115],[34.992,32.113],[34.994,32.107],[34.99,32.105],[34.991,32.102],[34.986,32.101],[34.985,32.095],[34.983,32.09],[34.984,32.089],[34.986,32.09],[34.998,32.056],[34.996,32.052],[34.999,32.053],[35.004,32.035],[35.005,32.021],[34.999,32.017],[34.999,31.995],[34.997,31.982],[34.995,31.982],[34.996,31.979],[34.996,31.975],[34.993,31.972],[34.986,31.971],[34.986,31.968],[34.981,31.968],[34.981,31.966],[34.991,31.95],[34.997,31.929],[35.007,31.921],[35.021,31.918],[35.023,31.917],[35.027,31.892],[35.024,31.886],[35.027,31.88],[35.027,31.869],[35.006,31.87],[35.004,31.865],[34.997,31.867],[34.996,31.864],[34.993,31.862],[34.991,31.858],[34.986,31.859],[34.982,31.863],[34.98,31.863],[34.979,31.86],[34.979,31.855],[34.966,31.863],[34.963,31.862],[34.961,31.861],[34.963,31.857],[34.967,31.855],[34.97,31.849],[34.978,31.841],[34.983,31.84],[34.984,31.837],[34.986,31.838],[34.991,31.835],[34.991,31.832],[34.994,31.83],[34.996,31.831],[34.998,31.828],[35.0,31.829],[35.002,31.833],[35.014,31.834],[35.021,31.831],[35.027,31.831],[35.03,31.829],[35.032,31.832],[35.031,31.829],[35.035,31.83],[35.033,31.827],[35.036,31.827],[35.035,31.823],[35.037,31.821],[35.044,31.826],[35.055,31.851],[35.08,31.84],[35.101,31.829],[35.098,31.829],[35.107,31.823],[35.116,31.822],[35.117,31.825],[35.12,31.825],[35.139,31.814],[35.143,31.813],[35.143,31.815],[35.146,31.812],[35.163,31.808],[35.178,31.808],[35.197,31.81],[35.205,31.808],[35.21,31.805],[35.217,31.805],[35.224,31.801],[35.227,31.784],[35.225,31.777],[35.23,31.772],[35.228,31.769],[35.226,31.771],[35.226,31.767],[35.229,31.767],[35.228,31.76],[35.228,31.756],[35.225,31.757],[35.225,31.747],[35.223,31.746],[35.224,31.745],[35.228,31.745],[35.223,31.735],[35.221,31.734],[35.218,31.735],[35.214,31.739],[35.213,31.741],[35.216,31.745],[35.207,31.749],[35.201,31.747],[35.196,31.75],[35.193,31.747],[35.19,31.746],[35.187,31.748],[35.182,31.743],[35.175,31.742],[35.165,31.742],[35.161,31.745],[35.158,31.745],[35.153,31.737],[35.144,31.732],[35.142,31.733],[35.14,31.729],[35.138,31.729],[35.136,31.734],[35.133,31.734],[35.126,31.728],[35.122,31.721],[35.121,31.716],[35.116,31.714],[35.106,31.715],[35.093,31.701],[35.086,31.696],[35.085,31.691],[35.069,31.684],[35.03,31.66],[35.016,31.656],[35.013,31.656],[35.0,31.648],[34.98,31.626],[34.975,31.618],[34.952,31.595],[34.947,31.581],[34.945,31.565],[34.943,31.561],[34.941,31.55],[34.942,31.529],[34.94,31.524],[34.944,31.51],[34.94,31.494],[34.926,31.466],[34.918,31.457],[34.911,31.454],[34.913,31.451],[34.908,31.445],[34.904,31.444],[34.888,31.413],[34.881,31.396],[34.882,31.39],[34.887,31.381],[34.891,31.37],[34.91,31.356],[34.912,31.349],[34.923,31.342],[34.948,31.348],[34.96,31.349],[34.965,31.351],[34.967,31.349],[34.982,31.352],[34.986,31.352],[34.989,31.354],[35.008,31.358],[35.067,31.358],[35.075,31.358],[35.076,31.356],[35.115,31.356],[35.132,31.355],[35.15,31.36],[35.156,31.357],[35.164,31.359],[35.17,31.357],[35.174,31.36],[35.174,31.364],[35.176,31.364],[35.178,31.362],[35.18,31.365],[35.182,31.366],[35.185,31.365],[35.188,31.368],[35.199,31.37],[35.203,31.367],[35.206,31.368],[35.21,31.368],[35.213,31.372],[35.216,31.371],[35.231,31.374],[35.252,31.392],[35.254,31.391],[35.256,31.394],[35.272,31.407],[35.287,31.415],[35.294,31.422],[35.38,31.478],[35.395,31.49],[35.394,31.496],[35.399,31.511],[35.395,31.515],[35.397,31.517],[35.396,31.529],[35.4,31.532],[35.398,31.539],[35.401,31.544],[35.4,31.549],[35.413,31.559],[35.413,31.561],[35.417,31.564],[35.418,31.568],[35.415,31.576],[35.409,31.584],[35.41,31.603],[35.412,31.605],[35.416,31.606],[35.413,31.611],[35.418,31.617],[35.419,31.62],[35.422,31.622],[35.427,31.622],[35.431,31.626],[35.428,31.632],[35.429,31.638],[35.437,31.644],[35.436,31.647],[35.439,31.652],[35.444,31.656],[35.443,31.661],[35.448,31.667],[35.449,31.674],[35.445,31.683],[35.452,31.698],[35.452,31.702],[35.461,31.71],[35.47,31.712],[35.482,31.724],[35.486,31.734],[35.502,31.754],[35.504,31.763],[35.507,31.767],[35.522,31.763],[35.528,31.765],[35.545,31.761],[35.556,31.761],[35.559,31.763],[35.558,31.766],[35.554,31.768],[35.555,31.772],[35.548,31.781],[35.548,31.784],[35.552,31.793],[35.546,31.802],[35.542,31.806],[35.543,31.81],[35.542,31.811],[35.544,31.813],[35.541,31.814],[35.542,31.816],[35.539,31.817],[35.543,31.817],[35.541,31.822],[35.546,31.822],[35.546,31.823],[35.549,31.824],[35.547,31.829],[35.545,31.831],[35.547,31.831],[35.546,31.833],[35.549,31.836],[35.546,31.836],[35.547,31.84],[35.545,31.843],[35.549,31.843],[35.544,31.846],[35.546,31.847],[35.546,31.848],[35.542,31.848],[35.543,31.852],[35.542,31.852],[35.542,31.85],[35.54,31.851],[35.541,31.854],[35.537,31.856],[35.539,31.857],[35.538,31.859],[35.539,31.859],[35.54,31.861],[35.542,31.86],[35.542,31.863],[35.543,31.862],[35.544,31.865],[35.547,31.864],[35.545,31.867],[35.548,31.866],[35.546,31.867],[35.547,31.868],[35.545,31.871],[35.549,31.873],[35.543,31.875],[35.539,31.874],[35.539,31.88],[35.532,31.883],[35.535,31.886],[35.531,31.887],[35.53,31.891],[35.533,31.892],[35.534,31.894],[35.53,31.893],[35.532,31.896],[35.528,31.899],[35.524,31.908],[35.528,31.916],[35.527,31.923],[35.53,31.924],[35.532,31.921],[35.533,31.925],[35.535,31.925],[35.534,31.923],[35.535,31.922],[35.539,31.924],[35.537,31.925],[35.536,31.93],[35.542,31.929],[35.539,31.932],[35.54,31.934],[35.544,31.932],[35.543,31.934],[35.545,31.935],[35.545,31.937],[35.541,31.938],[35.545,31.942],[35.541,31.943],[35.544,31.944],[35.541,31.946],[35.544,31.946],[35.542,31.948],[35.544,31.95],[35.542,31.949],[35.539,31.953],[35.541,31.952],[35.541,31.954],[35.544,31.954],[35.543,31.955],[35.543,31.957],[35.541,31.957],[35.54,31.958],[35.541,31.961],[35.545,31.962],[35.542,31.965],[35.544,31.966],[35.544,31.968],[35.547,31.969],[35.547,31.971],[35.546,31.973],[35.544,31.972],[35.541,31.975],[35.541,31.982],[35.54,31.983],[35.537,31.981],[35.535,31.986],[35.537,31.99],[35.536,31.993],[35.541,31.996],[35.542,31.998],[35.539,31.997],[35.539,31.999],[35.536,31.998],[35.537,32.001],[35.535,31.998],[35.533,32.002],[35.532,31.999],[35.529,32.0],[35.527,31.999],[35.529,32.003],[35.528,32.004],[35.527,32.003],[35.524,32.005],[35.527,32.005],[35.525,32.008],[35.529,32.008],[35.528,32.009],[35.529,32.011],[35.527,32.011],[35.526,32.014],[35.523,32.015],[35.529,32.017],[35.529,32.02],[35.522,32.02],[35.523,32.021],[35.525,32.021],[35.525,32.022],[35.521,32.022],[35.523,32.025],[35.521,32.026],[35.524,32.03],[35.522,32.03],[35.52,32.031],[35.522,32.032],[35.523,32.035],[35.521,32.034],[35.519,32.036],[35.522,32.042],[35.519,32.046],[35.522,32.048],[35.52,32.051],[35.523,32.05],[35.524,32.048],[35.526,32.051],[35.53,32.05],[35.529,32.059],[35.532,32.06],[35.531,32.06],[35.529,32.062],[35.535,32.064],[35.53,32.064],[35.53,32.065],[35.533,32.065],[35.53,32.067],[35.533,32.068],[35.53,32.069],[35.53,32.071],[35.533,32.071],[35.534,32.069],[35.535,32.069],[35.535,32.077],[35.539,32.075],[35.537,32.079],[35.541,32.08],[35.539,32.081],[35.539,32.083],[35.544,32.08],[35.546,32.081],[35.543,32.082],[35.546,32.084],[35.543,32.085],[35.546,32.088],[35.544,32.088],[35.543,32.09],[35.538,32.09],[35.541,32.092],[35.539,32.095],[35.54,32.097],[35.537,32.1],[35.532,32.101],[35.535,32.102],[35.532,32.108],[35.538,32.11],[35.543,32.11],[35.544,32.113],[35.543,32.115],[35.548,32.122],[35.546,32.125],[35.549,32.124],[35.551,32.126],[35.547,32.128],[35.55,32.129],[35.551,32.132],[35.549,32.13],[35.547,32.131],[35.545,32.129],[35.544,32.129],[35.545,32.13],[35.543,32.131],[35.543,32.135],[35.547,32.133],[35.55,32.136],[35.549,32.137],[35.547,32.136],[35.544,32.137],[35.543,32.141],[35.547,32.141],[35.544,32.142],[35.547,32.143],[35.549,32.142],[35.551,32.145],[35.555,32.143],[35.555,32.146],[35.558,32.144],[35.558,32.148],[35.562,32.153],[35.559,32.152],[35.556,32.155],[35.553,32.153],[35.552,32.156],[35.554,32.157],[35.556,32.156],[35.556,32.159],[35.554,32.16],[35.551,32.159],[35.549,32.163],[35.552,32.164],[35.553,32.161],[35.558,32.166],[35.556,32.167],[35.553,32.165],[35.552,32.167],[35.555,32.17],[35.551,32.172],[35.554,32.173],[35.556,32.17],[35.559,32.17],[35.558,32.174],[35.553,32.175],[35.558,32.176],[35.56,32.175],[35.562,32.178],[35.56,32.179],[35.558,32.184],[35.561,32.184],[35.561,32.187],[35.564,32.189],[35.569,32.189],[35.569,32.191],[35.573,32.193],[35.57,32.196],[35.569,32.2],[35.565,32.197],[35.562,32.198],[35.566,32.204],[35.563,32.206],[35.564,32.209],[35.567,32.207],[35.57,32.21],[35.573,32.209],[35.571,32.215],[35.568,32.214],[35.565,32.217],[35.568,32.219],[35.572,32.218],[35.573,32.219],[35.572,32.221],[35.568,32.221],[35.57,32.23],[35.567,32.231],[35.567,32.229],[35.564,32.228],[35.562,32.234],[35.559,32.235],[35.558,32.238],[35.564,32.237],[35.563,32.242],[35.568,32.238],[35.569,32.239],[35.567,32.241],[35.569,32.242],[35.57,32.242],[35.571,32.244],[35.569,32.245],[35.567,32.25],[35.563,32.251],[35.565,32.262],[35.56,32.264],[35.558,32.272],[35.566,32.276],[35.567,32.286],[35.562,32.295],[35.555,32.299],[35.56,32.303],[35.559,32.303],[35.56,32.305],[35.564,32.31],[35.56,32.318],[35.553,32.322],[35.555,32.326],[35.555,32.329],[35.557,32.332],[35.554,32.344],[35.559,32.348],[35.555,32.355],[35.557,32.357],[35.554,32.359],[35.554,32.364],[35.553,32.367],[35.558,32.365],[35.558,32.361],[35.56,32.36],[35.564,32.369],[35.564,32.374],[35.56,32.38],[35.563,32.385],[35.554,32.389],[35.541,32.388],[35.53,32.393],[35.495,32.401],[35.48,32.41],[35.453,32.413],[35.448,32.411],[35.445,32.411],[35.444,32.408],[35.441,32.406],[35.432,32.408],[35.419,32.417],[35.418,32.421],[35.419,32.422],[35.416,32.425],[35.417,32.426],[35.415,32.427],[35.412,32.436],[35.417,32.457],[35.421,32.459],[35.416,32.47],[35.409,32.477],[35.407,32.483],[35.408,32.489],[35.406,32.491],[35.406,32.493],[35.403,32.502],[35.385,32.505],[35.38,32.51],[35.366,32.517],[35.344,32.519],[35.333,32.515],[35.306,32.51],[35.285,32.51],[35.276,32.505],[35.276,32.514],[35.252,32.523],[35.237,32.536],[35.232,32.543]]],"S":[[[34.681,31.883],[34.665,31.855],[34.643,31.809],[34.617,31.766],[34.58,31.709],[34.54,31.654],[34.503,31.611],[34.492,31.595],[34.569,31.54],[34.567,31.532],[34.556,31.52],[34.536,31.505],[34.506,31.492],[34.496,31.485],[34.443,31.442],[34.427,31.427],[34.385,31.392],[34.38,31.383],[34.37,31.372],[34.364,31.362],[34.367,31.335],[34.371,31.316],[34.371,31.299],[34.369,31.294],[34.368,31.292],[34.351,31.283],[34.335,31.264],[34.33,31.26],[34.313,31.249],[34.295,31.243],[34.281,31.23],[34.266,31.22],[34.349,30.988],[34.398,30.859],[34.487,30.697],[34.498,30.667],[34.512,30.618],[34.515,30.597],[34.513,30.554],[34.513,30.534],[34.519,30.524],[34.53,30.512],[34.538,30.505],[34.542,30.504],[34.551,30.488],[34.551,30.467],[34.549,30.459],[34.541,30.444],[34.537,30.425],[34.541,30.414],[34.556,30.399],[34.605,30.371],[34.612,30.361],[34.708,30.104],[34.727,30.063],[34.756,29.99],[34.767,29.957],[34.82,29.814],[34.824,29.807],[34.838,29.776],[34.845,29.754],[34.849,29.744],[34.849,29.717],[34.853,29.703],[34.854,29.686],[34.87,29.656],[34.874,29.643],[34.875,29.619],[34.865,29.6],[34.868,29.58],[34.874,29.569],[34.874,29.544],[34.897,29.505],[34.901,29.5],[34.904,29.493],[34.911,29.496],[34.916,29.502],[34.928,29.52],[34.936,29.527],[34.953,29.548],[34.961,29.549],[34.977,29.543],[34.975,29.557],[34.977,29.579],[34.985,29.598],[34.996,29.612],[35.001,29.625],[35.01,29.636],[35.021,29.656],[35.023,29.667],[35.014,29.69],[35.014,29.699],[35.019,29.723],[35.022,29.733],[35.03,29.745],[35.047,29.792],[35.061,29.821],[35.074,29.842],[35.083,29.872],[35.079,29.88],[35.075,29.892],[35.075,29.902],[35.079,29.915],[35.077,29.932],[35.073,29.941],[35.073,29.947],[35.081,29.957],[35.09,29.967],[35.101,30.002],[35.104,30.029],[35.106,30.035],[35.117,30.05],[35.14,30.069],[35.159,30.091],[35.169,30.118],[35.175,30.128],[35.172,30.145],[35.163,30.174],[35.158,30.202],[35.15,30.222],[35.143,30.23],[35.142,30.236],[35.152,30.254],[35.163,30.285],[35.165,30.293],[35.161,30.301],[35.162,30.304],[35.192,30.346],[35.189,30.355],[35.184,30.364],[35.182,30.382],[35.164,30.403],[35.16,30.411],[35.157,30.425],[35.159,30.434],[35.162,30.441],[35.175,30.457],[35.187,30.485],[35.189,30.511],[35.197,30.536],[35.202,30.541],[35.204,30.548],[35.208,30.579],[35.21,30.586],[35.212,30.591],[35.224,30.605],[35.228,30.617],[35.251,30.646],[35.267,30.676],[35.277,30.684],[35.277,30.69],[35.281,30.699],[35.292,30.715],[35.296,30.725],[35.299,30.738],[35.3,30.772],[35.303,30.781],[35.315,30.798],[35.335,30.814],[35.342,30.823],[35.336,30.84],[35.335,30.847],[35.342,30.873],[35.358,30.902],[35.372,30.921],[35.386,30.926],[35.398,30.928],[35.409,30.934],[35.415,30.945],[35.418,30.955],[35.419,31.004],[35.423,31.026],[35.427,31.043],[35.447,31.072],[35.459,31.118],[35.459,31.139],[35.455,31.153],[35.449,31.167],[35.404,31.224],[35.4,31.238],[35.4,31.258],[35.402,31.269],[35.417,31.301],[35.426,31.315],[35.44,31.332],[35.449,31.345],[35.466,31.381],[35.473,31.409],[35.476,31.457],[35.475,31.494],[35.469,31.496],[35.455,31.497],[35.405,31.496],[35.399,31.493],[35.374,31.472],[35.284,31.408],[35.235,31.371],[35.232,31.37],[35.201,31.368],[35.192,31.363],[35.147,31.357],[35.13,31.351],[35.04,31.352],[35.012,31.356],[34.986,31.349],[34.952,31.346],[34.931,31.34],[34.922,31.341],[34.915,31.345],[34.907,31.356],[34.896,31.366],[34.881,31.393],[34.904,31.435],[34.918,31.45],[34.928,31.464],[34.942,31.49],[34.945,31.505],[34.941,31.525],[34.95,31.582],[34.962,31.601],[34.958,31.603],[34.95,31.611],[34.934,31.613],[34.929,31.615],[34.912,31.629],[34.903,31.639],[34.873,31.654],[34.873,31.663],[34.868,31.684],[34.871,31.686],[34.87,31.694],[34.873,31.713],[34.867,31.73],[34.868,31.733],[34.873,31.738],[34.874,31.742],[34.87,31.747],[34.862,31.75],[34.845,31.754],[34.843,31.765],[34.838,31.772],[34.836,31.78],[34.829,31.788],[34.805,31.768],[34.8,31.756],[34.797,31.755],[34.789,31.761],[34.785,31.766],[34.779,31.778],[34.776,31.788],[34.772,31.793],[34.768,31.79],[34.764,31.782],[34.762,31.783],[34.762,31.79],[34.766,31.801],[34.765,31.804],[34.757,31.808],[34.744,31.811],[34.739,31.815],[34.733,31.806],[34.729,31.804],[34.726,31.804],[34.716,31.808],[34.711,31.807],[34.71,31.804],[34.721,31.792],[34.728,31.789],[34.732,31.785],[34.729,31.779],[34.725,31.777],[34.719,31.777],[34.71,31.77],[34.705,31.768],[34.688,31.781],[34.68,31.778],[34.675,31.779],[34.677,31.783],[34.692,31.798],[34.695,31.808],[34.68,31.818],[34.674,31.823],[34.674,31.826],[34.697,31.827],[34.706,31.823],[34.712,31.823],[34.72,31.834],[34.72,31.838],[34.716,31.841],[34.715,31.846],[34.721,31.851],[34.72,31.853],[34.72,31.856],[34.727,31.863],[34.727,31.868],[34.723,31.871],[34.706,31.877],[34.681,31.883]]],"M":[[[34.829,31.788],[34.838,31.795],[34.866,31.802],[34.876,31.807],[34.913,31.808],[34.919,31.814],[34.915,31.815],[34.914,31.82],[34.915,31.828],[34.926,31.837],[34.935,31.838],[34.95,31.846],[34.992,31.847],[35.007,31.851],[35.031,31.852],[35.039,31.856],[35.043,31.862],[35.044,31.888],[35.04,31.91],[35.038,31.915],[35.031,31.92],[35.014,31.924],[35.008,31.928],[35.006,31.937],[35.009,31.941],[35.009,31.944],[35.004,31.95],[34.998,31.953],[34.989,31.961],[34.989,31.965],[34.995,31.968],[35.0,31.976],[35.002,31.987],[35.001,31.999],[35.006,32.015],[35.007,32.031],[34.994,32.073],[34.987,32.089],[34.989,32.096],[34.995,32.103],[34.996,32.109],[34.994,32.114],[34.99,32.116],[34.988,32.12],[34.988,32.126],[34.991,32.134],[34.991,32.138],[34.989,32.144],[34.982,32.147],[34.978,32.159],[34.966,32.17],[34.96,32.183],[34.969,32.197],[34.979,32.198],[34.984,32.2],[35.007,32.219],[35.022,32.236],[35.034,32.259],[35.034,32.267],[35.029,32.272],[35.02,32.278],[35.013,32.28],[35.012,32.281],[35.015,32.302],[35.02,32.312],[35.023,32.333],[35.027,32.338],[35.044,32.344],[35.047,32.348],[35.049,32.354],[35.055,32.361],[35.056,32.367],[35.052,32.372],[35.041,32.374],[35.035,32.37],[35.025,32.371],[35.012,32.377],[34.99,32.395],[34.979,32.401],[34.964,32.405],[34.925,32.411],[34.92,32.401],[34.876,32.409],[34.871,32.411],[34.866,32.373],[34.853,32.327],[34.826,32.238],[34.812,32.199],[34.824,32.193],[34.835,32.191],[34.841,32.185],[34.853,32.18],[34.867,32.168],[34.867,32.159],[34.864,32.155],[34.858,32.15],[34.856,32.143],[34.867,32.136],[34.869,32.123],[34.867,32.114],[34.861,32.111],[34.857,32.111],[34.849,32.095],[34.847,32.089],[34.849,32.072],[34.853,32.066],[34.868,32.066],[34.871,32.063],[34.873,32.056],[34.872,32.036],[34.877,32.021],[34.877,32.019],[34.871,32.015],[34.863,32.013],[34.856,32.013],[34.84,32.022],[34.831,32.023],[34.81,31.997],[34.803,31.992],[34.791,31.988],[34.755,31.995],[34.737,32.003],[34.73,31.991],[34.713,31.945],[34.681,31.883],[34.706,31.877],[34.723,31.871],[34.727,31.868],[34.727,31.863],[34.72,31.856],[34.72,31.853],[34.721,31.851],[34.715,31.846],[34.716,31.841],[34.72,31.838],[34.72,31.834],[34.712,31.823],[34.706,31.823],[34.697,31.827],[34.674,31.826],[34.674,31.823],[34.68,31.818],[34.695,31.808],[34.692,31.798],[34.677,31.783],[34.675,31.779],[34.68,31.778],[34.688,31.781],[34.705,31.768],[34.71,31.77],[34.719,31.777],[34.725,31.777],[34.729,31.779],[34.732,31.785],[34.728,31.789],[34.721,31.792],[34.71,31.804],[34.711,31.807],[34.716,31.808],[34.726,31.804],[34.729,31.804],[34.733,31.806],[34.739,31.815],[34.744,31.811],[34.757,31.808],[34.765,31.804],[34.766,31.801],[34.762,31.79],[34.762,31.783],[34.764,31.782],[34.768,31.79],[34.772,31.793],[34.776,31.788],[34.779,31.778],[34.785,31.766],[34.789,31.761],[34.797,31.755],[34.8,31.756],[34.805,31.768],[34.829,31.788]]],"J":[[[34.962,31.601],[34.98,31.615],[34.993,31.634],[35.004,31.644],[35.013,31.649],[35.026,31.652],[35.067,31.675],[35.095,31.698],[35.109,31.714],[35.112,31.715],[35.12,31.715],[35.127,31.721],[35.153,31.732],[35.16,31.737],[35.164,31.739],[35.177,31.74],[35.192,31.748],[35.198,31.749],[35.213,31.746],[35.22,31.731],[35.225,31.731],[35.228,31.735],[35.23,31.767],[35.23,31.771],[35.227,31.776],[35.23,31.786],[35.227,31.796],[35.221,31.802],[35.216,31.805],[35.203,31.806],[35.174,31.802],[35.148,31.809],[35.108,31.829],[35.099,31.832],[35.085,31.851],[35.07,31.854],[35.057,31.853],[35.05,31.848],[35.034,31.828],[35.027,31.825],[35.016,31.824],[34.99,31.825],[34.983,31.829],[34.981,31.834],[34.994,31.847],[34.992,31.847],[34.95,31.846],[34.935,31.838],[34.926,31.837],[34.915,31.828],[34.914,31.82],[34.915,31.815],[34.919,31.814],[34.913,31.808],[34.876,31.807],[34.866,31.802],[34.838,31.795],[34.829,31.788],[34.836,31.78],[34.838,31.772],[34.843,31.765],[34.845,31.754],[34.862,31.75],[34.87,31.747],[34.874,31.742],[34.873,31.738],[34.868,31.733],[34.867,31.73],[34.873,31.713],[34.87,31.694],[34.871,31.686],[34.868,31.684],[34.873,31.663],[34.873,31.654],[34.903,31.639],[34.912,31.629],[34.929,31.615],[34.934,31.613],[34.95,31.611],[34.958,31.603],[34.962,31.601]]],"T":[[[34.812,32.199],[34.774,32.094],[34.741,32.016],[34.737,32.003],[34.755,31.995],[34.791,31.988],[34.803,31.992],[34.81,31.997],[34.831,32.023],[34.84,32.022],[34.856,32.013],[34.863,32.013],[34.871,32.015],[34.877,32.019],[34.877,32.021],[34.872,32.036],[34.873,32.056],[34.871,32.063],[34.868,32.066],[34.853,32.066],[34.849,32.072],[34.847,32.089],[34.849,32.095],[34.857,32.111],[34.861,32.111],[34.867,32.114],[34.869,32.123],[34.867,32.136],[34.856,32.143],[34.858,32.15],[34.864,32.155],[34.867,32.159],[34.867,32.168],[34.853,32.18],[34.841,32.185],[34.835,32.191],[34.824,32.193],[34.812,32.199]]],"H":[[[35.041,32.374],[35.047,32.374],[35.05,32.385],[35.058,32.394],[35.063,32.424],[35.072,32.443],[35.083,32.458],[35.093,32.466],[35.116,32.473],[35.133,32.481],[35.168,32.506],[35.18,32.517],[35.2,32.53],[35.212,32.542],[35.198,32.55],[35.188,32.552],[35.181,32.56],[35.179,32.565],[35.175,32.564],[35.164,32.552],[35.143,32.534],[35.138,32.532],[35.117,32.53],[35.092,32.53],[35.087,32.532],[35.086,32.539],[35.082,32.542],[35.076,32.543],[35.062,32.553],[35.057,32.555],[35.044,32.556],[35.034,32.559],[35.033,32.561],[35.034,32.565],[35.049,32.568],[35.054,32.572],[35.054,32.574],[35.046,32.577],[35.044,32.584],[35.034,32.59],[35.03,32.597],[35.039,32.603],[35.054,32.607],[35.058,32.61],[35.061,32.62],[35.061,32.632],[35.063,32.637],[35.068,32.639],[35.087,32.637],[35.092,32.64],[35.094,32.644],[35.09,32.65],[35.091,32.655],[35.106,32.658],[35.112,32.664],[35.124,32.672],[35.125,32.679],[35.114,32.686],[35.113,32.699],[35.116,32.701],[35.128,32.7],[35.131,32.701],[35.135,32.704],[35.141,32.717],[35.155,32.728],[35.155,32.733],[35.15,32.739],[35.159,32.752],[35.16,32.756],[35.157,32.765],[35.163,32.77],[35.165,32.774],[35.164,32.776],[35.157,32.78],[35.154,32.784],[35.153,32.791],[35.142,32.8],[35.142,32.803],[35.147,32.809],[35.151,32.822],[35.132,32.827],[35.12,32.828],[35.111,32.832],[35.102,32.838],[35.104,32.853],[35.108,32.861],[35.108,32.868],[35.091,32.885],[35.08,32.888],[35.08,32.876],[35.076,32.866],[35.057,32.834],[35.046,32.82],[35.031,32.814],[35.025,32.813],[35.014,32.818],[35.0,32.828],[34.984,32.834],[34.967,32.828],[34.96,32.82],[34.959,32.795],[34.954,32.748],[34.94,32.682],[34.926,32.625],[34.921,32.583],[34.909,32.545],[34.901,32.506],[34.894,32.489],[34.871,32.411],[34.876,32.409],[34.92,32.401],[34.925,32.411],[34.964,32.405],[34.979,32.401],[34.99,32.395],[35.012,32.377],[35.025,32.371],[35.035,32.37],[35.041,32.374]]],"N":[[[35.212,32.542],[35.225,32.553],[35.235,32.537],[35.253,32.523],[35.293,32.509],[35.319,32.509],[35.341,32.519],[35.348,32.519],[35.372,32.515],[35.383,32.506],[35.396,32.502],[35.403,32.499],[35.407,32.494],[35.41,32.481],[35.421,32.465],[35.423,32.461],[35.423,32.454],[35.414,32.438],[35.415,32.433],[35.424,32.423],[35.427,32.416],[35.438,32.405],[35.449,32.408],[35.456,32.412],[35.47,32.412],[35.535,32.387],[35.542,32.387],[35.555,32.389],[35.553,32.395],[35.558,32.4],[35.56,32.406],[35.557,32.417],[35.557,32.422],[35.571,32.448],[35.573,32.457],[35.573,32.459],[35.568,32.462],[35.566,32.466],[35.566,32.471],[35.571,32.479],[35.58,32.486],[35.579,32.492],[35.566,32.501],[35.564,32.51],[35.559,32.516],[35.56,32.519],[35.567,32.524],[35.567,32.528],[35.563,32.535],[35.565,32.538],[35.574,32.545],[35.577,32.55],[35.577,32.558],[35.573,32.563],[35.58,32.575],[35.577,32.586],[35.579,32.596],[35.578,32.598],[35.569,32.6],[35.567,32.602],[35.573,32.61],[35.572,32.614],[35.564,32.625],[35.564,32.627],[35.57,32.635],[35.591,32.645],[35.595,32.652],[35.598,32.653],[35.605,32.653],[35.607,32.657],[35.6,32.667],[35.601,32.669],[35.607,32.672],[35.611,32.677],[35.627,32.679],[35.636,32.685],[35.638,32.701],[35.651,32.716],[35.66,32.76],[35.664,32.77],[35.664,32.776],[35.656,32.789],[35.653,32.806],[35.646,32.816],[35.646,32.823],[35.643,32.834],[35.649,32.839],[35.649,32.852],[35.643,32.861],[35.642,32.868],[35.634,32.879],[35.627,32.886],[35.612,32.896],[35.617,32.904],[35.627,32.91],[35.626,32.927],[35.635,32.985],[35.632,33.013],[35.635,33.026],[35.648,33.061],[35.653,33.098],[35.654,33.125],[35.664,33.138],[35.67,33.152],[35.666,33.19],[35.668,33.21],[35.666,33.224],[35.682,33.24],[35.684,33.245],[35.683,33.247],[35.668,33.25],[35.648,33.251],[35.636,33.244],[35.628,33.242],[35.621,33.244],[35.603,33.252],[35.595,33.257],[35.585,33.27],[35.584,33.279],[35.582,33.283],[35.569,33.29],[35.564,33.288],[35.562,33.272],[35.548,33.249],[35.544,33.236],[35.539,33.234],[35.538,33.229],[35.537,33.21],[35.542,33.2],[35.542,33.193],[35.529,33.149],[35.529,33.142],[35.534,33.135],[35.533,33.131],[35.53,33.127],[35.52,33.119],[35.504,33.115],[35.502,33.111],[35.503,33.092],[35.453,33.091],[35.439,33.078],[35.434,33.068],[35.424,33.063],[35.392,33.062],[35.376,33.054],[35.371,33.053],[35.357,33.058],[35.343,33.067],[35.334,33.076],[35.328,33.08],[35.324,33.085],[35.323,33.09],[35.325,33.095],[35.325,33.1],[35.319,33.104],[35.315,33.103],[35.31,33.1],[35.307,33.1],[35.295,33.106],[35.284,33.102],[35.272,33.1],[35.263,33.096],[35.248,33.094],[35.241,33.091],[35.223,33.099],[35.215,33.099],[35.201,33.088],[35.194,33.088],[35.179,33.093],[35.172,33.092],[35.166,33.088],[35.163,33.088],[35.152,33.092],[35.112,33.094],[35.105,33.093],[35.107,33.08],[35.107,33.055],[35.091,33.007],[35.081,32.963],[35.069,32.923],[35.075,32.922],[35.079,32.92],[35.084,32.912],[35.08,32.888],[35.091,32.885],[35.108,32.868],[35.108,32.861],[35.104,32.853],[35.102,32.838],[35.111,32.832],[35.12,32.828],[35.132,32.827],[35.151,32.822],[35.147,32.809],[35.142,32.803],[35.142,32.8],[35.153,32.791],[35.154,32.784],[35.157,32.78],[35.164,32.776],[35.165,32.774],[35.163,32.77],[35.157,32.765],[35.16,32.756],[35.159,32.752],[35.15,32.739],[35.155,32.733],[35.155,32.728],[35.141,32.717],[35.135,32.704],[35.131,32.701],[35.128,32.7],[35.116,32.701],[35.113,32.699],[35.114,32.686],[35.125,32.679],[35.124,32.672],[35.112,32.664],[35.106,32.658],[35.091,32.655],[35.09,32.65],[35.094,32.644],[35.092,32.64],[35.087,32.637],[35.068,32.639],[35.063,32.637],[35.061,32.632],[35.061,32.62],[35.058,32.61],[35.054,32.607],[35.039,32.603],[35.03,32.597],[35.034,32.59],[35.044,32.584],[35.046,32.577],[35.054,32.574],[35.054,32.572],[35.049,32.568],[35.034,32.565],[35.033,32.561],[35.034,32.559],[35.044,32.556],[35.057,32.555],[35.062,32.553],[35.076,32.543],[35.082,32.542],[35.086,32.539],[35.087,32.532],[35.092,32.53],[35.117,32.53],[35.138,32.532],[35.143,32.534],[35.164,32.552],[35.175,32.564],[35.179,32.565],[35.181,32.56],[35.188,32.552],[35.198,32.55],[35.212,32.542]]]};
+
+var DN={N:'הצפון',H:'חיפה',T:'תל אביב',M:'המרכז',J:'ירושלים',S:'הדרום',JS:'יהודה ושומרון'};
+var LAB={N:[35.42,32.98],H:[34.55,32.8],T:[34.22,32.22],M:[34.25,31.62],J:[34.72,31.3],S:[34.92,30.75],JS:[35.28,32.12]};
+var COS=Math.cos(31.5*Math.PI/180),LON0=33.9,LAT1=33.4;function PJ(p){return [(p[0]-LON0)*COS*100,(LAT1-p[1])*100];}
+var D={"YR":["2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"gg":{"rev":[321.9,343.8,356.3,383.5,404.8,428.0,445.5,479.0,480.2,496.6,482.7,580.5,657.0,644.7,715.2,809.2],"tax":[221.2,239.1,246.3,270.6,286.5,303.2,316.8,345.9,341.7,353.0,345.0,431.3,488.1,460.3,512.8,584.6],"soc":[53.5,57.3,59.1,62.4,65.3,68.7,72.5,76.1,79.8,83.5,81.8,88.2,97.3,102.2,107.6,119.7],"grants":[10.6,10.9,11.9,11.8,12.3,14.1,15.4,11.6,12.1,11.6,11.1,11.3,14.8,17.0,23.8,24.5],"other":[36.6,36.5,39.0,38.6,40.8,41.9,40.7,45.4,46.5,48.6,44.8,49.7,56.8,65.3,71.0,80.3],"exp":[351.1,370.2,393.8,416.1,420.2,434.2,453.9,487.1,513.5,534.6,614.5,635.8,658.4,739.9,855.0,897.1],"wages":[89.9,95.1,101.9,108.2,111.8,117.0,122.4,130.6,136.7,142.1,143.8,149.4,160.0,186.9,223.0,229.5],"goods":[56.5,60.4,64.3,67.7,72.1,74.2,77.9,82.8,88.4,91.9,96.4,104.6,106.5,123.0,155.4,164.9],"cfc":[30.4,32.0,34.2,35.0,36.5,38.2,39.0,39.0,41.3,42.4,43.6,45.7,51.1,56.1,61.7,64.9],"interest":[36.4,38.7,36.4,37.6,27.4,24.6,26.2,28.1,32.4,30.0,28.1,44.4,59.9,54.6,63.4,76.6],"subsidies":[4.6,5.3,5.9,7.7,7.6,7.9,8.5,10.1,11.2,13.1,56.7,46.8,17.5,20.5,22.7,23.2],"grants_exp":[0.8,0.9,1.1,1.3,1.2,1.2,1.4,1.4,1.5,1.8,1.8,1.9,1.9,2.2,2.1,1.7],"social_ben":[107.6,113.8,121.8,128.5,133.7,139.7,146.5,157.9,166.6,176.7,200.9,199.2,209.1,234.6,260.4,274.7],"other_exp":[24.8,24.0,28.2,30.1,29.8,31.4,32.1,37.1,35.3,36.6,43.2,43.9,52.2,62.0,66.4,61.6],"net_lending":[-33.2,-32.8,-45.1,-43.6,-25.5,-14.1,-21.9,-14.8,-48.1,-53.8,-150.4,-53.0,5.3,-101.5,-162.0,-112.3]},"stTax":[195.2,211.5,218.1,240.6,254.6,267.8,282.7,306.5,306.4,317.4,310.9,383.6,436.1,412.2,455.3,519.5],"burden":[29.36,29.52,28.86,29.58,29.9,30.07,30.14,31.36,29.93,29.39,28.87,31.13,31.48,28.9,29.66,31.72],"burdenBn":[261.3,281.3,291.4,316.7,334.7,352.2,369.9,401.3,401.7,416.6,406.7,488.7,550.2,538.9,595.0,675.1],"def":[-4.32,-4.07,-4.87,-4.52,-2.59,-1.89,-2.38,-2.22,-4.35,-4.45,-11.33,-5.18,-1.8,-7.14,-8.93,-6.53],"expGdp":[40.96,40.58,40.58,40.71,39.12,38.85,39.19,40.03,40.54,39.96,46.04,42.4,39.6,41.99,44.77,44.66],"mofRev":[230.0,244.6,251.7,274.4,287.5,307.4,325.2,338.3,340.7,349.2,319.6,414.3,470.0,439.5,485.9,552.8],"mofDom":[217.8,235.0,241.8,263.4,276.2,294.8,311.9,335.9,337.5,347.3,317.1,412.1,466.9,435.2,478.9,546.2],"mofExp":[254.3,267.7,286.3,302.9,313.4,325.9,348.0,361.4,378.0,400.8,479.3,482.3,459.5,516.7,621.3,650.7],"mofDef":[-24.3,-23.1,-34.6,-28.4,-26.0,-18.5,-22.8,-23.1,-37.3,-51.6,-159.7,-68.0,10.5,-77.1,-135.4,-97.9],"mon":{"2025-01":62518,"2025-02":38930,"2025-03":40153,"2025-04":41656,"2025-05":41553,"2025-06":34855,"2025-07":46344,"2025-08":42918,"2025-09":42723,"2025-10":40741,"2025-11":43237,"2025-12":43886,"2026-01":58944,"2026-02":47068,"2026-03":50884,"2026-04":47949,"2026-05":46888,"2026-06":45243,"2026-07":53307,"2026-08":47128,"2026-09":46111,"2026-10":44631},"q":{"q_rev_gg":{"2024-09":178795,"2024-12":186430,"2025-03":213011,"2025-06":189811,"2025-09":201700,"2025-12":204677,"2026-03":222185,"2026-06":216596},"q_tax_gg":{"2024-09":128131,"2024-12":132448,"2025-03":159223,"2025-06":133536,"2025-09":147314,"2025-12":144567,"2026-03":171355,"2026-06":161496},"q_soc_gg":{"2024-09":27851,"2024-12":27269,"2025-03":28128,"2025-06":29942,"2025-09":31123,"2025-12":30510,"2026-03":30107,"2026-06":31484}},"mof":[["inc","מס הכנסה נטו","dir",239250,282501,14.6],["re","מסי מקרקעין נטו (שבח ורכישה)","dir",15649,19266,19.5],["sec","ניכויים משוק ההון (ני\"ע)","dir",3590,7472,102.0],["int","ניכויים מריבית (נטו מהחזרים)","dir",5582,6088,null],["adjD","התאמה להגדרת התקציב (מסים ישירים)","dir",-8875,-12657,null],["vat","מע\"מ נטו","ind",138560,152798,7.0],["pti","מס קנייה ביבוא","ind",26323,24994,-7.8],["cus","מכס","ind",1761,1563,-13.8],["fuel","בלו על דלק","ind",23968,25554,3.5],["ptl","מס קנייה מקומי","ind",346,440,23.4],["tob","מס קנייה על סיגריות מקומיות","ind",417,436,1.5],["adjI","התאמה להגדרת התקציב (מסים עקיפים)","ind",0,767,null],["fee","אגרות ותשלומי חובה אחרים","fee",8828,10283,13.1]],"mofTot":[455399,519505,10.7],"mofSub":{"dir":[255196,302670,15.1],"ind":[191375,206552,4.8],"fee":[8828,10283,13.1]},"vatParts":{"imp":[63189,65123],"loc":[130825,150390],"ref":[55454,62715]},"incParts":{"gross":[263403,307843],"ref":[24153,25342]},"nii":{"y":["2023","2024","2025"],"nii":[62258,65493,74985],"health":[31613,33604,36595],"treas":[4318,4539,5190],"sal25":67079,"nonsal25":7906},"pop25":10.203,"co":[["חברת החשמל",26180,"2024"],["רכבת ישראל",3480,"2024"]],"coTot":[102000,68],"LA":[["תל אביב-יפו","T","C",4450351,4318813,7527983,1302105.2,3210870.5,1073336.7,3744206,1162974,2581232,0,1408689,384674,584269,91212,7524399],["ירושלים","J","C",3838437,3404261,9173491,1726386.8,2070713.5,1284429,2690987,1286937,1404050,1107117,3256526,521810,85735,129770,9173069],["חיפה","H","C",1857232,1756885,3779190,804206,1046876,280197,1642758,639414,1003344,3637,890740,173131,692520,23989,3778802],["ראשון לציון","M","C",1527596,1346087,2804999,603512,847044,215185,1330752,526902,803850,2541,886456,69563,61738,40848,2800342],["פתח תקווה","M","C",1469299,1399530,2550872,632809,899822,208950,1270436,519708,750728,2310,861195,114697,32465,15434,2549339],["באר שבע","S","C",1202403,1150388,2567096,491599.6,629719.9,300151,928372,373049,555323,8266,1035614,87037,66785,11962,2566883],["נתניה","M","C",1082921,1015754,2161687,614090,435146,195150,904500,507550,396950,4550,797602,90572,48637,18654,2161500],["אשדוד","S","C",1060433,987455,2346531,408837,645553,157354,913765,319225,594540,2952,1034742,72190,6008,18130,2346260],["רמת גן","T","C",1020819,972530,1869684,511247.4,485009.3,216688,849945,409910,440035,1623,525715,76525,116874,20038,1867218],["חולון","T","C",902505,851285,1941209,429599.2,453685.5,148704,760029,328181,431848,2402,710848,83532,35048,9453,1841145],["בני ברק","T","C",801494,750064,2102395,278676,513776,310611,540704,157458,383246,122996,1018149,67279,57567,912,2115482],["הרצליה","T","C",742398,713754,1292446,308636.5,432738.5,82837,669140,267728,401412,0,366103,38800,75744,3718,1215527],["רחובות","M","C",721123,656589,1382337,359200,319869,112590,614494,305051,309443,0,535932,45460,38704,21143,1466116],["אשקלון","S","C",702942,618657,1553702,255072.3,409411.1,103511,598906,203201,395705,1441,640059,83144,13872,6299,1553699],["כפר סבא","M","C",554714,513864,1145826,272754.4,246141.4,86940,472934,231138,241796,947,462983,29636,41299,5102,1142353],["חדרה","H","C",515861,494862,923300,239931.2,266285.6,79621,452075,187859,264216,3639,291907,45855,8848,10354,922505],["רעננה","M","C",498770,447513,1077615,248184,213403,95596,416299,219538,196761,2127,425140,76274,16962,257,1077523],["בת ים","T","C",491919,463211,1171350,308464.4,167573.9,107326,391437,233045,158392,89280,390026,59201,42200,6408,1171089],["מודיעין-מכבים-רעות","M","C",458145,413734,935551,245414.9,186543.2,54000,404757,224994,179763,761,420374,32053,11257,2375,932398],["אילת","S","C",397725,383957,771666,103856.1,286803.4,45286.2,351639,88481,263158,16996,275789,32916,25338,8894,776464],["בית שמש","J","C",395399,345065,988773,207595.5,171647.3,95354,308632,160194,148438,92783,428693,45492,3796,2175,1025274],["קרית גת","S","C",385614,352364,816091,122621.8,242041.1,49107,345615,91337,254278,18877,345393,24098,1186,3550,816019],["רמלה","M","C",357506,335593,761103,131914,221674,94948,276842,105186,171656,55676,294565,29137,11919,3584,782395],["הוד השרון","M","C",334713,320282,682323,191678.6,144811.2,36161,302448,174066,128382,518,260381,38662,12652,2714,682274],["ראש העין","M","C",320756,305692,691938,181258,130986,62073,280614,158637,121977,640,306123,30481,6405,4231,678693],["רמת השרון","T","C",308952,297119,565961,184097.7,116094.4,29917,279476,163966,115510,458,164163,35923,21796,4387,565511],["לוד","M","C",301953,281109,752646,118837.2,181443.8,62423,251960,85479,166481,67719,299449,38669,8266,1634,750064],["גבעתיים","T","C",297907,284125,571589,183310,108935,38798,259619,157327,102292,609,170552,56298,16475,6095,570834],["עפולה","N","C",293864,272365,584818,115361,178250,81184,218061,87619,130442,10605,238250,20810,2864,3445,583410],["נהריה","N","C",280209,256869,646222,166787.9,98002.1,57070,216215,135685,80530,83886,181385,30588,60115,2971,645420],["יבנה","M","C",271178,264025,548178,123370.6,142248.1,30068,241325,105288,136037,499,225858,27043,2923,5193,548033],["קרית אתא","H","C",263453,239338,616330,127764.3,132448.7,47128,228604,113484,115120,11294,232477,28529,2390,1826,616249],["כרמיאל","N","C",251842,226102,448188,98521.1,135973.1,47315,216664,78391,138273,24589,127119,13598,7395,2099,463181],["באר טוביה","S","R",245604,214888,388934,48292,180758,51645,206901,42186,164715,401,103384,9671,20784,0,383562],["עמק יזרעאל","N","R",243187,195729,517340,77277,139838,68354,174145,66366,107779,398,221382,23801,5364,45,517199],["נס ציונה","M","C",234949,238267,528426,119454.3,115968.6,31067,208387,106962,101425,706,229734,41951,760,3043,527596],["אור יהודה","T","C",231921,189477,479685,89347.1,136185,56427,181390,72649,108741,13613,162090,57999,335,3290,479675],["קרית אונו","T","C",228267,185459,467175,135533,62059,56529,171916,122189,49727,627,170796,33548,561,1914,467147],["מטה יהודה","J","R",214162,197328,579086,79939.3,129022,146111,200025,67306,132719,24658,262502,25332,25567,0,581883],["נוף הגליל","N","C",204251,183192,406008,73543,117291,54134,153576,54274,99302,32519,115382,39560,1833,318,409489],["עכו","JS","C",202105,190209,538960,103668.5,96156.5,41127,163541,77108,86433,78842,179861,27814,7000,3771,538916],["קרית ביאליק","H","C",200982,191765,457922,118776.2,77371.5,43159,166330,90467,75863,11366,197199,35287,1946,2797,457864],["עמק חפר","M","R",199736,187467,472900,100816.1,96292.9,18347,182275,90364,91911,0,199499,31712,17721,879,472850],["טבריה","N","C",199289,188181,478977,88986,105213,50890,160860,63405,97455,44999,189812,29028,3652,5997,478850],["דימונה","S","C",179810,171123,423390,66717,42969.5,47050,124256,51273,72983,46570,153545,17496,5470,1289,423140],["יהוד-מונוסון","M","C",178444,168417,278529,90574,74758,30302,151679,75549,76130,662,74330,9160,969,2435,273754],["חבל מודיעין","M","R",172847,163690,286061,37259,123166,11122,160530,32367,128163,91,76897,8938,15530,1560,285702],["תמר","S","R",163152.5,175744,220556.3,3436,156480,2288,161119,3202,157917,0,7751,18533.1,17525.2,13.5,217708.9],["קרית מוצקין","H","C",160434,152931,340712,131470.3,25365.6,36841,123490,101195,22295,21408,112627,25065,7461,410,340582],["מעלה אדומים","JS","C",155768,143773,393457,68436.7,81409.1,17439,138437,58498,79939,21885,118160,33104,42743,1487,400912],["באר יעקב","M","C",155669,124249,364272,66859,66748,42346,115631,62700,52931,18050,103293,19338,37656,330,364173],["קרית ים","H","C",152009,137754,449151,90876.8,50586,43896,113005,68193,44812,73791,168524,10607,1979,499,449145],["פרדס חנה-כרכור","H","L",151729,143123,375071,103220,45218,23610,128140,89403,38737,4393,141142,14951,44454,56,375067],["נצרת","N","C",149175,138450,459676,93645.3,63172.3,38953,110222,55956,54266,48130,241298,11458,4059,3367,615815],["מטה בנימין","JS","R",147548,133622,890510,106569.3,22645.7,17437,130783,102345,28438,147105,512959,22540,44463,4139,890425],["טירת כרמל","H","C",144321,133324,341080,58244,58249,29647,114674,47570,67104,28311,125152,26766,4631,155,341056],["חוף הכרמל","H","R",139564,130685,373866,86187.7,41586,18068,121526,78753,42773,8607,175723,31346,5271,0,373839],["מטה אשר","N","R",137068,130927,400433,60339,72379,26417,107224,38296,68928,26212,181245,26462,13109,0,399766],["נתיבות","S","C",130771,103504,411603,71030,42902,32461,104296,61551,42745,68084,172989,19966,1483,3110,412007],["גזר","M","R",128662,126248,274952,51857.9,72307.1,9833,118630,46269,72361,0,105244,10694,12669,84,274625],["דרום השרון","M","R",128266,129470,427222,68989.3,57097.9,12623,117874,63199,54675,3338,191155,55973,20248,589,427169],["רמת נגב","S","R",124140,117556,213171,23297,81974,47621,64490,17010,47480,680,60300,10811,2943,4837,211323],["שדרות","S","C",123413,108707,462541,64576.1,56002.6,83935,43876,10827,33049,73877,202514,23295,26685,27,462505],["נשר","H","C",120710,116871,256290,44430.2,75133.8,17508,104055,34698,69357,244,77646,8105,19751,2395,255149],["מבשרת ציון","J","L",118187,104272,200842,77797,29561,15462,103267,68505,34762,6240,63269,5694,419,769,200767],["מגדל העמק","N","C",117274,109638,265788,44713.5,66409.7,17368,100629,32147,68482,21026,102578,11047,1195,989,267760],["יקנעם עילית","N","C",116658,117313,272982,41079.2,73657.4,11134,105523,34455,71068,785,118357,9800,1823,909,275164],["זכרון יעקב","H","L",110195,105816,242050,76062,32996.7,15033,94490,66870,27620,221,109222,11935,2075,74,242033],["מנשה","H","R",109533,89674,264657,36443.9,58867.9,19617,89776,33846,55930,5237,92268,14310,32335,429,257808],["גבעת שמואל","M","C",107515,100726,237555,77170.6,29792.1,14380,93305,65385,27920,234,80726,14753,25840,2279,232700],["משגב","N","R",105560,101291,326425,57586,44169,19914,86345,51678,34667,12691,173099,19094,0,0,326425],["שוהם","M","L",104925,101159,203678,59333.9,41672.8,10149,94919,55144,39775,218,84749,4102,0,740,203658],["לב השרון","M","R",104581,98195.6,287749,52866.4,52738.7,13340.9,91532.4,47468.8,44063.6,203,150417,15072,7497,26,287747],["אום אל-פחם","H","C",103641,95770,473292,92918.9,38929.9,30585,76586,50764,25822,53933,288087,14634,1044,2272,478734],["חריש","H","C",101230,85257,390156,80909.4,10102,18705,83583,72006,11577,18741,219513,6768,27987,435,416274],["שומרון","JS","R",100722,91764,588280,49536.9,50091.8,6997,92322,47474,44848,84387,345403,31327,17562,160,588296],["צפת","N","C",100265,103800,354917,47785.6,49793.2,33891,66374,33117,33257,79947,154936,11712,445,765,362264],["הגלבוע","N","R",97974,83163,286843,64483.4,40402.5,14105,83429,47232,36197,34013,125478,11127,7542,151,286764],["הגליל התחתון","N","R",94665,83624,188070,26429,61105,29637,64942,23455,41487,8654,66394,6266,6887,40,188113],["קרית מלאכי","S","C",94010,85429,287277,40119.6,57124,20687,73007,26593,46414,43532,116481,16435,461,70,287218],["קרית טבעון","H","L",92909,88632,151995,49232,38512,17519,75565,44868,30697,192,42675,7798,2770,265,151968],["גדרה","M","L",91870,79769,218212,67557,18320,15647,75357,58833,16524,7195,79550,11803,2837,2385,226211],["חוף השרון","M","R",91028,83628,156176,34985,52149.2,15780,79421,30547,48874,0,40507,7055,10879,4675,156169],["גני תקווה","M","C",89436,86155,213190,79790.1,8109.1,13025,76435,69253,7182,2014,92677,14818,1981,592,213616],["שפרעם","N","C",89157,87953,287943.9,73137.6,26414.7,55553,60016.3,39019.3,20997,36349,146493,13657.9,875,215,293342],["אור עקיבא","H","C",88949,75766,250622,49088,35064,14182,74767,38344,36423,19872,97097,7656,22853,838,255119],["כפר יונה","M","C",87034,82313,253319,69408.2,11616.5,10528,76570,64259,12311,8184,122221,15220,677,831,253294],["ערד","S","C",86182,81137,277889,49744.6,33558.5,22080,64506,37178,27328,57721,92208,19921,1662,1262,277889],["הגליל העליון","N","R",85762,86422,309324,37007.5,51476.2,21296,64926,15631,49295,20010,143333,11632,7693,46,309247],["אופקים","S","C",82997,70109,336435,55381,21414,29234,64652,42779,21873,60821,145101,33152,2492,12,336437],["ביתר עילית","JS","C",81893,78645,410918,54190.2,20182.5,23984,58231,34353,23878,89397,188479,10329,33811,0,405178],["שדות דן","M","R",80812,69598,168715,28062,52466,8951,72041,22967,49074,12308,63280,2617,6493,314,166043],["אריאל","JS","C",77771,70879,182115,32451,50450,15355,62416,25471,36945,17625,60525,19322,2180,30,185818],["מגידו","N","R",77352,66252,174413,25105.1,48106.1,14799,62679,22204,40475,35,79784,9614,2292,0,174916],["אשכול","S","R",77310,61353,314471,26396,39375,30578,47298,5965,41333,46781,149669,23444,8655,0,314359],["עמק המעיינות","N","R",76474,63058,219285,28090.3,41155.4,8922,67576,29163,38413,11087,88439,19969,20042,89,218987],["חבל אילות","S","R",76009,78631,159764,19339,53285,31539,37906,12816,25090,1500,43204,10734,18778,155,159756],["עמק הירדן","N","R",75060,71037,203498,31644,41176,6565,68498,27911,40587,3660,87508,15765,14077,0,203439],["קדימה-צורן","M","L",74519,69888,200603,59959.3,14341.3,8336,66901,54176,12725,203,94980,14555,386,926,203297],["שפיר","S","R",74476,70266,198143,18152.2,53414.6,35908,39334,15606,23728,8564,83764,3082,15763,90,210363],["מודיעין עילית","JS","C",74040,69569,484001,59430.8,11909.4,38883,35611,25298,10313,88539,259958,11795,45238,629,483991],["אלעד","M","C",73767,71082,295748,51669.3,20557.1,22023,51936,37853,14083,60213,131937,12414,1558,570,295658],["רהט","S","C",73661,68074,593999,58488.9,26336.3,39720,37543,16912,20631,64237,434000,12137,2134,457,596668],["חוף אשקלון","S","R",73052,71773,285975,33981,38240,16903,56451,23202,33249,14892,113092,61837,17865,32,285340],["טייבה","M","C",72274,59417,220885,64352.4,16718.3,26184,49325,39174,10151,31187,102448,5537,1235,150,220465],["מעלות-תרשיחא","N","C",71399,63248,199167,40512,27924,10794,60782,31496,29286,49669,64423,7166,302,517,192559],["בני שמעון","S","R",71323,69594,227138,20066,47884,14867,56924,17206,39718,323,79692,9735,46768,10,226325],["גן יבנה","M","L",71208,66426,158821,50189,19878,9959,61267,43186,18081,6439,55785,12595,2068,214,161776],["כפר קאסם","M","C",70110,56070,232207,42271.2,37063.8,13110,60581,24040,36541,19015,128414,6148,2639,0,236085],["טמרה","N","C",69357,63180,292012,51260,19251,18205,53127,34702,18425,34407,180580,5359,3,31,316142],["קרית שמונה","N","C",68524,74117,185995,42767.6,35947.3,46389,22212,-48,22260,30566,75668,3859,1381,140,185995],["אבן יהודה","M","L",67520,59432,111193,43773,24597.1,8134,59524,40799,18725,125,31144,6008,0,509,111093],["באקה אל-גרבייה","H","C",66345,61777,226129,53134.9,21699.4,25235,46043,30899,15144,25490,125329,6224,101,214,229230],["אזור","T","L",63855,61012,120582,31932,32112,6641,57130,27572,29558,3212,35522,12353,52,922,120834],["בית שאן","N","C",62884,60778,219329,34346.2,28624.8,19562,49242,25398,23844,29459,86047,5142,21675,620,251096],["מרחבים","S","R",61961,65657,197751,22353.5,24171.3,7097,51464,19639,31825,25350,96207,3628,6122,0,197567],["גולן","N","R",61746,57014,231910,29134,29720,4559,57396,28092,29304,41945,100749,8873,16716,0,231897],["סח'נין","N","C",60402,53781,267477,52197,17269,20744,39735,26280,13455,32650,156788,10086,1285,509,267447],["נאות חובב","S","L",59857,50451,110995,0,55644.4,205,59652,0,59652,0,0,19031,31662,66,106593],["טירה","M","C",59015,41902,155492,39773.8,25588.3,18547,39826,22382,17444,16062,71634,4045,0,0,158679],["מזכרת בתיה","M","L",57658,58876,120277,39090.7,15869.7,10696,46987,37299,9688,4950,41566,7227,2311,277,120277],["קרית עקרון","M","L",56910.7,53011,107631.7,18464.9,37083.6,6603.7,50166,13396,36770,950,31806,3943,3482,2572,107332.7],["בנימינה-גבעת עדה","H","L",55465,51422,134977,35997.1,17297.2,5636,49832,33579,16253,2974,38624,13976,20144,422,134965],["שער הנגב","S","R",55308,51162,210452,17269,36444,26478,28963,4829,24134,11462,100258,11746,10413,76,211928],["גבעת זאב","JS","L",54935,45681,189730,38457.9,8012.3,9680,44781,35157,9624,33785,71750,13621,14177,24,189568],["גוש עציון","JS","R",54314,46683,265919,38656,10798.1,5613,48474,36086,12388,37940,148330,17259,7664,0,286927],["יואב","S","R",53784,50654,157346,14869.8,35928.7,4264,49543,14211,35332,0,71833,10387,15184,36,156602],["עומר","S","L",50344,46527,109839,33531,14400.5,5150,45194,29764,15430,193,34391,7506,12717,14,109818],["זבולון","H","R",50228,46886,201649,25541.8,23634.5,6856,43381,22235,21146,7310,101579,7701,13817,0,201644],["תל מונד","M","L",49650,47121,136939,41824,6746,5563,44509,37907,6602,2694,67118,10774,1,625,136939],["כוכב יאיר צור יגאל","M","L",48330,47044,81178,33236,14308,3789,44465,30359,14106,90,23952,4718,531,11,81157],["מרום הגליל","N","R",47761,51603,214907,23018,21589,11405,39743,17891,21852,56343,87477,12858,7187,0,214834],["עראבה","N","C",45081,41085,230100,37658,11213,11520,33561,23571,9990,35326,140838,6330,0,408,238955],["חבל יבנה","M","R",44019,34042,76395,9401,27108,2125,41901,8184,33717,225,24299,1983,1301,212,76388],["כפר כנא","N","L",44017,42566,183265,42763,12975,18278,28106,18555,9551,35211,85578,6875,2,153,185346],["מגאר","N","C",43204,37585,217980,28453,16837,18941,27084,17502,9582,45887,113828,5434,3,339,218168],["שדות נגב","S","R",41933,37814,148388,16411,21997,11571,28788,8558,20230,23962,58826,3843,6076,2,148382],["מיתר","S","L",41363,38679,100120,37719,2089,3282,38012,36017,1995,3081,27912,9728,15082,6,100008],["ירוחם","S","L",40444,40015,119023,16035,19806,6212,31600,11364,20236,14809,50439,3523,1440,32,121910],["כפר קרע","H","C",40331,35080,155013,33122,6639,7851,32480,25855,6625,21825,82357,8987,1,736,154738],["דאלית אל-כרמל","H","L",39924,36443,139433,33413,7602,11082,28772,22333,6439,38586,48300,5455,296,54,139433],["לכיש","S","R",39726,39669,129845,20230,16093,11545,28672,17282,11391,13985,56811,5205,5922,0,141022],["מצפה רמון","S","L",39084,38368,93907,11679,22144,15640,19077,10519,8558,13509,32484,6951,1191,0,93574],["סביון","M","L",39020,37233,87318,32946,4929,2999,35939,31698,4241,51,17253,5385,25087,19,86540],["ברנר","M","R",38784,35851,111872,15357,21234,2333,36437,13332,23105,69,64651,819,4100,300,111872],["נחל שורק","M","R",38015,36082,134787,13099,24494,3321,34718,12960,21758,5424,65883,7042,10929,0,134712],["יפיע","N","L",35864,23564,147516,24685,5401,16953,18810,14416,4394,21450,83704,5178,13,5,165408],["ירכא","N","L",35689,31353,128554,22177,16430,6515,29395,14705,14690,35512,48817,2732,146,1354,129373],["ערערה","H","L",34327,26355,149082,27661,5575,12988,20964,16671,4293,22705,87840,2300,640,240,154003],["מעלה יוסף","N","R",33466,34419,150575,20439,16409,9416,24235,11759,12476,18126,83547,10702,4300,0,149930],["ריינה","N","L",33411,27735,133021,28619,7691,15753,20797,14257,6540,20927,68213,5197,467,10,140811],["ראש פינה","N","L",33094,34132,56968,8471,25620,1823,31266,6804,24462,1697,10464,878,9804,192,56968],["אפרתה","JS","L",32875,28519,146430,26607,3713,3624,29233,25402,3831,20072,55448,9692,9446,66,146759],["להבים","S","L",32853,31356,69101,27621,2996,3710,29192,26340,2852,71,18745,3789,10585,0,69100],["הערבה התיכונה","S","R",32086,29034,66976,7700,24074,5076,26903,7069,19834,953,23397,4792,3742,0,66824],["בית דגן","M","L",31337,30390,57664,16498,14716,4086,27371,14391,12980,2211,18053,1081,606,184,58209],["רמת ישי","N","L",30984,29805,60072,21034,8954,5344,26136,17446,8690,94,19750,6646,279,688,60628],["ג'דיידה-מכר","N","L",30946,26043,144006,29314,4757,8330,22561,18496,4065,32087,74426,4132,53,161,144946],["חצור הגלילית","N","L",30746,30636,106194,18794,13654,5841,25005,13614,11391,28556,40592,1391,545,504,115455],["גן רווה","M","R",30317,27170,61917,14098,23259,2026,28751,12081,16670,0,21059,3575,3901,54,61897],["טורעאן","N","L",30296,25576,107776,23243,10700,7690,22606,12331,10275,18302,49194,4440,1057,0,107377],["קלנסווה","M","C",30043,25059,176551,31727,9092,10505,19538,15119,4419,20811,112625,2168,9857,15,201144],["אעבלין","N","L",29068,25200,101564,19705,9276,10044,19024,9632,9392,19120,45779,5275,346,0,103379],["ג'ת","H","L",28377,25181,104459,25017,9147,6800,21591,15462,6129,14049,55865,3767,131,59,105448],["שלומי","N","L",28063,30554,76781,13820,16519,14751,13146,245,12901,6768,38123,1428,1662,1,76758],["אלפי מנשה","JS","L",27884,25056,74657,22314,4633,3340,24501,20563,3938,6733,24396,6843,6533,611,74655],["אורנית","JS","L",27025,24652,69993,23350,2016,2442,24560,23305,1255,4054,24342,3862,8492,0,77894],["עספיא","H","L",25864,21911,109173,22291,5247,11519,16973,13538,3435,28147,39742,4421,91,386,109187],["מג'ד אל-כרום","N","L",25742,23035,130522,21239,7014,6905,18987,13695,5292,27175,70899,1499,183,26,130331],["פרדסיה","M","L",25704,25451,59637,23612,1590,3255,22374,20659,1715,3383,21477,5305,1364,7,59589],["גדרות","M","R",25556,24082,52315,14416,11901,2265,23357,12515,10842,162,15784,5941,2558,0,52231],["קצרין","N","L",25486,23786,115834,12730,11922,5560,19959,9566,10393,26084,56350,4835,1855,0,115583],["כפר ורדים","N","L",25290,23724,74577,23568,1633,2725,22565,21166,1399,58,42148,4020,1304,83,74844],["כפר מנדא","N","L",25170,23624,177675,25550,6761,9843,15327,10644,4683,29525,112447,5681,234,230,194651],["כפר יאסיף","N","L",24790,23202,93656,16202,6860,7476,19085,12462,6623,15855,43230,3945,135,293,93522],["כאבול","N","L",24735,21256,110447,21575,6480,7905,16830,13109,3721,19264,62175,2367,10,13,112607],["מבואות החרמון","N","R",23871,22995,104500,15395,8548,8620,14880,7254,7626,26080,36692,2921,14024,0,104350],["הר חברון","JS","R",23841,21537,194468,14590,8793,2204,22070,13421,8649,43554,106622,10444,3983,0,194358],["צור הדסה","JS","L",23814,9846,70683,22471,593,2779,21035,20207,828,8090,21596,2939,8419,272,77151],["כפר שמריהו","T","L",23358,21777,43998,19159,4684,924,22311,17602,4709,0,11076,7568,1391,149,43167],["שער שומרון","JS","L",23202,20150,72763,20883,1008,2108,21100,19985,1115,11813,24559,3677,7526,48,78329],["מעלה עירון","H","L",22340,22277,129110,23573,1889,9030,13428,12127,1301,23822,77440,3197,253,43,129097],["קרני שומרון","JS","L",21619,21146,138167,17298,4777,3005,18662,14598,4064,24778,76029,9025,2501,122,138088],["ערבות הירדן","JS","R",21058,20108,126428,10050,9796,1553,19850,9726,10124,34465,57110,9835,1661,0,126394],["עין מאהל","N","L",20527,19029,110899,19423,2309,8329,12087,10664,1423,21687,61431,2096,534,0,111672],["כפר תבור","N","L",20413,19068,46816,13464,6057,2087,18354,11769,6585,1744,14209,1806,8140,191,46810],["ג'סר א-זרקא","H","L",19750,16913,147037,18131,1312,14332,12586,11702,884,22688,99425,1428,917,155,151841],["בית ג'ן","N","L",19190,18071,114819,16252,3413,5262,13928,11242,2686,28206,62138,2252,-4,12,114718],["אבו סנאן","N","L",18841,16117,122187,19924,3516,10398,10475,8231,2244,29547,61995,3167,1285,188,127862],["מגדל תפן","N","L",18630,13967,27388,0,16828,376,18254,0,18254,73,0,655,5878,1,25891],["שגב-שלום","S","L",18574,14417,133246,11139,8744,10222,9763,3676,6087,20006,85534,4066,1433,14,132988],["מג'דל שמס","N","L",17885,17567,106431,14795,6852,4839,12923,7587,5336,26253,29386,2347,28924,139,104279],["חורה","S","L",17714,14239,215799,13404,2258,8114,9600,7743,1857,33346,152880,4564,2346,75,215390],["אכסאל","N","L",17491,16516,108235,16586,4582,5807,11683,8233,3450,19018,66944,2267,563,69,113842],["דיר חנא","N","L",17286,16834,88038,16699,3577,4837,12325,9855,2470,14747,47808,3374,227,51,88140],["הר אדר","JS","L",17211,15508,35072,16299,551,1117,16095,15800,295,993,8150,3522,4885,0,35351],["עילוט","N","L",16852,15573,63081,15481,5679,6932,10098,5856,4242,14550,28768,2252,0,0,72937],["נחף","N","L",16025,13225,123613,13089,2418,6646,11299,9138,2161,22982,79562,3030,4,188,123579],["מגדל","N","L",15838,14660,37168,7643,7693,2005,13833,6911,6922,5992,10081,3099,822,32,37150],["בענה","N","L",15828,13021,60116,12212,5633,3655,12174,6965,5208,15226,22795,1911,139,0,60082],["כסרא-סמיע","N","L",15791,14740,81823,14050,2190,4937,10848,9274,1574,25593,36522,1926,0,0,78689],["בסמ\"ה","H","L",15684,13288,72462,15981,1288,4959,10743,9497,1246,18668,33203,2707,0,159,72501],["דבוריה","N","L",15568,11582,84413,13178,1717,5723,10579,8689,1890,16723,49214,2231,366,75,85533],["זרזיר","N","L",15489,12162,59587,12088,1764,5484,10004,7823,2181,15221,26220,800,0,1,58321],["קרית ארבע","JS","L",15074,12400,104183,9607,3386,2989,10316,7308,3008,28081,49094,5816,5517,7,104163],["דיר אל-אסד","N","L",15027,12419,104774,14598,1962,5462,11011,9208,1803,22087,59012,2393,89,0,104683],["בית אריה","JS","L",14996,14396,63977,12745,1325,2345,13366,12277,1089,10369,21812,10134,4295,0,76196],["זמר","M","L",14278,11697,52537,11042,3676,3070,11208,8405,2803,11005,21363,957,287,0,55364],["בועיינה-נוג'ידאת","N","L",14102,13224,97107,12716,1627,4945,9599,8099,1500,18068,60312,2030,326,94,97491],["בני עי\"ש","M","L",14015,13867,48208,12815,1564,3541,10427,9552,875,10502,16640,2365,16,178,48167],["קדומים","JS","L",13994,13594,68228,8338,5710,1208,12788,7286,5502,14317,25109,6094,5475,0,68207],["ראמה","N","L",13828,13763,72917,13419,3197,5228,8721,6236,2485,22917,30484,2337,5,135,72974],["ג'וליס","N","L",13424,12474,52275,9458,4057,2867,10567,6839,3728,18442,17054,2333,41,35,52287],["אבו גוש","J","L",13323,12418,77719,11331,2076,3958,9492,7666,1826,17599,37858,3320,315,153,77800],["רכסים","H","L",13138,12655,94860,11860,1166,6879,6259,5760,499,33444,39687,5526,527,213,94593],["משהד","N","L",13080,10532,62650,11423,1405,5823,7257,6104,1153,17460,30077,1646,0,20,62711],["אלקנה","JS","L",12998,12453,50517,9743,3177,1929,11069,8473,2596,4818,20132,4422,6270,0,51057],["מגילות ים המלח","JS","R",12778,11617,41595,4063,9106,428,12354,3718,8636,5373,18752,2676,851,19,41594],["עמנואל","N","L",12777,11905,68139,5380,6913,2754,10023,3108,6915,19613,25736,3480,4821,0,67992],["יאנוח-ג'ת","N","L",12747,10186,53676,9776,1274,2974,8980,7924,1056,16532,21887,1122,139,0,53683],["פוריידיס","H","L",12574,10727,114765,13742,1079,4271,8303,7584,719,17603,72100,3097,7406,1102,114765],["בית אל","JS","L",12568,10336,85313,11165,801,2321,10370,9745,625,21385,37158,4800,8671,63,85286],["ערערה-בנגב","S","L",12504,10869,132020,10606,1542,9583,3272,2168,1104,32841,72118,5433,0,72,133999],["קרית יערים","J","L",12313,10694,63882,9852,1534,3113,9431,8292,1139,18988,24555,1603,5861,40,63880],["עיילבון","N","L",12269,10686,45651,10324,2713,3287,9336,7005,2331,10784,19138,1070,193,66,45946],["יבנאל","N","L",12243,12110,45316,9892,1872,3854,9352,7598,1754,15957,16054,832,4,43,45282],["ג'לג'וליה","M","L",12211,11027,70019,9779,2824,3520,8691,6105,2586,18525,35314,1636,384,47,76979],["בוסתאן אל-מרג'","N","R",11695,11434,48149,12342,1114,4538,7157,6393,764,10071,24044,1428,263,0,55350],["חורפיש","N","L",11371,10872,78906,10151,2219,3404,7967,6436,1531,27667,36064,2433,315,9,78889],["פקיעין (בוקייעה)","N","L",11144,9486,51547,8695,2448,2820,8880,6828,2052,18905,15941,2125,397,76,51542],["אל-בטוף","N","R",11017,8947,81230,9602,1085,4173,6844,5841,1003,11995,55448,1988,600,0,87884],["מעיליא","N","L",11010,9450,31237,6931,4556,1611,9399,4949,4450,6502,10798,1178,649,0,31233],["שעב","N","L",10528,9996,66594,8747,2075,3565,6963,4990,1973,15112,38639,1368,23,5,69134],["כסיפה","S","L",10419,9427,130983,9893,1416,8877,4066,3296,770,26704,82390,1936,1761,4,130271],["תל שבע","S","L",10110,9696,128940,23407,1569,8445,2994,2568,426,27892,84594,1955,36,36,128925],["ביר אל-מכסור","N","L",10017,9567,53283,10330,645,6393,5377,4726,651,15251,25575,1585,1,11,61643],["טובא-זנגריה","N","L",9925,7506,63602,12603,510,3610,6141,5745,396,13993,36574,1436,0,6,72511],["אליכין","M","L",9719,9372,34394,9277,346,1980,7993,7733,260,7300,9211,2115,3871,0,38042],["בסמת טבעון","N","L",9142,8253,46479,8920,932,2509,6633,5335,1298,14228,17887,1752,0,0,50556],["כעביה-טבאש-חג'אג'רה","N","L",8945,4840,42536,8732,196,4242,4795,4669,126,10373,20474,1640,403,69,43005],["מסעדה","N","L",8846,8428,50623,8241,2645,2695,6151,3984,2167,13475,17819,795,9320,111,49801],["בוקעאתא","N","L",8597,8950,62621,8814,1978,3105,5508,4892,616,16845,19994,545,15809,0,64102],["יסוד המעלה","N","L",8082,7564,18163,4878,2880,667,7415,4330,3085,2200,4521,1694,301,27,18193],["סאג'ור","N","L",7790,4119,31761,6539,512,3023,4767,4484,283,9563,11387,619,10,35,35282],["שבלי-אום אל ג'נם","N","L",7673,6574,54976,7433,334,2326,5334,5040,294,14715,30360,1101,352,0,61945],["לקיה","S","L",6872,5976,144448,7017,862,4067,2805,2349,456,25416,102962,1873,26,0,143884],["ג'ש (גוש חלב)","N","L",6770,5274,26629,6298,2603,1500,5326,3878,1448,8295,10299,454,21,0,29122],["מטולה","N","L",6298,7537,18551,4879,3256,5650,648,72,576,2831,7661,913,71,10,18542],["מזרעה","N","L",6273,5665,33838,4622,2010,8841,4711,2851,1860,10294,14932,847,0,366,33838],["פסוטה","N","L",5650,4983,29774,5116,576,1482,4168,3654,514,9214,9883,4048,0,0,29774],["כפר כמא","N","L",5643,5522,30310,5116,643,1449,4194,3576,618,11423,11376,1027,242,21,30323],["כפר ברא","M","L",5564,4803,44016,5983,855,1514,4050,3524,526,10909,21534,2127,10,0,43349],["כאוכב אבו אל-היג'א","N","L",5005,3538,47181,4191,293,1382,3623,3345,278,8202,29559,1168,0,2,47077],["אלונה","H","R",4665,4325,25337,4231,370,598,4059,3836,223,9349,8591,1637,0,0,25332],["עין קנייא","N","L",4133,3954,28088,3468,822,1146,2987,2234,753,7749,7676,622,5627,18,27431],["אל קסום","S","R",3849,2748,228038,18124,4013,130,3720,6,3714,17524,175872,3372,5767,48,236405],["מעלה אפרים","JS","L",3589,3416,26927,2087,1540,665,2924,1622,1302,8445,8257,2935,3520,125,26873],["ע'ג'ר","N","L",3230,2989,39121,2607,518,1,330,0,330,8839,7400,940,8967,0,39106],["נווה מדבר","S","R",804,466,235576,3720,637,296,508,51,457,17834,197694,1175,10867,184,237591],["חברון וע. מוניציפלית","JS","R",0,0,14915,0,0,0,0,0,0,5970,6518,551,1856,0,14904]],"ntx":{"tr":[["סיוע חוץ (מענקים מחו\"ל)",18614],["קנסות",1860],["תרומות",1574],["מענקים",5197],["העברות אחרות",1615]],"ex":[["ניהול ומכירת חשמל",32187],["מכירת סחורות ופרויקטים טכנולוגיים",29312],["שירותים רפואיים",19238],["שירותים אחרים",14972],["עבודות בנייה",9541],["מכירת מים",5459],["דמי חכירה (קרקע)",4068],["תמלוגים",3472],["מכירה והשכרה של מקרקעין",2668]],"oth":[["פיצוי מצדדים שלישיים",3303],["גידול נטו בנכסי פיקוח",2562],["הקטנת התחייבויות בפרויקטי PPP",1830],["אחר",6864]],"roy":[["גז ונפט",1958],["מחצבות חול וחצץ",869],["משאבי ים המלח",230],["תחבורה ציבורית",171],["אחר",244]],"taxTot":654549},"div":[["התעשייה האווירית",750],["נמל אשדוד",300],["רפאל",263],["תשתיות נפט ואנרגיה",136],["תשתיות אחרות",130],["נתיבי הגז הטבעי",120],["ביטחוניות אחרות",26],["ענבל",3]],"water":{"mek":[5359,5245],"mekNp":[215,189],"corps":56,"served":8,"nonInc":23,"eligible":804000,"eligSum":83}};
+D.wc=[["מי כרמל", 283593, 273579, 31165, "טקסט", "", 248347], ["מי בת ים", 92010, 86944, 6641, "טקסט", "סדר העמודות לא אומת בחשבון 🟡", 129012], ["מי אונו", 71928, 67102, 8486, "טקסט", "", 70338], ["אל עין", 60621, 52458, 2980, "טקסט", "", 71639], ["מי חדרה", 113271, 110502, 10210, "טקסט", "", 97334], ["מי לוד", 62788, 55548, 34335, "טקסט", "", 77222], ["מי שקמה", 197716, 186219, 24071, "טקסט", "", 253337], ["מי נעם", 136472, 131376, 7449, "טקסט", "", 121660], ["מעיינות העמקים", 73209, 67577, 11473, "טקסט", "", 72915], ["מי תקווה", 19427, 18715, 736, "סריקה", "", 20398], ["יובלים אשדוד", 206691, 200909, 16342, "סריקה", "מים 151.4 + ביוב 55.3", 255939], ["הרי נצרת", 77202, 78796, 1560, "סריקה", "", 138737], ["מי אשקלון", 247022, 228029, 12955, "סריקה", "2024 הוצג מחדש", 181615], ["מי קרית גת", 106586, 101656, 833, "סריקה", "", 57105], ["מיתב", 240867, 225269, 24538, "סריקה", "", 300398], ["מי ברק", 128756, 124255, 13694, "סריקה", "", 204640], ["מעיינות זיו", 37743, 32578, 2469, "סריקה", "", 42653], ["מיה (הוד השרון)", 65040, 62689, 1809, "סריקה", "", 63175], ["מי מודיעין", 93251, 84626, 6277, "סריקה", "", 93277], ["פלגי שרון", 47517, 43335, 8619, "סריקה", "", 110330], ["הבאר השלישית", 136592, 126732, 16391, "סריקה", "", 143904], ["מי נתניה", 216467, 206931, 48030, "סריקה", "", 221352], ["מעיינות השרון", 91864, 86773, 3666, "סריקה", "דוח מאוחד", 75454], ["מי עכו", 44920, 42280, 4546, "סריקה", "", 49380], ["פלגי מוצקין", 75831, 73183, 1081, "סריקה", "", 86126], ["עין נטפים", 135304, 130607, 13807, "סריקה", "חילק דיבידנד 11.8 לבעלים ב-2025", 52300], ["מעיינות אתא", 45528, 43423, 1713, "סריקה", "", 59031], ["מי שבע", 263232, 249491, 14898, "סריקה", "", 240350], ["מי גבעתיים", 47909, 48025, 8734, "סריקה", "", 60643], ["מי רמת גן", 155312, 147289, 5677, "סריקה", "", 163481], ["מניב ראשון", 230731, 218363, 34276, "סריקה", "2024 סווג מחדש", 290395], ["מי גליל", 77725, 74965, 3984, "סריקה", "", 117338], ["מי הרצליה", 135075, 126508, 24955, "סריקה", "", 97480], ["מעיינות החוף", 57660, 54291, 286, "סריקה", "", 63343], ["עין כרמים", 41996, 38787, -2478, "סריקה", "", 46252], ["מי עירון", 147271, 141987, -12133, "סריקה", "דווח בשקלים; השורה התחתונה היא לפני מס", 230244], ["מי יבנה", 70106, 64667, 7866, "סריקה", "", 71454], ["מי שמש", 111624, 101767, 18926, "סריקה", "", 124957], ["שרונים", 64359, 60066, 5741, "סריקה", "", 47246], ["נווה מדבר", 81604, 76954, -8226, "סריקה", "", 140000], ["ימים", 31050, 24446, -864, "טקסט", "סדר העמודות אומת בחשבון", 38309], ["תמ\"ר", 118646, 110281, 15399, "טקסט", "סדר העמודות אומת בחשבון", 135359], ["מי רקת טבריה", 69511, 60255, 4137, "טקסט", "סדר העמודות אומת בחשבון", 55217], ["מי רעננה", 88496, 83525, 3926, "טקסט", "סדר העמודות אומת בחשבון", 75422], ["פלג הגליל", 95731, 97542, 5625, "סריקה", "עמודות החברה; מאוחד 2025 לא הוצג", 125159], ["עין אפק", 67254, 61462, 1468, "סריקה", "", 67000], ["יובלים בשומרון", 29217, 28080, 6124, "סריקה", "", 28168], ["מי אביבים", 555375, 569474, 4013, "סריקה", "", 460613], ["הגיחון", 793295, 715825, 152926, "סריקה", "דוח מאוחד; החברה לבדה 737.5", 968176], ["מעיינות הדרום", 83546, 78609, 1863, "סריקה", "", 76761], ["מעיינות המשולש", 36268, 32865, -14662, "סריקה", "", 60523], ["מי רהט", 47815, 42669, 395, "סריקה", "", 71437], ["מי ציונה", 67464, 63287, 15822, "סריקה", "", 76189], ["כפרי גליל תחתון", 68804, 63334, 17160, "סריקה", "דווח בשקלים", 85075], ["מי התנור", 61790, 49402, 6922, "סריקה", "", 55026], ["סובב שפרעם", 114087, 91491, 8504, "Word", "קובץ Word; כותרת העמודה שגויה (2025/2025), 2024 אומת מדוח ההון", 165828]];
+
+/* ===================== STATE REVENUE DASHBOARD ===================== */
+var C={blue:'#6fa8dc',green:'#8fc897',coral:'#ef7f78',violet:'#b48ee0',teal:'#4fc1b0',sand:'#e6d27a',steel:'#8796ab',rose:'#d98cb3',lime:'#b5d86a',sky:'#9fd6f0'};
+var PAL=[C.blue,C.coral,C.green,C.violet,C.sand,C.teal,C.rose,C.lime,C.sky,C.steel];
+function bnf(v){return v==null?'—':f1(v);}
+function sg(v){return v==null?'—':(v>0?'+':'')+f1(v)+'%';}
+function ix(y){return D.YR.indexOf(String(y));}
+var Y25=ix(2025),Y24=ix(2024);
+var GG=D.gg;
+
+/* ---------- KPI band ---------- */
+function drawKpis(){
+ var g25=GG.rev[Y25],b25=D.burdenBn[Y25],st25=D.mofTot[1]/1000,nii25=(D.nii.nii[2]+D.nii.health[2])/1000;
+ var m=D.mon,a26=0,a25=0;for(var i=1;i<=10;i++){var k=(i<10?'0':'')+i;a26+=m['2026-'+k];a25+=m['2025-'+k];}
+ var la=sum(D.LA.map(function(r){return r[3];}))/1e6;
+ kpis($('#kp-m'),[/* B = מיליארד ₪ */
+  {l:'כל הכנסות המגזר הממשלתי, 2025 (מיליארד ₪)',v:f1(g25),n:'ממשלה, ביטוח לאומי ורשויות · למ"ס 🟢'},
+  {l:'נטל המס, 2025 (% תוצר)',v:f1(D.burden[Y25])+'%',n:'₪'+f1(b25)+' מיליארד · למ"ס דרך בנק ישראל 🟢',cls:'warn'},
+  {l:'מסי המדינה, 2025 (מיליארד ₪)',v:f1(st25),n:sg((D.mofTot[1]/D.mofTot[0]-1)*100)+' נומינלי · '+sg(D.mofTot[2])+' ריאלי · אוצר 🟢',cls:'ok'},
+  {l:'ביטוח לאומי ובריאות, 2025 (מיליארד ₪)',v:f1(nii25),n:'גבייה מהציבור · המוסד לביטוח לאומי 🟢',cls:'info'},
+  {l:'מסי הרשויות המקומיות, 2024 (מיליארד ₪)',v:f1(la),n:'בעיקר ארנונה · דוחות מבוקרים, משרד הפנים 🟢'},
+  {l:'מסי המדינה ינואר–אוקטובר 2026 (מיליארד ₪)',v:f1(a26/1000),n:sg((a26/a25-1)*100)+' מול אותה תקופה ב-2025 · בנק ישראל 🟢',cls:'ok'},
+  {l:'נטל מס לתושב, 2025 (₪ אלפים)',v:f1(b25/D.pop25),n:'נטל המס ÷ '+f1(D.pop25)+' מיליון תושבים (סוף 2025) · חישוב 🟡'},
+  {l:'גירעון המגזר הממשלתי, 2025 (% תוצר)',v:'<bdi dir="ltr">'+f1(D.def[Y25])+'%</bdi>',n:'2024: '+f1(D.def[Y24])+'% · בנק ישראל 🟢',cls:'bad'}]);}
+
+/* ---------- 1. composition of general-government revenue ---------- */
+var SR=[{n:'מסים',k:'tax',c:C.blue},{n:'דמי ביטוח (הפרשות סוציאליות)',k:'soc',c:C.green},{n:'הכנסות אחרות',k:'other',c:C.sand},{n:'מענקים',k:'grants',c:C.violet}];
+var selRev=new Sel(SR.length,drawRev);
+function drawRev(){var ser=SR.map(function(s){return {n:s.n,c:s.c,v:GG[s.k]};});
+ legend($('#lg-rev'),ser,selRev);
+ lineChart($('#ch-rev'),{labels:D.YR,series:ser,sel:selRev,stacked:true,trend:true,fmt:f1,events:[{i:ix(2020),t:'קורונה'},{i:ix(2023),t:'7.10'}]});
+ yearTable($('#tb-rev'),D.YR,ser.filter(function(s,i){return selRev.has(i);}),{fmt:f1,split:function(l){return [{t:'2010–2017',a:0,b:8},{t:'2018–2025',a:8,b:16}];}});
+ var dh=$('#dn-rev');dh._sel=selRev;donut(dh,SR.map(function(s){return {n:s.n,v:GG[s.k][Y25],c:s.c};}),{fmt:f1,label:'הרכב ההכנסות 2025'});}
+
+/* ---------- 2. who collects ---------- */
+function drawWho(){var st=D.mofTot[1]/1000,nii=D.nii.nii[2]/1000,hl=D.nii.health[2]/1000,b=D.burdenBn[Y25],rest=b-st-nii-hl;
+ barList($('#bl-who'),[{n:'המדינה: רשות המסים ואגרות',v:st,c:C.blue},{n:'ביטוח לאומי: דמי ביטוח',v:nii,c:C.green},{n:'ביטוח לאומי: מס בריאות',v:hl,c:C.teal},{n:'שארית: מסי הרשויות המקומיות ואחרים *',v:rest,c:C.sand,calc:true}],{lh:'גובה',vh:'₪ מיליארד, 2025',fmt:f1,note:'סך העמודה = נטל המס של הלמ"ס, ₪'+f1(b)+' מיליארד. * השארית היא חישוב (נטל המס פחות המדינה ופחות ביטוח לאומי) 🟠. בדיקה: ב-2024 השארית הייתה ₪'+f1(D.burdenBn[Y24]-D.mofTot[0]/1000-(D.nii.nii[1]+D.nii.health[1])/1000)+' מיליארד, והדוחות המבוקרים של הרשויות מראים ₪'+f1(sum(D.LA.map(function(r){return r[3];}))/1e6)+' מיליארד מסים מקומיים. הפער: כ-₪1 מיליארד, הבדלי הגדרות.'});
+ var rows=[2023,2024,2025].map(function(y,i){var j=ix(y);var s=y===2023?null:D.mofTot[y-2024]/1000;return {y:String(y),st:y===2023?D.stTax[j]:s,n:(D.nii.nii[i]+D.nii.health[i])/1000,b:D.burdenBn[j],r:D.burden[j]};});
+ table($('#tb-who'),[{h:'שנה',key:'y'},{h:'מסי המדינה',key:'st',num:true,fmt:bnf},{h:'ביטוח לאומי ובריאות',key:'n',num:true,fmt:bnf},{h:'נטל המס (למ"ס)',key:'b',num:true,fmt:bnf},{h:'% תוצר',key:'r',num:true,fmt:function(v){return f1(v)+'%';}}],rows,{y:'ממוצע 3 שנים',st:sum(rows.map(function(r){return r.st;}))/3,n:sum(rows.map(function(r){return r.n;}))/3,b:sum(rows.map(function(r){return r.b;}))/3,r:sum(rows.map(function(r){return r.r;}))/3});}
+
+/* ---------- 3. state taxes by type ---------- */
+var TS={y:1};
+var TC={inc:C.blue,re:C.violet,sec:C.sky,int:C.steel,adjD:'#6b7686',vat:C.coral,pti:C.sand,cus:C.rose,fuel:C.teal,ptl:C.lime,tob:'#c9a0dc',adjI:'#6b7686',fee:C.green};
+function drawTax(){var y=TS.y,items=D.mof.filter(function(r){return r[3+y]>0;}).map(function(r){return {n:r[1],v:r[3+y]/1000,c:TC[r[0]]};});
+ $('#tx-yr').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-v')===y));b.onclick=function(){TS.y=+b.getAttribute('data-v');drawTax();};});
+ treemap($('#tm-tax'),items,{fmt:f1});
+ var neg=D.mof.filter(function(r){return r[3+y]<0;});
+ $('#tm-tax-n').textContent='המשבצות מציגות רכיבים חיוביים בלבד. '+neg.map(function(r){return r[1]+': '+f1(r[3+y]/1000);}).join('; ')+' (₪ מיליארד) לא נכנסים למפה, ולכן סך המשבצות ₪'+f1(sum(items.map(function(i){return i.v;})))+' מיליארד ולא ₪'+f1(D.mofTot[y]/1000)+'.';
+ var G={dir:'ישירים',ind:'עקיפים',fee:'אגרות'};
+ var rows=D.mof.map(function(r){return {n:r[1],g:G[r[2]],a:r[3]/1000,b:r[4]/1000,nom:(r[4]/r[3]-1)*100,real:r[5]};});
+ table($('#tb-tax'),[{h:'סעיף',key:'n'},{h:'סוג',key:'g'},{h:'2024',key:'a',num:true,fmt:function(v){return f1(v)+'<small>'+pc(v,D.mofTot[0]/1000)+'</small>';}},{h:'2025',key:'b',num:true,fmt:function(v){return f1(v)+'<small>'+pc(v,D.mofTot[1]/1000)+'</small>';}},{h:'שינוי נומינלי',key:'nom',num:true,fmt:function(v,r){return r.a<=0||r.b<=0?'—':sg(v);}},{h:'שינוי ריאלי (אוצר)',key:'real',num:true,fmt:function(v){return v==null?'—':sg(v);}}],rows,{n:'סך מסי המדינה (הגדרת התקציב)',g:'',a:D.mofTot[0]/1000,b:D.mofTot[1]/1000,nom:(D.mofTot[1]/D.mofTot[0]-1)*100,real:D.mofTot[2]},{search:'#q-tax'});
+ var sub=D.mofSub;barList($('#bl-tax3'),[{n:'מסים ישירים',v:sub.dir[y]/1000,c:C.blue},{n:'מסים עקיפים',v:sub.ind[y]/1000,c:C.coral},{n:'אגרות ותשלומי חובה',v:sub.fee[y]/1000,c:C.green}],{lh:'קבוצה',vh:'₪ מיליארד, '+(2024+y),fmt:f1});
+ var v=D.vatParts,ip=D.incParts;
+ table($('#tb-vat'),[{h:'רכיב (₪ מיליארד)',key:'n'},{h:'2024',key:'a',num:true,fmt:f1},{h:'2025',key:'b',num:true,fmt:f1}],[{n:'מע"מ מקומי',a:v.loc[0]/1000,b:v.loc[1]/1000},{n:'מע"מ ביבוא',a:v.imp[0]/1000,b:v.imp[1]/1000},{n:'פחות: החזרי מע"מ',a:-v.ref[0]/1000,b:-v.ref[1]/1000},{n:'מס הכנסה ברוטו',a:ip.gross[0]/1000,b:ip.gross[1]/1000},{n:'פחות: החזרי מס הכנסה',a:-ip.ref[0]/1000,b:-ip.ref[1]/1000}],{n:'מע"מ נטו + מס הכנסה נטו',a:(v.loc[0]+v.imp[0]-v.ref[0]+ip.gross[0]-ip.ref[0])/1000,b:(v.loc[1]+v.imp[1]-v.ref[1]+ip.gross[1]-ip.ref[1])/1000},{sort:false});}
+
+/* ---------- 4. monthly ---------- */
+var MN=['ינו','פבר','מרץ','אפר','מאי','יונ','יול','אוג','ספט','אוק','נוב','דצמ'];
+var selMon=new Sel(2,drawMon);
+function drawMon(){var a=[],b=[];for(var i=1;i<=12;i++){var k=(i<10?'0':'')+i;a.push(D.mon['2025-'+k]/1000);b.push(D.mon['2026-'+k]!=null?D.mon['2026-'+k]/1000:null);}
+ var ser=[{n:'2025',c:C.steel,v:a},{n:'2026',c:C.sand,v:b}];legend($('#lg-mon'),ser,selMon);
+ lineChart($('#ch-mon'),{labels:MN,series:ser,sel:selMon,fmt:f1,noTot:true});
+ var rows=MN.map(function(m,i){return {m:m,a:a[i],b:b[i],d:b[i]!=null?(b[i]/a[i]-1)*100:null};});
+ var ta=sum(a.slice(0,10)),tb=sum(b.slice(0,10));
+ table($('#tb-mon'),[{h:'חודש',key:'m'},{h:'2025',key:'a',num:true,fmt:f1},{h:'2026',key:'b',num:true,fmt:function(v){return v==null?'<span class="na">טרם פורסם</span>':f1(v);}},{h:'שינוי נומינלי',key:'d',num:true,fmt:function(v){return v==null?'—':sg(v);}}],rows,{m:'ינואר–אוקטובר',a:ta,b:tb,d:(tb/ta-1)*100});}
+
+/* ---------- 5. long run ---------- */
+var LS=[{n:'מסי המדינה (רשות המסים, ₪ מיליארד)',k:'st',c:C.blue},{n:'נטל המס הכולל (₪ מיליארד)',k:'bb',c:C.sand}];
+var selLong=new Sel(2,drawLong);
+function drawLong(){var ser=[{n:LS[0].n,c:LS[0].c,v:D.stTax},{n:LS[1].n,c:LS[1].c,v:D.burdenBn}];legend($('#lg-long'),ser,selLong);
+ lineChart($('#ch-long'),{labels:D.YR,series:ser,sel:selLong,trend:true,fmt:f1,noTot:true,events:[{i:ix(2020),t:'קורונה'},{i:ix(2023),t:'7.10'}]});
+ var ser2=[{n:'נטל המס, % תוצר',c:C.sand,v:D.burden},{n:'הוצאות המגזר הממשלתי, % תוצר',c:C.coral,v:D.expGdp},{n:'גירעון, % תוצר',c:C.violet,v:D.def}];
+ var sel2=$('#ch-gdp')._s||($('#ch-gdp')._s=new Sel(3,drawLong));legend($('#lg-gdp'),ser2,sel2);
+ lineChart($('#ch-gdp'),{labels:D.YR,series:ser2,sel:sel2,fmt:f1,noTot:true});
+ var rows=D.YR.map(function(y,i){return {y:y,st:D.stTax[i],bb:D.burdenBn[i],r:D.burden[i],e:D.expGdp[i],d:D.def[i]};});
+ var tb=$('#tb-long');tb.innerHTML='';var h1=el('div'),h2=el('div',{style:'margin-top:10px'});tb.appendChild(h1);tb.appendChild(h2);
+ var cols=[{h:'שנה',key:'y'},{h:'מסי המדינה',key:'st',num:true,fmt:f1},{h:'נטל המס ₪',key:'bb',num:true,fmt:f1},{h:'נטל % תוצר',key:'r',num:true,fmt:function(v){return f1(v)+'%';}},{h:'הוצאות % תוצר',key:'e',num:true,fmt:function(v){return f1(v)+'%';}},{h:'גירעון % תוצר',key:'d',num:true,fmt:function(v){return f1(v)+'%';}}];
+ function avg(rr,k){return sum(rr.map(function(r){return r[k];}))/rr.length;}
+ [[h1,0,8,'2010–2017'],[h2,8,16,'2018–2025']].forEach(function(b){var rr=rows.slice(b[1],b[2]);b[0].appendChild(el('div',{cls:'colh'},b[3]));var s=el('div');b[0].appendChild(s);table(s,cols,rr,{y:'ממוצע '+b[3]+' (סכום של שיעורים לא אומר כלום)',st:avg(rr,'st'),bb:avg(rr,'bb'),r:avg(rr,'r'),e:avg(rr,'e'),d:avg(rr,'d')});});}
+
+/* ---------- 6. households vs businesses ---------- */
+function drawHB(){var la=D.LA,res=sum(la.map(function(r){return r[6];}))/1e6,bus=sum(la.map(function(r){return r[7];}))/1e6,n=D.nii;
+ var rows=[
+  {n:'ארנונה: חיוב למגורים',p:res,b:null,t:'נתון מדווח',s:'משרד הפנים, דוחות מבוקרים 2024 🟢',y:'2024'},
+  {n:'ארנונה: חיוב לנכסים שאינם למגורים (עסקים, משרדים, תעשייה)',p:null,b:bus,t:'נתון מדווח',s:'משרד הפנים, דוחות מבוקרים 2024 🟢',y:'2024'},
+  {n:'ביטוח לאומי: שכירים ומעסיקים יחד',p:null,b:null,m:n.sal25/1000,t:'נתון מדווח (לא מפוצל)',s:'המוסד לביטוח לאומי, סקירה שנתית 2025 🟢',y:'2025'},
+  {n:'ביטוח לאומי: עצמאים ולא-עובדים',p:n.nonsal25/1000,b:null,t:'נתון מדווח',s:'המוסד לביטוח לאומי 🟢',y:'2025'},
+  {n:'מס בריאות (יחידים, כולל מגמלאות)',p:n.health[2]/1000,b:null,t:'נתון מדווח',s:'המוסד לביטוח לאומי 🟢',y:'2025'},
+  {n:'מס חברות (14.8% ממסי המדינה ב-2024)',p:null,b:0.148*D.mofTot[0]/1000,t:'חישוב משיעור מדווח',s:'אוצר, דוח הכנסות המדינה 2023–2024, פרק 5 🟡',y:'2024'},
+  {n:'מע"מ נטו: משולם בידי עסקים, נטל כלכלי בעיקר על הצרכן',p:null,b:null,m:D.mof[5][4]/1000,t:'נתון מדווח · השיוך פרשנות',s:'אוצר, דצמבר 2025 🟢',y:'2025'}];
+ table($('#tb-hb'),[{h:'תשלום',key:'n'},{h:'שנה',key:'y'},{h:'פרטי (₪ מיליארד)',key:'p',num:true,fmt:function(v){return v==null?'—':f1(v);}},{h:'עסקי (₪ מיליארד)',key:'b',num:true,fmt:function(v){return v==null?'—':f1(v);}},{h:'מעורב / לא מפוצל',key:'m',num:true,fmt:function(v){return v==null?'—':f1(v);}},{h:'סוג המידע',key:'t'},{h:'מקור',key:'s'}],rows,{n:'סך השורות בטבלה (תשלומים שונים, בלי חפיפה)',y:'',p:sum(rows.map(function(r){return r.p;})),b:sum(rows.map(function(r){return r.b;})),m:sum(rows.map(function(r){return r.m;})),t:'שנים שונות: 2024 ו-2025',s:''},{});
+ barList($('#bl-arn'),[{n:'ארנונה למגורים',v:res,c:C.blue},{n:'ארנונה לעסקים ולכל השאר',v:bus,c:C.coral}],{lh:'סוג נכס',vh:'חיוב ראשוני 2024, ₪ מיליארד',fmt:f1,note:'חיוב לפני הנחות ופטורים. 260 רשויות. 🟢'});
+ var cr=sum(la.map(function(r){return r[10];}))/1e6,cb=sum(la.map(function(r){return r[11];}))/1e6;
+ barList($('#bl-arnc'),[{n:'נגבה ממגורים',v:cr,c:C.blue},{n:'נגבה מעסקים ושאר',v:cb,c:C.coral}],{lh:'',vh:'גבייה בפועל 2024, ₪ מיליארד',fmt:f1,note:'כולל גביית פיגורים משנים קודמות. 🟢'});}
+
+/* ---------- 7. where the money goes ---------- */
+var ES=[{n:'תשלומים סוציאליים (קצבאות)',k:'social_ben',c:C.green},{n:'שכר עובדי המגזר הממשלתי',k:'wages',c:C.blue},{n:'קניית סחורות ושירותים',k:'goods',c:C.sand},{n:'ריבית על החוב',k:'interest',c:C.coral},{n:'בלאי נכסים קבועים',k:'cfc',c:C.steel},{n:'הוצאות אחרות',k:'other_exp',c:C.violet},{n:'תמיכות',k:'subsidies',c:C.teal},{n:'מענקים',k:'grants_exp',c:C.rose}];
+var selExp=new Sel(ES.length,drawExp);
+function drawExp(){var dh=$('#dn-exp');dh._sel=selExp;donut(dh,ES.map(function(s){return {n:s.n,v:GG[s.k][Y25],c:s.c};}),{fmt:f1,label:'הוצאות 2025'});
+ var ser=[{n:'הכנסות',c:C.blue,v:GG.rev},{n:'הוצאות',c:C.coral,v:GG.exp}];var s2=$('#ch-gap')._s||($('#ch-gap')._s=new Sel(2,drawExp));legend($('#lg-gap'),ser,s2);
+ lineChart($('#ch-gap'),{labels:D.YR,series:ser,sel:s2,fmt:f1,noTot:true,events:[{i:ix(2020),t:'קורונה'},{i:ix(2023),t:'7.10'}]});
+ var rows=D.YR.map(function(y,i){return {y:y,r:GG.rev[i],e:GG.exp[i],g:GG.rev[i]-GG.exp[i]};}).slice(8);
+ table($('#tb-gap'),[{h:'שנה',key:'y'},{h:'הכנסות',key:'r',num:true,fmt:f1},{h:'הוצאות',key:'e',num:true,fmt:f1},{h:'מאזן תפעולי (הכנסות פחות הוצאות)',key:'g',num:true,fmt:f1}],rows,{y:'סך 2018–2025',r:sum(rows.map(function(r){return r.r;})),e:sum(rows.map(function(r){return r.e;})),g:sum(rows.map(function(r){return r.g;}))});}
+
+
+/* ---------- 6b. non-tax revenue (state consolidated statements 2025) ---------- */
+function drawNtx(){var n=D.ntx,P2=[C.blue,C.coral,C.green,C.violet,C.sand,C.teal,C.rose,C.lime,C.sky,C.steel];
+ var tr=sum(n.tr.map(function(r){return r[1];})),ex=sum(n.ex.map(function(r){return r[1];})),ot=sum(n.oth.map(function(r){return r[1];}));
+ barList($('#bl-ntx'),[{n:'מסים, דמי ביטוח ואגרות (ביאור 25)',v:n.taxTot/1000,c:C.blue},{n:'עסקאות חליפין: מכירת שירותים, מים, חשמל, קרקע (ביאור 27)',v:ex/1000,c:C.teal},{n:'העברות: סיוע חוץ, קנסות, תרומות (ביאור 26)',v:tr/1000,c:C.violet},{n:'הכנסות אחרות (ביאור 28)',v:ot/1000,c:C.sand}],{lh:'קבוצה',vh:'2025, ₪ מיליארד',fmt:f1,note:'בסיס צבירה, דוח מאוחד: כולל ביטוח לאומי, חברות ממשלתיות וגופים מאוחדים. לכן הסכום גבוה מהכנסות התקציב (₪552 מיליארד).'});
+ barList($('#bl-ex'),n.ex.map(function(r,i){return {n:r[0],v:r[1]/1000,c:P2[i]};}),{lh:'סעיף',vh:'2025, ₪ מיליארד',fmt:f1});
+ barList($('#bl-tr'),n.tr.concat(n.oth).map(function(r,i){return {n:r[0],v:r[1]/1000,c:P2[i]};}),{lh:'סעיף',vh:'2025, ₪ מיליארד',fmt:f1});
+ barList($('#bl-roy'),n.roy.map(function(r,i){return {n:r[0],v:r[1],c:P2[i]};}),{lh:'סוג',vh:'תמלוגים 2025, ₪ מיליון',fmt:f0});}
+
+/* ---------- collectors: water + dividends ---------- */
+function drawWater(){var w=D.water,A=function(){return true;};
+ table($('#tb-water'),[{h:'גוף',key:'n'},{h:'מה גובה',key:'t'},{h:'2024 (₪ מיליון)',key:'a',num:true,fmt:function(v){return v==null?'—':f0(v);}},{h:'2025 (₪ מיליון)',key:'b',num:true,fmt:function(v){return v==null?'<span class="na">אין נתון מאוחד</span>':f0(v);}}],
+ [{n:'מקורות (חברה ממשלתית)',t:'מכירת מים סיטונאית לתאגידים, לחקלאות ולתעשייה',a:w.mek[0],b:w.mek[1]},
+  {n:'מפעלי המים והביוב של הרשויות (בלי תאגיד)',t:'אגרות מים וביוב ישירות מהתושב',a:laBy(A,15)/1000,b:null},
+  {n:w.corps+' תאגידי המים והביוב',t:'חשבון המים והביוב של כ-'+w.served+' מיליון תושבים (סכום 56 הדוחות המבוקרים)',a:sum(D.wc.map(function(r){return r[2];}))/1000,b:sum(D.wc.map(function(r){return r[1];}))/1000}],
+ {n:'אין סכום',t:'מקורות מוכרת מים גם לרשויות ולתאגידים, ולכן חיבור השורות יספור את אותם מים פעמיים',a:null,b:null},{sort:false});drawWC();}
+function drawWC(){var R=D.wc,T25=sum(R.map(function(r){return r[1];}))/1000,T24=sum(R.map(function(r){return r[2];}))/1000,TN=sum(R.map(function(r){return r[3];}))/1000,TP=sum(R.map(function(r){return r[6];}));
+ var rows=R.map(function(r){return {n:r[0],m:r[4],nt:r[5],v:r[1]/1000,g:(r[1]/r[2]-1)*100,p:r[3]/1000,pr:r[3]/r[1]*100,u:r[1]*1000/r[6]};}).sort(function(a,b){return b.v-a.v;});
+ table($('#tb-wc'),[{h:'תאגיד',key:'n',fmt:function(v,r){return esc(v)+(r.m?'<small style="display:block">'+esc(r.m)+(r.nt?' · '+esc(r.nt):'')+'</small>':'');}},
+  {h:'הכנסות 2025 (₪ מיליון)',key:'v',num:true,fmt:function(v,r){return f1(v)+(r.isT?'<small>100%</small>':'<small>'+pc(v,T25)+'</small>');}},
+  {h:'שינוי מול 2024',key:'g',num:true,fmt:sg},
+  {h:'רווח נקי 2025 (₪ מיליון)',key:'p',num:true,fmt:function(v,r){return f1(v)+'<small>'+f1(r.pr)+'% מההכנסות</small>';}},
+  {h:'הכנסה לתושב (₪, אומדן)',key:'u',num:true,fmt:function(v){return f0(v);}}],
+  rows,{n:'סך 56 התאגידים',m:'',isT:true,v:T25,g:(T25/T24-1)*100,p:TN,pr:TN/T25*100,u:T25*1e6/TP},{search:'#wc-q'});
+ $('#wc-k').innerHTML='<b>₪'+f1(T25/1000)+' מיליארד</b> הכנסות 2025 · <b>'+sg((T25/T24-1)*100)+'</b> מול 2024 (₪'+f1(T24/1000)+' מיליארד) · רווח נקי <b>₪'+f0(TN)+' מיליון</b> ('+f1(TN/T25*100)+'%) · '+R.filter(function(r){return r[3]<0;}).length+' תאגידים בהפסד';}
+function drawDiv(){barList($('#bl-div'),D.div.map(function(r,i){return {n:r[0],v:r[1],c:PAL[i%PAL.length]};}),{lh:'חברה',vh:'דיבידנד שהוכרז 2025, ₪ מיליון',fmt:f0,note:'חברת החשמל, מקורות, רכבת ישראל והחברה לפיתוח נמלים: לא הוכרז דיבידנד. 🟡'});}
+
+/* ===================== TAB 2: COLLECTORS ===================== */
+var DIST=['N','H','M','T','J','S','JS'];
+var TN={C:'עירייה',L:'מועצה מקומית',R:'מועצה אזורית'};
+/* LA row: 0 name,1 dist,2 type,3 tax,4 tax23,5 rec,6 resC,7 busC,8 disc,9 coll,10 collRes,11 collBus,12 grant,13 stateSvc,14 localSvc,15 ent,16 fees,17 pay */
+function laBy(f,i){return sum(D.LA.filter(f).map(function(r){return r[i];}));}
+var MS={m:'v',sel:null};
+var MAPM=[{k:'v',n:'מסים מקומיים 2024 (₪ מיליון)',f:function(k){return laBy(function(r){return r[1]===k;},3)/1000;},u:'M'},
+ {k:'g',n:'צמיחה 2023→2024',f:function(k){return (laBy(function(r){return r[1]===k;},3)/laBy(function(r){return r[1]===k;},4)-1)*100;},u:'%'},
+ {k:'b',n:'חלק העסקים בחיוב הארנונה',f:function(k){var b=laBy(function(r){return r[1]===k;},7),p=laBy(function(r){return r[1]===k;},6);return b/(b+p)*100;},u:'%s'},
+ {k:'s',n:'מסים מקומיים מתוך כל התקבולים',f:function(k){return laBy(function(r){return r[1]===k;},3)/laBy(function(r){return r[1]===k;},5)*100;},u:'%s'},
+ {k:'d',n:'הנחות ופטורים מהחיוב',f:function(k){return laBy(function(r){return r[1]===k;},8)/(laBy(function(r){return r[1]===k;},6)+laBy(function(r){return r[1]===k;},7))*100;},u:'%s'}];
+function mfmt(v,u){return v==null||!isFinite(v)?'אין נתון':u==='M'?f0(v):u==='%s'?f1(v)+'%':sg(v);}
+function drawMap(){var met=MAPM.filter(function(m){return m.k===MS.m;})[0];
+ var mc=$('#map-met');mc.innerHTML='';mc.appendChild(el('span',{cls:'lab'},'מדד'));var s=el('span',{cls:'seg'});MAPM.forEach(function(m){var b=el('button',{'aria-pressed':String(m.k===MS.m)},esc(m.n));b.onclick=function(){MS.m=m.k;drawMap();};s.appendChild(b);});mc.appendChild(s);
+ var vals=DIST.map(met.f),mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);
+ function t(v){return (v-mn)/((mx-mn)||1);}
+ function col(v){return 'color-mix(in srgb, #4fc1b0 '+Math.round(12+Math.pow(t(v),.85)*80)+'%, var(--card3))';}
+ $('#tm-svg').innerHTML=DIST.map(function(k){return GEO[k].map(function(r){return '<path class="dist'+(MS.sel===k?' sel':'')+'" data-k="'+k+'" tabindex="0" role="button" aria-label="'+DN[k]+'" d="M'+r.map(function(p){return PJ(p).map(function(v){return v.toFixed(2);}).join(' ');}).join('L')+'Z" style="fill:'+col(met.f(k))+'"><title>'+DN[k]+': '+mfmt(met.f(k),met.u)+'</title></path>';}).join('');}).join('');
+ $('#tm-lbl').innerHTML=DIST.map(function(k){var xy=PJ(LAB[k]);return '<div class="ml" style="left:'+(xy[0]/170.5*100).toFixed(2)+'%;top:'+(xy[1]/400*100).toFixed(2)+'%">'+DN[k]+'<b>'+mfmt(met.f(k),met.u)+'</b></div>';}).join('');
+ $('#tm-legend').innerHTML='<span class="ramp">'+[0,.25,.5,.75,1].map(function(x){return '<span style="background:color-mix(in srgb, #4fc1b0 '+Math.round(12+Math.pow(x,.85)*80)+'%, var(--card3))"></span>';}).join('')+'</span> נמוך → גבוה · '+esc(met.n);
+ var side=$('#tm-side');side.innerHTML='';
+ if(MS.sel){var k=MS.sel,F=function(r){return r[1]===k;};var c=el('div',{cls:'rcard'});
+  var tax=laBy(F,3)/1000,rec=laBy(F,5)/1000,st=laBy(F,13)/1000,gr=laBy(F,12)/1000,ls=laBy(F,14)/1000+laBy(F,15)/1000,fe=laBy(F,16)/1000,oth=rec-tax-st-gr-ls-fe;
+  var parts=[['מסים מקומיים (ארנונה)',tax,C.blue],['תקבולים משרדי ממשלה לשירותים ממלכתיים',st,C.violet],['מענק כללי ומיוחד',gr,C.sand],['שירותים מקומיים ומפעלים (מים, ביוב)',ls,C.teal],['אגרות',fe,C.green],['אחר (בלתי רגילים ושאר) *',oth,C.steel]];
+  var h='<h4><span>'+DN[k]+'</span><button class="bk" id="tm-back">✕ חזרה לכל הארץ</button></h4>';
+  parts.forEach(function(p){h+='<div class="row"><span>'+p[0]+'</span><span class="trk"><span class="fl" style="display:block;width:'+Math.max(0,p[1]/rec*100).toFixed(1)+'%;background:'+p[2]+'"></span></span><span class="bv">'+f0(p[1])+'</span><span class="pc">'+pc(p[1],rec)+'</span></div>';});
+  h+='<div class="row tot"><span>סך תקבולי התקציב הרגיל, 2024 (₪ מיליון)</span><span class="colh">'+D.LA.filter(F).length+' רשויות · * חישוב: סך פחות הרכיבים</span><span class="bv">'+f0(rec)+'</span><span class="pc">100%</span></div>';
+  c.innerHTML=h;side.appendChild(c);
+  var tb=el('div');side.appendChild(tb);var rr=D.LA.filter(F).sort(function(a,b){return b[3]-a[3];}).slice(0,12).map(function(r){return {n:r[0],t:TN[r[2]],v:r[3]/1000,g:(r[3]/r[4]-1)*100};});
+  var all=laBy(F,3)/1000;
+  table(tb,[{h:'רשות (12 הגדולות)',key:'n'},{h:'סוג',key:'t'},{h:'מסים 2024 (₪ מיליון)',key:'v',num:true,fmt:function(v,r){return f0(v)+(r.isT?'':'<small>'+pc(v,all)+'</small>');}},{h:'שינוי',key:'g',num:true,fmt:sg}],rr,{n:'סך המחוז (כל הרשויות)',t:'',v:all,g:(laBy(F,3)/laBy(F,4)-1)*100,isT:true});
+  $('#tm-back').onclick=function(){MS.sel=null;drawMap();};}
+ else{var rows=DIST.map(function(k){return {k:k,v:met.f(k)};}).sort(function(a,b){return b.v-a.v;});var mxv=Math.max.apply(null,rows.map(function(r){return Math.abs(r.v);}));var isSum=met.u==='M',tot=isSum?sum(rows.map(function(r){return r.v;})):null;
+  side.appendChild(el('div',{cls:'row colh'},'<span>מחוז</span><span></span><span class="bv" style="font-weight:400">'+esc(met.n)+'</span><span class="pc">'+(isSum?'% מהסך':'')+'</span>'));
+  rows.forEach(function(r){var d=el('div',{cls:'row',style:'cursor:pointer',tabindex:'0',role:'button'});d.innerHTML='<span>'+DN[r.k]+'</span><span class="trk"><span class="fl" style="display:block;width:'+(Math.abs(r.v)/mxv*100).toFixed(1)+'%;background:#4fc1b0"></span></span><span class="bv">'+mfmt(r.v,met.u)+'</span><span class="pc">'+(isSum?pc(r.v,tot):'')+'</span>';d.onclick=function(){MS.sel=r.k;drawMap();};d.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();MS.sel=r.k;drawMap();}};side.appendChild(d);});
+  var A=function(){return true;},nat=met.k==='v'?tot:met.k==='g'?(laBy(A,3)/laBy(A,4)-1)*100:met.k==='b'?laBy(A,7)/(laBy(A,6)+laBy(A,7))*100:met.k==='s'?laBy(A,3)/laBy(A,5)*100:laBy(A,8)/(laBy(A,6)+laBy(A,7))*100;
+  side.appendChild(el('div',{cls:'row tot'},'<span>'+(isSum?'סך הכול':'ארצי (ממוצע משוקלל)')+'</span><span></span><span class="bv">'+mfmt(nat,met.u)+'</span><span class="pc">'+(isSum?'100%':'')+'</span>'));}
+ $('#tm-svg').querySelectorAll('.dist').forEach(function(p){var go=function(){MS.sel=MS.sel===p.getAttribute('data-k')?null:p.getAttribute('data-k');drawMap();};p.onclick=go;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});}
+
+function drawLaTypes(){var it=['C','L','R'].map(function(t,i){return {n:TN[t]+' ('+D.LA.filter(function(r){return r[2]===t;}).length+')',v:laBy(function(r){return r[2]===t;},3)/1e6,c:[C.blue,C.green,C.sand][i]};});
+ barList($('#bl-latype'),it,{lh:'סוג רשות',vh:'מסים מקומיים 2024, ₪ מיליארד',fmt:f1});
+ var A=function(){return true;};var rec=laBy(A,5)/1e6;
+ var items=[{n:'מסים מקומיים (ארנונה)',v:laBy(A,3)/1e6,c:C.blue},{n:'תקבולים ממשרדי ממשלה (חינוך, רווחה ועוד)',v:laBy(A,13)/1e6,c:C.violet},{n:'מענק כללי ומיוחד (משרד הפנים)',v:laBy(A,12)/1e6,c:C.sand},{n:'שירותים מקומיים',v:laBy(A,14)/1e6,c:C.teal},{n:'מפעלים (מים, ביוב ועוד)',v:laBy(A,15)/1e6,c:C.lime},{n:'אגרות',v:laBy(A,16)/1e6,c:C.green}];
+ var known=sum(items.map(function(x){return x.v;}));items.push({n:'אחר: בלתי רגילים ושאר *',v:rec-known,c:C.steel,calc:true});
+ var dh=$('#dn-lasrc');dh._sel={has:function(){return true;},click:function(){}};donut(dh,items,{fmt:f1,label:'מקורות התקבולים של הרשויות'});}
+
+function drawLaTable(){var rows=D.LA.map(function(r){var ch=r[6]+r[7];return {n:r[0],d:DN[r[1]],t:TN[r[2]],v:r[3]/1000,g:r[4]?(r[3]/r[4]-1)*100:null,bs:ch?r[7]/ch*100:null,ds:ch?r[8]/ch*100:null,c:r[9]/1000,s:r[5]?r[3]/r[5]*100:null,rec:r[5]/1000};});
+ var A=function(){return true;},ch=laBy(A,6)+laBy(A,7);
+ table($('#tb-la'),[{h:'רשות',key:'n'},{h:'מחוז',key:'d'},{h:'סוג',key:'t'},{h:'מסים מקומיים 2024 (₪ מיליון)',key:'v',num:true,fmt:function(v,r){return f0(v)+(r.isT?'':'<small>'+pc(v,laBy(A,3)/1000)+'</small>');}},{h:'שינוי מ-2023',key:'g',num:true,fmt:sg},{h:'חלק העסקים בחיוב',key:'bs',num:true,fmt:function(v){return v==null?'—':f0(v)+'%';}},{h:'הנחות ופטורים מהחיוב',key:'ds',num:true,fmt:function(v){return v==null?'—':f0(v)+'%';}},{h:'נגבה בפועל (₪ מיליון)',key:'c',num:true,fmt:f0},{h:'מסים מתוך התקבולים',key:'s',num:true,fmt:function(v){return v==null?'—':f0(v)+'%';}}],
+  rows.sort(function(a,b){return b.v-a.v;}),{n:'סך 260 רשויות',d:'',t:'',v:laBy(A,3)/1000,g:(laBy(A,3)/laBy(A,4)-1)*100,bs:laBy(A,7)/ch*100,ds:laBy(A,8)/ch*100,c:laBy(A,9)/1000,s:laBy(A,3)/laBy(A,5)*100,isT:true},{search:'#q-la'});}
+
+function drawNii(){var n=D.nii;var ser=[{n:'דמי ביטוח לאומי',c:C.green,v:n.nii.map(function(v){return v/1000;})},{n:'מס בריאות',c:C.teal,v:n.health.map(function(v){return v/1000;})}];
+ yearTable($('#tb-nii'),n.y,ser,{fmt:f1});
+ barList($('#bl-nii'),[{n:'שכירים ומעסיקים',v:n.sal25/1000,c:C.blue},{n:'עצמאים ולא-עובדים',v:n.nonsal25/1000,c:C.sand}],{lh:'משלמים',vh:'דמי ביטוח לאומי 2025, ₪ מיליארד',fmt:f1,note:'בלי מס בריאות. הסכום = ₪'+f1(n.nii[2]/1000)+' מיליארד, כמו בלוח 1. 🟢 בנוסף, האוצר העביר ₪'+f1(n.treas[2]/1000)+' מיליארד שיפוי (לא מהציבור).'});}
+
+function drawCo(){barList($('#bl-co'),D.co.map(function(r,i){return {n:r[0]+' ('+r[2]+')',v:r[1]/1000,c:[C.coral,C.blue][i]};}),{lh:'חברה',vh:'הכנסות, ₪ מיליארד',fmt:f1,note:'הכנסות ממכירות לציבור, לעסקים ולמדינה, לא רק ממשקי בית. 🟡 נתון מדוחות החברות כפי שפורסם בעיתונות.'});}
+
+/* ---------- tabs ---------- */
+function setTab(id){var m=id==='m';$('#t-m').setAttribute('aria-selected',String(m));$('#t-p').setAttribute('aria-selected',String(!m));$('#p-m').hidden=!m;$('#p-p').hidden=m;$('#nav-m').hidden=!m;$('#nav-p').hidden=m;
+ if(!m&&!setTab.p){setTab.p=1;drawMap();drawLaTypes();drawLaTable();drawNii();drawCo();drawWater();drawDiv();}
+ topH();stickTables();scrollTo(0,0);}
+function topH(){document.documentElement.style.setProperty('--topH',($('#top').offsetHeight+8)+'px');}
+$('#t-m').onclick=function(){setTab('m');};$('#t-p').onclick=function(){setTab('p');};
+document.querySelectorAll('nav.lk a').forEach(function(a){a.onclick=function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var y=t.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-8;scrollTo({top:y,behavior:'smooth'});};});
+function run(){drawKpis();drawRev();drawWho();drawTax();drawMon();drawLong();drawHB();drawNtx();drawExp();topH();stickTables();}
+var rz=0;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){topH();drawRev();drawMon();drawLong();drawExp();},200);});
+run();
+
+</script>
+<script>/* bidi v1: numbers carrying ₪ ~ ≈ ≥ ± + − or a range keep their visual order inside Hebrew text, including content redrawn later */
+(()=>{const RX=/(?:[~≈≥≤±+−]\s?)?₪?\d[\d,.]*%?(?:\s?–\s?[~₪]?\d[\d,.]*%?)?/g,NEED=/[~≈≥≤±+−₪–]/,SKIP='script,style,svg,bdi[data-iso],bdi.n,textarea,input,[dir=ltr]';
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;RX.lastIndex=0;const m=n.data.match(RX);return m&&m.some(x=>NEED.test(x))?1:2}});const L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
+const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+<script>/* split-wide v2 (05.12.2026: keeps the scroll position when it re-splits, and a click on a cloned header sorts the real table): at any width, a table wider than its box is split into column blocks, so nothing scrolls inside */
+(()=>{const MQ={matches:true};let busy=false;
+const undo=()=>{document.querySelectorAll('[data-split-clone]').forEach(n=>n.remove());document.querySelectorAll('table[data-split-orig]').forEach(t=>{t.hidden=false;t.removeAttribute('data-split-orig')})};
+const cols=t=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r?r.cells.length:0};
+const keep=(t,set)=>{[...t.rows].forEach(r=>{const cs=[...r.cells];if(cs.length===1&&cs[0].colSpan>1)return;let c=0;cs.forEach(cell=>{const span=cell.colSpan||1;if(!set.has(c))cell.remove();c+=span})})};
+const run=()=>{if(busy)return;busy=true;const sx=scrollX,sy=scrollY;undo();if(MQ.matches){document.querySelectorAll('table').forEach(t=>{const box=t.parentElement;if(!t.offsetParent||t.closest('[data-split-clone]'))return;if(box.scrollWidth<=box.clientWidth+2)return;const n=cols(t);if(n<4)return;if(t.tHead)[...t.tHead.rows[t.tHead.rows.length-1].cells].forEach((c,i)=>c.dataset.ci=i);
+ let k=2;for(;k<=6;k++){const per=Math.ceil((n-1)/k);const probe=t.cloneNode(true);keep(probe,new Set([0,...Array.from({length:per},(_,i)=>i+1)]));probe.style.visibility='hidden';box.appendChild(probe);const ok=box.scrollWidth<=box.clientWidth+2;probe.remove();if(ok)break}
+ const per=Math.ceil((n-1)/k),frag=document.createDocumentFragment();for(let b=0;b<k;b++){const set=new Set([0]);for(let i=1+b*per;i<Math.min(n,1+(b+1)*per);i++)set.add(i);if(set.size<2)continue;const c=t.cloneNode(true);c.removeAttribute('id');c.dataset.splitClone='';c.style.marginTop=b?'10px':'';keep(c,set);frag.appendChild(c)}
+ const tn=t.tFoot&&t.tFoot.querySelector('tr>td:first-child .tn, tr>th:first-child .tn');if(tn){frag.querySelectorAll('tfoot .tn').forEach(x=>x.remove());const d=document.createElement('div');d.className='note';d.dataset.splitClone='';d.textContent=tn.textContent;frag.appendChild(d)}t.dataset.splitOrig='';t.hidden=true;t.after(frag)})}if(Math.abs(scrollY-sy)>1)scrollTo(sx,sy);busy=false};
+let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},250)};
+addEventListener('resize',sched);document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('table[data-split-clone] th[data-ci]');if(!th)return;const orig=th.closest('table').previousElementSibling;let t=th.closest('table');while(t&&!t.hasAttribute('data-split-orig'))t=t.previousElementSibling;const o=t&&t.tHead&&t.tHead.rows[t.tHead.rows.length-1].cells[+th.dataset.ci];if(o&&o.onclick)o.onclick();},true);document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('input[type=search]'))sched();},true);document.addEventListener('click',()=>setTimeout(sched,300),true);
+(document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();</script>
+</body>
+</html>

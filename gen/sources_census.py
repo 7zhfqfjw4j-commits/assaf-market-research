@@ -32,9 +32,9 @@ CATS = [  # id, label, colour (distinct, non-bronze)
     ('res', 'מחקר, דירוגים ונתוני ענף', '#c3b1f2'),
     ('med', 'תקשורת, פורטלים ואתרים', '#f2a65a'),
 ]
-OFFICIAL = r'בנק ישראל|ה?למ["״]ס|data\.gov\.il|משרד |רשות |הכנסת|מרכז המחקר|ביטוח לאומי|החשב הכללי|הממונה|הרלב["״]ד|רשות שדות|נתב["״]ג|אתר הנדל|מנהל התכנון|רמ["״]י|רשם '
+OFFICIAL = r'בנק ישראל|ה?למ["״]ס|data\.gov\.il|משרד |רשות |הכנסת|מרכז המחקר|ביטוח לאומי|החשב הכללי|הממונה|הרלב["״]ד|רשות שדות|נתב["״]ג|אתר הנדל|מנהל התכנון|רמ["״]י|רשם |אגף הכלכלן|^אוצר'
 OFFICIAL_ANY = r'פניות הציבור|רפורמה ברישוי|^רת["״]א'
-RESEARCH = r'OECD|Franchise Expo|Simply Wall|מרכז הנדל|Duns|Dun.s|D&B|dunsguide|דנסגייד|Coface|KPMG|Euromonitor|Statista|GlobalData|ECDB|Research and Markets|MarketResearch|מכון|אוניברסיט|IBI|סטורנקסט|StoreNext|איגוד|לשכת|Lloyd.s|שב["״]א|Points|BDO|EY |Deloitte|PwC|מידרוג|S&P|מעלות'
+RESEARCH = r'OECD|מרכז טאוב|Franchise Expo|Simply Wall|מרכז הנדל|Duns|Dun.s|D&B|dunsguide|דנסגייד|Coface|KPMG|Euromonitor|Statista|GlobalData|ECDB|Research and Markets|MarketResearch|מכון|אוניברסיט|IBI|סטורנקסט|StoreNext|איגוד|לשכת|Lloyd.s|שב["״]א|Points|BDO|EY |Deloitte|PwC|מידרוג|S&P|מעלות'
 RESULTS = r'Q[1-4]\b|FY ?20\d\d|9M 20\d\d|financialreports|רבעון|דוחות|דו["״]?ח (רווח|שנתי|תקופתי|דירקטוריון|כספי)|טבל(ת|אות) (ה)?(רבעונים|דוחות|רווח)|טבלאות הדוחות|9 חודשים|מחצית|הודעת תוצאות|הודעות התוצאות|הודעות תוצאות|מידע כספי|אתר המשקיעים|^מאיה|הודעה לעיתונות|קשרי משקיעים'
 PORTALS = r'^(bizportal|ביזפורטל|funder|stockanalysis|sponser|news1|ice|אייס|פואנטה|prnewswire)'
 MEDIA = r'JPost|ויקיפדיה|Wikipedia|Gadgety|גלובס|כלכליסט|TheMarker|דה ?מרקר|\bice\b|אייס|ynet|וואלה|mako|מעריב|ישראל היום|N12|News1|כאן|TV10|Sponser|פואנטה|Moneyplan|אוטו|icar|מלכת הכביש|Times of Israel|Bizportal|ביזפורטל|FUNDER|Funder|PRNewswire|Stockanalysis|דפי זהב|savy|שירות פלוס|יד2|calcalist|globes|walla|bizportal|funder|PORT2PORT|הארץ|דבר|גיקטיים|Geektime|כיפה|בחדרי|JDN|i24|ערוץ|חדשות|Reuters|Bloomberg|CTech'
@@ -102,7 +102,7 @@ SHORT = {'connected.html': 'התמונה המחוברת', 'fashion.html': 'או�
          'energy.html': 'אנרגיה', 'hitech.html': 'הייטק ויצוא', 'health.html': 'בריאות',
          'government.html': 'ממשלה ורשויות', 'home-electronics.html': 'אלקטרוניקה ובית',
          'logistics-imports.html': 'לוגיסטיקה ויבוא', 'food-producers.html': 'יצרני מזון',
-         'defense.html': 'תעשייה ביטחונית', 'entertainment.html': 'בידור ותרבות'}
+         'defense.html': 'תעשייה ביטחונית', 'education.html': 'חינוך', 'state-revenue.html': 'הכנסות המדינה', 'entertainment.html': 'בידור ותרבות'}
 
 async def harvest(files):
     out = {}

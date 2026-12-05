@@ -1,5 +1,5 @@
-const VERSION = 'amr-2026.12.05h';
-const CORE = ['./', './index.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html', './banks.html', './insurance.html', './telecom.html', './tourism.html', './payments.html', './connected.html', './defense.html', './entertainment.html', './food-producers.html', './logistics-imports.html', './home-electronics.html', './government.html', './health.html', './hitech.html', './energy.html', './nonbank-credit.html', './capital-markets.html',
+const VERSION = 'amr-2026.12.05i';
+const CORE = ['./', './index.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html', './banks.html', './insurance.html', './telecom.html', './tourism.html', './payments.html', './connected.html', './defense.html', './entertainment.html', './food-producers.html', './logistics-imports.html', './home-electronics.html', './government.html', './health.html', './hitech.html', './energy.html', './nonbank-credit.html', './capital-markets.html', './education.html', './state-revenue.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png'];
 

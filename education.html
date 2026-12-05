@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שוק החינוך בישראל · Assaf Market Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--rail:#1f2833;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;
+--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;
+--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;
+--br-wash:rgba(210,175,124,.10);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;
+--font-sans:"IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;
+--s-mm:#7fb2f0;--s-md:#7cd38a;--s-hr:#c27be0;--s-ar:#f2925c;--top-h:56px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#2a333f}
+body{margin:0;font-family:var(--font-sans);color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;font-size:14px;line-height:1.5}
+.n,.num,.kv,td.num,th.num{font-feature-settings:"tnum" 1,"lnum" 1}
+a{color:var(--br2)}
+button{font-family:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+header.top{position:sticky;top:0;z-index:30;background:var(--band);border-bottom:1px solid var(--bd);min-height:var(--top-h)}
+.top-in{max-width:1280px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-size:17px;font-weight:600}
+.brand span{font-size:11.5px;color:var(--mut)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+nav.tabs button{background:var(--card3);color:var(--ink2);border:1px solid var(--bd-control);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--card);border-color:var(--br);color:var(--br2);font-weight:600}
+.filt{max-width:1280px;margin:0 auto;padding:0 16px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filt .lab{font-size:11.5px;color:var(--mut);margin-inline-end:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd-control);background:var(--card3);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip.off{opacity:.45}
+.chip.all{color:var(--br2)}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.on{display:block}
+.secnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.secnav a{font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:3px 8px}
+.secnav a:hover{border-color:var(--br);color:var(--br2)}
+section{scroll-margin-top:calc(var(--top-h) + 60px)}
+h1{font-size:18px;font-weight:600;color:var(--br2);margin:4px 0 4px}
+h2{font-size:15px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+.lead{color:var(--ink2);margin:0 0 14px;max-width:90ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;border-inline-start:3px solid var(--br)}
+.kpi .kl{font-size:11px;font-weight:600;color:var(--mut)}
+.kpi .kv{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:2px 0}
+.kpi .kn{font-size:11px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:12px;min-width:0}
+.card .sub{font-size:11.5px;color:var(--mut);margin:0 0 8px}
+.read{font-size:12.5px;color:var(--ink2);background:var(--card3);border-inline-start:3px solid var(--br);border-radius:6px;padding:6px 10px;margin-top:8px}
+.read b{color:var(--br2);font-weight:600}
+.conf{font-size:11px}
+.tools{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.tools button{font-size:11.5px;background:var(--card3);color:var(--ink2);border:1px solid var(--bd-control);border-radius:6px;padding:2px 8px;cursor:pointer}
+.tools button.on{border-color:var(--br);color:var(--br2)}
+/* bar list */
+.bl{display:grid;grid-template-columns:minmax(90px,1.3fr) 3fr minmax(64px,auto) minmax(46px,auto);gap:6px 10px;align-items:center;font-size:12.5px}
+.bl .h{font-size:11px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--bd);padding-bottom:3px}
+.bl .h.num,.bl .v,.bl .p{text-align:left}
+.bl .trk{background:var(--track);border-radius:4px;height:14px;position:relative;overflow:hidden}
+.bl .bar{height:100%;border-radius:4px;width:0;transition:width 1000ms cubic-bezier(.25,1,.5,1)}
+.bl .row{display:contents}
+.bl .row>*{cursor:default}
+.bl .tot{font-weight:600;border-top:1px solid var(--br);padding-top:4px}
+.bl .p{color:var(--ink2);font-size:11.5px}
+.bl .dim{opacity:.35}
+/* tables */
+.tw{width:100%}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+th{font-size:11px;font-weight:600;color:var(--mut);text-align:right;padding:5px 6px;border-bottom:1px solid var(--bd2);background:var(--card);position:sticky;top:var(--top-h);z-index:2}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--br2)}
+td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left}
+tr.tot td{font-weight:600;border-top:1px solid var(--br);border-bottom:none}
+td small{display:block;color:var(--mut);font-size:11px}
+tbody tr:hover td{background:var(--br-wash)}
+/* charts */
+.ch{position:relative;width:100%}
+.ch svg{display:block;width:100%;overflow:visible}
+.ax{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap;pointer-events:none}
+.ax.y{transform:translateY(-50%)}
+.ax.x{transform:translateX(-50%)}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.ln{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ln.tr{stroke-width:1.3;stroke-dasharray:5 5;opacity:.8}
+.guide{stroke:var(--ink2);stroke-width:1;opacity:0}
+.brk{position:absolute;top:0;bottom:22px;border-inline-start:1px dashed var(--warn);pointer-events:none}
+.brk span{position:absolute;top:0;font-size:11px;color:var(--warn);background:var(--card);padding:0 3px;white-space:nowrap;transform:translateX(50%)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--rail);border:1px solid var(--bd2);border-radius:8px;padding:8px 10px;font-size:12px;min-width:170px;opacity:0;transition:opacity .12s}
+#tip .tt{font-weight:600;color:var(--br2);margin-bottom:4px}
+#tip .tr{display:flex;gap:10px;justify-content:space-between}
+#tip .tr i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-inline-end:4px}
+#tip .tot{border-top:1px solid var(--bd2);margin-top:4px;padding-top:3px;font-weight:600}
+/* donut */
+.dn{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px;align-items:center}
+.dn svg{width:100%;height:auto}
+.dleg{display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 8px;font-size:12.5px;align-items:center}
+.dleg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.dleg .v,.dleg .p{text-align:left}
+.dleg .p{color:var(--ink2)}
+.dleg .tot{font-weight:600;border-top:1px solid var(--br);padding-top:3px}
+.dseg{transition:stroke-dashoffset 1400ms cubic-bezier(.33,0,.15,1)}
+/* stacked 100 */
+.st{display:grid;gap:8px}
+.st .r{display:grid;grid-template-columns:minmax(80px,140px) 1fr;gap:8px;align-items:center;font-size:12.5px}
+.st .bars{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--track)}
+.st .seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#14181f;font-weight:600;width:0;transition:width 1000ms cubic-bezier(.25,1,.5,1);white-space:nowrap;overflow:hidden}
+.gaps{background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--ink2)}
+.gaps li{margin-bottom:4px}
+.pill{display:inline-block;font-size:11px;border-radius:999px;padding:0 8px;border:1px solid var(--bd-control)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.info{color:var(--info);border-color:var(--info)}.pill.bad{color:var(--bad);border-color:var(--bad)}
+footer{max-width:1280px;margin:0 auto;padding:10px 16px 40px;font-size:11.5px;color:var(--mut)}
+/* motion */
+.mv{opacity:0;transform:translateY(14px);transition:opacity 520ms ease-out,transform 520ms ease-out}
+.mv.in{opacity:1;transform:none}
+body.calm .mv{opacity:1;transform:none;transition:none}
+body.calm .bl .bar,body.calm .st .seg,body.calm .dseg{transition:none}
+@media (max-width:640px){
+ .dn{grid-template-columns:1fr}.dn svg{max-width:200px;margin:0 auto}
+ .bl{grid-template-columns:minmax(70px,1fr) 2fr minmax(56px,auto) minmax(40px,auto);font-size:12px}
+ table.cards thead{display:none}
+ table.cards,table.cards tbody,table.cards tfoot,table.cards tr,table.cards td{display:block;width:100%}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi .kv{font-size:16px}
+ table.cards tr{border:1px solid var(--bd);border-radius:8px;margin-bottom:8px;padding:4px 8px}
+ table.cards td{border:none;display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+ table.cards td::before{content:attr(data-label);color:var(--mut);font-size:11px}
+ table.cards td.num{text-align:left}
+ nav.tabs{margin-inline-start:0;gap:4px}
+ nav.tabs button{padding:4px 8px;font-size:12px}
+ .brand b{font-size:14px}.brand span{display:none}
+ .top-in{padding:6px 10px;gap:4px 8px}
+ .filt{padding:0 10px 6px;gap:4px}.filt .lab{display:none}
+ .chip{padding:2px 8px;font-size:11.5px}
+}
+@media print{header.top{position:static}.mv{opacity:1;transform:none}}
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-ed i{background:#00e5ff}.sector .sx-ed[aria-current=page]{color:var(--ink);border-bottom-color:#00e5ff;background:rgba(0,229,255,.12)}
+.sector .sx-gv i{background:#e63946}.sector .sx-gv[aria-current=page]{color:var(--ink);border-bottom-color:#e63946;background:rgba(230,57,70,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-brand{font-weight:700}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-bk i{background:#9dbde4}.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{color:var(--ink);border-bottom-color:#f07167;background:rgba(240,113,103,.12)}
+.sector .sx-tc i{background:#b4e07a}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#b4e07a;background:rgba(180,224,122,.12)}
+.sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}
+.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}
+.sector{font-family:var(--font-sans)}
+
+.sector .sx-cm i{background:#2e86ab}.sector .sx-cm[aria-current=page]{color:var(--ink);border-bottom-color:#2e86ab;background:rgba(46,134,171,.14)}
+.sector .sx-nb i{background:#d4a017}.sector .sx-nb[aria-current=page]{color:var(--ink);border-bottom-color:#d4a017;background:rgba(212,160,23,.12)}
+.sector .sx-en i{background:#b5651d}.sector .sx-en[aria-current=page]{color:var(--ink);border-bottom-color:#b5651d;background:rgba(181,101,29,.14)}
+</style>
+</head>
+<body>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx sx-hub" href="connected.html"><i aria-hidden="true"></i>התמונה המחוברת</a><a class="sx" href="capital-markets.html"><i style="background:#2e86ab" aria-hidden="true"></i>שוק ההון</a><a class="sx" href="nonbank-credit.html"><i style="background:#d4a017" aria-hidden="true"></i>אשראי חוץ-בנקאי</a><a class="sx" href="energy.html"><i style="background:#b5651d" aria-hidden="true"></i>אנרגיה</a><a class="sx" href="hitech.html"><i style="background:#00b4d8" aria-hidden="true"></i>הייטק ויצוא</a><a class="sx" href="health.html"><i style="background:#7b5ea7" aria-hidden="true"></i>בריאות</a><a class="sx" href="government.html"><i style="background:#8d99ae" aria-hidden="true"></i>ממשלה ורשויות</a><a class="sx" href="home-electronics.html"><i style="background:#5c7cfa" aria-hidden="true"></i>אלקטרוניקה ובית</a><a class="sx" href="logistics-imports.html"><i style="background:#c97c5d" aria-hidden="true"></i>לוגיסטיקה ויבוא</a><a class="sx" href="food-producers.html"><i style="background:#80b918" aria-hidden="true"></i>יצרני מזון</a><a class="sx" href="defense.html"><i style="background:#6b705c" aria-hidden="true"></i>תעשייה ביטחונית</a><a class="sx" href="entertainment.html"><i style="background:#d9488f" aria-hidden="true"></i>בידור ותרבות</a><a class="sx" href="education.html" aria-current="page"><i style="background:#00e5ff" aria-hidden="true"></i>חינוך</a><a class="sx" href="state-revenue.html"><i style="background:#e63946" aria-hidden="true"></i>הכנסות המדינה</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<header class="top">
+ <div class="top-in">
+  <div class="brand"><b>שוק החינוך בישראל</b><span>Assaf Market Research · ארבעה זרמים · עדכון 05.12.2026</span></div>
+  <nav class="tabs" role="tablist">
+   <button role="tab" data-tab="t1" aria-selected="true">ארבעת הזרמים</button>
+   <button role="tab" data-tab="t2" aria-selected="false">הוצאה משפחתית</button>
+   <button role="tab" data-tab="t3" aria-selected="false">מימון לאומי</button>
+   <button role="tab" data-tab="t4" aria-selected="false">מקורות ובדיקה</button>
+  </nav>
+ </div>
+ <div class="filt" id="filt"><span class="lab">זרמים (לחיצה = רק הוא · לחיצה נוספת מוסיפה/מסירה):</span></div>
+</header>
+<div id="tip"></div>
+<main>
+
+<!-- ============ TAB 1 ============ -->
+<div class="tab on" id="t1">
+ <h1>ארבעה מערכי חינוך: ממלכתי · ממלכתי-דתי · חרדי · ערבי</h1>
+ <p class="lead">כמה תלמידים בכל זרם, כמה המדינה משקיעה בתלמיד, ומה יוצא בסוף (בגרות). מקורות: משרד החינוך, למ"ס, מרכז המחקר והמידע של הכנסת, המכון הישראלי לדמוקרטיה. כל מספר מסומן ברמת ודאות.</p>
+ <div class="secnav"><a href="#s-stu">תלמידים</a><a href="#s-trend">מגמה</a><a href="#s-bud">תקציב לתלמיד</a><a href="#s-hr">החינוך החרדי</a><a href="#s-bag">בגרות</a><a href="#s-cls">כיתות ושעות</a></div>
+ <div class="kpis" id="k1"></div>
+
+ <section id="s-stu" class="grid">
+  <div class="card"><h2>תלמידים בבתי ספר לפי זרם, תשפ"ה (2024/25)</h2><p class="sub">אלפי תלמידים, יסודי + חטיבת ביניים + חטיבה עליונה, בלי גני ילדים. יסודי 🟢 מדווח; על-יסודי לפי זרם 🟡/🟠 (פירוט בלשונית מקורות).</p><div id="dnStu"></div></div>
+  <div class="card"><h2>פירוק לפי שלב חינוך</h2><p class="sub">אלפי תלמידים, תשפ"ה</p><div id="tbStage"></div></div>
+ </section>
+
+ <section id="s-trend" class="card">
+  <h2>תלמידים בחינוך היסודי לפי זרם, תשע"ו–תשפ"ה</h2><p class="sub">אלפים · 🟢 משרד החינוך, נתונים מרכזיים תשפ"ה (06.2025) · קו מקווקו = מגמה ליניארית</p>
+  <div class="ch" id="lnPrim"></div>
+  <div id="tbPrim" style="margin-top:10px"></div>
+  <div class="read"><b>קריאה (פרשנות):</b> בעשור החינוך החרדי ביסודי גדל בכ-37% והממלכתי-דתי בכ-28%, מול 12% בממלכתי. מאז תשפ"ג הממלכתי היסודי מצטמק (440 ← 431 אלף). כיתה א' של היום היא התיכון של 2036: התמהיל ישתנה עוד לפני שתקציב אחד יזוז.</div>
+ </section>
+
+ <section id="s-bud" class="grid">
+  <div class="card"><h2>עלות ממוצעת לתלמיד יסודי לשנה, תשפ"ג</h2><p class="sub">₪ לתלמיד בחינוך הרגיל · 🟢 משרד החינוך "שקיפות תשפ"ג" · החרדי = 🟠 ממוצע משוקלל לפי מעמד משפטי</p><div class="tools" data-for="blBudP"></div><div id="blBudP"></div></div>
+  <div class="card"><h2>עלות ממוצעת לתלמיד בחטיבה העליונה, תשפ"ג</h2><p class="sub">₪ לשנה · 🟢 משרד החינוך · ערבי = כלל המגזר הערבי בחט"ע</p><div class="tools" data-for="blBudH"></div><div id="blBudH"></div></div>
+ </section>
+ <section class="card">
+  <h2>שינוי בעלות לתלמיד: תשפ"א מול תשפ"ג</h2><p class="sub">₪ לשנה · 🟢 תשפ"א: מרכז המחקר והמידע של הכנסת (02.03.2023) · תשפ"ג: משרד החינוך</p>
+  <div id="tbBudChg"></div>
+  <div class="read"><b>קריאה (פרשנות):</b> בחט"ע הממלכתי-דתי מקבל כ-28% יותר מהממלכתי לתלמיד (שעות תפילה, ישיבות ואולפנות). ביסודי הערבי והממ"ד כמעט שווים ומעל הממלכתי, בגלל תקצוב דיפרנציאלי לפי מדד טיפוח. התלמיד החרדי ממומן בכ-41% פחות מהממלכתי, אבל הפער נובע ממעמד משפטי (מוכש"ר ופטור), לא מהזרם עצמו.</div>
+ </section>
+
+ <section id="s-hr" class="grid">
+  <div class="card"><h2>החינוך החרדי לפי מעמד משפטי, תשפ"ה</h2><p class="sub">% מתלמידי החינוך החרדי · 🟢 המכון הישראלי לדמוקרטיה, שנתון 2025 (הסכום 99% בגלל עיגול במקור)</p><div id="dnHrLegal"></div></div>
+  <div class="card"><h2>עלות לתלמיד יסודי חרדי לפי מעמד משפטי</h2><p class="sub">₪ לשנה · 🟢 משרד החינוך / הכנסת · השורה המשוקללת 🟠 (שיטה בלשונית מקורות)</p><div id="tbHrCost"></div></div>
+ </section>
+
+ <section id="s-bag" class="card">
+  <h2>זכאות לבגרות לפי זרם, תשע"ד–תשפ"ד</h2><p class="sub">% מתלמידי י"ב · 🟢/🟡 משרד החינוך "עובדות ונתונים 2025" (תוויות שנה בקובץ המקור לא אחידות) · קו מקווקו = מגמה</p>
+  <div class="ch" id="lnBag"></div>
+  <div id="tbBag" style="margin-top:10px"></div>
+  <div class="read"><b>קריאה (פרשנות):</b> החינוך הערבי סגר בעשור כמעט 19 נקודות ועומד על 78% מול 86–88% בממלכתי ובממ"ד. החרדי עלה מ-16% ל-27% אך נשאר הרחק מאחור, ורק כ-10% מהחרדים עומדים בתנאי הסף לאוניברסיטה (המכון הישראלי לדמוקרטיה).</div>
+ </section>
+
+ <section id="s-cls" class="card">
+  <h2>צפיפות ושעות הוראה</h2><p class="sub">🟢 משרד החינוך, שקיפות תשפ"ג (צפיפות) ותשפ"ד (שעות בחט"ע)</p>
+  <div id="tbCls"></div>
+ </section>
+</div>
+
+<!-- ============ TAB 2 ============ -->
+<div class="tab" id="t2">
+ <h1>הוצאה משפחתית על חינוך — מה ההורים משלמים מעבר למדינה</h1>
+ <p class="lead">החינוך "החינמי" עולה למשפחות כסף: תשלומי הורים, צהרונים, שיעורים פרטיים, ציוד. המקור המרכזי: למ"ס, "הוצאה פרטית לתלמיד עבור שירותי חינוך" מסקר הוצאות משק הבית (פורסם 12.12.2024, נתוני 2022), ואומדן מרכז המחקר והמידע של הכנסת (31.07.2025).</p>
+ <div class="secnav"><a href="#s-pp">לתלמיד לפי זרם</a><a href="#s-pst">לפי שלב</a><a href="#s-ptr">מגמה</a><a href="#s-pq">הכנסה</a><a href="#s-pc">רכב ההוצאה</a><a href="#s-pagg">היקף כספי</a><a href="#s-pk">תשלומי הורים</a></div>
+ <div class="kpis" id="k2"></div>
+
+ <section id="s-pp" class="grid">
+  <div class="card"><h2>הוצאה פרטית לתלמיד בחודש לפי זרם, 2022</h2><p class="sub">₪ בחודש · 🟢 למ"ס (הודעה 392/2024) · ממלכתי = תלמידים יהודים בפיקוח ממלכתי</p><div class="tools" data-for="blPriv"></div><div id="blPriv"></div></div>
+  <div class="card"><h2>ההוצאה הפרטית כאחוז מהתקציב הציבורי</h2><p class="sub">הוצאה פרטית שנתית (×12) מול עלות ציבורית לתלמיד יסודי · 🟠 חישוב, שנים שונות (2022 מול תשפ"ג)</p><div id="tbPrivVsPub"></div>
+  <div class="read"><b>קריאה (פרשנות):</b> ההורה החרדי מוסיף מכיסו כ-41% מהעלות הציבורית ליסודי, פי שלושה מההורה הממלכתי. המשמעות: חלק מהפער התקציבי של המוכש"ר והפטור עובר ישירות לכיס המשפחה, וזה עוד בלי תשלומי ישיבות ותלמודי תורה שהסקר לא מודד.</div></div>
+ </section>
+
+ <section id="s-pst" class="card">
+  <h2>הוצאה פרטית לתלמיד בחודש לפי זרם ושלב, 2022</h2><p class="sub">₪ בחודש · 🟢 למ"ס לוח ד · שורת סיכום = ממוצע כלל התלמידים (סכום לא רלוונטי לממוצעים)</p>
+  <div id="tbPrivStage"></div>
+  <div class="read"><b>קריאה (פרשנות):</b> בממלכתי-דתי ההוצאה קופצת פי 2.2 במעבר מיסודי לתיכון (387 ← 865 ₪): ישיבות תיכוניות ואולפנות עם פנימייה ותשלומים גבוהים. בחינוך הערבי חטיבת הביניים היא השפל (270 ₪).</div>
+ </section>
+
+ <section id="s-ptr" class="card">
+  <h2>הוצאה פרטית לתלמיד בחודש לפי זרם, 2017–2022</h2><p class="sub">₪ בחודש, מחירים שוטפים · 🟢 2020, 2022 למ"ס · 🟡 2017, 2018 דרך דיווחי עיתונות על הודעות למ"ס · שבר סדרה ב-2019 (שינוי שיטת אמידה): אין להשוות ישירות לפני ואחרי · מגמה מחושבת רק אחרי השבר</p>
+  <div class="ch" id="lnPriv"></div>
+  <div id="tbPrivTr" style="margin-top:10px"></div>
+ </section>
+
+ <section id="s-pq" class="grid">
+  <div class="card"><h2>התפלגות התלמידים לפי חמישון הכנסה, 2022</h2><p class="sub">% מתלמידי הזרם · 🟢 למ"ס לוח ב · ממלכתי כאן כולל גם ערבים בפיקוח ממלכתי 🟡</p><div id="stQ"></div><div id="tbQ" style="margin-top:10px"></div></div>
+  <div class="card"><h2>הוצאה לתלמיד לפי חמישון הכנסה</h2><p class="sub">₪ בחודש · 🟢 למ"ס 2020 ו-2022</p><div id="tbQS"></div>
+  <div class="read"><b>קריאה (פרשנות):</b> 60% מהתלמידים החרדים ו-59% מהערבים בחמישון התחתון, מול 21% בממלכתי. הזרם הוא במידה רבה גם מעמד כלכלי, ולכן ההוצאה הפרטית מבטאת יכולת לשלם, לא רק רצון.</div></div>
+ </section>
+
+ <section id="s-pc" class="grid">
+  <div class="card"><h2>על מה ההורים משלמים, 2022</h2><p class="sub">₪ לתלמיד בחודש · 🟢 למ"ס לוח ג</p><div id="dnComp"></div></div>
+  <div class="card"><h2>רכב ההוצאה: 2020 מול 2022</h2><p class="sub">₪ לתלמיד בחודש · 🟢 למ"ס</p><div id="tbComp"></div></div>
+ </section>
+
+ <section id="s-pagg" class="card">
+  <h2>היקף כספי שנתי של ההוצאה הפרטית לפי זרם (אומדן)</h2><p class="sub">מיליוני ₪ · 🟠 אומדן: תלמידים תשפ"ה × הוצאה חודשית 2022 × 12 × 70% (שיעור התלמידים במשקי בית שדיווחו הוצאה, לפי למ"ס) · סדר גודל, לא נתון מדווח</p>
+  <div class="tools" data-for="blAgg"></div><div id="blAgg"></div>
+  <div class="read"><b>בדיקת שפיות:</b> אומדן הכנסת מסקר הלמ"ס ל-2022 הגיע ל-7.8 מיליארד ₪ (כולל גנים וצהרונים, בלי שיעורים פרטיים); האומדן כאן כ-7.9 מיליארד ₪. היקף דומה משתי דרכים שונות, אבל אף אחת מהן לא כוללת תשלומי ישיבות ותלמודי תורה.</div>
+ </section>
+
+ <section id="s-pk" class="grid">
+  <div class="card"><h2>תשלומי משקי בית למוסדות חינוך לפי שלב</h2><p class="sub">מיליוני ₪ בשנה · 🟢 מרכז המחקר והמידע של הכנסת (31.07.2025) על בסיס סקר הוצאות משק הבית 2022 · 2025 לאחר עדכון: 8,378.5</p><div class="tools" data-for="blKn"></div><div id="blKn"></div></div>
+  <div class="card"><h2>תקרת תשלומי הורים לפי משרד החינוך, תשפ"ו</h2><p class="sub">מיליוני ₪ · 🟢 אומדן נורמטיבי מרבי (הכנסת, טבלה 3) · זה הרף התחתון של הטווח 4.9–8.4 מיליארד</p><div class="tools" data-for="blNorm"></div><div id="blNorm"></div></div>
+ </section>
+</div>
+
+<!-- ============ TAB 3 ============ -->
+<div class="tab" id="t3">
+ <h1>מימון לאומי: מי משלם על החינוך בישראל</h1>
+ <p class="lead">ההוצאה הלאומית לחינוך כוללת הכל, מגן ועד אוניברסיטה, ציבורי ופרטי. תקציב משרד החינוך הוא רק החלק הממשלתי הישיר.</p>
+ <div class="secnav"><a href="#s-nat">מקורות מימון</a><a href="#s-prov">נותני השירות</a><a href="#s-moe">תקציב משרד החינוך</a></div>
+ <div class="kpis" id="k3"></div>
+ <section id="s-nat" class="grid">
+  <div class="card"><h2>מי מממן את ההוצאה הלאומית לחינוך, 2025</h2><p class="sub">% ו-מיליארדי ₪ · 🟢 אחוזים: למ"ס (דווח 14.10.2026) · ₪ = 🟡 חישוב מהסך 162.2</p><div id="dnFin"></div></div>
+  <div class="card"><h2>ההוצאה הלאומית לחינוך: 2023 מול 2025</h2><p class="sub">🟢 למ"ס דרך מעריב · הגדרת "מגזר ציבורי" ב-2023 עשויה להיות צרה יותר (ממשלה) 🟡</p><div id="tbNat"></div></div>
+ </section>
+ <section id="s-prov" class="card">
+  <h2>מי נותן את שירותי החינוך, 2025</h2><p class="sub">% מההוצאה הלאומית · 🟢 למ"ס (סכום 99.9% בגלל עיגול)</p><div class="tools" data-for="blProv"></div><div id="blProv"></div>
+ </section>
+ <section id="s-moe" class="card">
+  <h2>תקציב משרד החינוך, 2000–2025</h2><p class="sub">מיליארדי ₪, מחירים שוטפים, בלי תקציב פיתוח · 🟢 משרד החינוך, נתונים מרכזיים (06.2025) · 2025 = תקציב המשכי · 2020 כולל ~2.4 מיליארד קורונה</p>
+  <div class="ch" id="lnMoe"></div>
+  <div id="tbMoe" style="margin-top:10px"></div>
+  <div class="read"><b>קריאה (פרשנות):</b> התקציב גדל פי 4.3 בתוך 25 שנה (כ-6% בשנה בממוצע, נומינלי), אבל כ-91.5% ממנו שכר. מאז 2024 ההוצאה הלאומית לנפש יורדת ריאלית (−2.6% ב-2024, −3.5% ב-2025): כסף נוסף לא מדביק את גידול האוכלוסייה.</div>
+ </section>
+</div>
+
+<!-- ============ TAB 4 ============ -->
+<div class="tab" id="t4">
+ <h1>מקורות, בדיקת נאותות ופערים</h1>
+ <section class="card" id="s-audit"><h2>טבלת בדיקה</h2><p class="sub">סוגי מידע: נתון מדווח · חישוב · אומדן / מודל · פרשנות</p><div id="pAudit"></div></section>
+ <section class="card" id="s-meth"><h2>שיטות האומדן</h2>
+  <div class="gaps"><ul>
+   <li><b>תלמידים על-יסודיים לפי זרם (🟠):</b> סך העל-יסודי בחינוך העברי (251 אלף חט"ב, 405 אלף חט"ע) ובחינוך הערבי (83, 113) 🟢 ממשרד החינוך. חלק החרדים: 25% מחט"ב ו-24% מחט"ע 🟡 (המכון הישראלי לדמוקרטיה). היתר חולק בין ממלכתי לממלכתי-דתי ביחס 75:25 🟠 (בין יחס היסודי 71:29 ליחס החט"ע אצל מרכז טאוב 77:23). הסך 2,018 אלף מתאים לסך בתי הספר של משרד החינוך.</li>
+   <li><b>עלות לתלמיד יסודי חרדי (🟠):</b> 7% רשמי (בעלות ממלכתי), 21% פטור, 71% מוכש"ר. בתוך המוכש"ר: 65% ברשתות (עצמאי, מעיין) ו-35% מחוץ להן (הנחה). הסך מנורמל ל-100%.</li>
+   <li><b>היקף ההוצאה הפרטית (🟠):</b> תלמידים × הוצאה חודשית × 12 × 0.70. ה-0.70 הוא שיעור התלמידים שנכללו באומדן הלמ"ס.</li>
+   <li><b>מימון ב-₪ (🟡):</b> אחוזי הלמ"ס כפול הסך 162.2 מיליארד ₪.</li>
+  </ul></div>
+ </section>
+ <section class="card" id="s-gaps"><h2>פערים ידועים</h2>
+  <div class="gaps"><ul>
+   <li>אין נתון רשמי לפיזור התלמידים לפי מחוז וזרם בגרסה פתוחה ועדכנית, ולכן אין כאן מפה. מקור אפשרי: לוחות השנתון הסטטיסטי של הלמ"ס (פרק 4) או מערכת "שקיפות בחינוך".</li>
+   <li>הלמ"ס לא מודד תשלומים לישיבות ולתלמודי תורה. דיווח עיתונאי מדבר על 500–1,500 ₪ לתלמיד בחודש 🔴 (לא מאומת).</li>
+   <li>ההוצאה הפרטית לפי זרם עדכנית ל-2022. נתוני 2023 לפי זרם טרם פורסמו בפורמט הזה.</li>
+   <li>הוצאה על צהרונים במשקי בית ערביים לא נמצאה בסקר (למ"ס, 07.2026): זה משקף שוק שלא קיים או מדידה חסרה, לא אפס הוצאה בהכרח.</li>
+   <li>עלות לתלמיד לפי זרם בגני ילדים ובחטיבות ביניים לפי פיקוח לא פורסמה במספרים בקבצי השקיפות שנבדקו.</li>
+   <li>ההוצאה הפרטית ב-2022 בממלכתי: הטבלה מראה 522 ₪ לתלמידים יהודים ו-509 ₪ לכלל הפיקוח הממלכתי. כאן נבחר 522.</li>
+  </ul></div>
+ </section>
+ <section class="card" id="s-src"><h2>מקורות (תאריך פרסום המקור)</h2><div id="srcList"></div></section>
+</div>
+</main>
+<footer>Assaf Market Research · שוק החינוך בישראל · נבנה 05.12.2026 · 🟢 מדווח ≥95% · 🟡 מאומת חלקית 75–95% · 🟠 אומדן 50–75% · 🔴 ניחוש &lt;50%</footer>
+
+<script>
+(function(){
+'use strict';
+/* ================= DATA ================= */
+var S=[{k:'mm',n:'ממלכתי',c:'#7fb2f0'},{k:'md',n:'ממלכתי-דתי',c:'#7cd38a'},{k:'hr',n:'חרדי',c:'#c27be0'},{k:'ar',n:'ערבי',c:'#f2925c'}];
+var SN={};S.forEach(function(s){SN[s.k]=s;});
+var D={
+ stu:{prim:{mm:431,md:175,hr:301,ar:259},sec:{mm:372,md:124,hr:160,ar:196}},
+ primYears:['2015/16','2016/17','2017/18','2018/19','2019/20','2020/21','2021/22','2022/23','2023/24','2024/25'],
+ prim:{mm:[386,396,405,415,424,430,435,440,436,431],md:[137,141,145,149,153,158,162,167,170,175],hr:[219,225,233,240,249,260,268,280,291,301],ar:[246,246,246,247,248,250,252,254,257,259]},
+ budP:{mm:21098,md:23120,hr:null,ar:23144,avg:19471},
+ budP81:{mm:16631,md:18515,ar:18798,avg:15761},
+ hrCost:{t83:{rashmi:21098,net:17017,mukash:8030,ptur:4657},t81:{rashmi:16631,net:14341,mukash:7437,ptur:4167}},
+ hrW:{rashmi:.07,mukash:.71,ptur:.21,netShare:.65},
+ budH:{mm:35796,md:45825,hr:29576,ar:32848,avg:35545},
+ budH81:{mm:32799,md:41408,hr:26015,ar:28814,avg:32005},
+ bagYears:['2013/14','2014/15','2015/16','2016/17','2017/18','2018/19','2019/20','2020/21','2021/22','2022/23','2023/24'],
+ bag:{mm:[75.2,76.5,77.1,78.6,80.2,80.8,83.9,86.3,86.1,86.4,86.5],md:[74.7,75.5,75.6,79.2,82.1,82.7,85.9,87.7,86.3,87.6,87.8],hr:[15.9,18.6,18.5,19.5,21.3,23.2,24.0,26.2,25.6,26.2,26.7],ar:[59.5,58.4,60.3,63.7,64.8,63.9,69.4,74.5,75.6,77.0,78.3]},
+ bagAll:[65.5,66.1,66.2,68.2,69.9,69.7,73.4,76.0,75.9,76.3,76.6],
+ bagDr:[73.1,71.3,71.2,79.1,82.2,82.5,89.2,91.3,91.6,91.6,89.4],
+ bagBd:[47.5,46.1,46.6,51.6,52.1,48.1,58.1,60.4,63.7,65.4,71.1],
+ priv:{mm:522,md:504,hr:423,ar:390,avg:480},
+ privStage:{mm:[467,577,641],md:[387,749,865],hr:[377,451,571],ar:[388,270,554],avg:[423,538,617]},
+ privYears:['2017','2018','2020','2022'],
+ privTr:{mm:[749,818,323,522],md:[625,782,396,504],hr:[430,622,356,423],ar:[296,518,322,390]},
+ privTrAll:[null,null,341,480],
+ qDist:{mm:[21.4,18.8,24.0,21.9,13.9],md:[37.6,30.4,24.0,7.6,0.4],hr:[59.6,24.0,9.3,5.1,2.0],ar:[59.0,22.1,13.2,4.3,1.4],all:[35.0,21.2,19.1,15.5,9.2]},
+ qSpend:{y22:[379,441,475,621,727,480],y20:[272,312,325,372,467,341]},
+ comp:{y22:[336,74,70],y20:[194,57,90]},
+ kn:[['גני ילדים',733.3],['חדר / כותאב',94.1],['יסודי',1955.0],['חטיבת ביניים',744.7],['תיכון עיוני',1295.5],['תיכון מקצועי / חקלאי',57.3],['צהרונים',2759.1],['פנימיות',168.9]],
+ norm:[['תשלומי חובה',180.9],['תשלומי רשות (בלי ספרים)',1127.7],['ספרי לימוד',562.7],['רכישה מרצון',740.6],['תל"ן (תוכניות העשרה)',2245.2]],
+ moeYears:[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],
+ moe:[21.0,22.3,23.9,24.6,24.7,24.6,25.7,25.9,27.6,30.3,32.4,34.9,36.3,42.4,43.6,48.9,50.9,53.8,56.2,59.6,62.4,64.5,67.0,77.8,82.9,89.7],
+ nat:{y25:162.2,pub:78.5,hh:21.5,gdp25:7.6,y23:148.9,gdp23:8.0,pub23:80.5},
+ prov:[['ממשלה, רשויות ומלכ"רים ממומנים ממשלתית',82.3],['מלכ"רים המשרתים משקי בית',6.7],['עסקים (מעונות, שיעורים פרטיים, קורסים, ספרים)',10.9]]
+};
+function hrWeighted(t){var c=D.hrCost[t],w=D.hrW;var muk=w.netShare*c.net+(1-w.netShare)*c.mukash;return (w.rashmi*c.rashmi+w.ptur*c.ptur+w.mukash*muk)/(w.rashmi+w.ptur+w.mukash);}
+D.budP.hr=Math.round(hrWeighted('t83'));D.budP81.hr=Math.round(hrWeighted('t81'));
+var STU={};S.forEach(function(s){STU[s.k]=D.stu.prim[s.k]+D.stu.sec[s.k];});
+var STU_T=0;S.forEach(function(s){STU_T+=STU[s.k];});
+
+/* ================= HELPERS ================= */
+function $(id){return document.getElementById(id);}
+function fmt(v,d){if(v==null||isNaN(v))return '—';d=d||0;return Number(v).toLocaleString('he-IL',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(v,t,d){return t?fmt(v/t*100,d==null?1:d)+'%':'—';}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a){if(k==='cls')e.className=a[k];else e.setAttribute(k,a[k]);}if(h!=null)e.innerHTML=h;return e;}
+var SEL=new Set();/* empty = all */
+function isOn(k){return SEL.size===0||SEL.has(k);}
+var RENDER=[];
+function toggle(k){if(SEL.size===0){SEL.add(k);}else if(SEL.has(k)){SEL.delete(k);}else SEL.add(k);if(SEL.size===S.length)SEL.clear();syncChips();RENDER.forEach(function(f){f();});}
+function resetSel(){SEL.clear();syncChips();RENDER.forEach(function(f){f();});}
+function syncChips(){document.querySelectorAll('.chip[data-k]').forEach(function(c){var k=c.getAttribute('data-k');if(k==='all'){c.classList.toggle('off',SEL.size!==0);c.setAttribute('aria-pressed',SEL.size===0);}else{c.classList.toggle('off',!isOn(k));c.setAttribute('aria-pressed',isOn(k)&&SEL.size>0);}});}
+function chipHTML(k,n,c){return '<button class="chip" data-k="'+k+'" type="button">'+(c?'<i style="background:'+c+'"></i>':'')+n+'</button>';}
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.chip[data-k]');if(!c)return;var k=c.getAttribute('data-k');if(k==='all')resetSel();else toggle(k);});
+(function(){var f=$('filt');var h=chipHTML('all','כל 4 הזרמים');S.forEach(function(s){h+=chipHTML(s.k,s.n,s.c);});f.insertAdjacentHTML('beforeend',h);})();
+function legend(){var h='<div class="leg">'+chipHTML('all','הכל');S.forEach(function(s){h+=chipHTML(s.k,s.n,s.c);});return h+'</div>';}
+
+/* tooltip */
+var TIP=$('tip');
+function showTip(e,title,rows,total){var h='<div class="tt">'+title+'</div>';rows.forEach(function(r){h+='<div class="tr"><span><i style="background:'+r.c+'"></i>'+r.n+'</span><span class="n">'+r.v+(r.p?' · '+r.p:'')+'</span></div>';});if(total)h+='<div class="tr tot"><span>'+total[0]+'</span><span class="n">'+total[1]+'</span></div>';TIP.innerHTML=h;TIP.style.opacity=1;moveTip(e);}
+function moveTip(e){var x=e.clientX,y=e.clientY,w=TIP.offsetWidth,h=TIP.offsetHeight;var L=x-w-14;if(L<6)L=x+14;var T=y+14;if(T+h>innerHeight-6)T=y-h-14;TIP.style.left=L+'px';TIP.style.top=Math.max(6,T)+'px';}
+function hideTip(){TIP.style.opacity=0;}
+
+/* ================= MOTION ================= */
+var CALM=/[?&]motion=off\b/.test(location.search)||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+if(CALM)document.body.classList.add('calm');
+var io=CALM?null:new IntersectionObserver(function(es){es.forEach(function(en){var t=en.target;var r=t.getBoundingClientRect();var vh=innerHeight;var vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));if(en.isIntersecting&&(vis/Math.max(1,r.height)>=0.6||vis/vh>=0.55||r.top<vh*0.9&&r.height<40)){if(!t.__b)t.__b=setTimeout(function(){fire(t);},150);}else if(t.__b&&!t.__done){clearTimeout(t.__b);t.__b=0;}});},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+function fire(t){if(t.__done)return;t.__done=1;io&&io.unobserve(t);if(t.__go)t.__go();}
+function watch(t,go){t.__go=go;if(CALM||!io){go();t.__done=1;return;}if(t.__done){go();return;}io.observe(t);}
+function finishAll(){document.querySelectorAll('[data-w]').forEach(function(t){fire(t);});}
+window.addEventListener('beforeprint',finishAll);
+window.EDU_GROW={finishAll:finishAll};
+/* rows rise one after another */
+function rise(container){var items=container.querySelectorAll('.mv');items.forEach(function(it,i){it.style.transitionDelay=Math.min(i,15)*55+'ms';});container.setAttribute('data-w','1');watch(container,function(){items.forEach(function(it){it.classList.add('in');});});}
+/* count up plain numbers */
+function countUp(node){var txt=node.getAttribute('data-to');if(txt==null)return;var m=/^([0-9.,]+)(%?)$/.exec(txt);if(!m||CALM){node.textContent=txt;return;}var target=parseFloat(m[1].replace(/,/g,''));var dec=(m[1].split('.')[1]||'').length;var t0=null;function st(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/1000);k=1-Math.pow(1-k,4);node.textContent=fmt(target*k,dec)+m[2];if(k<1)requestAnimationFrame(st);else node.textContent=txt;}requestAnimationFrame(st);}
+
+/* ================= KPI ================= */
+function kpis(id,list){var c=$(id);c.innerHTML='';list.forEach(function(k){var d=el('div',{cls:'kpi mv'});d.innerHTML='<div class="kl">'+k[0]+'</div><div class="kv" data-to="'+k[1]+'">'+(CALM?k[1]:'0')+'</div><div class="kn">'+k[2]+'</div>';c.appendChild(d);});var items=c.querySelectorAll('.mv');items.forEach(function(it,i){it.style.transitionDelay=i*55+'ms';});c.setAttribute('data-w','1');watch(c,function(){items.forEach(function(it){it.classList.add('in');var v=it.querySelector('.kv');setTimeout(function(){countUp(v);},150);});});}
+
+/* ================= BAR LIST ================= */
+var BLSTATE={};
+function barList(id,cfg){BLSTATE[id]=BLSTATE[id]||{sort:cfg.sort||'nat'};var tools=document.querySelector('.tools[data-for="'+id+'"]');
+ if(tools&&!tools.__b){tools.__b=1;[['nat','סדר טבעי'],['desc','גדול לקטן'],['asc','קטן לגדול'],['az','א–ת']].forEach(function(o){var b=el('button',{type:'button','data-s':o[0]},o[1]);b.onclick=function(){BLSTATE[id].sort=o[0];draw(true);};tools.appendChild(b);});}
+ var c=$(id),grown=false;
+ function draw(keep){var items=cfg.items().slice();var st=BLSTATE[id].sort;if(tools)tools.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===st);});
+  if(st==='desc')items.sort(function(a,b){return b.v-a.v;});else if(st==='asc')items.sort(function(a,b){return a.v-b.v;});else if(st==='az')items.sort(function(a,b){return a.n.localeCompare(b.n,'he');});
+  var vis=items.filter(function(i){return !i.k||isOn(i.k);});var sum=0;vis.forEach(function(i){sum+=i.v;});var max=0;items.forEach(function(i){max=Math.max(max,i.v);});if(cfg.totalMode==='avg'&&cfg.avg)max=Math.max(max,cfg.avg);
+  var pctBase=cfg.totalMode==='avg'?(cfg.avg||1):sum;var h='<div class="bl"><div class="h">'+(cfg.label||'פריט')+'</div><div class="h"></div><div class="h num">'+(cfg.unit||'ערך')+'</div><div class="h num">'+(cfg.totalMode==='avg'?'מול ממוצע':'% מסך')+'</div>';
+  items.forEach(function(i,ix){var on=!i.k||isOn(i.k);var w=max?i.v/max*100:0;var p=cfg.totalMode==='avg'?fmt(i.v/pctBase*100,0)+'%':(on?pct(i.v,sum):'—');
+   h+='<div class="row'+(on?'':' dim')+'" data-ix="'+ix+'"><div>'+i.n+(i.conf?' <span class="conf">'+i.conf+'</span>':'')+'</div><div class="trk"><div class="bar" style="background:'+(i.c||'#7fb2f0')+'" data-w="'+w.toFixed(2)+'"></div></div><div class="v n">'+fmt(i.v,cfg.dec||0)+'</div><div class="p n">'+p+'</div></div>';});
+  var tl=cfg.totalMode==='avg'?(cfg.totalLabel||'ממוצע'):'סה"כ'+(vis.length<items.length?' (מסונן)':'');var tv=cfg.totalMode==='avg'?cfg.avg:sum;
+  h+='<div class="tot">'+tl+'</div><div class="tot"></div><div class="tot v n">'+fmt(tv,cfg.dec||0)+'</div><div class="tot p n">'+(cfg.totalMode==='avg'?'100%':'100%')+'</div></div>';
+  if(cfg.note)h+='<div class="sub" style="margin-top:6px">'+cfg.note+'</div>';
+  c.innerHTML=h;var bars=c.querySelectorAll('.bar');
+  function grow(){bars.forEach(function(b,i){b.style.transitionDelay=(keep?0:Math.min(i*80,660))+'ms';b.style.width=b.getAttribute('data-w')+'%';});grown=true;}
+  if(grown||keep){requestAnimationFrame(grow);}else{c.setAttribute('data-w','1');c.__done=0;watch(c,grow);}
+  c.querySelectorAll('.row').forEach(function(r){var it=items[+r.getAttribute('data-ix')];r.addEventListener('mousemove',function(e){showTip(e,it.n,[{n:cfg.unit||'ערך',c:it.c||'#7fb2f0',v:fmt(it.v,cfg.dec||0),p:cfg.totalMode==='avg'?fmt(it.v/pctBase*100,0)+'% מהממוצע':pct(it.v,sum)}],[tl,fmt(tv,cfg.dec||0)]);});r.addEventListener('mouseleave',hideTip);});}
+ draw(false);if(cfg.streams)RENDER.push(function(){draw(true);});}
+
+/* ================= TABLE ================= */
+function table(id,cfg){var c=$(id);var st={col:null,dir:1};
+ function draw(){var rows=cfg.rows().slice();if(st.col!=null){rows.sort(function(a,b){var x=a.v[st.col],y=b.v[st.col];if(typeof x==='number'&&typeof y==='number')return (x-y)*st.dir;return String(x).localeCompare(String(y),'he')*st.dir;});}
+  var h='<div class="tw"><table class="cards"><thead><tr>';cfg.cols.forEach(function(col,i){h+='<th class="sort'+(col.num?' num':'')+'" data-c="'+i+'" title="מיון">'+col.n+(st.col===i?(st.dir>0?' ▴':' ▾'):'')+'</th>';});h+='</tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr class="mv">';cfg.cols.forEach(function(col,i){var v=r.v[i];var disp=r.d&&r.d[i]!=null?r.d[i]:(typeof v==='number'?fmt(v,col.dec||0)+(col.suf||''):v);h+='<td'+(col.num?' class="num n"':'')+' data-label="'+col.n+'">'+disp+(r.s&&r.s[i]?'<small>'+r.s[i]+'</small>':'')+'</td>';});h+='</tr>';});
+  h+='</tbody>';if(cfg.total){var t=cfg.total(rows);h+='<tfoot><tr class="tot">';cfg.cols.forEach(function(col,i){h+='<td'+(col.num?' class="num n"':'')+' data-label="'+col.n+'">'+(t[i]==null?'':t[i])+'</td>';});h+='</tr></tfoot>';}
+  h+='</table></div>';if(cfg.note)h+='<div class="sub" style="margin-top:6px">'+cfg.note+'</div>';c.innerHTML=h;
+  c.querySelectorAll('th.sort').forEach(function(th){th.onclick=function(){var i=+th.getAttribute('data-c');if(st.col===i)st.dir=-st.dir;else{st.col=i;st.dir=-1;}draw();c.querySelectorAll('.mv').forEach(function(m){m.classList.add('in');});};});
+  rise(c);}
+ draw();if(cfg.streams)RENDER.push(function(){draw();c.querySelectorAll('.mv').forEach(function(m){m.classList.add('in');});});}
+
+/* ================= LINE CHART ================= */
+function linreg(xs,ys){var n=0,sx=0,sy=0,sxy=0,sxx=0;xs.forEach(function(x,i){var y=ys[i];if(y==null)return;n++;sx+=x;sy+=y;sxy+=x*y;sxx+=x*x;});if(n<2)return null;var b=(n*sxy-sx*sy)/(n*sxx-sx*sx);return {a:(sy-b*sx)/n,b:b};}
+function lineChart(id,cfg){var c=$(id);var drawn=false,fired=false;
+ function draw(){var W=Math.max(280,c.clientWidth||600),H=cfg.h||260,pl=46,pr=14,pt=12,pb=26;var xs=cfg.x;var ser=cfg.series.filter(function(s){return !s.k||isOn(s.k);});
+  var all=[];ser.forEach(function(s){s.v.forEach(function(v){if(v!=null)all.push(v);});});if(cfg.ref)cfg.ref.v.forEach(function(v){if(v!=null)all.push(v);});
+  var mn=cfg.min!=null?cfg.min:Math.min.apply(null,all),mx=Math.max.apply(null,all);if(cfg.min==null){mn=Math.floor(mn*0.9);}var span=mx-mn||1;mx=mx+span*0.06;
+  var nT=5,step=(mx-mn)/nT;var mag=Math.pow(10,Math.floor(Math.log10(step)));step=Math.ceil(step/mag)*mag;mn=Math.floor(mn/step)*step;mx=mn+step*Math.ceil((mx-mn)/step);
+  function X(i){return pl+(W-pl-pr)*(xs.length===1?.5:i/(xs.length-1));}function Y(v){return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));}
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="'+(cfg.aria||'')+'">';var labels='';
+  for(var t=mn;t<=mx+1e-9;t+=step){svg+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="rgba(255,255,255,.08)"/>';labels+='<div class="ax y" style="left:2px;top:'+Y(t)+'px">'+fmt(t,cfg.dec||0)+'</div>';}
+  svg+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(mn)+'" y2="'+Y(mn)+'" stroke="rgba(255,255,255,.35)"/>';
+  var every=Math.ceil(xs.length/Math.max(2,Math.floor((W-pl)/70)));xs.forEach(function(x,i){if(i%every===0||i===xs.length-1)labels+='<div class="ax x" style="left:'+X(i)+'px;top:'+(H-pb+6)+'px">'+x+'</div>';});
+  var paths='';
+  function pathOf(vals){var d='',pen=false;vals.forEach(function(v,i){if(v==null){pen=false;return;}if(cfg.breakAfter!=null&&i===cfg.breakAfter+1)pen=false;d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';pen=true;});return d;}
+  if(cfg.ref){paths+='<path class="ln" d="'+pathOf(cfg.ref.v)+'" stroke="#f1ede4" stroke-dasharray="2 4" stroke-width="1.6"/>';}
+  ser.forEach(function(s){paths+='<path class="ln main" d="'+pathOf(s.v)+'" stroke="'+s.c+'"/>';if(cfg.trend!==false){var i0=cfg.trendFrom||0;var ix=[],iy=[];s.v.forEach(function(v,i){if(i>=i0){ix.push(i);iy.push(v);}});var r=linreg(ix,iy);if(r){paths+='<path class="ln tr" d="M'+X(i0).toFixed(1)+' '+Y(r.a+r.b*i0).toFixed(1)+' L'+X(xs.length-1).toFixed(1)+' '+Y(r.a+r.b*(xs.length-1)).toFixed(1)+'" stroke="'+s.c+'"/>';}}
+   s.v.forEach(function(v,i){if(v!=null)paths+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="2.6" fill="'+s.c+'"/>';});});
+  svg+='<g class="lines">'+paths+'</g><line class="guide" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'"/><rect x="'+pl+'" y="0" width="'+(W-pl-pr)+'" height="'+H+'" fill="transparent" class="hit"/></svg>';
+  var brk='';if(cfg.breakAfter!=null){var bx=(X(cfg.breakAfter)+X(cfg.breakAfter+1))/2;brk='<div class="brk" style="left:'+bx+'px"><span>שבר סדרה</span></div>';}
+  c.style.height=H+'px';c.innerHTML=svg+labels+brk;c.insertAdjacentHTML('afterend','');
+  var g=c.querySelector('g.lines');var guide=c.querySelector('.guide');var hit=c.querySelector('.hit');
+  hit.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var mxp=(e.clientX-r.left)*(W/r.width);var i=Math.round((mxp-pl)/((W-pl-pr)/(xs.length-1)));i=Math.max(0,Math.min(xs.length-1,i));guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.style.opacity=.5;
+   var tot=0,cnt=0;ser.forEach(function(s){if(s.v[i]!=null){tot+=s.v[i];cnt++;}});var rows=ser.map(function(s){return {n:s.n,c:s.c,v:s.v[i]==null?'—':fmt(s.v[i],cfg.dec||0)+(cfg.suf||''),p:cfg.share&&s.v[i]!=null?pct(s.v[i],tot):''};});
+   if(cfg.ref&&cfg.ref.v[i]!=null)rows.push({n:cfg.ref.n,c:'#f1ede4',v:fmt(cfg.ref.v[i],cfg.dec||0)+(cfg.suf||''),p:''});
+   var total=cfg.share?['סה"כ',fmt(tot,cfg.dec||0)+(cfg.suf||'')]:[cfg.ref&&cfg.ref.v[i]!=null?'ממוצע ארצי':'ממוצע הזרמים',fmt(cfg.ref&&cfg.ref.v[i]!=null?cfg.ref.v[i]:tot/Math.max(1,cnt),cfg.dec||1)+(cfg.suf||'')];showTip(e,xs[i],rows,total);});
+  hit.addEventListener('mouseleave',function(){guide.style.opacity=0;hideTip();});
+  if(!fired&&!CALM){g.style.clipPath='inset(0 100% 0 0)';if(!drawn){c.setAttribute('data-w','1');watch(c,function(){fired=true;var gg=c.querySelector('g.lines');if(!gg)return;gg.style.transition='clip-path 1700ms cubic-bezier(.33,0,.15,1)';requestAnimationFrame(function(){requestAnimationFrame(function(){gg.style.clipPath='inset(0 0 0 0)';});});});}}
+  drawn=true;}
+ draw();if(!cfg.noLegend)c.insertAdjacentHTML('afterend',legend());RENDER.push(draw);var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(draw,150);});syncChips();}
+
+/* ================= DONUT ================= */
+function donut(id,cfg){var c=$(id);function draw(keep){var items=cfg.items();var vis=items.filter(function(i){return !i.k||isOn(i.k);});var sum=0;vis.forEach(function(i){sum+=i.v;});
+ var R=60,C=2*Math.PI*R,off=0;var svg='<svg viewBox="0 0 160 160" role="img" aria-label="'+(cfg.aria||'')+'"><circle cx="80" cy="80" r="'+R+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="26"/>';
+ vis.forEach(function(it,ix){var len=sum?it.v/sum*C:0;svg+='<circle class="dseg" data-ix="'+items.indexOf(it)+'" cx="80" cy="80" r="'+R+'" fill="none" stroke="'+it.c+'" stroke-width="26" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 80 80)" style="cursor:pointer"/>';off+=len;});
+ svg+='</svg>';var leg='<div class="dleg">';items.forEach(function(it,ix){var on=!it.k||isOn(it.k);leg+='<i style="background:'+it.c+';opacity:'+(on?1:.35)+'"></i><span style="opacity:'+(on?1:.5)+'">'+it.n+(it.conf?' <span class="conf">'+it.conf+'</span>':'')+'</span><span class="v n">'+fmt(it.v,cfg.dec||0)+(cfg.suf||'')+'</span><span class="p n">'+(on?pct(it.v,sum):'—')+'</span>';});
+ leg+='<span class="tot"></span><span class="tot">סה"כ'+(vis.length<items.length?' (מסונן)':'')+'</span><span class="tot v n">'+fmt(sum,cfg.dec||0)+(cfg.suf||'')+'</span><span class="tot p n">100%</span></div>';if(cfg.note)leg+='<div class="sub" style="margin-top:6px">'+cfg.note+'</div>';
+ c.innerHTML='<div class="dn">'+svg+'<div>'+leg+'</div></div>';var segs=c.querySelectorAll('.dseg');
+ segs.forEach(function(s){var it=items[+s.getAttribute('data-ix')];s.addEventListener('mousemove',function(e){showTip(e,it.n,[{n:cfg.unitName||'ערך',c:it.c,v:fmt(it.v,cfg.dec||0)+(cfg.suf||''),p:pct(it.v,sum)}],['סה"כ',fmt(sum,cfg.dec||0)+(cfg.suf||'')]);});s.addEventListener('mouseleave',hideTip);if(it.k)s.addEventListener('click',function(){toggle(it.k);});});
+ if(!keep&&!CALM){var fin=[];segs.forEach(function(s){fin.push(s.getAttribute('stroke-dasharray'));s.style.transition='none';s.setAttribute('stroke-dasharray','0 '+C);});c.setAttribute('data-w','1');c.__done=0;watch(c,function(){segs.forEach(function(s,i){s.style.transition='stroke-dasharray 1400ms cubic-bezier(.33,0,.15,1) '+(i*110)+'ms';requestAnimationFrame(function(){requestAnimationFrame(function(){s.setAttribute('stroke-dasharray',fin[i]);});});});});}}
+ draw(false);if(cfg.streams)RENDER.push(function(){draw(true);});}
+
+/* ================= STACKED 100% ================= */
+function stacked(id,cfg){var c=$(id);function draw(keep){var h='<div class="st">';cfg.rows().forEach(function(r){if(r.k&&!isOn(r.k))return;h+='<div class="r mv"><div>'+r.n+'</div><div class="bars">';r.v.forEach(function(v,i){h+='<div class="seg" data-w="'+v+'" style="background:'+cfg.colors[i]+'" data-t="'+r.n+'|'+i+'">'+(v>=7?fmt(v,0)+'%':'')+'</div>';});h+='</div></div>';});
+ h+='</div><div class="leg">';cfg.labels.forEach(function(l,i){h+='<span class="chip" style="cursor:default"><i style="background:'+cfg.colors[i]+'"></i>'+l+'</span>';});h+='</div>';c.innerHTML=h;
+ var segs=c.querySelectorAll('.seg');segs.forEach(function(s){var p=s.getAttribute('data-t').split('|');var row=cfg.rows().filter(function(r){return r.n===p[0];})[0];s.addEventListener('mousemove',function(e){showTip(e,p[0],row.v.map(function(v,i){return {n:cfg.labels[i],c:cfg.colors[i],v:fmt(v,1)+'%'};}),['סה"כ','100%']);});s.addEventListener('mouseleave',hideTip);});
+ function grow(){segs.forEach(function(s,i){s.style.transitionDelay=(keep?0:(i%5)*80)+'ms';s.style.width=s.getAttribute('data-w')+'%';});c.querySelectorAll('.mv').forEach(function(m){m.classList.add('in');});}
+ if(keep)requestAnimationFrame(grow);else{c.setAttribute('data-w','1');c.__done=0;watch(c,grow);}}
+ draw(false);if(cfg.streams)RENDER.push(function(){draw(true);});}
+
+/* ================= TAB 1 ================= */
+kpis('k1',[
+ ['תלמידים בבתי ספר, תשפ"ה',fmt(STU_T/1000,2)+' מיליון','יסודי + על-יסודי · 🟢 משרד החינוך'],
+ ['חלק החרדים',pct(STU.hr,STU_T,1),fmt(STU.hr)+' אלף · 🟡'],
+ ['חלק החינוך הערבי',pct(STU.ar,STU_T,1),fmt(STU.ar)+' אלף · 🟢'],
+ ['עלות ציבורית לתלמיד יסודי','19,471 ₪','ממוצע ארצי, תשפ"ג · 🟢'],
+ ['זכאות לבגרות',fmt(76.6,1)+'%','כלל הארץ, תשפ"ד · 🟢'],
+ ['פער בגרות ממ"ד–חרדי','61','נקודות אחוז, תשפ"ד · 🟢']
+]);
+donut('dnStu',{aria:'תלמידים לפי זרם',suf:'',streams:true,unitName:'אלפי תלמידים',items:function(){return S.map(function(s){return {k:s.k,n:s.n,c:s.c,v:STU[s.k],conf:s.k==='ar'?'🟢':(s.k==='hr'?'🟡':'🟠')};});},note:'לחיצה על פלח מסננת את הזרם בכל הדשבורד.'});
+table('tbStage',{streams:true,cols:[{n:'זרם'},{n:'יסודי',num:1},{n:'על-יסודי',num:1},{n:'סה"כ',num:1}],
+ rows:function(){return S.filter(function(s){return isOn(s.k);}).map(function(s){var p=D.stu.prim[s.k],q=D.stu.sec[s.k];return {v:[s.n,p,q,p+q],s:[null,pct(p,p+q,0)+' מהזרם',pct(q,p+q,0)+' מהזרם',pct(p+q,STU_T,1)+' מכלל התלמידים']};});},
+ total:function(rows){var a=0,b=0;rows.forEach(function(r){a+=r.v[1];b+=r.v[2];});return ['סה"כ',fmt(a),fmt(b),fmt(a+b)];},
+ note:'יסודי 🟢 (סך 1,166 אלף) · על-יסודי: סך 852 אלף 🟢, החלוקה לזרמים 🟡/🟠.'});
+lineChart('lnPrim',{x:D.primYears,series:S.map(function(s){return {k:s.k,n:s.n,c:s.c,v:D.prim[s.k]};}),share:true,aria:'תלמידי יסודי לפי זרם'});
+table('tbPrim',{streams:true,cols:[{n:'שנה'}].concat(S.map(function(s){return {n:s.n,num:1,k:s.k};})).concat([{n:'סה"כ',num:1}]),
+ rows:function(){return D.primYears.map(function(y,i){var t=0;S.forEach(function(s){if(isOn(s.k))t+=D.prim[s.k][i];});var v=[y],sm=[null];S.forEach(function(s){var x=D.prim[s.k][i];v.push(isOn(s.k)?x:'—');sm.push(isOn(s.k)?pct(x,t):null);});v.push(t);sm.push('100%');return {v:v,s:sm};});},
+ total:function(){var r=['שינוי 10 שנים'];var t0=0,t1=0;S.forEach(function(s){var a=D.prim[s.k][0],b=D.prim[s.k][9];r.push(isOn(s.k)?(b>=a?'+':'')+fmt((b/a-1)*100,0)+'%':'—');if(isOn(s.k)){t0+=a;t1+=b;}});r.push('+'+fmt((t1/t0-1)*100,0)+'%');return r;},
+ note:'שורת הסיכום היא שינוי באחוזים, כי סכום שנים של מלאי תלמידים אינו משמעותי. מתחת לכל ערך: חלקו מסך השנה.'});
+barList('blBudP',{streams:true,label:'זרם',unit:'₪ לתלמיד',totalMode:'avg',avg:D.budP.avg,totalLabel:'ממוצע ארצי (כל המעמדות)',items:function(){return S.map(function(s){return {k:s.k,n:s.n,c:s.c,v:D.budP[s.k],conf:s.k==='hr'?'🟠':'🟢'};});},note:'עמודת "מול ממוצע" = הערך כאחוז מהממוצע הארצי. סכום עלויות לתלמיד אינו משמעותי, ולכן שורת הסיכום היא הממוצע הארצי.'});
+barList('blBudH',{streams:true,label:'זרם',unit:'₪ לתלמיד',totalMode:'avg',avg:D.budH.avg,totalLabel:'ממוצע ארצי',items:function(){return S.map(function(s){return {k:s.k,n:s.n,c:s.c,v:D.budH[s.k],conf:'🟢'};});}});
+table('tbBudChg',{streams:true,cols:[{n:'זרם'},{n:'יסודי תשפ"א',num:1},{n:'יסודי תשפ"ג',num:1},{n:'חט"ע תשפ"א',num:1},{n:'חט"ע תשפ"ג',num:1}],
+ rows:function(){return S.filter(function(s){return isOn(s.k);}).map(function(s){var a=D.budP81[s.k],b=D.budP[s.k],c2=D.budH81[s.k],d=D.budH[s.k];return {v:[s.n,a,b,c2,d],s:[s.k==='hr'?'יסודי 🟠 משוקלל · חט"ע 🟢':'🟢',null,'+'+fmt((b/a-1)*100,0)+'%',null,'+'+fmt((d/c2-1)*100,0)+'%']};});},
+ total:function(){return ['ממוצע ארצי',fmt(D.budP81.avg),fmt(D.budP.avg)+'<small>+'+fmt((D.budP.avg/D.budP81.avg-1)*100,0)+'%</small>',fmt(D.budH81.avg),fmt(D.budH.avg)+'<small>+'+fmt((D.budH.avg/D.budH81.avg-1)*100,0)+'%</small>'];},
+ note:'מחירים שוטפים. חלק מהעלייה הוא עדכוני שכר מורים (הסכמי שכר), לא תוספת שעות.'});
+donut('dnHrLegal',{aria:'החינוך החרדי לפי מעמד משפטי',suf:'%',unitName:'% מהתלמידים',items:function(){return [{n:'מוכר שאינו רשמי (מוכש"ר)',c:'#c27be0',v:71},{n:'מוסדות פטור',c:'#e58fb3',v:21},{n:'רשמי (ממלכתי-חרדי)',c:'#7fb2f0',v:7}];},note:'תשפ"ד: 4.5% רשמי, 73% מוכש"ר, 22.5% פטור. הרשמי גדל במהירות, אבל מבסיס קטן.'});
+table('tbHrCost',{cols:[{n:'מעמד משפטי'},{n:'משקל',num:1},{n:'תשפ"א',num:1},{n:'תשפ"ג',num:1}],
+ rows:function(){var c=D.hrCost,w=D.hrW;return [
+  {v:['רשמי (בעלות ממלכתי)',w.rashmi*100,c.t81.rashmi,c.t83.rashmi],d:[null,'7%',null,null],s:['🟠 הנחה: כמו ממלכתי']},
+  {v:['רשתות: עצמאי, מעיין',w.mukash*w.netShare*100,c.t81.net,c.t83.net],d:[null,fmt(w.mukash*w.netShare*100,0)+'%',null,null],s:['🟢 עלות · 🟠 משקל']},
+  {v:['מוכש"ר מחוץ לרשתות',w.mukash*(1-w.netShare)*100,c.t81.mukash,c.t83.mukash],d:[null,fmt(w.mukash*(1-w.netShare)*100,0)+'%',null,null],s:['🟢 עלות · 🟠 משקל']},
+  {v:['פטור',w.ptur*100,c.t81.ptur,c.t83.ptur],d:[null,'21%',null,null],s:['🟢']}];},
+ total:function(){return ['ממוצע משוקלל 🟠','99%',fmt(D.budP81.hr),fmt(D.budP.hr)];},
+ note:'המשקלות מנורמלים ל-100% בחישוב. שינוי של 10 נקודות בחלק הרשתות מזיז את הממוצע בכ-640 ₪.'});
+lineChart('lnBag',{x:D.bagYears,series:S.map(function(s){return {k:s.k,n:s.n,c:s.c,v:D.bag[s.k]};}),ref:{n:'כלל הארץ',v:D.bagAll},min:0,dec:1,suf:'%',aria:'זכאות לבגרות לפי זרם'});
+table('tbBag',{streams:true,cols:[{n:'שנה'}].concat(S.map(function(s){return {n:s.n,num:1,dec:1,suf:'%'};})).concat([{n:'דרוזי',num:1,dec:1,suf:'%'},{n:'בדואי',num:1,dec:1,suf:'%'},{n:'כלל הארץ',num:1,dec:1,suf:'%'}]),
+ rows:function(){return D.bagYears.map(function(y,i){var v=[y];S.forEach(function(s){v.push(isOn(s.k)?D.bag[s.k][i]:'—');});v.push(D.bagDr[i],D.bagBd[i],D.bagAll[i]);return {v:v};});},
+ total:function(){var r=['שינוי בעשור (נק\')'];S.forEach(function(s){var a=D.bag[s.k][0],b=D.bag[s.k][10];r.push(isOn(s.k)?'+'+fmt(b-a,1):'—');});r.push('+'+fmt(D.bagDr[10]-D.bagDr[0],1),'+'+fmt(D.bagBd[10]-D.bagBd[0],1),'+'+fmt(D.bagAll[10]-D.bagAll[0],1));return r;},
+ note:'אחוזים אינם ניתנים לסכימה; שורת הסיכום היא השינוי בנקודות אחוז. "ערבי" = המגזר הערבי הכללי; דרוזי ובדואי בנפרד.'});
+table('tbCls',{cols:[{n:'מדד'},{n:'ממלכתי',num:1,dec:2},{n:'ממלכתי-דתי',num:1,dec:2},{n:'חרדי',num:1,dec:2},{n:'ערבי',num:1,dec:2}],
+ rows:function(){return [
+  {v:['תלמידים בכיתה, יסודי',27.3,27.3,'—',25.9],d:[null,'27.3','27.3',null,'25.9'],s:[null,'מגזר יהודי','מגזר יהודי','לא פורסם','']},
+  {v:['תלמידים בכיתה, חט"ב',32.2,32.2,'—',28.6],d:[null,'32.2','32.2',null,'28.6'],s:[null,'מגזר יהודי','מגזר יהודי','לא פורסם','']},
+  {v:['שעות שבועיות לתלמיד, חט"ע (תשפ"ד)',2.14,2.37,2.07,2.19]},
+  {v:['עלות לתלמיד, חט"ב (₪, תשפ"ג)',25183,25183,'—',27162],d:[null,'25,183','25,183',null,'27,162'],s:[null,'מגזר יהודי','מגזר יהודי','לא פורסם','']}];},
+ total:function(){return ['ממוצע ארצי','צפיפות יסודי 26.8 · חט"ב 30.8','','','עלות חט"ב 25,683'];},
+ note:'בממלכתי ובממ"ד הנתון הוא של כלל המגזר היהודי (המקור לא מפריד). ממוצע ארצי לצפיפות: משרד החינוך, תשפ"ה.'});
+
+/* ================= TAB 2 ================= */
+kpis('k2',[
+ ['הוצאה פרטית לתלמיד','480 ₪','בחודש, 2022 · 🟢 למ"ס'],
+ ['בשנה לתלמיד','5,760 ₪','480 × 12 · חישוב'],
+ ['זינוק מ-2020','41%','341 ← 480 ₪ · 🟢'],
+ ['חמישון עליון מול תחתון','1.9','פי · 727 מול 379 ₪ · 🟢'],
+ ['תשלומי משקי בית למוסדות, 2025','8.4 מיליארד ₪','הכנסת · 🟢 אומדן מבוסס למ"ס'],
+ ['שיעור משקי הבית במימון הלאומי','21.5%','2025 · 🟢 למ"ס']
+]);
+barList('blPriv',{streams:true,label:'זרם',unit:'₪ בחודש',totalMode:'avg',avg:D.priv.avg,totalLabel:'ממוצע כלל התלמידים',items:function(){return S.map(function(s){return {k:s.k,n:s.n,c:s.c,v:D.priv[s.k],conf:'🟢'};});}});
+table('tbPrivVsPub',{streams:true,cols:[{n:'זרם'},{n:'פרטי בשנה',num:1},{n:'ציבורי יסודי',num:1},{n:'פרטי / ציבורי',num:1}],
+ rows:function(){return S.filter(function(s){return isOn(s.k);}).map(function(s){var p=D.priv[s.k]*12,g=D.budP[s.k];return {v:[s.n,p,g,p/g*100],d:[null,null,null,fmt(p/g*100,0)+'%'],s:[s.k==='hr'?'ציבורי 🟠 משוקלל':'',null,null,null]};});},
+ total:function(){var p=D.priv.avg*12;return ['ממוצע',fmt(p),fmt(D.budP.avg),fmt(p/D.budP.avg*100,0)+'%'];},
+ note:'השוואת כיוון בלבד: ההוצאה הפרטית היא על כל השלבים, הציבורית על היסודי.'});
+table('tbPrivStage',{streams:true,cols:[{n:'זרם'},{n:'יסודי',num:1},{n:'חטיבת ביניים',num:1},{n:'חטיבה עליונה',num:1},{n:'כל השלבים',num:1}],
+ rows:function(){return S.filter(function(s){return isOn(s.k);}).map(function(s){var a=D.privStage[s.k];return {v:[s.n,a[0],a[1],a[2],D.priv[s.k]],s:[null,null,null,'פי '+fmt(a[2]/a[0],1)+' מהיסודי',null]};});},
+ total:function(){var a=D.privStage.avg;return ['כלל התלמידים (ממוצע)',fmt(a[0]),fmt(a[1]),fmt(a[2])+'<small>פי '+fmt(a[2]/a[0],1)+'</small>',fmt(D.priv.avg)];}});
+lineChart('lnPriv',{x:D.privYears,series:S.map(function(s){return {k:s.k,n:s.n,c:s.c,v:D.privTr[s.k]};}),ref:{n:'כלל התלמידים',v:D.privTrAll},breakAfter:1,trendFrom:2,suf:' ₪',aria:'הוצאה פרטית לתלמיד לפי זרם'});
+table('tbPrivTr',{streams:true,cols:[{n:'שנה'}].concat(S.map(function(s){return {n:s.n,num:1};})).concat([{n:'כלל התלמידים',num:1},{n:'ודאות'}]),
+ rows:function(){return D.privYears.map(function(y,i){var v=[y];S.forEach(function(s){v.push(isOn(s.k)?D.privTr[s.k][i]:'—');});v.push(D.privTrAll[i]==null?'—':D.privTrAll[i]);v.push(i<2?'🟡 לפני שבר':'🟢');return {v:v};});},
+ total:function(){var r=['שינוי 2020→2022'];S.forEach(function(s){var a=D.privTr[s.k][2],b=D.privTr[s.k][3];r.push(isOn(s.k)?'+'+fmt((b/a-1)*100,0)+'%':'—');});r.push('+'+fmt((480/341-1)*100,0)+'%','');return r;},
+ note:'2020 היא שנת קורונה: ההוצאה ירדה ב-15% לעומת 2019 (למ"ס), ולכן הקפיצה ל-2022 מנופחת בחלקה.'});
+var QC=['#5b7fa6','#7fb2f0','#9ec9a0','#e3c27a','#f2925c'];
+stacked('stQ',{streams:true,colors:QC,labels:['תחתון','שני','שלישי','רביעי','עליון'],rows:function(){return S.map(function(s){return {k:s.k,n:s.n,v:D.qDist[s.k]};}).concat([{n:'כלל התלמידים',v:D.qDist.all}]);}});
+table('tbQ',{streams:true,cols:[{n:'זרם'},{n:'תחתון',num:1,dec:1,suf:'%'},{n:'שני',num:1,dec:1,suf:'%'},{n:'שלישי',num:1,dec:1,suf:'%'},{n:'רביעי',num:1,dec:1,suf:'%'},{n:'עליון',num:1,dec:1,suf:'%'},{n:'סה"כ',num:1,dec:0,suf:'%'}],
+ rows:function(){return S.filter(function(s){return isOn(s.k);}).map(function(s){var a=D.qDist[s.k];return {v:[s.n].concat(a).concat([100])};});},
+ total:function(){return ['כלל התלמידים'].concat(D.qDist.all.map(function(v){return fmt(v,1)+'%';})).concat(['100%']);}});
+table('tbQS',{cols:[{n:'חמישון'},{n:'2020',num:1},{n:'2022',num:1},{n:'שינוי',num:1}],
+ rows:function(){return ['תחתון','שני','שלישי','רביעי','עליון'].map(function(n,i){var a=D.qSpend.y20[i],b=D.qSpend.y22[i];return {v:[n,a,b,(b/a-1)*100],d:[null,null,null,'+'+fmt((b/a-1)*100,0)+'%']};});},
+ total:function(){return ['ממוצע כלל התלמידים','341','480','+41%'];},note:'יחס עליון/תחתון: פי 1.7 ב-2020, פי 1.9 ב-2022.'});
+donut('dnComp',{aria:'רכב ההוצאה הפרטית',suf:' ₪',unitName:'₪ לתלמיד בחודש',items:function(){return [{n:'תשלומים לבית הספר (חובה, רשות, עירייה)',c:'#7fb2f0',v:336},{n:'פעילות אחרי בית הספר: חוגים, שיעורים פרטיים, בחינות',c:'#c27be0',v:74},{n:'ספרים, ציוד, מחשב ואינטרנט (משויך)',c:'#7cd38a',v:70}];}});
+table('tbComp',{cols:[{n:'רכיב'},{n:'2020',num:1},{n:'2022',num:1},{n:'שינוי',num:1}],
+ rows:function(){var n=['תשלומים לבית הספר','פעילות אחרי בית הספר','ספרים, ציוד ומחשוב'];return n.map(function(x,i){var a=D.comp.y20[i],b=D.comp.y22[i];return {v:[x,a,b,(b/a-1)*100],s:[null,pct(a,341,0)+' מהסך',pct(b,480,0)+' מהסך',null],d:[null,null,null,(b>=a?'+':'')+fmt((b/a-1)*100,0)+'%']};});},
+ total:function(){return ['סה"כ','341','480','+41%'];},note:'כמעט כל הזינוק הוא תשלומים לבית הספר (194 ← 336 ₪), שנפגעו בקורונה וחזרו.'});
+barList('blAgg',{streams:true,label:'זרם',unit:'מיליוני ₪',items:function(){return S.map(function(s){return {k:s.k,n:s.n,c:s.c,v:Math.round(STU[s.k]*1000*D.priv[s.k]*12*0.70/1e6),conf:'🟠'};});}});
+barList('blKn',{label:'שלב / שירות',unit:'מיליוני ₪',dec:1,items:function(){var cs=['#7fb2f0','#9ec9a0','#7cd38a','#5b7fa6','#c27be0','#e58fb3','#f2925c','#e3c27a'];return D.kn.map(function(r,i){return {n:r[0],v:r[1],c:cs[i]};});},note:'בסיס 2022: 7,807.8 מיליון ₪; מעודכן ל-2025 במקדם 1.0238 לשנה: 8,378.5. שיעורים פרטיים וחוגים לא כלולים.'});
+barList('blNorm',{label:'סוג תשלום',unit:'מיליוני ₪',dec:1,items:function(){var cs=['#5b7fa6','#7fb2f0','#9ec9a0','#e3c27a','#c27be0'];return D.norm.map(function(r,i){return {n:r[0],v:r[1],c:cs[i]};});},note:'בתוך הרשות: טיולים 663.2 · סל תרבות 268.0 · של"ח 120.9 · מסיבות סיום 71.6 מיליון ₪. בלי מוסדות פטור; כ-2.48 מיליון תלמידים.'});
+
+/* ================= TAB 3 ================= */
+kpis('k3',[
+ ['הוצאה לאומית לחינוך, 2025','162.2 מיליארד ₪','7.6% מהתמ"ג · 🟢 למ"ס'],
+ ['שינוי ריאלי 2025','−2.2%','אחרי −1.2% ב-2024 · 🟢'],
+ ['מימון ציבורי','78.5%','2024: 78.2% · 🟢'],
+ ['משקי בית, מלכ"רים ותרומות','21.5%','≈34.9 מיליארד ₪ · 🟡 חישוב'],
+ ['תקציב משרד החינוך, 2025','89.7 מיליארד ₪','המשכי · 🟢'],
+ ['חלק השכר בתקציב המשרד','91.5%','2025 · 🟢']
+]);
+donut('dnFin',{aria:'מקורות מימון',suf:' מיליארד ₪',dec:1,unitName:'מיליארדי ₪',items:function(){return [{n:'מגזר ציבורי (ממשלה, רשויות, מלכ"רים ממשלתיים)',c:'#7fb2f0',v:+(162.2*0.785).toFixed(1)},{n:'משקי בית, מלכ"רים, תרומות ומענקים',c:'#f2925c',v:+(162.2*0.215).toFixed(1)}];}});
+table('tbNat',{cols:[{n:'מדד'},{n:'2023',num:1},{n:'2025',num:1}],
+ rows:function(){return [{v:['הוצאה לאומית (מיליארד ₪)',148.9,162.2],d:[null,'148.9','162.2']},{v:['% מהתוצר',8.0,7.6],d:[null,'8.0%','7.6%']},{v:['מימון ציבורי / ממשלתי',80.5,78.5],d:[null,'80.5%','78.5%'],s:['🟡 הגדרות עשויות להיות שונות']},{v:['שינוי ריאלי בשנה',1.3,-2.2],d:[null,'+1.3%','−2.2%']},{v:['שינוי לנפש',-0.8,-3.5],d:[null,'−0.8%','−3.5%']}];},
+ total:function(){return ['שינוי נומינלי 2023→2025','','+'+fmt((162.2/148.9-1)*100,1)+'%'];}});
+barList('blProv',{label:'נותן השירות',unit:'% מההוצאה',dec:1,items:function(){var cs=['#7fb2f0','#7cd38a','#f2925c'];return D.prov.map(function(r,i){return {n:r[0],v:r[1],c:cs[i]};});},note:'העסקים (10.9%) הם החלק שבו ההוצאה המשפחתית פוגשת שוק פרטי: מעונות, שיעורים פרטיים, קורסים וספרים.'});
+lineChart('lnMoe',{x:D.moeYears.map(String),series:[{k:null,n:'תקציב משרד החינוך',c:'#7fb2f0',v:D.moe}],dec:0,suf:' מיליארד ₪',noLegend:true,aria:'תקציב משרד החינוך'});
+function moeTable(){var c=$('tbMoe');var ys=D.moeYears,v=D.moe;var per=(c.clientWidth||900)<520?4:((c.clientWidth||900)<820?6:9);var h='';
+ for(var b=0;b<ys.length;b+=per){var sl=ys.slice(b,b+per);h+='<table style="margin-bottom:8px"><thead><tr><th>שנה</th>';sl.forEach(function(y){h+='<th class="num">'+y+'</th>';});h+='</tr></thead><tbody><tr class="mv"><td>מיליארד ₪</td>';
+  sl.forEach(function(y,i){var x=v[b+i],p=b+i>0?v[b+i-1]:null;h+='<td class="num n">'+fmt(x,1)+(p?'<small>'+(x>=p?'+':'')+fmt((x/p-1)*100,1)+'%</small>':'')+'</td>';});
+  var a=v[b],z=v[b+sl.length-1];h+='</tr></tbody><tfoot><tr class="tot"><td>שינוי בתקופה</td><td class="num n" colspan="'+sl.length+'">'+(sl.length>1?'+'+fmt((z/a-1)*100,1)+'% ('+sl[0]+'–'+sl[sl.length-1]+')':'—')+'</td></tr></tfoot></table>';}
+ var cagr=(Math.pow(v[v.length-1]/v[0],1/(v.length-1))-1)*100;h+='<div class="read"><b>סיכום:</b> צמיחה שנתית ממוצעת 2000–2025 (נומינלי) '+fmt(cagr,1)+'%, פי '+fmt(v[v.length-1]/v[0],1)+' בסך הכל. סכום תקציבים של שנים שונות אינו משמעותי; מתחת לכל ערך: שינוי משנה קודמת.</div>';c.innerHTML=h;c.querySelectorAll('.mv').forEach(function(m){m.classList.add('in');});}
+moeTable();var mt;window.addEventListener('resize',function(){clearTimeout(mt);mt=setTimeout(moeTable,160);});
+
+/* ================= TAB 4 ================= */
+var AUD=[
+ ['תלמידי יסודי לפי זרם, תשע"ו–תשפ"ה','נתון מדווח','משרד החינוך, נתונים מרכזיים תשפ"ה (06.2025)','מאומת'],
+ ['סך תלמידים לפי שלב, עברי/ערבי','נתון מדווח','משרד החינוך, נתונים מרכזיים תשפ"ה (06.2025)','מאומת'],
+ ['חלק החרדים בחט"ב/חט"ע (25%/24%)','נתון מדווח','המכון הישראלי לדמוקרטיה, שנתון 2025','מאומת'],
+ ['על-יסודי ממלכתי / ממ"ד','אומדן / מודל','חישוב (יחס 75:25)','לא אומת'],
+ ['עלות לתלמיד יסודי וחט"ע לפי פיקוח, תשפ"ג','נתון מדווח','משרד החינוך, שקיפות תשפ"ג','מאומת'],
+ ['עלות לתלמיד תשפ"א','נתון מדווח','מרכז המחקר והמידע של הכנסת (02.03.2023)','מאומת'],
+ ['עלות משוקללת לתלמיד חרדי','אומדן / מודל','חישוב משקלות מעמד משפטי','לא אומת'],
+ ['חלוקה לפי מעמד משפטי (7/71/21)','נתון מדווח','המכון הישראלי לדמוקרטיה, שנתון 2025','מאומת'],
+ ['זכאות לבגרות 2013/14–2023/24','נתון מדווח','משרד החינוך, עובדות ונתונים 2025','מאומת חלקית (תוויות שנה)'],
+ ['צפיפות ושעות הוראה','נתון מדווח','משרד החינוך, שקיפות תשפ"ג/תשפ"ד','מאומת'],
+ ['הוצאה פרטית לתלמיד 2022 לפי זרם, שלב, חמישון, רכיב','נתון מדווח','למ"ס, הודעה 392/2024 (12.12.2024)','מאומת'],
+ ['הוצאה פרטית לתלמיד 2020','נתון מדווח','למ"ס, הודעה 337/2023','מאומת'],
+ ['הוצאה פרטית 2017, 2018','נתון מדווח (משני)','ynet (2018/2019), ביזנעס (2019) על הודעות למ"ס','מאומת חלקית'],
+ ['היקף הוצאה פרטית לפי זרם','אומדן / מודל','חישוב','לא אומת'],
+ ['תשלומי משקי בית למוסדות חינוך','נתון מדווח','מרכז המחקר והמידע של הכנסת (31.07.2025)','מאומת'],
+ ['הוצאה לאומית לחינוך 2025, מימון ונותני שירות','נתון מדווח (משני)','למ"ס דרך מעריב (14.10.2026)','מאומת חלקית (הודעת הלמ"ס לא נקראה)'],
+ ['הוצאה לאומית 2023','נתון מדווח (משני)','למ"ס דרך מעריב','מאומת חלקית'],
+ ['תקציב משרד החינוך 2000–2025','נתון מדווח','משרד החינוך, נתונים מרכזיים (06.2025)','מאומת'],
+ ['כותרות "קריאה"','פרשנות','—','—']
+];
+table('pAudit',{cols:[{n:'מה נבדק'},{n:'סוג המידע'},{n:'מקור ותאריך'},{n:'סטטוס'}],
+ rows:function(){return AUD.map(function(a){var cls=/^מאומת$/.test(a[3])?'ok':(/חלקית/.test(a[3])?'warn':(a[3]==='—'?'info':'bad'));return {v:a,d:[null,null,null,'<span class="pill '+cls+'">'+a[3]+'</span>']};});},
+ total:function(){var ok=AUD.filter(function(a){return a[3]==='מאומת';}).length,pa=AUD.filter(function(a){return /חלקית/.test(a[3]);}).length,no=AUD.filter(function(a){return a[3]==='לא אומת';}).length;return ['סה"כ '+AUD.length+' פריטים','','',ok+' מאומת · '+pa+' חלקית · '+no+' לא אומת'];}});
+var SRC=[
+ ['למ"ס — הוצאה פרטית לתלמיד עבור שירותי חינוך 2022 (12.12.2024)','https://www.cbs.gov.il/he/mediarelease/DocLib/2024/392/06_24_392b.pdf'],
+ ['למ"ס — הוצאה פרטית לתלמיד 2020 (2023)','https://www.cbs.gov.il/he/mediarelease/DocLib/2023/337/06_23_337b.pdf'],
+ ['משרד החינוך — נתונים מרכזיים על מערכת החינוך תשפ"ה (06.2025)','https://meyda.education.gov.il/files/MinhalCalcala/NetunimTashfav.pdf'],
+ ['משרד החינוך — עובדות ונתונים, סטטיסטיקה 2025','https://meyda.education.gov.il/files/MinhalCalcala/uvdot_venetunim_stat_2025.pdf'],
+ ['משרד החינוך — שקיפות תשפ"ג','https://meyda.education.gov.il/files/MinhalCalcala/shkifut2023.pdf'],
+ ['משרד החינוך — שקיפות תשפ"ד (14.07.2025)','https://meyda.education.gov.il/files/MinhalCalcala/shkifut2024.pdf'],
+ ['מרכז המחקר והמידע של הכנסת — עלות ממוצעת לתלמיד (02.03.2023)','https://fs.knesset.gov.il/globaldocs/MMM/b1b1dd2f-a8b6-ed11-8158-005056aa4246/2_b1b1dd2f-a8b6-ed11-8158-005056aa4246_11_20087.pdf'],
+ ['מרכז המחקר והמידע של הכנסת — תשלומי הורים (31.07.2025)','https://fs.knesset.gov.il/globaldocs/MMM/cea283d4-fe66-f011-a85f-005056aa9911/2_cea283d4-fe66-f011-a85f-005056aa9911_11_21070.pdf'],
+ ['המכון הישראלי לדמוקרטיה — שנתון החברה החרדית 2025, חינוך','https://www.idi.org.il/haredi/2025/?chapter=62169'],
+ ['מעריב — נתוני הלמ"ס על ההוצאה הלאומית לחינוך 2025 (14.10.2026)','https://www.maariv.co.il/breaking-news/article-1377103'],
+ ['מעריב — ההוצאה הלאומית לחינוך 2023','https://www.maariv.co.il/news/education/article-1123529'],
+ ['ynet — הוצאה פרטית לתלמיד 2018','https://www.ynet.co.il/news/article/ByJBOgYmP'],
+ ['מרכז טאוב — ההוצאה לתלמיד בחטיבה העליונה (2024)','https://www.taubcenter.org.il/wp-content/uploads/2024/03/Ed-expenditure-2024-HEB-5.pdf']
+];
+$('srcList').innerHTML='<ol class="src" style="margin:0;padding-inline-start:20px;font-size:12.5px">'+SRC.map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a></li>';}).join('')+'</ol>';
+
+/* ================= TABS ================= */
+function showTab(id){document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.id===id);});document.querySelectorAll('nav.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===id);});window.dispatchEvent(new Event('resize'));try{history.replaceState(null,'','#'+id);}catch(_){}}
+document.querySelectorAll('nav.tabs button').forEach(function(b){b.onclick=function(){showTab(b.getAttribute('data-tab'));scrollTo(0,0);};});
+document.querySelectorAll('.secnav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(!t)return;var top=t.getBoundingClientRect().top+scrollY-document.querySelector('header.top').offsetHeight-10;scrollTo({top:top,behavior:CALM?'instant':'smooth'});});});
+var h0=(location.hash||'').slice(1);if(/^t[1-4]$/.test(h0))showTab(h0);
+function setTop(){var h=document.querySelector('header.top').offsetHeight;document.documentElement.style.setProperty('--top-h',h+'px');}
+setTop();window.addEventListener('resize',setTop);
+syncChips();
+})();
+</script>
+</body>
+</html>
