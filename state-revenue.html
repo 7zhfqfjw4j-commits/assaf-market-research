@@ -214,6 +214,16 @@ html.mvoff *{transition:none !important}
 .sector .sx-en i{background:#b5651d}.sector .sx-en[aria-current=page]{color:var(--ink);border-bottom-color:#b5651d;background:rgba(181,101,29,.14)}
 
 @media(max-width:420px){.top{position:static}}
+
+/* conclusions (shared structure with the other dashboards) */
+.concl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:0 0 12px}
+.cn{width:36px;height:36px;border-radius:50%;border:2px solid var(--br);color:var(--br2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.concl h4{font-size:17px;margin:2px 0 2px;color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:6px}
+.cg b{display:block;font-size:12px;color:var(--br2);margin-bottom:3px}
+.cg ul{margin:0;padding-inline-start:18px;font-size:13px}
+.cg li{margin:0 0 4px}
+.cg p{margin:0;font-size:13px;color:var(--ink2)}
 </style>
 .sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}
 .sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
@@ -403,7 +413,8 @@ table,.mvb,.box{overflow-anchor:none}
   <div class="cap" style="margin-top:8px">מקור: הלמ"ס, API סדרות, SDDS Plus › פעולות המגזר הממשלתי, סדרות 59055–59064. 🟢 סכום הרכיבים שווה לסך ההוצאות (נבדק).</div>
  </section>
 
- <section id="s-src">
+ <section id="x-concl" data-lead="המדינה גובה יותר מאי פעם, אבל חלק מהקפיצה חד-פעמי והגירעון עדיין גבוה"><h3>מסקנות</h3><p class="sub">המדינה גובה יותר מאי פעם, אבל חלק מהקפיצה חד-פעמי והגירעון עדיין גבוה · עובדה עם מקור, פרשנות וסיכון. הפרשנות והסיכון הם קריאה שלי של הנתונים בדשבורד.</p><div id="xc-concl"><div class="concl"><div class="cn">1</div><div><h4>קפיצת המסים באה מחקיקה ומשיעור</h4><div class="cg"><div><b>עובדות</b><ul><li>מסי המדינה ₪519.5 מיליארד ב-2025, +14.1% נומינלי 🟢</li><li>מס הכנסה נטו: +₪43 מיליארד בשנה אחת 🟢</li><li>מע&quot;מ: +₪14 מיליארד, בעיקר מהעלאת השיעור ל-18% 🟢</li></ul></div><div><b>פרשנות</b><p>חלק מהקפיצה חד-פעמי. האוצר מייחס חלק ממנה לחקיקה על רווחים לא מחולקים, שהקדימה משיכת דיבידנדים, ולמס היסף.</p></div><div><b>סיכון</b><p>הכנסה שהוקדמה לא חוזרת בשנה הבאה. בלי צמיחה, הגבייה תתמתן.</p></div></div></div></div><div class="concl"><div class="cn">2</div><div><h4>הגבייה עולה, הגירעון נסגר לאט</h4><div class="cg"><div><b>עובדות</b><ul><li>נטל המס: 31.7% מהתוצר, 2025 🟢</li><li>גירעון המגזר הממשלתי: 6.5% מהתוצר ב-2025, אחרי 8.9% ב-2024 🟢</li><li>נטל מס לתושב: כ-₪66.2 אלף, 2025 (חישוב) 🟡</li></ul></div><div><b>פרשנות</b><p>המדינה גובה יותר ומצמצמת את הגירעון, אבל הוא עדיין גבוה.</p></div><div><b>סיכון</b><p>גירעון מתמשך מגדיל את החוב ואת עלות המימון שלו.</p></div></div></div></div><div class="concl"><div class="cn">3</div><div><h4>הארנונה נשענת על העסקים</h4><div class="cg"><div><b>עובדות</b><ul><li>עסקים: 52% מחיוב הארנונה ו-55% מהגבייה 🟢</li><li>בתל אביב: 71% מהחיוב עסקי 🟢</li><li>82 עיריות גובות 82% מהמסים המקומיים 🟢</li></ul></div><div><b>פרשנות</b><p>רשות עם אזור תעשייה גדול גובה הרבה יותר לתושב. זה מסביר חלק גדול מהפערים בין הרשויות.</p></div><div><b>סיכון</b><p>רשויות חלשות חיות ממענקים: ברהט המסים המקומיים הם 12% מהתקבולים.</p></div></div></div></div><div class="concl"><div class="cn">4</div><div><h4>לא כל התשלום למדינה הוא מס</h4><div class="cg"><div><b>עובדות</b><ul><li>ביטוח לאומי ובריאות: ₪111.6 מיליארד, 2025 🟢</li><li>מסי הרשויות המקומיות: ₪41.6 מיליארד, 2024 🟢</li><li>תאגידי המים גבו כ-₪6.9 מיליארד ב-2025, +6.2% 🟢</li></ul></div><div><b>פרשנות</b><p>התשלום של הציבור מתפזר בין גובים רבים. חלק מהם, כמו תאגידי המים, מתומחרים לכיסוי עלות ולא לרווח.</p></div><div><b>סיכון</b><p>אגרות לפי סוג וחשבונות המים לא מאוחדים במקור רשמי אחד, ולכן חלק מהתמונה חסר.</p></div></div></div></div></div></section>
+<section id="s-src">
   <h3>מקורות, הגדרות וביקורת</h3>
   <ul class="src" id="srcl">
    <li><b>הלמ"ס, API סדרות</b> (apis.cbs.gov.il): פעולות המגזר הממשלתי, שנתי ורבעוני, עד רבעון 2 2026. 🟢</li>

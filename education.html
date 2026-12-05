@@ -168,6 +168,16 @@ body.calm .bl .bar,body.calm .st .seg,body.calm .dseg{transition:none}
 .sector .sx-cm i{background:#2e86ab}.sector .sx-cm[aria-current=page]{color:var(--ink);border-bottom-color:#2e86ab;background:rgba(46,134,171,.14)}
 .sector .sx-nb i{background:#d4a017}.sector .sx-nb[aria-current=page]{color:var(--ink);border-bottom-color:#d4a017;background:rgba(212,160,23,.12)}
 .sector .sx-en i{background:#b5651d}.sector .sx-en[aria-current=page]{color:var(--ink);border-bottom-color:#b5651d;background:rgba(181,101,29,.14)}
+
+/* conclusions (shared structure with the other dashboards) */
+.concl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:0 0 12px}
+.cn{width:36px;height:36px;border-radius:50%;border:2px solid var(--br);color:var(--br2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.concl h4{font-size:17px;margin:2px 0 2px;color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:6px}
+.cg b{display:block;font-size:12px;color:var(--br2);margin-bottom:3px}
+.cg ul{margin:0;padding-inline-start:18px;font-size:13px}
+.cg li{margin:0 0 4px}
+.cg p{margin:0;font-size:13px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -232,6 +242,7 @@ body.calm .bl .bar,body.calm .st .seg,body.calm .dseg{transition:none}
   <h2>צפיפות ושעות הוראה</h2><p class="sub">🟢 משרד החינוך, שקיפות תשפ"ג (צפיפות) ותשפ"ד (שעות בחט"ע)</p>
   <div id="tbCls"></div>
  </section>
+<section id="x-concl" data-lead="החינוך גדל בזרמים החרדי והממלכתי-דתי, ההוצאה לנפש יורדת, והמשפחות משלימות את ההפרש" class="card"><h2>מסקנות</h2><p class="sub">החינוך גדל בזרמים החרדי והממלכתי-דתי, ההוצאה לנפש יורדת, והמשפחות משלימות את ההפרש · עובדה עם מקור, פרשנות וסיכון. הפרשנות והסיכון הם קריאה שלי של הנתונים בדשבורד.</p><div id="xc-concl"><div class="concl"><div class="cn">1</div><div><h4>התמהיל משתנה לפני התקציב</h4><div class="cg"><div><b>עובדות</b><ul><li>חרדי ביסודי +37% בעשור, ממלכתי-דתי +28%, ממלכתי +12% 🟢</li><li>ממלכתי יסודי: 440 ← 431 אלף מאז תשפ&quot;ג 🟢</li></ul></div><div><b>פרשנות</b><p>כיתה א&#x27; של היום היא התיכון של 2036. הרכב מערכת החינוך משתנה מהר יותר מחלוקת התקציב.</p></div><div><b>סיכון</b><p>תקצוב שנשען על התמהיל של היום יפגר אחרי הזרמים שגדלים.</p></div></div></div></div><div class="concl"><div class="cn">2</div><div><h4>פער המימון בא מהמעמד המשפטי</h4><div class="cg"><div><b>עובדות</b><ul><li>התלמיד החרדי ממומן בכ-41% פחות מהממלכתי 🟡</li><li>ממלכתי-דתי בחט&quot;ע: כ-28% יותר מהממלכתי לתלמיד 🟡</li></ul></div><div><b>פרשנות</b><p>הפער לתלמיד חרדי נובע ממעמד משפטי (מוכש&quot;ר ופטור), לא מהזרם עצמו. ההורה החרדי מוסיף מכיסו כ-41% מהעלות הציבורית ביסודי, פי שלושה מההורה הממלכתי.</p></div><div><b>סיכון</b><p>שינוי במעמד המוסדות או בתקצוב יעביר מיד נטל לכיס המשפחות.</p></div></div></div></div><div class="concl"><div class="cn">3</div><div><h4>בגרות: הערבי סוגר פער, החרדי עוד מאחור</h4><div class="cg"><div><b>עובדות</b><ul><li>חינוך ערבי: 78% זכאות, כמעט +19 נקודות בעשור 🟢</li><li>חרדי: 16% ← 27% 🟢</li><li>פער בגרות ממ&quot;ד–חרדי: 61 נקודות אחוז, תשפ&quot;ד 🟢</li></ul></div><div><b>פרשנות</b><p>החינוך הערבי כמעט סגר את הפער. החרדי משתפר מבסיס נמוך, ורק כ-10% מהחרדים עומדים בתנאי הסף לאוניברסיטה.</p></div><div><b>סיכון</b><p>מחזורים שנכנסים לשוק העבודה בלי בגרות מגבילים תעסוקה ושכר בעשור הבא.</p></div></div></div></div><div class="concl"><div class="cn">4</div><div><h4>כסף נוסף לא מדביק את האוכלוסייה</h4><div class="cg"><div><b>עובדות</b><ul><li>הוצאה לאומית לחינוך ₪162.2 מיליארד, 7.6% מהתמ&quot;ג, 2025 🟢</li><li>ההוצאה הלאומית לנפש ירדה ריאלית: −2.6% ב-2024, −3.5% ב-2025 🟢</li><li>91.5% מתקציב משרד החינוך הוא שכר 🟢</li></ul></div><div><b>פרשנות</b><p>כמעט כל התקציב הולך לשכר, וההוצאה לנפש יורדת. משקי הבית משלימים: כ-₪8.4 מיליארד בשנה למוסדות.</p></div><div><b>סיכון</b><p>המשך הירידה לנפש יגדיל את ההוצאה הפרטית ואת הפער בין החמישון העליון לתחתון (היום פי 1.9).</p></div></div></div></div></div></section>
 </div>
 
 <!-- ============ TAB 2 ============ -->
