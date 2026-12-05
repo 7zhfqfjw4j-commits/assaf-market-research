@@ -2,12 +2,13 @@
   <style>
   .sc-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin:0 0 16px}
   .sc-hd h3{margin:0;font-size:18px;font-weight:600;line-height:1.3}
-  .sc-stats{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:13px;color:var(--ink2)}
-  .sc-stats b{font-size:16px;font-weight:600;color:var(--ink);margin-inline-end:4px;font-variant-numeric:tabular-nums lining-nums}
-  .sc-grid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;align-items:start}
+  .sc-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;color:var(--ink2)}
+  .sc-stats>span{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:rgba(0,0,0,.14);border:1px solid var(--bd);border-radius:12px}
+  .sc-stats b{font-size:26px;line-height:1.1;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+  .sc-grid{display:grid;grid-template-columns:176px minmax(0,1fr) minmax(0,300px);gap:36px;align-items:center}
   .sc-u{font-size:12px;color:var(--mut);margin:0 0 10px}
   .sc-h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--ink)}
-  .sc-donut{position:relative;width:176px;height:176px;margin:6px auto 14px}
+  .sc-donut{position:relative;width:176px;height:176px;margin:0}
   .sc-donut svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
   .sc-donut circle{fill:none;stroke-width:22;cursor:pointer;transition:stroke-dasharray 1s cubic-bezier(.16,1,.3,1),stroke-dashoffset 1s cubic-bezier(.16,1,.3,1),opacity .2s,stroke-width .2s}
   .sc-donut circle:hover{stroke-width:26}
@@ -25,67 +26,36 @@
   .sc-lg button[aria-pressed="true"]{border-color:var(--bd2);background:rgba(255,255,255,.05)}
   .sc-lg button.dim{opacity:.42}
   .sc-lgt{display:grid;grid-template-columns:10px 1fr auto 44px;gap:8px;padding:7px 9px 0;margin-top:3px;border-top:1px solid var(--bd);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums lining-nums}
-  .sc-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 8px}
-  .sc-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px;color:var(--mut)}
-  .sc-ctl span{margin-inline-end:4px}
-  .sc-ctl button{min-height:28px;background:none;border:1px solid var(--bd);border-radius:7px;padding:2px 10px;color:var(--ink2);font:inherit;font-size:12.5px;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
-  .sc-ctl button:hover{border-color:var(--bd-control);color:var(--ink)}
-  .sc-ctl button[aria-pressed="true"]{background:var(--br-tint);border-color:var(--br);color:var(--ink)}
-  .sc-cols{display:grid;grid-template-columns:1fr;gap:0 28px}
-  .sc-col{display:grid;gap:2px;align-content:start}
-  .sc-row{display:grid;grid-template-columns:minmax(88px,140px) minmax(0,1fr) 34px 46px 26px;gap:8px;align-items:center;padding:3px 6px;border-radius:7px;transition:background-color .15s}
-  .sc-row:hover{background:rgba(255,255,255,.04)}
-  .sc-nm{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sc-nm i{flex:none;width:7px;height:7px;border-radius:2px}
-  a.sc-nm:hover,a.sc-nm:focus-visible{color:var(--br2)}
-  .sc-bar{height:12px;background:var(--track);border-radius:3px;overflow:hidden}
-  .sc-fill{display:flex;height:100%;width:0;border-radius:3px;overflow:hidden;transition:width .9s cubic-bezier(.16,1,.3,1)}
-  .sc-fill s{display:block;height:100%;text-decoration:none}
-  .sc-fill s+s{box-shadow:inset -1px 0 0 rgba(0,0,0,.4)}
-  .sc-num,.sc-pct{text-align:left;font-variant-numeric:tabular-nums lining-nums}
-  .sc-num{font-size:13px;font-weight:600}
-  .sc-pct{font-size:11.5px;color:var(--mut)}
-  .sc-x{display:grid;place-items:center;width:26px;height:26px;padding:0;background:none;border:1px solid transparent;border-radius:7px;color:var(--mut);cursor:pointer;transition:color .15s,border-color .15s}
-  .sc-x:hover{color:var(--ink);border-color:var(--bd)}
-  .sc-x svg{width:14px;height:14px;transition:transform .2s}
-  .sc-x[aria-expanded="true"]{color:var(--ink);border-color:var(--bd2)}
-  .sc-x[aria-expanded="true"] svg{transform:rotate(180deg)}
-  .sc-list{grid-column:1/-1;margin:4px 0 8px;padding:10px 14px;background:rgba(0,0,0,.18);border:1px solid var(--bd);border-radius:9px;font-size:12.5px;color:var(--ink2)}
-  .sc-list ol{margin:0;padding-inline-start:20px}
-  .sc-list li{margin:3px 0}
-  .sc-list li i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-inline-end:7px;vertical-align:middle}
-  .sc-tot{display:grid;grid-template-columns:minmax(88px,140px) minmax(0,1fr) 34px 46px 26px;gap:8px;align-items:center;padding:7px 6px 0;margin-top:6px;border-top:1px solid var(--bd2);font-size:13px;font-weight:600}
-  .sc-tot .sc-pct{color:var(--ink2)}
   .sc-cap{margin:16px 0 0;font-size:12px;line-height:1.55;color:var(--mut);max-width:110ch}
   .sc-tip{position:fixed;z-index:50;pointer-events:none;background:#1b222b;border:1px solid var(--bd2);border-radius:9px;padding:8px 11px;font-size:12.5px;line-height:1.45;color:var(--ink);box-shadow:0 10px 28px -6px rgba(0,0,0,.55);max-width:260px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
   .sc-tip.on{opacity:1;transform:none}
   .sc-tip b{display:block;margin-bottom:2px}
-  @media(min-width:1180px){.sc-cols{grid-template-columns:1fr 1fr}.sc-tot{grid-template-columns:1fr auto auto;justify-content:end;gap:14px}.sc-tot>span:nth-child(2),.sc-tot>span:last-child{display:none}}
-  @media(max-width:860px){.sc-grid{grid-template-columns:1fr;gap:18px}.sc-pie{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}.sc-donut{width:150px;height:150px;margin:0}}
-  @media(max-width:520px){.sc-pie{grid-template-columns:1fr}.sc-donut{margin:0 auto}.sc-row,.sc-tot{grid-template-columns:82px minmax(0,1fr) 30px 42px 26px;gap:6px}.sc-nm{font-size:12px;white-space:normal;line-height:1.2;overflow:visible}}
+    @media(max-width:1000px){.sc-grid{grid-template-columns:176px minmax(0,1fr)}.sc-stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:620px){.sc-grid{grid-template-columns:1fr;gap:16px}.sc-donut{margin:0 auto}.sc-stats{grid-template-columns:1fr 1fr}.sc-stats b{font-size:22px}}
+  
+  .srcchip.sb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;color:var(--ink2);font-size:12px}
+  .srcchip.sb::before{display:none}
+  .srcchip.sb .sl{white-space:nowrap}.srcchip.sb .sl b{color:var(--ink);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums lining-nums;margin-inline-end:4px}
+  .srcchip.sb .tb{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+  .srcchip.sb .tf{display:flex;height:100%;width:0;border-radius:4px;overflow:hidden;transition:width .9s cubic-bezier(.16,1,.3,1)}
+  .srcchip.sb .tf s{display:block;height:100%;text-decoration:none}
+  .srcchip.sb .tf s+s{box-shadow:inset -1px 0 0 rgba(0,0,0,.4)}
+  .srcchip.sb .pc{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums lining-nums}
   </style>
   <div id="sources" aria-labelledby="h-src">
     <div class="sc-hd">
       <h3 id="h-src">על מה נשען כל מספר באתר</h3>
-      <p class="sc-stats" id="sc-stats"></p>
     </div>
     <div class="sc-grid">
-      <div class="sc-pie">
-        <div class="sc-donut" id="sc-donut"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><div class="sc-mid"><b id="sc-mid">0</b><span id="sc-midl">מקורות</span></div></div>
-        <div><div class="sc-h4">לפי סוג מקור</div><div class="sc-u">לחיצה מסננת · אפשר לבחור כמה</div><div class="sc-lg" id="sc-lg" role="group" aria-label="סינון לפי סוג מקור"></div></div>
-      </div>
-      <div>
-        <div class="sc-top"><div><div class="sc-h4">מקורות בכל דשבורד</div><div class="sc-u" style="margin:0">מספר הפריטים ברשימת המקורות, לפי סוג · % מהסך</div></div>
-        <div class="sc-ctl" role="group" aria-label="מיון"><span>מיון</span><button type="button" data-s="desc" aria-pressed="true">מהגדול</button><button type="button" data-s="asc" aria-pressed="false">מהקטן</button><button type="button" data-s="abc" aria-pressed="false">א–ב</button></div></div>
-        <div class="sc-cols" id="sc-rows"></div>
-        <div class="sc-tot" id="sc-tot"></div>
-      </div>
+      <div class="sc-donut" id="sc-donut"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><div class="sc-mid"><b id="sc-mid">0</b><span id="sc-midl">מקורות</span></div></div>
+      <div><div class="sc-h4">לפי סוג מקור</div><div class="sc-u">לחיצה מסננת גם את פסי המקורות בכרטיסי הדשבורדים · אפשר לבחור כמה</div><div class="sc-lg" id="sc-lg" role="group" aria-label="סינון לפי סוג מקור"></div></div>
+      <div class="sc-stats" id="sc-stats" aria-label="המספרים הכוללים"></div>
     </div>
-    <p class="sc-cap">איך נספר: בכל עדכון של האתר הסקריפט <bdi dir="ltr">gen/sources_census.py</bdi> פותח כל דשבורד שמקושר מהדף הזה, קורא את רשימת המקורות שלו, מאחד כפילויות ומסווג לפי הגוף המפרסם. מקור שמופיע בשני דשבורדים נספר בכל אחד מהם, והפניות בין הדשבורדים לא נספרות. "ראשוניים" = רשמי + דוחות ותוצאות חברות. דשבורד בלי מקורות עוצר את העדכון. ספירה (חישוב) 🟢 · סיווג אוטומטי 🟡 · נכון ל-@@ASOF@@.</p>
+    <p class="sc-cap">איך נספר: בכל עדכון של האתר הסקריפט <bdi dir="ltr">gen/sources_census.py</bdi> פותח כל דשבורד שמקושר מהדף הזה, קורא את רשימת המקורות שלו, מאחד כפילויות ומסווג לפי הגוף המפרסם. מקור שמופיע בשני דשבורדים נספר בכל אחד מהם, והפניות בין הדשבורדים לא נספרות. "ראשוניים" = רשמי + דוחות ותוצאות חברות. הפס בכל כרטיס דשבורד למטה מראה כמה מקורות יש לו ומאיזה סוג. דשבורד בלי מקורות עוצר את העדכון. ספירה (חישוב) 🟢 · סיווג אוטומטי 🟡 · נכון ל-@@ASOF@@.</p>
     <div class="sc-tip" id="sc-tip" role="tooltip"></div>
   </div>
   <script>/* source census v2 */
-(()=>{const D=/*@@DATA@@*/null;if(!D)return;
+(f=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f())(()=>{const D=/*@@DATA@@*/null;if(!D)return;
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CAT=D.cats.map(([id,l,c])=>({id,l,c})),CM=Object.fromEntries(CAT.map(c=>[c.id,c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let shown=RM,sort='desc',sel=new Set(),open=new Set();
@@ -103,18 +73,12 @@ svg.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.c;if
 const drawLg=()=>{$('#sc-lg').innerHTML=CAT.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${sel.has(c.id)}" class="${sel.size&&!sel.has(c.id)?'dim':''}"><i style="background:${c.c}"></i><span>${E(c.l)}</span><b>${fmt(D.bycat[c.id])}</b><em>${pc(D.bycat[c.id],D.total)}</em></button>`).join('')+`<div class="sc-lgt"><span></span><span>סה"כ</span><span>${fmt(D.total)}</span><span style="text-align:end">100%</span></div>`};
 $('#sc-lg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.c)});
 const toggle=c=>{if(sel.has(c))sel.delete(c);else sel.add(c);if(sel.size===CAT.length)sel.clear();render()};
-const row=(d,mx,tot,i)=>{const n=cnt(d),segs=act().filter(c=>d.cnt[c.id]).map(c=>`<s data-c="${c.id}" style="flex:${d.cnt[c.id]};background:${c.c}"></s>`).join(''),op=open.has(d.file);
- const list=op?`<div class="sc-list"><ol>${d.items.filter(([k])=>!sel.size||sel.has(k)).map(([k,t])=>`<li><i style="background:${CM[k].c}" title="${E(CM[k].l)}"></i>${E(t)}</li>`).join('')}</ol></div>`:'';
- return `<div class="sc-row" data-f="${d.file}"><a class="sc-nm" href="${d.file}"><i style="background:${d.color}"></i>${E(d.name)}</a><div class="sc-bar"><div class="sc-fill" data-w="${n/mx*100}" style="width:${shown?n/mx*100:0}%;transition-delay:${shown?0:i*40}ms">${segs}</div></div><span class="sc-num">${fmt(n)}</span><span class="sc-pct">${pc(n,tot)}</span><button type="button" class="sc-x" aria-expanded="${op}" aria-label="רשימת המקורות של ${E(d.name)}">${CHEV}</button>${list}</div>`};
-const drawRows=()=>{const rows=D.dash.slice(),tot=rows.reduce((a,d)=>a+cnt(d),0),mx=Math.max(1,...rows.map(cnt));
-rows.sort(sort==='abc'?(a,b)=>a.name.localeCompare(b.name,'he'):sort==='asc'?(a,b)=>cnt(a)-cnt(b)||a.name.localeCompare(b.name,'he'):(a,b)=>cnt(b)-cnt(a)||a.name.localeCompare(b.name,'he'));
-const h=Math.ceil(rows.length/2);$('#sc-rows').innerHTML=`<div class="sc-col">${rows.slice(0,h).map((d,i)=>row(d,mx,tot,i)).join('')}</div><div class="sc-col">${rows.slice(h).map((d,i)=>row(d,mx,tot,i+h)).join('')}</div>`;
-$('#sc-tot').innerHTML=`<span>סה"כ${sel.size?' בסינון':''} · ${D.dash.length} דשבורדים</span><span></span><span class="sc-num">${fmt(tot)}</span><span class="sc-pct">100%</span><span></span>`};
-$('#sc-rows').addEventListener('click',e=>{const b=e.target.closest('.sc-x');if(!b)return;const f=b.closest('.sc-row').dataset.f;open.has(f)?open.delete(f):open.add(f);drawRows()});
-$('#sc-rows').addEventListener('mousemove',e=>{const s=e.target.closest('s'),r=e.target.closest('.sc-row');if(!s||!r)return hideTip();const d=D.dash.find(x=>x.file===r.dataset.f),c=s.dataset.c;showTip(e,`<b>${E(d.name)}</b>${E(CM[c].l)}: ${fmt(d.cnt[c])}<br>סך הדשבורד: ${fmt(cnt(d))} מקורות`)});
-$('#sc-rows').addEventListener('mouseleave',hideTip);
-document.querySelectorAll('.sc-ctl button').forEach(b=>b.addEventListener('click',()=>{sort=b.dataset.s;document.querySelectorAll('.sc-ctl button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRows()}));
-const render=()=>{drawLg();drawDonut();drawRows()};render();
-const go=()=>{if(shown)return;shown=true;document.querySelectorAll('#sc-stats [data-to]').forEach(el=>count(el,+el.dataset.to));drawDonut();document.querySelectorAll('#sc-rows .sc-fill').forEach(f=>f.style.width=f.dataset.w+'%');setTimeout(()=>document.querySelectorAll('#sc-rows .sc-fill').forEach(f=>f.style.transitionDelay='0ms'),1500)};
+const tiles=[...document.querySelectorAll('.srcchip[data-f]')];
+const drawTiles=()=>{const tot=D.dash.reduce((a,d)=>a+cnt(d),0),mx=Math.max(1,...D.dash.map(cnt));tiles.forEach((el,i)=>{const d=D.dash.find(x=>x.file===el.dataset.f);if(!d)return;const n=cnt(d);el.classList.add('sb');
+ el.innerHTML=`<span class="sl"><b>${fmt(n)}</b>מקורות${sel.size?' בסינון':''}</span><span class="tb" aria-hidden="true"><span class="tf" data-w="${n/mx*100}" style="width:${shown?n/mx*100:0}%;transition-delay:${shown?0:Math.min(i,12)*45}ms">${act().filter(c=>d.cnt[c.id]).map(c=>`<s data-c="${c.id}" style="flex:${d.cnt[c.id]};background:${c.c}"></s>`).join('')}</span></span><span class="pc">${pc(n,tot)} מהסך</span>`;
+ el.title=act().filter(c=>d.cnt[c.id]).map(c=>`${c.l}: ${d.cnt[c.id]}`).join(' · ')})};
+const render=()=>{drawLg();drawDonut();drawTiles()};render();
+const go=()=>{if(shown)return;shown=true;document.querySelectorAll('#sc-stats [data-to]').forEach(el=>count(el,+el.dataset.to));drawDonut();};
+if(!RM&&'IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io2.unobserve(x.target);const f=x.target.querySelector('.tf');if(f)f.style.width=f.dataset.w+'%'}}),{threshold:.3});tiles.forEach(t=>io2.observe(t))}
 if(!RM){if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go()}},{threshold:.2});io.observe($('#sources'))}else go()}
-})();</script>
+});</script>
