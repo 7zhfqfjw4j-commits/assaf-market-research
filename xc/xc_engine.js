@@ -43,7 +43,7 @@ function drawAllX(){if(!drawnX){drawnX=true;onResize(function(){if(!P.hidden)dra
  btn.addEventListener('click',open);
  others.forEach(function(b){b.addEventListener('click',function(){close();},true);});
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;
-  if(P.contains(a)){e.preventDefault();e.stopPropagation();var t=document.querySelector(h);if(t){var top=document.getElementById('top');var y=t.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});}return;}
+  if(P.contains(a)){e.preventDefault();e.stopPropagation();var t=document.querySelector(h);if(t){var top=(document.getElementById('top')||document.querySelector('.top'));var y=t.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});}return;}
   if(!P.hidden&&!P.contains(a))close();},true);
  if(location.hash==='#xc'||/[?&]tab=xc\b/.test(location.search))open();
  window.__XC={open:open,close:close};})();

@@ -37,9 +37,9 @@ async def run_vp(b,w,h):
             top,bar,sy,maxy=await pg.evaluate("h=>[document.querySelector(h).getBoundingClientRect().top,Math.max(0,document.querySelector('.top').getBoundingClientRect().bottom),scrollY,document.documentElement.scrollHeight-innerHeight]",href)
             if top<bar-2: fail(f'{tag} {href} lands under bar ({top:.0f}<{bar:.0f})')
             if top>h*0.6 and sy<maxy-2: fail(f'{tag} {href} not scrolled into view ({top:.0f})')
-        await pg.evaluate('scrollTo(0,document.documentElement.scrollHeight)'); await pg.wait_for_timeout(300)
+        await pg.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"); await pg.wait_for_timeout(300)
         if not await pg.evaluate('Math.abs(scrollY-(document.documentElement.scrollHeight-innerHeight))<3'): fail(f'{tag} bottom not reachable')
-        await pg.evaluate('scrollTo(0,0)')
+        await pg.evaluate("scrollTo({top:0,behavior:'instant'})")
     if errs: fail(f'{w}x{h} page errors {errs[:2]}')
     await pg.close()
 async def iframe(b):

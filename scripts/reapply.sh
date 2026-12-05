@@ -4,7 +4,9 @@ R=/home/claude/7zhfqfjw4j-commits/assaf-market-research; S=/home/claude/site
 cd $R; git fetch -q origin; git reset -q --hard origin/main
 cp *.html CHANGELOG.md README.md sw.js manifest.webmanifest $S/
 cd /home/claude
-for p in fashion food restaurants realestate cars banks insurance telecom tourism payments; do python3 scripts/build_xc.py $p >/dev/null; done
+for p in fashion food restaurants realestate cars banks insurance telecom tourism payments education state-revenue; do python3 scripts/build_xc.py $p >/dev/null; done
+python3 scripts/fix_connected.py
+python3 scripts/fix_dupconcl.py
 python3 scripts/build_uni.py >/dev/null
 python3 - <<'PY'
 import re,subprocess
@@ -20,4 +22,4 @@ PY
 cd $S; rm -f assaf-market-research-pwa.zip; zip -q assaf-market-research-pwa.zip *.html CHANGELOG.md README.md manifest.webmanifest sw.js apple-touch-icon.png favicon-32.png icon-192.png icon-512.png maskable-512.png
 cp *.html CHANGELOG.md sw.js assaf-market-research-pwa.zip $R/; mkdir -p $R/xc $R/uni $R/scripts
 cp /home/claude/xc/*.py /home/claude/xc/*.json /home/claude/xc/xc_engine.js $R/xc/; cp /home/claude/uni/*.js /home/claude/uni/*.css $R/uni/
-cp /home/claude/scripts/{build_xc.py,build_uni.py,gate_all.py,gate_stk.py,test_xc.py,reapply.sh} $R/scripts/
+cp /home/claude/scripts/{build_xc.py,build_uni.py,gate_all.py,gate_stk.py,test_xc.py,reapply.sh,audit_site.py,fix_connected.py,fix_dupconcl.py} $R/scripts/

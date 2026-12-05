@@ -9,6 +9,7 @@ for _m in cfg.get('fc',[]):
         _m['fy']=['2027','2028','2029']; _m['g']={k:[g[1],g[2],g[2]] for k,g in _m['g'].items()}
         _m['note']=(_m.get('note','')+' 2026 אומדן שנתי לפי הנתונים עד כה (🟡); 2027–2029 תחזית (🟠).').strip()
 pay = open('/home/claude/7zhfqfjw4j-commits/assaf-market-research/payments.html', encoding='utf8').read()
+pay = re.sub(r'<!--(xc|uni)-start-->.*?<!--\1-end-->','',pay,flags=re.S)
 E = lambda s: html.escape(str(s), quote=False)
 scripts = re.findall(r'(<script[^>]*>)(.*?)</script>', pay, re.S)
 big = max((s for t, s in scripts), key=len); lib = big[:big.find('var GEO=')]
